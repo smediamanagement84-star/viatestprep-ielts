@@ -22,19 +22,25 @@ function hmac(key, data) {
 
 // role: 'student' | 'consultancy'. Returns a token string, or null if it
 // can't be issued (no secret configured / missing role or id).
-function signSession(role, id, ttlSeconds) {
+function signSession(role, id, ttlSeconds, extra) {
   const key = secret();
   if (!key || !role || !id) return null;
   const ttl = typeof ttlSeconds === 'number' ? ttlSeconds : DEFAULT_TTL_SECONDS;
-  const payload = Buffer.from(JSON.stringify({
+  const obj = {
     r: String(role),
     i: String(id),
     e: Math.floor(Date.now() / 1000) + ttl,
-  })).toString('base64url');
+  };
+  if (extra && typeof extra === 'object') {
+    if (extra.staffRole) obj.sr = String(extra.staffRole);
+    if (extra.staffId) obj.si = String(extra.staffId);
+    if (extra.staffName) obj.sn = String(extra.staffName).slice(0, 80);
+  }
+  const payload = Buffer.from(JSON.stringify(obj)).toString('base64url');
   return payload + '.' + hmac(key, payload).toString('base64url');
 }
 
-// Returns { role, id } for a valid, unexpired token - otherwise null.
+// Returns { role, id, ... } for a valid, unexpired token - otherwise null.
 function verifySession(token) {
   const key = secret();
   if (!key || typeof token !== 'string' || token.length > 2000) return null;
@@ -47,7 +53,11 @@ function verifySession(token) {
   let p;
   try { p = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8')); } catch (e) { return null; }
   if (!p || !p.r || !p.i || typeof p.e !== 'number' || p.e < Date.now() / 1000) return null;
-  return { role: p.r, id: p.i };
+  const out = { role: p.r, id: p.i };
+  if (p.sr) out.staffRole = p.sr;
+  if (p.si) out.staffId = p.si;
+  if (p.sn) out.staffName = p.sn;
+  return out;
 }
 
 module.exports = { signSession, verifySession, DEFAULT_TTL_SECONDS };

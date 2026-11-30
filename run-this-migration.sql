@@ -55,6 +55,7 @@ ALTER TABLE students ADD COLUMN IF NOT EXISTS next_follow_up DATE;
 ALTER TABLE students ADD COLUMN IF NOT EXISTS activity_log JSONB DEFAULT '[]'::jsonb;
 ALTER TABLE students ADD COLUMN IF NOT EXISTS notes TEXT;
 ALTER TABLE students ADD COLUMN IF NOT EXISTS tuition_fee INT;
+ALTER TABLE students ADD COLUMN IF NOT EXISTS tuition_paid_amount INT;
 ALTER TABLE students ADD COLUMN IF NOT EXISTS tuition_status TEXT DEFAULT 'Pending';
 ALTER TABLE students ADD COLUMN IF NOT EXISTS tuition_method TEXT;
 ALTER TABLE students ADD COLUMN IF NOT EXISTS tuition_date DATE;
@@ -192,3 +193,98 @@ CREATE INDEX IF NOT EXISTS idx_writing_practice_consultancy ON writing_practice_
 
 -- 10. DATA MIGRATION CLEANUP
 UPDATE students SET stage = 'Completed' WHERE status = 'Completed' AND stage = 'Enrolled';
+
+-- ============================================================
+-- 11. CRM PHASE 3 TABLES & COLUMNS (100% IDEMPOTENT / NULLABLE)
+-- ============================================================
+ALTER TABLE students ADD COLUMN IF NOT EXISTS inquiry_source TEXT;
+ALTER TABLE students ADD COLUMN IF NOT EXISTS batch_id UUID;
+
+-- Structured notes & activity log per student (author, role, timestamp)
+CREATE TABLE IF NOT EXISTS student_notes (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  consultancy_id UUID REFERENCES consultancies(id) ON DELETE CASCADE,
+  student_id UUID REFERENCES students(id) ON DELETE CASCADE,
+  author_name TEXT,
+  author_role TEXT,
+  note_type TEXT DEFAULT 'note',
+  note_text TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Fee installments & due tracking per student
+CREATE TABLE IF NOT EXISTS fee_installments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  consultancy_id UUID REFERENCES consultancies(id) ON DELETE CASCADE,
+  student_id UUID REFERENCES students(id) ON DELETE CASCADE,
+  title TEXT,
+  amount INT NOT NULL,
+  due_date DATE NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending',
+  paid_at TIMESTAMPTZ,
+  payment_method TEXT,
+  notes TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Classroom batches & daily attendance
+CREATE TABLE IF NOT EXISTS batches (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  consultancy_id UUID REFERENCES consultancies(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  schedule TEXT,
+  instructor TEXT,
+  capacity INT DEFAULT 25,
+  status TEXT DEFAULT 'active',
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS batch_attendance (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  consultancy_id UUID REFERENCES consultancies(id) ON DELETE CASCADE,
+  batch_id UUID REFERENCES batches(id) ON DELETE CASCADE,
+  student_id UUID REFERENCES students(id) ON DELETE CASCADE,
+  session_date DATE NOT NULL,
+  status TEXT NOT NULL DEFAULT 'present',
+  marked_by TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(batch_id, student_id, session_date)
+);
+
+-- Random, revocable, expiring read-only parent progress report links
+CREATE TABLE IF NOT EXISTS parent_report_links (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  consultancy_id UUID REFERENCES consultancies(id) ON DELETE CASCADE,
+  student_id UUID REFERENCES students(id) ON DELETE CASCADE,
+  token TEXT UNIQUE NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL,
+  revoked_at TIMESTAMPTZ,
+  created_by TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Consultancy staff accounts with role-based permissions (counsellor / teacher / accountant)
+CREATE TABLE IF NOT EXISTS consultancy_members (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  consultancy_id UUID REFERENCES consultancies(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  role TEXT NOT NULL DEFAULT 'counsellor',
+  password_hash TEXT NOT NULL,
+  is_active BOOLEAN DEFAULT true,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_students_batch ON students(batch_id);
+CREATE INDEX IF NOT EXISTS idx_student_notes_student ON student_notes(student_id);
+CREATE INDEX IF NOT EXISTS idx_student_notes_consultancy ON student_notes(consultancy_id);
+CREATE INDEX IF NOT EXISTS idx_fee_installments_consultancy ON fee_installments(consultancy_id);
+CREATE INDEX IF NOT EXISTS idx_fee_installments_student ON fee_installments(student_id);
+CREATE INDEX IF NOT EXISTS idx_fee_installments_due ON fee_installments(due_date);
+CREATE INDEX IF NOT EXISTS idx_batches_consultancy ON batches(consultancy_id);
+CREATE INDEX IF NOT EXISTS idx_batch_attendance_batch_date ON batch_attendance(batch_id, session_date);
+CREATE INDEX IF NOT EXISTS idx_parent_links_token ON parent_report_links(token);
+CREATE INDEX IF NOT EXISTS idx_parent_links_student ON parent_report_links(student_id);
+CREATE INDEX IF NOT EXISTS idx_consultancy_members_consultancy ON consultancy_members(consultancy_id);
+CREATE INDEX IF NOT EXISTS idx_consultancy_members_email ON consultancy_members(email);
+

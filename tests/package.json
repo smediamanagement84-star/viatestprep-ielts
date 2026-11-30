@@ -3,7 +3,7 @@
   "private": true,
   "description": "Regression tests for login / signup / password reset / logout. Kept separate so Vercel never installs it.",
   "scripts": {
-    "test": "node auth-flows.test.js && node api-checks.test.js && node server-auth.test.js && node integration.test.js && node real-supabase.test.js"
+    "test": "node auth-flows.test.js && node api-checks.test.js && node server-auth.test.js && node integration.test.js && node real-supabase.test.js && node crm-phase1.test.js && node crm-phase2.test.js && node crm-phase3.test.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

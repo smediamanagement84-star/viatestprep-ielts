@@ -66,6 +66,7 @@ const submitApi = require(path.join(API, 'mock/submit.js'));
 const reportsApi = require(path.join(API, 'reports.js'));
 const devNotifApi = require(path.join(API, 'dev-notifications.js'));
 const keepalive = require(path.join(API, 'keepalive.js'));
+const testAnswersApi = require(path.join(API, 'test-answers.js'));
 
 function mockRes() {
   const r = { code: 200, body: undefined, headers: {} };
@@ -240,6 +241,20 @@ const owner = { 'x-owner-key': 'owner-test-key' };
     r = await call(keepalive, {});
     ok(r.code === 500, 'reports failure if Supabase is unreachable');
     dbDown = false;
+  }
+
+  console.log('I. Answer keys require a valid student session token or owner key');
+  {
+    let r = await call(testAnswersApi, { query: { testId: '1', module: 'reading', studentId: 'S1' } });
+    ok(r.code === 401 && !r.body.answers, 'bare studentId without session token -> 401');
+    r = await call(testAnswersApi, { query: { testId: '1', module: 'reading', studentId: 'S1' }, headers: tok('student', 'S2') });
+    ok(r.code === 401 && !r.body.answers, 'another student token cannot fetch S1 answers');
+    r = await call(testAnswersApi, { query: { testId: '1', module: 'reading', studentId: 'S1' }, headers: tok('consultancy', 'C1') });
+    ok(r.code === 401 && !r.body.answers, 'consultancy token cannot impersonate a student for answers');
+    r = await call(testAnswersApi, { query: { testId: '1', module: 'reading', studentId: 'S1' }, headers: tok('student', 'S1') });
+    ok(r.code === 200 && r.body.ok && r.body.answers && r.body.answers['1'], 'matching student session token gets answers');
+    r = await call(testAnswersApi, { query: { testId: '1', module: 'reading' }, headers: owner });
+    ok(r.code === 200 && r.body.ok && r.body.answers && r.body.answers['1'], 'owner key gets answers');
   }
 
   console.log('\n' + pass + ' passed, ' + fail + ' failed');

@@ -58,6 +58,12 @@ module.exports = async (req, res) => {
       return;
     }
 
+    const caller = getCaller(req);
+    if (!canActAsStudent(caller, studentId)) {
+      res.status(401).json({ ok: false, error: 'Log in to see your results.' });
+      return;
+    }
+
     const adminConfigured = typeof hasServiceRoleKey === 'function'
       ? hasServiceRoleKey()
       : Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
@@ -74,9 +80,6 @@ module.exports = async (req, res) => {
         res.status(403).json({ ok: false, error: 'Your access has expired. Renew to see full scoring and explanations.' });
         return;
       }
-    } else if (!canActAsStudent(getCaller(req), studentId)) {
-      res.status(401).json({ ok: false, error: 'Log in to see your results.' });
-      return;
     }
 
     const testAnswers = TEST_ANSWERS[testId] && TEST_ANSWERS[testId][moduleName];

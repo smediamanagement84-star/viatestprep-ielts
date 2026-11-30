@@ -10,9 +10,14 @@ const { verifySession } = require('./sessionToken');
 
 function getCaller(req) {
   const h = (req && req.headers) || {};
-  if (isOwner(h['x-owner-key'])) return { role: 'owner', id: null };
+  if (isOwner(h['x-owner-key'])) return { role: 'owner', id: null, staffRole: 'owner', staffName: 'Owner' };
   const s = verifySession(h['x-session-token']);
-  return s ? { role: s.role, id: s.id } : null;
+  if (!s) return null;
+  const caller = { role: s.role, id: s.id };
+  if (s.staffRole) caller.staffRole = s.staffRole;
+  if (s.staffId) caller.staffId = s.staffId;
+  if (s.staffName) caller.staffName = s.staffName;
+  return caller;
 }
 
 function canActAsStudent(caller, studentId) {

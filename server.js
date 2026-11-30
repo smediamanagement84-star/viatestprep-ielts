@@ -17,7 +17,7 @@ app.use(express.urlencoded({ extended: true }));
 // CORS headers for /api/* matching vercel.json
 app.use('/api', (req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Owner-Key, X-Session-Token');
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -49,6 +49,7 @@ function wrapVercelHandler(handler) {
 app.all('/api/admin/orders', wrapVercelHandler(require('./api/admin/orders')));
 app.all('/api/admin/roster', wrapVercelHandler(require('./api/admin/roster')));
 app.all('/api/consultancy/account', wrapVercelHandler(require('./api/consultancy/account')));
+app.all('/api/crm/:action', wrapVercelHandler(require('./api/crm/[action]')));
 app.all('/api/dev-notifications', wrapVercelHandler(require('./api/dev-notifications')));
 app.all('/api/keepalive', wrapVercelHandler(require('./api/keepalive')));
 app.all('/api/mock/submit', wrapVercelHandler(require('./api/mock/submit')));

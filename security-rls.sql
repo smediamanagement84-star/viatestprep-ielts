@@ -87,12 +87,13 @@ CREATE POLICY "scoped to owning student's consultancy" ON mock_history
   );
 
 ALTER TABLE speaking_grades ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "scoped to owning student's consultancy" ON speaking_grades;
 CREATE POLICY "scoped to owning student's consultancy" ON speaking_grades
   FOR ALL USING (
     student_id IN (
       SELECT id FROM students WHERE consultancy_id IN (
         SELECT id FROM consultancies WHERE owner_user_id = auth.uid()
-      )
+      ) OR auth_user_id = auth.uid()
     )
   );
 
@@ -111,3 +112,23 @@ CREATE POLICY "consultancy updates own student writing practice" ON writing_prac
       SELECT id FROM consultancies WHERE owner_user_id = auth.uid()
     )
   );
+
+-- ===========================================================================
+-- PART 3 - error_reports / system_notifications.
+-- Only backend service_role routes (/api/reports.js, /api/dev-notifications.js)
+-- access these tables. Default deny blocks direct anon/authenticated REST reads.
+-- ===========================================================================
+ALTER TABLE IF EXISTS error_reports ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS system_notifications ENABLE ROW LEVEL SECURITY;
+
+-- ===========================================================================
+-- PART 4 - Phase 3 CRM tables (strictly backend service_role via /api/crm/*).
+-- Default deny blocks direct anon/authenticated REST access across tenants.
+-- ===========================================================================
+ALTER TABLE IF EXISTS student_notes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS fee_installments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS batches ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS batch_attendance ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS parent_report_links ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS consultancy_members ENABLE ROW LEVEL SECURITY;
+
