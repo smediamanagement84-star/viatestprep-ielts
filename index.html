@@ -1777,6 +1777,17 @@
       </div>
     </header>
 
+    <!-- 7-Day Free Trial Top Countdown Banner -->
+    <div id="crm-trial-top-banner" class="hidden px-6 py-2.5 border-b flex flex-wrap items-center justify-between gap-3 text-xs font-bold bg-[#FEFCE8] border-[#FDE047] text-[#854D0E]">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span id="crm-trial-badge" class="px-2 py-0.5 rounded-md bg-[#FACC15] text-[#111827] border border-[#EAB308] text-[10px] font-black uppercase tracking-wider">7-Day Free Trial</span>
+        <span id="crm-trial-countdown-text" class="font-extrabold text-[#111827]">7 days remaining — full access unlocked</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openUpgradeFlow()" class="px-3.5 py-1.5 bg-[#111827] hover:bg-[#1F2937] text-[#FACC15] rounded-lg text-[11px] font-extrabold transition shadow-2xs whitespace-nowrap">Upgrade Plan →</button>
+      </div>
+    </div>
+
     <!-- Real-Time Error Alert Sticky Bar -->
     <div id="crm-error-alert-banner" class="hidden bg-rose-700 text-white px-6 py-2.5 shadow-md flex items-center justify-between gap-3 text-xs font-bold">
       <div class="flex items-center gap-2">
@@ -1801,13 +1812,42 @@
 
       <!-- CRM Content View -->
       <main class="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto">
-        <!-- Subscription expiry lock -->
-        <div id="crm-expired-overlay" class="hidden flex flex-col items-center justify-center p-12 bg-white rounded-3xl border border-[#FDE047] text-center max-w-md mx-auto mt-16 shadow-lg">
-          <span class="text-4xl">🔒</span>
+        <!-- Subscription expiry / onboarding lock -->
+        <div id="crm-expired-overlay" class="hidden flex flex-col items-center justify-center p-8 sm:p-10 bg-white rounded-3xl border border-[#FDE047] text-center max-w-lg mx-auto mt-10 shadow-lg">
+          <span id="crm-expired-icon" class="text-4xl">🔒</span>
           <h3 id="crm-expired-title" class="font-extrabold text-[#111827] text-lg mt-4">Subscription Expired</h3>
           <p id="crm-expired-desc" class="text-xs text-[#6B7280] mt-2 leading-relaxed">
             Your consultancy plan has expired. Renew to regain access to your student roster, speaking grader, and material vault - nothing has been deleted.
           </p>
+
+          <!-- 7-Day Free Trial Onboarding Card (shown only for eligible new consultancies) -->
+          <div id="crm-trial-onboarding-box" class="hidden w-full mt-5 p-5 bg-[#FEFCE8] border border-[#FDE047] rounded-2xl text-left space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FACC15] text-[#111827] border border-[#EAB308]">Rs. 0 · No Payment Upfront</span>
+              <span class="text-[11px] font-extrabold text-[#854D0E]">Full 7-Day Access</span>
+            </div>
+            <p class="text-xs text-[#374151] leading-relaxed">
+              Test every feature with your students before paying — all 12 Cambridge mocks, 16+ study modules, speaking grader, fee ledger, and up to <strong>25 student seats</strong>.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="trial-consultancy-name" class="block text-[10px] font-bold uppercase tracking-wider text-[#6B7280] mb-1">Consultancy Name</label>
+                <input type="text" id="trial-consultancy-name" placeholder="e.g. Summit IELTS Hub" class="w-full px-3 py-2 rounded-xl text-xs font-semibold border border-[#D1D5DB] focus:border-[#EAB308] outline-none bg-white text-[#111827]" />
+              </div>
+              <div>
+                <label for="trial-consultancy-phone" class="block text-[10px] font-bold uppercase tracking-wider text-[#6B7280] mb-1">Business Phone / WhatsApp</label>
+                <input type="tel" id="trial-consultancy-phone" placeholder="e.g. 98XXXXXXXX" class="w-full px-3 py-2 rounded-xl text-xs font-semibold border border-[#D1D5DB] focus:border-[#EAB308] outline-none bg-white text-[#111827]" />
+              </div>
+            </div>
+            <p id="trial-activate-status" class="text-[11px] font-bold text-rose-700 empty:hidden"></p>
+            <button type="button" id="trial-activate-btn" onclick="startConsultancyTrial()" class="w-full py-2.5 px-4 bg-[#111827] hover:bg-[#1F2937] text-[#FACC15] font-extrabold rounded-xl text-xs transition shadow-xs">
+              Start 7-Day Free Trial (Full Access) →
+            </button>
+            <p class="text-[10px] text-[#6B7280] text-center">One 7-day free trial per consultancy, Google account, phone &amp; device.</p>
+          </div>
+
+          <p id="crm-trial-blocked-note" class="hidden w-full mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] font-semibold text-amber-900"></p>
+
           <button onclick="openUpgradeFlow()" id="crm-expired-cta" class="mt-5 px-6 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-xl text-xs transition">Renew Subscription</button>
         </div>
 
@@ -2902,6 +2942,7 @@
               <input type="password" id="m-staff-password" placeholder="Staff password" class="w-full px-3 py-2.5 rounded-xl text-base font-semibold border border-[#D1D5DB] focus:border-[#EAB308] outline-none bg-white" onkeydown="if(event.key==='Enter'){event.preventDefault();handleStaffLoginSubmit();}" />
               <button type="button" id="m-staff-login-btn" onclick="handleStaffLoginSubmit()" class="w-full py-2.5 bg-[#111827] hover:bg-[#1F2937] text-[#FACC15] font-extrabold rounded-xl text-xs transition">Sign in as Staff</button>
               <p id="m-staff-status" class="text-[11px] text-center font-bold text-rose-700 empty:hidden"></p>
+              <p class="text-[11px] text-[#64748B] text-center leading-snug">Staff accounts don't use email reset &mdash; ask your consultancy admin to update your password under <strong>Team</strong>.</p>
             </div>
           </div>
 
@@ -2934,6 +2975,14 @@
           <span class="text-[10px] font-black uppercase tracking-widest text-[#A16207]">Zero setup fees · Cancel anytime</span>
           <h3 class="text-xl font-extrabold text-[#0F172A]">One plan. Every feature. Just pick your seats.</h3>
           <p class="text-xs text-[#64748B] mt-1">There's no "basic" tier missing the good stuff — every plan ships the full 16+ module vault, Cambridge mocks, CRM, and live speaking grader. You're only ever paying for classroom capacity.</p>
+        </div>
+
+        <div id="m-pricing-trial-banner" class="hidden p-3.5 rounded-2xl bg-[#FEFCE8] border border-[#FDE047] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <span class="text-xs font-extrabold text-[#111827] block">🎁 Want to test everything first? Start a 7-Day Free Trial (Rs. 0)</span>
+            <span class="text-[11px] text-[#6B7280]">Full access for 7 days · No payment needed upfront · One trial per consultancy.</span>
+          </div>
+          <button type="button" onclick="activateTrialFromPricingModal()" class="px-3.5 py-2 bg-[#111827] hover:bg-[#1F2937] text-[#FACC15] font-extrabold rounded-xl text-xs transition shrink-0">Try 7 Days Free →</button>
         </div>
 
         <!-- Duration Selector Tabs -->
@@ -3827,7 +3876,8 @@
     const sentState = { student: null, consultancy: null };
 
     function authRedirectUrl() {
-      return window.location.origin + window.location.pathname;
+      const cleanPath = (window.location.pathname || '/').replace(/\/index\.html$/i, '/') || '/';
+      return window.location.origin + cleanPath;
     }
 
     function normalizeEmail(v) {
@@ -3975,6 +4025,8 @@
       const key = s.kind + ':' + s.email;
       if (emailCooldownLeft(key) > 0) return;
       const redirectTo = authRedirectUrl();
+      authIntentRole = role;
+      try { localStorage.setItem('oauth_pending_role', role); } catch (e) {}
       let error = null;
       try {
         if (s.kind === 'confirm') {
@@ -4039,7 +4091,8 @@
       const name = meta.full_name || meta.name || '';
       const unlocked = localStorage.getItem('viatestprep_unlocked') === 'true';
       const storedRole = unlocked ? localStorage.getItem('viatestprep_user_role') : null;
-      const role = explicitRole || authIntentRole || storedRole || localStorage.getItem('oauth_pending_role') || meta.role || null;
+      const pendingRole = localStorage.getItem('oauth_pending_role');
+      const role = explicitRole || authIntentRole || pendingRole || storedRole || meta.role || null;
 
       const guard = (p) => Promise.resolve(p).catch(e => console.error('Sign-in could not be completed:', e));
       if (role === 'consultancy') {
@@ -4110,6 +4163,10 @@
           // A login made before signed session tokens existed has no token yet;
           // quietly get one so saving results keeps working without a re-login.
           if (event === 'INITIAL_SESSION') {
+            if (session && recoveryInProgress) {
+              setTimeout(openRecoveryModal, 0);
+              return;
+            }
             if (session && !recoveryInProgress &&
                 localStorage.getItem('viatestprep_unlocked') === 'true' &&
                 !localStorage.getItem('viatestprep_session_token')) {
@@ -4147,12 +4204,17 @@
       const m = document.getElementById('recoveryModal');
       if (!m) return;
       recoveryInProgress = true;
-      document.getElementById('recovery-password').value = '';
-      document.getElementById('recovery-confirm').value = '';
-      setRecoveryStatus('');
-      hideAuthNotice();
-      m.classList.remove('hidden');
-      setTimeout(() => { const f = document.getElementById('recovery-password'); if (f) f.focus(); }, 50);
+      const wasHidden = m.classList.contains('hidden');
+      const accessModal = document.getElementById('accessModal');
+      if (accessModal) accessModal.classList.add('hidden');
+      if (wasHidden) {
+        document.getElementById('recovery-password').value = '';
+        document.getElementById('recovery-confirm').value = '';
+        setRecoveryStatus('');
+        hideAuthNotice();
+        m.classList.remove('hidden');
+        setTimeout(() => { const f = document.getElementById('recovery-password'); if (f) f.focus(); }, 50);
+      }
     }
 
     async function handleRecoverySubmit() {
@@ -4173,7 +4235,20 @@
         window.history.replaceState({}, document.title, window.location.pathname);
         showAuthNotice('Password updated. You are now signed in.', false);
         const { data } = await supabaseClient.auth.getSession();
-        if (data && data.session) routeSession(data.session, null);
+        if (data && data.session) {
+          const meta = (data.session.user && data.session.user.user_metadata) || {};
+          let resolvedRole = authIntentRole || localStorage.getItem('oauth_pending_role') || meta.role || null;
+          if (!resolvedRole && data.session.access_token) {
+            try {
+              const chk = await fetch('/api/consultancy/account?accessToken=' + encodeURIComponent(data.session.access_token));
+              if (chk.ok) {
+                resolvedRole = 'consultancy';
+                supabaseClient.auth.updateUser({ data: { role: 'consultancy' } }).catch(() => {});
+              }
+            } catch (e) {}
+          }
+          routeSession(data.session, resolvedRole);
+        }
       } catch (err) {
         console.error('Password update failed:', err);
         setRecoveryStatus('❌ ' + authFriendlyError(err));
@@ -4422,7 +4497,14 @@
       90: { 'Starter': 12000, 'Growth': 20000, 'Enterprise': 60000 },
       365: { 'Starter': 45000, 'Growth': 72000, 'Enterprise': 216000 }
     };
-    const PLAN_CAPACITY = { 'Starter': 10, 'Growth': 25, 'Enterprise': 100, 'Developer Bypass': 9999 };
+    const PLAN_CAPACITY = { 'Starter': 10, 'Growth': 25, 'Enterprise': 100, 'Trial': 25, '7-Day Trial': 25, 'Developer Bypass': 9999 };
+    function formatConsultancyPlanLabel(rawPlan) {
+      const clean = String(rawPlan || 'Growth').replace(/\s*Plan$/i, '').trim();
+      if (clean === 'Developer Bypass') return 'Developer Access';
+      if (clean === 'Trial' || clean === '7-Day Trial') return '7-Day Free Trial';
+      if (clean === 'None' || !clean) return 'No Active Plan';
+      return clean + ' Plan';
+    }
 
     function setPricingDuration(days) {
       pricingDurationDays = days;
@@ -4836,6 +4918,7 @@
         'viatestprep_active_student_expires_at', 'viatestprep_student_access',
         'viatestprep_consultancy_id', 'viatestprep_consultancy_name',
         'viatestprep_consultancy_plan', 'viatestprep_consultancy_expires_at',
+        'viatestprep_consultancy_trial_used', 'viatestprep_consultancy_trial_eligible', 'viatestprep_consultancy_trial_reason',
         'viatestprep_staff_role', 'viatestprep_staff_name', 'viatestprep_staff_id',
         'viatestprep_owner_key', 'viatestprep_session_token', 'oauth_pending_role', 'userEmail'
       ].forEach(k => localStorage.removeItem(k));
@@ -5097,8 +5180,9 @@
       document.getElementById(p + 'auth-password').setAttribute('autocomplete', signup ? 'new-password' : 'current-password');
       const hint = document.getElementById(p + 'pw-hint');
       if (hint) hint.classList.toggle('hidden', !signup);
-      // "Forgot password?" only makes sense when logging in.
-      ['forgot', 'sep'].forEach(x => { const el = document.getElementById(p + x); if (el) el.classList.toggle('hidden', signup); });
+      // Keep "Forgot password?" accessible in both signup and login modes so
+      // returning accounts on fresh browsers/devices don't have to hunt for it.
+      ['forgot', 'sep'].forEach(x => { const el = document.getElementById(p + x); if (el) el.classList.remove('hidden'); });
       if (!keepStatus) setAuthStatus(role, '');
       document.getElementById(p + 'resend-row').classList.add('hidden');
       const inapp = document.getElementById(p + 'inapp');
@@ -5284,6 +5368,9 @@
     async function handleForgotPassword(role) {
       const p = 'm-' + role + '-';
       if (!supabaseClient) { setAuthStatus(role, '❌ Service unavailable right now. Please reload the page and try again.'); return; }
+      authIntentRole = role;
+      const curMode = role === 'student' ? studentAuthMode : consultancyAuthMode;
+      if (curMode === 'signup') setAuthMode(role, 'login', true);
       const email = normalizeEmail(document.getElementById(p + 'auth-email').value);
       if (!isValidEmail(email)) {
         setAuthStatus(role, 'Enter your email above first, then tap "Forgot password?" again.');
@@ -5292,7 +5379,7 @@
       }
       const key = 'reset:' + email;
       if (emailCooldownLeft(key) > 0) { showAuthSent(role, 'reset', email); return; }
-      localStorage.setItem('oauth_pending_role', role);
+      try { localStorage.setItem('oauth_pending_role', role); } catch (e) {}
       setAuthStatus(role, 'Sending reset link...');
       try {
         // redirectTo matters: without it the link lands on whatever Site URL
@@ -5380,6 +5467,80 @@
       renderAppView();
     }
 
+    // Persistent browser device token mirrored across localStorage, a first-party
+    // cookie, and IndexedDB so switching Google accounts or clearing one store
+    // cannot be used to claim repeated 7-day free trials on the same device.
+    let cachedPersistentDeviceId = null;
+    async function getPersistentDeviceId() {
+      if (cachedPersistentDeviceId) return cachedPersistentDeviceId;
+      let id = null;
+      try { id = localStorage.getItem('vtp_device_id'); } catch (e) {}
+      if (!id) {
+        try {
+          const m = document.cookie.match(/(?:^|;\s*)vtp_did=([^;]+)/);
+          if (m && m[1]) id = decodeURIComponent(m[1]);
+        } catch (e) {}
+      }
+      if (!id && typeof indexedDB !== 'undefined') {
+        id = await new Promise((resolve) => {
+          try {
+            const req = indexedDB.open('vtp_meta', 1);
+            req.onupgradeneeded = () => {
+              if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv');
+            };
+            req.onsuccess = () => {
+              try {
+                const tx = req.result.transaction('kv', 'readonly');
+                const getReq = tx.objectStore('kv').get('device_id');
+                getReq.onsuccess = () => resolve(getReq.result || null);
+                getReq.onerror = () => resolve(null);
+              } catch (e) { resolve(null); }
+            };
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+      }
+      if (!id) {
+        id = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+          ? crypto.randomUUID()
+          : ('dev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 12));
+      }
+      cachedPersistentDeviceId = id;
+      try { localStorage.setItem('vtp_device_id', id); } catch (e) {}
+      try { document.cookie = 'vtp_did=' + encodeURIComponent(id) + '; max-age=31536000; path=/; SameSite=Lax'; } catch (e) {}
+      if (typeof indexedDB !== 'undefined') {
+        try {
+          const req = indexedDB.open('vtp_meta', 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv');
+          };
+          req.onsuccess = () => {
+            try {
+              const tx = req.result.transaction('kv', 'readwrite');
+              tx.objectStore('kv').put(id, 'device_id');
+            } catch (e) {}
+          };
+        } catch (e) {}
+      }
+      return id;
+    }
+
+    function applyConsultancyAccountState(data) {
+      if (!data) return;
+      if (data.id) localStorage.setItem('viatestprep_consultancy_id', data.id);
+      if (data.name) localStorage.setItem('viatestprep_consultancy_name', data.name);
+      if (data.planName) localStorage.setItem('viatestprep_consultancy_plan', data.planName);
+      if (data.expiresAt) localStorage.setItem('viatestprep_consultancy_expires_at', data.expiresAt);
+      if (typeof data.trialUsed === 'boolean') localStorage.setItem('viatestprep_consultancy_trial_used', data.trialUsed ? 'true' : 'false');
+      if (typeof data.trialEligible === 'boolean') localStorage.setItem('viatestprep_consultancy_trial_eligible', data.trialEligible ? 'true' : 'false');
+      if (data.trialBlockedReason) {
+        localStorage.setItem('viatestprep_consultancy_trial_reason', data.trialBlockedReason);
+      } else {
+        localStorage.removeItem('viatestprep_consultancy_trial_reason');
+      }
+      if (data.sessionToken) storeSessionToken(data.sessionToken);
+    }
+
     async function finishConsultancySession(session, name, force) {
       if (lastFinishedAuthToken === session.access_token) return;
       if (!force && lastFinishedUserId === session.user.id) return;
@@ -5387,6 +5548,7 @@
       lastFinishedUserId = session.user.id;
 
       try {
+        const deviceId = await getPersistentDeviceId();
         // Idempotent (see /api/consultancy/account.js) - creates a fresh
         // unactivated row on first signup, or just claims/re-reads an
         // existing one on login.
@@ -5396,7 +5558,7 @@
             const regRes = await fetch('/api/consultancy/account', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ accessToken: session.access_token, name }),
+              body: JSON.stringify({ accessToken: session.access_token, name, deviceId }),
             });
             regData = await regRes.json();
           } catch (e) {
@@ -5409,29 +5571,98 @@
         localStorage.setItem('viatestprep_unlocked', 'true');
         localStorage.setItem('viatestprep_user_role', 'consultancy');
         localStorage.setItem('userEmail', session.user.email);
-        localStorage.setItem('viatestprep_consultancy_id', regData.id);
-        localStorage.setItem('viatestprep_consultancy_name', regData.name);
-        localStorage.setItem('viatestprep_consultancy_plan', regData.planName);
-        localStorage.setItem('viatestprep_consultancy_expires_at', regData.expiresAt);
-        storeSessionToken(regData.sessionToken);
+        applyConsultancyAccountState(regData);
         rememberReturningVisitor('consultancy', session.user.email);
 
         hideAuthNotice();
         closeAccessModal();
         // renderAppView() -> initConsultancyDashboard() shows the CRM if the
-        // plan is active, or its own "choose a plan" / "renew" lock screen if
-        // not - no need to branch on that here too.
+        // plan or 7-day trial is active, or its onboarding / renewal lock screen if not.
         renderAppView();
       } catch (e) {
         console.error('Could not finish consultancy sign-in:', e);
-        // Allow an immediate retry instead of being deduped away.
         lastFinishedAuthToken = null;
         lastFinishedUserId = null;
         const message = e.message || 'Could not load your consultancy account.';
         setAuthStatus('consultancy', '❌ ' + message);
-        // Also shown as a banner - this also runs after an email link, where
-        // the modal (and its status line) was never opened.
         showAuthNotice(message, true);
+      }
+    }
+
+    async function startConsultancyTrial() {
+      const nameInput = document.getElementById('trial-consultancy-name');
+      const phoneInput = document.getElementById('trial-consultancy-phone');
+      const statusEl = document.getElementById('trial-activate-status');
+      const btn = document.getElementById('trial-activate-btn');
+      if (statusEl) statusEl.textContent = '';
+
+      const consultancyName = (nameInput ? nameInput.value : '').trim();
+      const phone = (phoneInput ? phoneInput.value : '').trim();
+      const digits = phone.replace(/\D+/g, '');
+
+      if (consultancyName.length < 3) {
+        if (statusEl) statusEl.textContent = 'Please enter your consultancy name (at least 3 characters).';
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      if (digits.length < 8) {
+        if (statusEl) statusEl.textContent = 'Please enter a valid business phone or WhatsApp number.';
+        if (phoneInput) phoneInput.focus();
+        return;
+      }
+      if (!supabaseClient) {
+        if (statusEl) statusEl.textContent = 'Please reload the page and log in again.';
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Activating 7-Day Free Trial...'; }
+      try {
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        if (!sessionData || !sessionData.session) {
+          throw new Error('Your login session expired. Please log in again.');
+        }
+        const deviceId = await getPersistentDeviceId();
+        const res = await fetch('/api/consultancy/account', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'start_trial',
+            accessToken: sessionData.session.access_token,
+            name: consultancyName,
+            phone,
+            deviceId,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          if (data && data.trialBlockedReason) {
+            localStorage.setItem('viatestprep_consultancy_trial_eligible', 'false');
+            localStorage.setItem('viatestprep_consultancy_trial_reason', data.trialBlockedReason);
+          }
+          throw new Error((data && data.error) || 'Could not activate free trial.');
+        }
+
+        applyConsultancyAccountState(data);
+        vtpToast('🎉 7-Day Free Trial activated! Enjoy full access for 7 days.', 'success');
+        renderAppView();
+      } catch (err) {
+        if (statusEl) statusEl.textContent = err.message;
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Start 7-Day Free Trial (Full Access) →'; }
+      }
+    }
+
+    function activateTrialFromPricingModal() {
+      closeAccessModal();
+      const trialBox = document.getElementById('crm-trial-onboarding-box');
+      if (trialBox && !trialBox.classList.contains('hidden')) {
+        trialBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const phoneInput = document.getElementById('trial-consultancy-phone');
+        const nameInput = document.getElementById('trial-consultancy-name');
+        setTimeout(() => {
+          if (nameInput && !nameInput.value.trim()) nameInput.focus();
+          else if (phoneInput) phoneInput.focus();
+        }, 150);
       }
     }
 
@@ -5755,16 +5986,11 @@
             if (!supabaseClient) { renderAppView(); return; }
             const { data: sessionData } = await supabaseClient.auth.getSession();
             if (!sessionData.session) { renderAppView(); return; }
-            const res = await fetch('/api/consultancy/account?accessToken=' + encodeURIComponent(sessionData.session.access_token));
+            const deviceId = await getPersistentDeviceId();
+            const res = await fetch('/api/consultancy/account?accessToken=' + encodeURIComponent(sessionData.session.access_token) + '&deviceId=' + encodeURIComponent(deviceId));
             const data = await res.json();
             if (data.ok) {
-              localStorage.setItem('viatestprep_consultancy_name', data.name);
-              localStorage.setItem('viatestprep_consultancy_plan', data.planName);
-              localStorage.setItem('viatestprep_consultancy_expires_at', data.expiresAt);
-              // Real tenant id - every student this consultancy adds gets
-              // tagged with it, and syncRosterFromCloud() filters by it so
-              // this consultancy only ever sees its own roster.
-              localStorage.setItem('viatestprep_consultancy_id', data.id);
+              applyConsultancyAccountState(data);
             }
             renderAppView();
           } catch (e) {
@@ -7251,40 +7477,160 @@
     // ==========================================
     // VIEW 3: CONSULTANCY CRM PORTAL RENDER ENGINE
     // ==========================================
+    let trialBannerInterval = null;
+    let lastConsultancyAccountRefreshAt = 0;
+
+    function updateCRMTrialBanner() {
+      const banner = document.getElementById('crm-trial-top-banner');
+      if (!banner) return;
+      const rawPlan = (localStorage.getItem('viatestprep_consultancy_plan') || '').replace(/\s*Plan$/i, '').trim();
+      const expiresAt = localStorage.getItem('viatestprep_consultancy_expires_at');
+      const isTrial = rawPlan === 'Trial' || rawPlan === '7-Day Trial';
+      const msLeft = expiresAt ? (new Date(expiresAt).getTime() - Date.now()) : -1;
+
+      if (!isTrial || msLeft <= 0) {
+        banner.classList.add('hidden');
+        if (trialBannerInterval) { clearInterval(trialBannerInterval); trialBannerInterval = null; }
+        return;
+      }
+
+      const daysLeft = Math.ceil(msLeft / 86400000);
+      const totalHours = Math.max(1, Math.floor(msLeft / 3600000));
+      const wholeDays = Math.floor(totalHours / 24);
+      const remHours = totalHours % 24;
+      const endDateStr = new Date(expiresAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+      let counterLabel = '';
+      if (wholeDays >= 1) {
+        counterLabel = `${wholeDays} day${wholeDays === 1 ? '' : 's'}${remHours > 0 ? `, ${remHours}h` : ''} left in your free trial · Full access until ${endDateStr}`;
+      } else {
+        counterLabel = `Less than ${totalHours} hour${totalHours === 1 ? '' : 's'} left in your free trial · Ends today (${endDateStr})`;
+      }
+
+      const textEl = document.getElementById('crm-trial-countdown-text');
+      if (textEl) textEl.textContent = counterLabel;
+
+      const urgent = daysLeft <= 2;
+      banner.className = urgent
+        ? 'px-6 py-2.5 border-b flex flex-wrap items-center justify-between gap-3 text-xs font-bold bg-rose-50 border-rose-200 text-rose-900'
+        : 'px-6 py-2.5 border-b flex flex-wrap items-center justify-between gap-3 text-xs font-bold bg-[#FEFCE8] border-[#FDE047] text-[#854D0E]';
+
+      const headerPlanEl = document.getElementById('crmHeaderPlan');
+      if (headerPlanEl) {
+        headerPlanEl.textContent = `7-Day Free Trial · ${daysLeft}d left`;
+      }
+
+      if (!trialBannerInterval) {
+        trialBannerInterval = setInterval(updateCRMTrialBanner, 60000);
+      }
+    }
+
+    async function refreshConsultancyAccountState() {
+      if (isCRMOwnerSession() || !supabaseClient) return;
+      if (localStorage.getItem('viatestprep_staff_id')) return;
+      const now = Date.now();
+      if (now - lastConsultancyAccountRefreshAt < 15000) return;
+      lastConsultancyAccountRefreshAt = now;
+      try {
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        if (!sessionData || !sessionData.session) return;
+        const deviceId = await getPersistentDeviceId();
+        const res = await fetch('/api/consultancy/account?accessToken=' + encodeURIComponent(sessionData.session.access_token) + '&deviceId=' + encodeURIComponent(deviceId));
+        const data = await res.json();
+        if (!data || !data.ok) return;
+        const prevPlan = localStorage.getItem('viatestprep_consultancy_plan');
+        const prevExp = localStorage.getItem('viatestprep_consultancy_expires_at');
+        const prevEligible = localStorage.getItem('viatestprep_consultancy_trial_eligible');
+        applyConsultancyAccountState(data);
+        if (prevPlan !== data.planName || prevExp !== data.expiresAt || prevEligible !== String(data.trialEligible)) {
+          initConsultancyDashboard();
+        }
+      } catch (e) {}
+    }
+
     function initConsultancyDashboard() {
-      // 1. Read header info
       const consultancyName = localStorage.getItem('viatestprep_consultancy_name') || 'ViATestPrep';
       const selectedPlan = localStorage.getItem('viatestprep_consultancy_plan') || 'Growth Plan';
+      const rawPlan = String(selectedPlan).replace(/\s*Plan$/i, '').trim();
 
       document.getElementById('crmHeaderName').textContent = consultancyName + ' Portal';
-      document.getElementById('crmHeaderPlan').textContent = selectedPlan;
+      document.getElementById('crmHeaderPlan').textContent = formatConsultancyPlanLabel(selectedPlan);
 
-      // Gate on subscription expiry - this used to be purely cosmetic (a label
-      // in the capacity widget saying "Subscription expired - renew now" while
-      // the roster stayed fully usable forever). The Developer Bypass account
-      // has no expires_at at all and is intentionally exempt. Note this is a
-      // client-side check only (same trust model as the rest of this app) - a
-      // determined user could edit their own localStorage to defeat it, but it
-      // stops the normal "I paid once, it just kept working indefinitely" case.
+      refreshConsultancyAccountState();
+
       const expiresAt = localStorage.getItem('viatestprep_consultancy_expires_at');
       const overlay = document.getElementById('crm-expired-overlay');
       const activeContainer = document.getElementById('crm-active-views-container');
+      const trialBox = document.getElementById('crm-trial-onboarding-box');
+      const blockedNote = document.getElementById('crm-trial-blocked-note');
+      const ctaBtn = document.getElementById('crm-expired-cta');
+      const iconEl = document.getElementById('crm-expired-icon');
+
       if (expiresAt && new Date() > new Date(expiresAt)) {
-        // A brand-new signup (never paid) has plan_name 'None' and an
-        // already-lapsed expires_at (see insertConsultancyShell) - distinct
-        // copy from an actual renewal so it doesn't read as an error.
-        const neverActivated = (localStorage.getItem('viatestprep_consultancy_plan') || '') === 'None';
-        document.getElementById('crm-expired-title').textContent = neverActivated ? 'Choose a Plan to Get Started' : 'Subscription Expired';
-        document.getElementById('crm-expired-desc').textContent = neverActivated
-          ? 'Your consultancy account is set up - pick a plan to unlock your student roster, speaking grader, and material vault.'
-          : 'Your consultancy plan has expired. Renew to regain access to your student roster, speaking grader, and material vault - nothing has been deleted.';
-        document.getElementById('crm-expired-cta').textContent = neverActivated ? 'Choose a Plan' : 'Renew Subscription';
+        updateCRMTrialBanner();
+        const neverActivated = rawPlan === 'None' || !rawPlan;
+        const trialExpired = rawPlan === 'Trial' || rawPlan === '7-Day Trial';
+        const trialEligible = localStorage.getItem('viatestprep_consultancy_trial_eligible') !== 'false';
+        const trialReason = localStorage.getItem('viatestprep_consultancy_trial_reason') || 'A 7-day free trial has already been used on this account, device, or network.';
+
+        if (neverActivated && trialEligible) {
+          if (iconEl) iconEl.textContent = '🚀';
+          document.getElementById('crm-expired-title').textContent = 'Start Your 7-Day Free Trial';
+          document.getElementById('crm-expired-desc').textContent = 'Try every feature free for 7 days before paying — or choose a paid plan right away.';
+          if (trialBox) trialBox.classList.remove('hidden');
+          if (blockedNote) blockedNote.classList.add('hidden');
+          if (ctaBtn) {
+            ctaBtn.textContent = 'Or Choose a Paid Plan Instead';
+            ctaBtn.className = 'mt-4 px-5 py-2 bg-white hover:bg-[#F9FAFB] text-[#374151] border border-[#D1D5DB] font-bold rounded-xl text-xs transition';
+          }
+          const nameInput = document.getElementById('trial-consultancy-name');
+          const userEmail = (localStorage.getItem('userEmail') || '').toLowerCase();
+          if (nameInput && !nameInput.value.trim() && consultancyName && consultancyName.toLowerCase() !== userEmail && consultancyName !== 'ViATestPrep') {
+            nameInput.value = consultancyName;
+          }
+        } else if (neverActivated && !trialEligible) {
+          if (iconEl) iconEl.textContent = '🔒';
+          document.getElementById('crm-expired-title').textContent = 'Choose a Plan to Get Started';
+          document.getElementById('crm-expired-desc').textContent = 'Pick a consultancy plan to unlock your student roster, Cambridge mocks, speaking grader, and CRM.';
+          if (trialBox) trialBox.classList.add('hidden');
+          if (blockedNote) {
+            blockedNote.textContent = trialReason;
+            blockedNote.classList.remove('hidden');
+          }
+          if (ctaBtn) {
+            ctaBtn.textContent = 'Choose a Plan';
+            ctaBtn.className = 'mt-5 px-6 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-xl text-xs transition';
+          }
+        } else if (trialExpired) {
+          if (iconEl) iconEl.textContent = '⏳';
+          document.getElementById('crm-expired-title').textContent = 'Your 7-Day Free Trial Has Ended';
+          document.getElementById('crm-expired-desc').textContent = 'Your 7-day trial is complete — all your student profiles, mock scores, and notes are safely saved. Upgrade to keep using the portal.';
+          if (trialBox) trialBox.classList.add('hidden');
+          if (blockedNote) blockedNote.classList.add('hidden');
+          if (ctaBtn) {
+            ctaBtn.textContent = 'Upgrade to Keep Access';
+            ctaBtn.className = 'mt-5 px-6 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-xl text-xs transition';
+          }
+        } else {
+          if (iconEl) iconEl.textContent = '🔒';
+          document.getElementById('crm-expired-title').textContent = 'Subscription Expired';
+          document.getElementById('crm-expired-desc').textContent = 'Your consultancy plan has expired. Renew to regain access to your student roster, speaking grader, and material vault - nothing has been deleted.';
+          if (trialBox) trialBox.classList.add('hidden');
+          if (blockedNote) blockedNote.classList.add('hidden');
+          if (ctaBtn) {
+            ctaBtn.textContent = 'Renew Subscription';
+            ctaBtn.className = 'mt-5 px-6 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-xl text-xs transition';
+          }
+        }
+
         overlay.classList.remove('hidden');
         activeContainer.classList.add('hidden');
         return;
       }
+
       overlay.classList.add('hidden');
       activeContainer.classList.remove('hidden');
+      updateCRMTrialBanner();
 
       updateCRMOwnerVisibility();
       applyCRMStaffPermissions();
@@ -7329,13 +7675,14 @@
     // at the top of the CRM. Called after every roster change so it never
     // drifts out of sync with c-kpi-total.
     function updateCRMCapacityWidget() {
-      const rawPlan = (localStorage.getItem('viatestprep_consultancy_plan') || 'Growth').replace(' Plan', '');
+      const rawPlan = (localStorage.getItem('viatestprep_consultancy_plan') || 'Growth').replace(/\s*Plan$/i, '').trim();
       const isUnlimited = rawPlan === 'Developer Bypass';
+      const isTrial = rawPlan === 'Trial' || rawPlan === '7-Day Trial';
       const capacity = PLAN_CAPACITY[rawPlan] || 25;
       const used = crmStudents.length;
       const pct = Math.min(100, Math.round((used / capacity) * 100));
 
-      document.getElementById('c-cap-plan').textContent = isUnlimited ? 'Developer Access' : rawPlan + ' Plan';
+      document.getElementById('c-cap-plan').textContent = formatConsultancyPlanLabel(rawPlan);
       document.getElementById('c-cap-count').textContent = used + ' / ' + (isUnlimited ? '∞' : capacity) + ' students';
 
       const bar = document.getElementById('c-cap-bar');
@@ -7344,7 +7691,7 @@
 
       const upgradeBtn = document.getElementById('c-cap-upgrade-btn');
       const manageBtn = document.getElementById('c-cap-manage-btn');
-      if (!isUnlimited && pct >= 80) {
+      if (!isUnlimited && (isTrial || pct >= 80)) {
         upgradeBtn.classList.remove('hidden');
         manageBtn.classList.add('hidden');
       } else {
@@ -7359,8 +7706,13 @@
         renewalEl.className = 'text-[11px] text-[#6B7280]';
       } else if (expiresAt) {
         const daysLeft = Math.ceil((new Date(expiresAt) - new Date()) / 86400000);
-        renewalEl.textContent = daysLeft > 0 ? ('Renews in ' + daysLeft + ' day' + (daysLeft === 1 ? '' : 's')) : 'Subscription expired - renew now';
-        renewalEl.className = daysLeft <= 5 ? 'text-[11px] text-rose-600 font-bold' : 'text-[11px] text-[#6B7280]';
+        if (isTrial) {
+          renewalEl.textContent = daysLeft > 0 ? ('Trial ends in ' + daysLeft + ' day' + (daysLeft === 1 ? '' : 's')) : 'Free trial ended - upgrade now';
+          renewalEl.className = daysLeft <= 2 ? 'text-[11px] text-rose-600 font-bold' : 'text-[11px] text-[#854D0E] font-bold';
+        } else {
+          renewalEl.textContent = daysLeft > 0 ? ('Renews in ' + daysLeft + ' day' + (daysLeft === 1 ? '' : 's')) : 'Subscription expired - renew now';
+          renewalEl.className = daysLeft <= 5 ? 'text-[11px] text-rose-600 font-bold' : 'text-[11px] text-[#6B7280]';
+        }
       } else {
         renewalEl.textContent = '';
       }
@@ -7369,6 +7721,12 @@
     // Jumps straight into the plan picker for an already-logged-in consultancy
     // (skips the role-selection step since we already know who they are).
     function openUpgradeFlow() {
+      const rawPlan = (localStorage.getItem('viatestprep_consultancy_plan') || '').replace(/\s*Plan$/i, '').trim();
+      const trialEligible = localStorage.getItem('viatestprep_consultancy_trial_eligible') !== 'false';
+      const trialBanner = document.getElementById('m-pricing-trial-banner');
+      if (trialBanner) {
+        trialBanner.classList.toggle('hidden', !(rawPlan === 'None' && trialEligible));
+      }
       document.getElementById('accessModal').classList.remove('hidden');
       setTimeout(() => {
         document.getElementById('modalBox').classList.remove('scale-95');
@@ -11442,17 +11800,18 @@
     }
 
     function renderCRMBillingView() {
-      const plan = (localStorage.getItem('viatestprep_consultancy_plan') || 'Growth').replace(' Plan', '');
+      const plan = (localStorage.getItem('viatestprep_consultancy_plan') || 'Growth').replace(/\s*Plan$/i, '').trim();
       const capacity = PLAN_CAPACITY[plan] || 25;
+      const planLabel = formatConsultancyPlanLabel(plan);
       
       const planNameEl = document.getElementById('b-stat-plan-name');
       const capacityEl = document.getElementById('b-stat-capacity');
       const revEl = document.getElementById('b-stat-revenue');
       const tierLabelEl = document.getElementById('b-sub-tier-label');
       
-      if (planNameEl) planNameEl.textContent = plan + ' Plan';
+      if (planNameEl) planNameEl.textContent = planLabel;
       if (revEl) revEl.textContent = capacity + ' Student Capacity';
-      if (tierLabelEl) tierLabelEl.textContent = `${plan} Plan (${capacity} Seats)`;
+      if (tierLabelEl) tierLabelEl.textContent = `${planLabel} (${capacity} Seats)`;
 
       // Populate billing table rows
       const tbody = document.getElementById('crmBillingTableBody');

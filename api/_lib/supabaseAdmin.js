@@ -224,6 +224,78 @@ async function claimConsultancyOwner(id, owner_user_id) {
   return rows[0];
 }
 
+async function activateConsultancyTrial(id, { name, trial_phone, google_sub, trial_started_at, trial_ends_at }) {
+  const body = {
+    plan_name: 'Trial',
+    duration_days: 7,
+    expires_at: trial_ends_at,
+    trial_used: true,
+    trial_started_at,
+    trial_ends_at,
+  };
+  if (name) body.name = name;
+  if (trial_phone) body.trial_phone = trial_phone;
+  if (google_sub) body.google_sub = google_sub;
+  const rows = await restRequest('consultancies', {
+    method: 'PATCH',
+    query: `?id=eq.${encodeURIComponent(id)}`,
+    body,
+  });
+  return rows[0];
+}
+
+async function hasPaidOrderForEmail(email) {
+  if (!email) return false;
+  const rows = await restRequest('orders', {
+    method: 'GET',
+    query: `?consultancy_email=eq.${encodeURIComponent(email)}&status=eq.paid&select=id&limit=1`,
+  });
+  return Boolean(rows && rows[0]);
+}
+
+async function findTrialClaimConflicts({ canonicalEmail, googleSub, phoneHash, deviceHash, ipHash, consultancyNameNorm }) {
+  const safeVal = (v) => String(v || '').replace(/[,()]/g, '').trim();
+  const orFilters = [];
+  if (canonicalEmail) orFilters.push(`canonical_email.eq.${encodeURIComponent(safeVal(canonicalEmail))}`);
+  if (googleSub) orFilters.push(`google_sub.eq.${encodeURIComponent(safeVal(googleSub))}`);
+  if (phoneHash) orFilters.push(`phone_hash.eq.${encodeURIComponent(safeVal(phoneHash))}`);
+  if (deviceHash) orFilters.push(`device_hash.eq.${encodeURIComponent(safeVal(deviceHash))}`);
+  if (consultancyNameNorm) orFilters.push(`consultancy_name_norm.eq.${encodeURIComponent(safeVal(consultancyNameNorm))}`);
+
+  let matches = [];
+  if (orFilters.length > 0) {
+    const query = `?or=(${orFilters.join(',')})&select=id,canonical_email,google_sub,phone_hash,device_hash,consultancy_name_norm,created_at&limit=5`;
+    const rows = await restRequest('trial_claims', { method: 'GET', query });
+    if (Array.isArray(rows)) matches = matches.concat(rows);
+  }
+
+  if (ipHash) {
+    const cutoffIso = new Date(Date.now() - 14 * 86400000).toISOString();
+    const ipQuery = `?ip_hash=eq.${encodeURIComponent(ipHash)}&created_at=gte.${encodeURIComponent(cutoffIso)}&select=id,ip_hash,created_at&limit=1`;
+    const ipRows = await restRequest('trial_claims', { method: 'GET', query: ipQuery });
+    if (Array.isArray(ipRows) && ipRows[0]) {
+      matches.push({ ...ipRows[0], _ipMatch: true });
+    }
+  }
+
+  if (matches.length === 0) return null;
+
+  for (const row of matches) {
+    if (canonicalEmail && row.canonical_email === canonicalEmail) return { reason: 'email', message: 'A 7-day free trial has already been claimed using this email / Google account.' };
+    if (googleSub && row.google_sub === googleSub) return { reason: 'google', message: 'A 7-day free trial has already been claimed using this Google account.' };
+    if (phoneHash && row.phone_hash === phoneHash) return { reason: 'phone', message: 'A 7-day free trial has already been claimed with this phone number.' };
+    if (consultancyNameNorm && row.consultancy_name_norm === consultancyNameNorm) return { reason: 'name', message: 'A 7-day free trial has already been claimed for this consultancy name.' };
+    if (deviceHash && row.device_hash === deviceHash) return { reason: 'device', message: 'A 7-day free trial has already been claimed from this browser/device. Only one free trial is allowed per consultancy.' };
+    if (row._ipMatch) return { reason: 'network', message: 'A 7-day free trial was already started recently from this network. Only one free trial is allowed per consultancy.' };
+  }
+  return { reason: 'duplicate', message: 'A 7-day free trial has already been claimed.' };
+}
+
+async function insertTrialClaim(claim) {
+  const rows = await restRequest('trial_claims', { method: 'POST', body: claim });
+  return rows[0];
+}
+
 // Looks up a single student by their private access_token (the secret half of
 // their "?student=<token>" login link). Done server-side with the service role
 // key so we never need a public RLS SELECT policy on the whole `students`
@@ -497,6 +569,10 @@ module.exports = {
   getConsultancyByEmail,
   insertConsultancyShell,
   claimConsultancyOwner,
+  activateConsultancyTrial,
+  hasPaidOrderForEmail,
+  findTrialClaimConflicts,
+  insertTrialClaim,
   getStudentByAccessToken,
   getStudentById,
   getStudentByAuthUserId,

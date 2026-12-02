@@ -2,7 +2,7 @@
 const crypto = require('crypto');
 const { restRequest } = require('../_lib/supabaseAdmin');
 const { signSession } = require('../_lib/sessionToken');
-const { PLAN_CAPACITY } = require('../_lib/plans');
+const { getPlanCapacity } = require('../_lib/plans');
 const {
   STAFF_ROLES,
   requireConsultancyCaller,
@@ -200,8 +200,7 @@ async function csvImportHandler(req, res) {
       restRequest('students', { method: 'GET', query: `?consultancy_id=eq.${encodeURIComponent(auth.consultancyId)}&select=id,email,phone` }),
     ]);
     const cons = consRows && consRows[0];
-    const planKey = cons && cons.plan_name ? String(cons.plan_name).replace(' Plan', '') : 'Growth';
-    const capacity = auth.isOwner || planKey === 'Developer Bypass' ? 99999 : (PLAN_CAPACITY[planKey] || 25);
+    const capacity = auth.isOwner ? 99999 : getPlanCapacity(cons && cons.plan_name);
 
     const existingList = existingRows || [];
     const seenEmails = new Set(existingList.map(s => String(s.email || '').toLowerCase()).filter(Boolean));

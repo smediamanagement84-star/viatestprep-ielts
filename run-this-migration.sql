@@ -17,6 +17,11 @@ CREATE TABLE IF NOT EXISTS consultancies (
 );
 
 ALTER TABLE consultancies ADD COLUMN IF NOT EXISTS owner_user_id UUID REFERENCES auth.users(id);
+ALTER TABLE consultancies ADD COLUMN IF NOT EXISTS trial_used BOOLEAN DEFAULT false;
+ALTER TABLE consultancies ADD COLUMN IF NOT EXISTS trial_started_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE consultancies ADD COLUMN IF NOT EXISTS trial_ends_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE consultancies ADD COLUMN IF NOT EXISTS trial_phone TEXT;
+ALTER TABLE consultancies ADD COLUMN IF NOT EXISTS google_sub TEXT;
 
 -- 2. STUDENTS TABLE
 CREATE TABLE IF NOT EXISTS students (
@@ -288,3 +293,26 @@ CREATE INDEX IF NOT EXISTS idx_parent_links_student ON parent_report_links(stude
 CREATE INDEX IF NOT EXISTS idx_consultancy_members_consultancy ON consultancy_members(consultancy_id);
 CREATE INDEX IF NOT EXISTS idx_consultancy_members_email ON consultancy_members(email);
 
+-- ============================================================
+-- 12. 7-DAY FREE TRIAL ANTI-ABUSE LEDGER (ONE TRIAL PER CONSULTANCY / GOOGLE ACCOUNT / DEVICE)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS trial_claims (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  consultancy_id UUID REFERENCES consultancies(id) ON DELETE CASCADE,
+  user_id UUID,
+  google_sub TEXT,
+  email TEXT NOT NULL,
+  canonical_email TEXT NOT NULL,
+  phone_hash TEXT,
+  consultancy_name_norm TEXT,
+  device_hash TEXT,
+  ip_hash TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_trial_claims_canonical_email ON trial_claims(canonical_email);
+CREATE INDEX IF NOT EXISTS idx_trial_claims_google_sub ON trial_claims(google_sub);
+CREATE INDEX IF NOT EXISTS idx_trial_claims_phone_hash ON trial_claims(phone_hash);
+CREATE INDEX IF NOT EXISTS idx_trial_claims_device_hash ON trial_claims(device_hash);
+CREATE INDEX IF NOT EXISTS idx_trial_claims_ip_hash_created ON trial_claims(ip_hash, created_at);
+CREATE INDEX IF NOT EXISTS idx_trial_claims_name_norm ON trial_claims(consultancy_name_norm);

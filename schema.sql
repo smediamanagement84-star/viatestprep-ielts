@@ -12,11 +12,21 @@ CREATE TABLE IF NOT EXISTS consultancies (
   -- client-typed email - the previous design let anyone who knew a paying
   -- consultancy's email initiate a checkout that overwrote their plan.
   owner_user_id UUID REFERENCES auth.users(id),
+  trial_used BOOLEAN DEFAULT false,
+  trial_started_at TIMESTAMP WITH TIME ZONE,
+  trial_ends_at TIMESTAMP WITH TIME ZONE,
+  trial_phone TEXT,
+  google_sub TEXT,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
 -- Run this in your Supabase SQL Editor if `consultancies` already exists without it:
 -- ALTER TABLE consultancies ADD COLUMN IF NOT EXISTS owner_user_id UUID REFERENCES auth.users(id);
+-- ALTER TABLE consultancies ADD COLUMN IF NOT EXISTS trial_used BOOLEAN DEFAULT false;
+-- ALTER TABLE consultancies ADD COLUMN IF NOT EXISTS trial_started_at TIMESTAMP WITH TIME ZONE;
+-- ALTER TABLE consultancies ADD COLUMN IF NOT EXISTS trial_ends_at TIMESTAMP WITH TIME ZONE;
+-- ALTER TABLE consultancies ADD COLUMN IF NOT EXISTS trial_phone TEXT;
+-- ALTER TABLE consultancies ADD COLUMN IF NOT EXISTS google_sub TEXT;
 
 -- 2. Students Table
 CREATE TABLE IF NOT EXISTS students (
@@ -171,4 +181,19 @@ CREATE TABLE IF NOT EXISTS writing_practice_submissions (
   teacher_band_override NUMERIC(2,1),
   submitted_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- 7. 7-Day Free Trial Claims (anti-multi-account ledger, server-only)
+CREATE TABLE IF NOT EXISTS trial_claims (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  consultancy_id UUID REFERENCES consultancies(id) ON DELETE CASCADE,
+  user_id UUID,
+  google_sub TEXT,
+  email TEXT NOT NULL,
+  canonical_email TEXT NOT NULL,
+  phone_hash TEXT,
+  consultancy_name_norm TEXT,
+  device_hash TEXT,
+  ip_hash TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
 );

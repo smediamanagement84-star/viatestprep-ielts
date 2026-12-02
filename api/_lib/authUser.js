@@ -26,7 +26,18 @@ async function verifyAuthUser(accessToken) {
     if (!res.ok) return null;
     const user = await res.json();
     if (!user || !user.id || !user.email) return null;
-    return { id: user.id, email: user.email };
+    const identities = Array.isArray(user.identities) ? user.identities : [];
+    const googleIdentity = identities.find((ident) => ident && ident.provider === 'google');
+    const googleSub = (googleIdentity && (googleIdentity.id || (googleIdentity.identity_data && googleIdentity.identity_data.sub)))
+      || (user.app_metadata && user.app_metadata.provider === 'google' && user.user_metadata && user.user_metadata.sub)
+      || null;
+    return {
+      id: user.id,
+      email: user.email,
+      provider: (user.app_metadata && user.app_metadata.provider) || null,
+      providers: (user.app_metadata && Array.isArray(user.app_metadata.providers)) ? user.app_metadata.providers : [],
+      googleSub: googleSub ? String(googleSub) : null,
+    };
   } catch (err) {
     console.error('verifyAuthUser error:', err);
     return null;

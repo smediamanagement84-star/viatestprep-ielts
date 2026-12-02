@@ -11,6 +11,15 @@ const PLAN_PRICES = {
 };
 
 const PLAN_CAPACITY = { Starter: 10, Growth: 25, Enterprise: 100 };
+const TRIAL_DAYS = 7;
+const TRIAL_CAPACITY = 25;
+
+function getPlanCapacity(planName) {
+  const key = String(planName || '').replace(/\s*Plan$/i, '').trim();
+  if (key === 'Developer Bypass') return 99999;
+  if (key === 'Trial' || key === '7-Day Trial') return TRIAL_CAPACITY;
+  return PLAN_CAPACITY[key] || 25;
+}
 
 function resolveAmount(planName, durationDays) {
   const byDuration = PLAN_PRICES[Number(durationDays)];
@@ -20,4 +29,4 @@ function resolveAmount(planName, durationDays) {
   return amount;
 }
 
-module.exports = { PLAN_PRICES, PLAN_CAPACITY, resolveAmount };
+module.exports = { PLAN_PRICES, PLAN_CAPACITY, TRIAL_DAYS, TRIAL_CAPACITY, getPlanCapacity, resolveAmount };
