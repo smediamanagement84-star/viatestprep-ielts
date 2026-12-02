@@ -880,11 +880,11 @@ const IELTS_TEST_DATA = {
    "task1": {
     "prompt": "The graph below gives information about the percentage of the population in four Asian countries living in cities from 1970 to 2020, with predictions for 2030 and 2040.",
     "image": "<img src=\"images/writing_t1_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Graph\" />",
-    "modelAnswer": "The line graph compares the percentage of the population residing in cities in four Asian countries—the Philippines, Malaysia, Thailand, and Indonesia—between 1970 and 2020, with projected figures provided for 2030 and 2040. Overall, it is clear that the proportion of city dwellers in all four nations has increased and is expected to continue rising through to 2040. Malaysia is projected to have the highest percentage of urban residents by the end of the period, while Indonesia shows the most notable growth trajectory."
+    "modelAnswer": "The line graph compares the percentage of people living in urban areas across four Asian nations—the Philippines, Malaysia, Thailand, and Indonesia—from 1970 to 2020, along with projections for 2030 and 2040.\n\nOverall, urbanisation increased in all four countries over the recorded period and is forecast to continue rising until 2040. Malaysia is expected to remain the most urbanised nation, whereas Indonesia exhibits the sharpest overall growth from the lowest starting point.\n\nIn 1970, the Philippines and Malaysia began at similar levels, with roughly 32% and 30% of their populations residing in cities respectively. While Malaysia climbed steadily to around 45% in 1990 and surged to 76% by 2020, the Philippines peaked briefly ahead at nearly 49% in 1990 before slipping to approximately 42% in 2010 and recovering to 45% in 2020. By 2040, Malaysia is projected to reach roughly 83%, compared with 56% in the Philippines.\n\nIndonesia started lowest at about 14% in 1970, slightly below Thailand's 18%. Both countries reached 30% around 2000; however, Indonesia subsequently accelerated past both Thailand and the Philippines to 52% in 2020 and is forecast to reach 63% in 2040, while Thailand is predicted to plateau around 33% until 2020 before climbing to 50%."
    },
    "task2": {
     "prompt": "The most important aim of science should be to improve people's lives. To what extent do you agree or disagree with this statement?",
-    "modelAnswer": "TASK 2"
+    "modelAnswer": "Whether the primary purpose of scientific endeavour should be to enhance human wellbeing is a subject of ongoing debate. While I agree that improving people's lives should remain a central priority for science, I believe that pure, curiosity-driven research is equally indispensable and frequently delivers practical benefits in unexpected ways.\n\nUndoubtedly, focusing scientific resources on tangible human needs yields vital and immediate rewards. Medical research into vaccines, antibiotics, and diagnostic imaging has dramatically raised global life expectancy and reduced preventable suffering across rich and poor nations alike. Similarly, agricultural science—through drought-resistant crops and improved irrigation—helps safeguard food security for vulnerable populations, while clean-energy engineering directly combats climate change. Because public taxation funds a large proportion of research budgets, citizens understandably expect scientists to prioritise pressing societal challenges such as disease, poverty, and environmental degradation.\n\nNevertheless, restricting science exclusively to obvious, short-term improvements in living standards would be deeply short-sighted. Many transformative technologies emerged from fundamental research that initially had no clear practical application. For instance, early investigations into quantum mechanics and electromagnetism were driven purely by a desire to understand natural laws, yet they ultimately laid the groundwork for modern semiconductors, hospital MRI scanners, and global telecommunications. Furthermore, disciplines such as astronomy and evolutionary biology enrich human knowledge, satisfy intellectual curiosity, and broaden our perspective on humanity's place in the universe, even if they do not immediately raise material living standards.\n\nIn conclusion, although addressing human welfare ought to guide much of applied scientific work, society should carefully protect fundamental research aimed at expanding pure knowledge, as both strands together drive lasting human progress."
    }
   },
   "speaking": {
@@ -998,59 +998,59 @@ const IELTS_TEST_DATA = {
       {
        "num": 11,
        "type": "MCQ",
-       "text": "What are the TWO main reasons why this site was chosen? (Select first reason)",
+       "text": "What are the TWO main reasons why this site has been chosen for the housing development? (Select first reason)",
        "instruction": "Questions 11 and 12<br/>Choose TWO letters, A-E.",
        "options": [
-        "A. It is close to the city centre.",
-        "B. It is near a river.",
-        "C. It is on land that was previously used for farming.",
-        "D. It has good public transport links.",
-        "E. It is in an area with a large population."
+        "A. It has suitable geographical features.",
+        "B. There is easy access to local facilities.",
+        "C. It has good connections with the airport.",
+        "D. The land is of little agricultural value.",
+        "E. It will be convenient for workers."
        ]
       },
       {
        "num": 12,
        "type": "MCQ",
-       "text": "What are the TWO main reasons why this site was chosen? (Select second reason)",
+       "text": "What are the TWO main reasons why this site has been chosen for the housing development? (Select second reason)",
        "instruction": "Questions 11 and 12<br/>Choose TWO letters, A-E.",
        "options": [
-        "A. It is close to the city centre.",
-        "B. It is near a river.",
-        "C. It is on land that was previously used for farming.",
-        "D. It has good public transport links.",
-        "E. It is in an area with a large population."
+        "A. It has suitable geographical features.",
+        "B. There is easy access to local facilities.",
+        "C. It has good connections with the airport.",
+        "D. The land is of little agricultural value.",
+        "E. It will be convenient for workers."
        ]
       },
       {
        "num": 13,
        "type": "MCQ",
-       "text": "Which TWO aspects of the planned housing development does the speaker mention? (Select first aspect)",
+       "text": "Which TWO aspects of the planned housing development have people given positive feedback about? (Select first aspect)",
        "instruction": "Questions 13 and 14<br/>Choose TWO letters, A-E.",
        "options": [
-        "A. The houses will be cheap to heat.",
-        "B. The houses will be built of brick.",
-        "C. The houses will be suitable for families.",
-        "D. The houses will have large gardens.",
-        "E. The houses will be constructed off-site."
+        "A. the facilities for cyclists",
+        "B. the impact on the environment",
+        "C. the encouragement of good relations between residents",
+        "D. the low cost of all the accommodation",
+        "E. the rural location"
        ]
       },
       {
        "num": 14,
        "type": "MCQ",
-       "text": "Which TWO aspects of the planned housing development does the speaker mention? (Select second aspect)",
+       "text": "Which TWO aspects of the planned housing development have people given positive feedback about? (Select second aspect)",
        "instruction": "Questions 13 and 14<br/>Choose TWO letters, A-E.",
        "options": [
-        "A. The houses will be cheap to heat.",
-        "B. The houses will be built of brick.",
-        "C. The houses will be suitable for families.",
-        "D. The houses will have large gardens.",
-        "E. The houses will be constructed off-site."
+        "A. the facilities for cyclists",
+        "B. the impact on the environment",
+        "C. the encouragement of good relations between residents",
+        "D. the low cost of all the accommodation",
+        "E. the rural location"
        ]
       },
       {
        "num": 15,
        "type": "MCQ",
-       "text": "Identify location for: West Entrance",
+       "text": "Identify location for: School",
        "instruction": "Questions 15-20<br/>Label the map below.<br/>Write the correct letter, A-I, next to Questions 15-20.",
        "options": [
         "A",
@@ -1067,7 +1067,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 16,
        "type": "MCQ",
-       "text": "Identify location for: Housing for the elderly",
+       "text": "Identify location for: Sports centre",
        "instruction": "Questions 15-20<br/>Label the map below.<br/>Write the correct letter, A-I, next to Questions 15-20.",
        "options": [
         "A",
@@ -1084,7 +1084,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 17,
        "type": "MCQ",
-       "text": "Identify location for: Primary school",
+       "text": "Identify location for: Clinic",
        "instruction": "Questions 15-20<br/>Label the map below.<br/>Write the correct letter, A-I, next to Questions 15-20.",
        "options": [
         "A",
@@ -1101,7 +1101,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 18,
        "type": "MCQ",
-       "text": "Identify location for: Sports centre",
+       "text": "Identify location for: Community centre",
        "instruction": "Questions 15-20<br/>Label the map below.<br/>Write the correct letter, A-I, next to Questions 15-20.",
        "options": [
         "A",
@@ -1118,7 +1118,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 19,
        "type": "MCQ",
-       "text": "Identify location for: Health centre",
+       "text": "Identify location for: Supermarket",
        "instruction": "Questions 15-20<br/>Label the map below.<br/>Write the correct letter, A-I, next to Questions 15-20.",
        "options": [
         "A",
@@ -1135,7 +1135,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 20,
        "type": "MCQ",
-       "text": "Identify location for: Shop",
+       "text": "Identify location for: Playground",
        "instruction": "Questions 15-20<br/>Label the map below.<br/>Write the correct letter, A-I, next to Questions 15-20.",
        "options": [
         "A",
@@ -1367,42 +1367,50 @@ const IELTS_TEST_DATA = {
       {
        "num": 1,
        "type": "FILL",
-       "text": "First, Neolithic Britons used primitive tools, which may have been fashioned out of deer _________, to dig a massive circular ditch and bank, or henge."
+       "text": "First, Neolithic Britons used primitive tools, which may have been fashioned out of deer _________, to dig a massive circular ditch and bank, or henge.",
+       "instruction": "Questions 1-8<br/>Complete the notes below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.<br/>Write your answers in boxes 1-8 on your answer sheet."
       },
       {
        "num": 2,
        "type": "FILL",
-       "text": "Deep pits within the circle may once have held a ring of timber _________."
+       "text": "Deep pits within the circle may once have held a ring of timber _________.",
+       "instruction": "Questions 1-8<br/>Complete the notes below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.<br/>Write your answers in boxes 1-8 on your answer sheet."
       },
       {
        "num": 3,
        "type": "FILL",
-       "text": "theories about the transportation of the bluestones: — archaeological: builders used _________ to make sledges and rollers"
+       "text": "theories about the transportation of the bluestones: — archaeological: builders used _________ to make sledges and rollers",
+       "instruction": "Questions 1-8<br/>Complete the notes below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.<br/>Write your answers in boxes 1-8 on your answer sheet."
       },
       {
        "num": 4,
        "type": "FILL",
-       "text": "and pulled them on giant baskets hauled by _________."
+       "text": "and pulled them on giant baskets hauled by _________.",
+       "instruction": "Questions 1-8<br/>Complete the notes below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.<br/>Write your answers in boxes 1-8 on your answer sheet."
       },
       {
        "num": 5,
        "type": "FILL",
-       "text": "— geological: they were brought from Wales by _________."
+       "text": "— geological: they were brought from Wales by _________.",
+       "instruction": "Questions 1-8<br/>Complete the notes below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.<br/>Write your answers in boxes 1-8 on your answer sheet."
       },
       {
        "num": 6,
        "type": "FILL",
-       "text": "Builders: a theory arose in the 17th century that its builders were Celtic _________."
+       "text": "Builders: a theory arose in the 17th century that its builders were Celtic _________.",
+       "instruction": "Questions 1-8<br/>Complete the notes below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.<br/>Write your answers in boxes 1-8 on your answer sheet."
       },
       {
        "num": 7,
        "type": "FILL",
-       "text": "Purpose: many experts agree it has been used as a _________ ground."
+       "text": "Purpose: many experts agree it has been used as a _________ ground.",
+       "instruction": "Questions 1-8<br/>Complete the notes below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.<br/>Write your answers in boxes 1-8 on your answer sheet."
       },
       {
        "num": 8,
        "type": "FILL",
-       "text": "in the 1960s, it was suggested that it worked as a kind of _________."
+       "text": "in the 1960s, it was suggested that it worked as a kind of _________.",
+       "instruction": "Questions 1-8<br/>Complete the notes below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.<br/>Write your answers in boxes 1-8 on your answer sheet."
       },
       {
        "num": 9,
@@ -1412,7 +1420,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 9-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 9-13 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 10,
@@ -1422,7 +1431,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 9-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 9-13 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 11,
@@ -1432,7 +1442,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 9-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 9-13 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 12,
@@ -1442,7 +1453,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 9-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 9-13 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 13,
@@ -1452,7 +1464,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 9-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 9-13 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       }
      ]
     },
@@ -1469,7 +1482,8 @@ const IELTS_TEST_DATA = {
         "B. Much can be learned about the use of AI in chess machines.",
         "C. The future is unlikely to see limitations on the capabilities of AI.",
         "D. Experts disagree on which specialised tasks AI will be able to perform."
-       ]
+       ],
+       "instruction": "Questions 14-19<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 14-19 on your answer sheet."
       },
       {
        "num": 15,
@@ -1480,7 +1494,8 @@ const IELTS_TEST_DATA = {
         "B. They are the same as those that will affect future AI.",
         "C. They can be overcome by making brains run at faster speeds.",
         "D. They will be resolved by the Webb Space Telescope."
-       ]
+       ],
+       "instruction": "Questions 14-19<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 14-19 on your answer sheet."
       },
       {
        "num": 16,
@@ -1491,7 +1506,8 @@ const IELTS_TEST_DATA = {
         "B. It will be a tool for designing even smarter machines.",
         "C. Its potential benefits are generally underestimated.",
         "D. Its consequences could be highly beneficial or disastrous."
-       ]
+       ],
+       "instruction": "Questions 14-19<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 14-19 on your answer sheet."
       },
       {
        "num": 17,
@@ -1502,7 +1518,8 @@ const IELTS_TEST_DATA = {
         "B. deciding which values we want AI to share with us.",
         "C. creating a better world for all creatures on the planet.",
         "D. ensuring AI is more human-friendly than we are ourselves."
-       ]
+       ],
+       "instruction": "Questions 14-19<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 14-19 on your answer sheet."
       },
       {
        "num": 18,
@@ -1513,7 +1530,8 @@ const IELTS_TEST_DATA = {
         "B. It is hard to know what impact machines will have on the world.",
         "C. Machines will be superior to humans in certain respects.",
         "D. Many humans will oppose machines having a wider role."
-       ]
+       ],
+       "instruction": "Questions 14-19<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 14-19 on your answer sheet."
       },
       {
        "num": 19,
@@ -1524,7 +1542,8 @@ const IELTS_TEST_DATA = {
         "B. Machine learning will share very few features with human learning.",
         "C. There are a limited number of people with the knowledge to program machines.",
         "D. Human shortcomings will make creating the machines we need more difficult."
-       ]
+       ],
+       "instruction": "Questions 14-19<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 14-19 on your answer sheet."
       },
       {
        "num": 20,
@@ -1534,7 +1553,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 20-23<br/>Do the following statements agree with the claims of the writer in Reading Passage 2?<br/>In boxes 20-23 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 21,
@@ -1544,7 +1564,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 20-23<br/>Do the following statements agree with the claims of the writer in Reading Passage 2?<br/>In boxes 20-23 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 22,
@@ -1554,7 +1575,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 20-23<br/>Do the following statements agree with the claims of the writer in Reading Passage 2?<br/>In boxes 20-23 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 23,
@@ -1564,7 +1586,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 20-23<br/>Do the following statements agree with the claims of the writer in Reading Passage 2?<br/>In boxes 20-23 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 24,
@@ -1584,7 +1607,7 @@ const IELTS_TEST_DATA = {
        "num": 25,
        "type": "MATCHING_FEATURES",
        "instruction": "Questions 24-26<br/>Complete the summary using the list of options, A-F, below.<br/><br/><div style=\"font-weight: 700; font-size: 14.5px; color: var(--accent); margin: 12px 0 14px 0; font-family: 'Inter', sans-serif; text-transform: uppercase; letter-spacing: 0.03em;\">Using AI in the UK health system</div><p style=\"line-height: 2.1; font-family: 'Lora', serif; font-size: 14.5px;\">AI currently has a limited role in the way <b>(24) _________</b> are allocated in the health service. The positive aspect of AI having a bigger role is that it would be more efficient and lead to patient benefits. However, such a change would result, for example, in certain <b>(25) _________</b> not having their current level of <b>(26) _________</b>.</p>",
-       "text": "However, such a change would result, for example, in certain _________ not having their current level of _________.",
+       "text": "However, such a change would result, for example, in certain <b>(25) _________</b> not having their current level of [26].",
        "options": [
         "A. medical practitioners",
         "B. specialised tasks",
@@ -1598,7 +1621,7 @@ const IELTS_TEST_DATA = {
        "num": 26,
        "type": "MATCHING_FEATURES",
        "instruction": "Questions 24-26<br/>Complete the summary using the list of options, A-F, below.<br/><br/><div style=\"font-weight: 700; font-size: 14.5px; color: var(--accent); margin: 12px 0 14px 0; font-family: 'Inter', sans-serif; text-transform: uppercase; letter-spacing: 0.03em;\">Using AI in the UK health system</div><p style=\"line-height: 2.1; font-family: 'Lora', serif; font-size: 14.5px;\">AI currently has a limited role in the way <b>(24) _________</b> are allocated in the health service. The positive aspect of AI having a bigger role is that it would be more efficient and lead to patient benefits. However, such a change would result, for example, in certain <b>(25) _________</b> not having their current level of <b>(26) _________</b>.</p>",
-       "text": "However, such a change would result, for example, in certain _________ not having their current level of _________.",
+       "text": "However, such a change would result, for example, in certain [25] not having their current level of <b>(26) _________</b>.",
        "options": [
         "A. medical practitioners",
         "B. specialised tasks",
@@ -1622,7 +1645,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in Reading Passage 3?<br/>In boxes 27-33 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 28,
@@ -1632,7 +1656,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in Reading Passage 3?<br/>In boxes 27-33 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 29,
@@ -1642,7 +1667,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in Reading Passage 3?<br/>In boxes 27-33 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 30,
@@ -1652,7 +1678,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in Reading Passage 3?<br/>In boxes 27-33 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 31,
@@ -1662,7 +1689,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in Reading Passage 3?<br/>In boxes 27-33 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 32,
@@ -1672,7 +1700,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in Reading Passage 3?<br/>In boxes 27-33 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 33,
@@ -1682,42 +1711,50 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in Reading Passage 3?<br/>In boxes 27-33 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 34,
        "type": "FILL",
-       "text": "Leonardo da Vinci’s ideal city: A collection of Leonardo da Vinci’s paperwork reveals his design of a new city beside the Ticino River. This was to provide better _________ for trade and a less polluted environment."
+       "text": "Leonardo da Vinci’s ideal city: A collection of Leonardo da Vinci’s paperwork reveals his design of a new city beside the Ticino River. This was to provide better _________ for trade and a less polluted environment.",
+       "instruction": "Questions 34-40<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 34-40 on your answer sheet."
       },
       {
        "num": 35,
        "type": "FILL",
-       "text": "They included features that can be seen in some tower blocks today, such as _________ on the exterior of a building."
+       "text": "They included features that can be seen in some tower blocks today, such as _________ on the exterior of a building.",
+       "instruction": "Questions 34-40<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 34-40 on your answer sheet."
       },
       {
        "num": 36,
        "type": "FILL",
-       "text": "Leonardo da Vinci wasn’t only an architect. His expertise in _________ was evident in his plans for artificial canals within his ideal city."
+       "text": "Leonardo da Vinci wasn’t only an architect. His expertise in _________ was evident in his plans for artificial canals within his ideal city.",
+       "instruction": "Questions 34-40<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 34-40 on your answer sheet."
       },
       {
        "num": 37,
        "type": "FILL",
-       "text": "He also believed that the height of houses should relate to the width of streets in case earthquakes occurred. The design of many cities in Italy today follows this _________."
+       "text": "He also believed that the height of houses should relate to the width of streets in case earthquakes occurred. The design of many cities in Italy today follows this _________.",
+       "instruction": "Questions 34-40<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 34-40 on your answer sheet."
       },
       {
        "num": 38,
        "type": "FILL",
-       "text": "While some cities from _________ times have aspects that can also be found in Leonardo’s designs, his ideas weren’t put into practice until long after his death."
+       "text": "While some cities from _________ times have aspects that can also be found in Leonardo’s designs, his ideas weren’t put into practice until long after his death.",
+       "instruction": "Questions 34-40<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 34-40 on your answer sheet."
       },
       {
        "num": 39,
        "type": "FILL",
-       "text": "_________ is one example of a city that was redesigned in the 19th century in the way that Leonardo had envisaged."
+       "text": "_________ is one example of a city that was redesigned in the 19th century in the way that Leonardo had envisaged.",
+       "instruction": "Questions 34-40<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 34-40 on your answer sheet."
       },
       {
        "num": 40,
        "type": "FILL",
-       "text": "His ideas are also relevant to today’s world, where building _________ no longer seems to be the best approach."
+       "text": "His ideas are also relevant to today’s world, where building _________ no longer seems to be the best approach.",
+       "instruction": "Questions 34-40<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 34-40 on your answer sheet."
       }
      ]
     }
@@ -1727,11 +1764,11 @@ const IELTS_TEST_DATA = {
    "task1": {
     "prompt": "The chart below shows the number of households in the US by their annual income in 2007, 2011 and 2015.",
     "image": "<img src=\"images/writing_t2_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Graph\" />",
-    "modelAnswer": "TASK 1 This is an answer written by a candidate who achieved a Band 5.5 score. The graph illustrats the data of different levels of annual wage of families in the united states in 2001, 2011 and 2015. Ds far as the number of families whose annual income was less than $25,000, it began with around >5 million in 2007, then increased to approximately 27 million in 2011, but decreased by 2 million 4 years later. Similarly, those of families that earned $25,000 to $49 9979 were about 25 million in 2001, after that it rose to nearly 20 million in 2011. Finally it decreased to around 21 million in 2015. By contrast, the groups of families which have high income, including $15,000 to $99,997 and $100,000 or more, experienced a drop in 2011, but their data went up in 2015. Interesting things could be seen in the group of middle income, the data remain the same in 2001, 20l1 and 2015. Here is the examiner's comment: This response does present most of the data within the bar chart and the key features required. To improve the response, an overview of the information should be included, for example: Across the 8 years, households with incomes below $50,000 rose, then fell back slightly, households with incomes of over $75,000 fell slightly then increased and those with the mid-level incomes remained the same. The information is arranged coherently, starting with the details for the lower- income households, then the higher, then the mid-section. There are some affective cohesive devices [As far as | Similarly | By contrast]. The vocabulary is suitable for the task, but there is an error [>5 million / 25 million] which is not helpful when reporting the details. There is a mix of simple and complex structures, with sentences that contain multiple clauses. There are some examples of missing capitalisation [united states / United States] with some errors [remain / remained]. To improve the response, it is important to re-read to check for small errors with vocabulary and to include an overview or summary of the salient information. 130 "
+    "modelAnswer": "The bar chart illustrates the number of households in the United States across five annual income brackets in 2007, 2011, and 2015.\n\nOverall, households earning $100,000 or more constituted the largest category in both 2007 and 2015, whereas the $75,000–$99,999 bracket consistently contained the fewest households. Notably, lower-income groups expanded during the economic downturn of 2011 before edging down in 2015, while the highest-income group followed the opposite trajectory.\n\nIn 2007, roughly 29.5 million households earned $100,000 or above, slightly ahead of those in the $25,000–$49,999 (around 27 million) and under-$25,000 (approximately 25 million) tiers. By 2011, however, the number of top-earning households dipped to about 27.5 million, whereas both lower-income groups rose to peaks of roughly 30 million and 29 million respectively. By 2015, the $100,000+ category rebounded strongly to 33 million—the highest figure recorded—while the two lowest brackets eased slightly to around 28.5 million and 28 million.\n\nBy contrast, middle-income brackets showed minimal fluctuation over the eight-year period. Households earning $50,000–$74,999 remained virtually static at approximately 21 million in every surveyed year, while the $75,000–$99,999 group stayed fairly constant between 14 million and 15 million."
    },
    "task2": {
     "prompt": "Some university students want to learn about other subjects in addition to their main subjects. Others believe it is more important to give all their time and attention to studying for a qualification. Discuss both these views and give your own opinion.",
-    "modelAnswer": "TASK 2"
+    "modelAnswer": "Views differ on whether university undergraduates should restrict their studies strictly to their chosen degree subject or explore additional disciplines alongside their major. Although focused specialisation develops deep professional competence, I believe that taking supplementary courses produces more adaptable, creative, and well-rounded graduates.\n\nAdvocates of a single-subject curriculum argue that mastering a modern academic field requires total dedication and uninterrupted focus. Disciplines such as medicine, civil engineering, law, and computer science demand thousands of hours of theoretical study, laboratory practice, and technical assessment; diluting this intensive schedule with unrelated classes could leave graduates underprepared for demanding professions. Moreover, concentrating solely on core degree modules enables students to complete qualifications efficiently and enter the workforce promptly without unnecessary academic distractions, extended study durations, or extra tuition debt.\n\nOn the other hand, studying subjects outside one's primary specialism fosters intellectual flexibility and stronger critical thinking. Real-world challenges rarely confine themselves to a single academic silo: an engineering graduate who has studied economics, psychology, or ethics, for example, is far better equipped to design sustainable, user-friendly, and commercially viable infrastructure. In addition, exposure to diverse disciplines sparks creative problem-solving, strengthens written and verbal communication skills, and prepares young adults for modern careers in an economy where job roles evolve rapidly and interdisciplinary collaboration across teams is increasingly prized by employers.\n\nIn my view, while core degree requirements should naturally remain the main priority, universities ought to encourage students to take a modest proportion of elective modules in complementary areas. Combining specialist depth with broader intellectual perspective ultimately equips graduates for both immediate employability and long-term career resilience."
    }
   },
   "speaking": {
@@ -2203,7 +2240,8 @@ const IELTS_TEST_DATA = {
         "F",
         "G",
         "H"
-       ]
+       ],
+       "instruction": "Questions 1-4<br/>Reading Passage 1 has eight sections, A-H.<br/>Which section contains the following information?<br/>Write the correct letter, A-H, in boxes 1-4 on your answer sheet."
       },
       {
        "num": 2,
@@ -2218,7 +2256,8 @@ const IELTS_TEST_DATA = {
         "F",
         "G",
         "H"
-       ]
+       ],
+       "instruction": "Questions 1-4<br/>Reading Passage 1 has eight sections, A-H.<br/>Which section contains the following information?<br/>Write the correct letter, A-H, in boxes 1-4 on your answer sheet."
       },
       {
        "num": 3,
@@ -2233,7 +2272,8 @@ const IELTS_TEST_DATA = {
         "F",
         "G",
         "H"
-       ]
+       ],
+       "instruction": "Questions 1-4<br/>Reading Passage 1 has eight sections, A-H.<br/>Which section contains the following information?<br/>Write the correct letter, A-H, in boxes 1-4 on your answer sheet."
       },
       {
        "num": 4,
@@ -2248,27 +2288,32 @@ const IELTS_TEST_DATA = {
         "F",
         "G",
         "H"
-       ]
+       ],
+       "instruction": "Questions 1-4<br/>Reading Passage 1 has eight sections, A-H.<br/>Which section contains the following information?<br/>Write the correct letter, A-H, in boxes 1-4 on your answer sheet."
       },
       {
        "num": 5,
        "type": "FILL",
-       "text": "Wood is a traditional building material, but current environmental concerns are encouraging _________ to use wood in modern construction projects."
+       "text": "Wood is a traditional building material, but current environmental concerns are encouraging _________ to use wood in modern construction projects.",
+       "instruction": "Questions 5-8<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 5-8 on your answer sheet."
       },
       {
        "num": 6,
        "type": "FILL",
-       "text": "Using wood, however, has its challenges. For example, as _________ the atmosphere enters wood, it increases in size."
+       "text": "Using wood, however, has its challenges. For example, as _________ the atmosphere enters wood, it increases in size.",
+       "instruction": "Questions 5-8<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 5-8 on your answer sheet."
       },
       {
        "num": 7,
        "type": "FILL",
-       "text": "In one process, _________ of solid wood are glued together crosswise to create building blocks."
+       "text": "In one process, _________ of solid wood are glued together crosswise to create building blocks.",
+       "instruction": "Questions 5-8<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 5-8 on your answer sheet."
       },
       {
        "num": 8,
        "type": "FILL",
-       "text": "Experts say that wooden buildings are an improvement on those made of concrete and steel in terms of the _________ with which they can be constructed and how much noise is generated by the process."
+       "text": "Experts say that wooden buildings are an improvement on those made of concrete and steel in terms of the _________ with which they can be constructed and how much noise is generated by the process.",
+       "instruction": "Questions 5-8<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 5-8 on your answer sheet."
       },
       {
        "num": 9,
@@ -2279,7 +2324,8 @@ const IELTS_TEST_DATA = {
         "B. Markus Mannström",
         "C. Anna Surgenor",
         "D. Felix Preston and Johanna Lehne"
-       ]
+       ],
+       "instruction": "Questions 9-13<br/>Look at the following statements (Questions 9-13) and the list of people below.<br/>Match each statement with the correct person or people, A-D.<br/>Write the correct letter, A-D, in boxes 9-13 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 10,
@@ -2290,7 +2336,8 @@ const IELTS_TEST_DATA = {
         "B. Markus Mannström",
         "C. Anna Surgenor",
         "D. Felix Preston and Johanna Lehne"
-       ]
+       ],
+       "instruction": "Questions 9-13<br/>Look at the following statements (Questions 9-13) and the list of people below.<br/>Match each statement with the correct person or people, A-D.<br/>Write the correct letter, A-D, in boxes 9-13 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 11,
@@ -2301,7 +2348,8 @@ const IELTS_TEST_DATA = {
         "B. Markus Mannström",
         "C. Anna Surgenor",
         "D. Felix Preston and Johanna Lehne"
-       ]
+       ],
+       "instruction": "Questions 9-13<br/>Look at the following statements (Questions 9-13) and the list of people below.<br/>Match each statement with the correct person or people, A-D.<br/>Write the correct letter, A-D, in boxes 9-13 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 12,
@@ -2312,7 +2360,8 @@ const IELTS_TEST_DATA = {
         "B. Markus Mannström",
         "C. Anna Surgenor",
         "D. Felix Preston and Johanna Lehne"
-       ]
+       ],
+       "instruction": "Questions 9-13<br/>Look at the following statements (Questions 9-13) and the list of people below.<br/>Match each statement with the correct person or people, A-D.<br/>Write the correct letter, A-D, in boxes 9-13 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 13,
@@ -2323,7 +2372,8 @@ const IELTS_TEST_DATA = {
         "B. Markus Mannström",
         "C. Anna Surgenor",
         "D. Felix Preston and Johanna Lehne"
-       ]
+       ],
+       "instruction": "Questions 9-13<br/>Look at the following statements (Questions 9-13) and the list of people below.<br/>Match each statement with the correct person or people, A-D.<br/>Write the correct letter, A-D, in boxes 9-13 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       }
      ]
     },
@@ -2452,7 +2502,8 @@ const IELTS_TEST_DATA = {
         "B. Not enough cars were made.",
         "C. Car companies found them hard to sell.",
         "D. People found them hard to drive."
-       ]
+       ],
+       "instruction": "Questions 21-23<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 21-23 on your answer sheet."
       },
       {
        "num": 22,
@@ -2463,7 +2514,8 @@ const IELTS_TEST_DATA = {
         "B. made written notes at each stage of the construction.",
         "C. needed several attempts to achieve a competitive model.",
         "D. sought the advice of experienced people in the car industry."
-       ]
+       ],
+       "instruction": "Questions 21-23<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 21-23 on your answer sheet."
       },
       {
        "num": 23,
@@ -2474,22 +2526,26 @@ const IELTS_TEST_DATA = {
         "B. raised financial capital.",
         "C. employed an additional worker.",
         "D. abandoned their earlier designs."
-       ]
+       ],
+       "instruction": "Questions 21-23<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 21-23 on your answer sheet."
       },
       {
        "num": 24,
        "type": "FILL",
-       "text": "A later version of the Model E raised its _________ , while keeping its emissions extremely low."
+       "text": "A later version of the Model E raised its _________ , while keeping its emissions extremely low.",
+       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 24-26 on your answer sheet."
       },
       {
        "num": 25,
        "type": "FILL",
-       "text": "The steam car was too expensive for many people and its design was constantly being altered. Under _________ cars were produced before the company went out of business."
+       "text": "The steam car was too expensive for many people and its design was constantly being altered. Under _________ cars were produced before the company went out of business.",
+       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 24-26 on your answer sheet."
       },
       {
        "num": 26,
        "type": "FILL",
-       "text": "They are straightforward to maintain, and they satisfy California’s _________ emissions laws."
+       "text": "They are straightforward to maintain, and they satisfy California’s _________ emissions laws.",
+       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 24-26 on your answer sheet."
       }
      ]
     },
@@ -2506,7 +2562,8 @@ const IELTS_TEST_DATA = {
         "B. how a teacher handles a range of learning needs.",
         "C. how unsuitable Shakespeare is for most teenagers.",
         "D. how weaker students can disrupt their classmates' learning."
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 27-30 on your answer sheet."
       },
       {
        "num": 28,
@@ -2517,7 +2574,8 @@ const IELTS_TEST_DATA = {
         "B. It favours cleverer students.",
         "C. It is relatively simple to implement.",
         "D. It works better in some schools than others."
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 27-30 on your answer sheet."
       },
       {
        "num": 29,
@@ -2528,7 +2586,8 @@ const IELTS_TEST_DATA = {
         "B. students attempting interesting tasks",
         "C. students not achieving their full potential",
         "D. students not being aware of their limitations"
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 27-30 on your answer sheet."
       },
       {
        "num": 30,
@@ -2539,7 +2598,8 @@ const IELTS_TEST_DATA = {
         "B. the environment where most of a student's learning takes place",
         "C. the assistance given to a student in their initial stages of learning",
         "D. the setting of appropriate learning targets for a student's aptitude"
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 27-30 on your answer sheet."
       },
       {
        "num": 31,
@@ -2555,7 +2615,8 @@ const IELTS_TEST_DATA = {
         "G. weaker students",
         "H. higher achievements",
         "I. positive impressions"
-       ]
+       ],
+       "instruction": "Questions 31-35<br/>Complete the summary using the list of words and phrases, A-I, below.<br/>Write the correct letter, A-I, in boxes 31-35 on your answer sheet."
       },
       {
        "num": 32,
@@ -2571,7 +2632,8 @@ const IELTS_TEST_DATA = {
         "G. weaker students",
         "H. higher achievements",
         "I. positive impressions"
-       ]
+       ],
+       "instruction": "Questions 31-35<br/>Complete the summary using the list of words and phrases, A-I, below.<br/>Write the correct letter, A-I, in boxes 31-35 on your answer sheet."
       },
       {
        "num": 33,
@@ -2587,7 +2649,8 @@ const IELTS_TEST_DATA = {
         "G. weaker students",
         "H. higher achievements",
         "I. positive impressions"
-       ]
+       ],
+       "instruction": "Questions 31-35<br/>Complete the summary using the list of words and phrases, A-I, below.<br/>Write the correct letter, A-I, in boxes 31-35 on your answer sheet."
       },
       {
        "num": 34,
@@ -2603,7 +2666,8 @@ const IELTS_TEST_DATA = {
         "G. weaker students",
         "H. higher achievements",
         "I. positive impressions"
-       ]
+       ],
+       "instruction": "Questions 31-35<br/>Complete the summary using the list of words and phrases, A-I, below.<br/>Write the correct letter, A-I, in boxes 31-35 on your answer sheet."
       },
       {
        "num": 35,
@@ -2619,7 +2683,8 @@ const IELTS_TEST_DATA = {
         "G. weaker students",
         "H. higher achievements",
         "I. positive impressions"
-       ]
+       ],
+       "instruction": "Questions 31-35<br/>Complete the summary using the list of words and phrases, A-I, below.<br/>Write the correct letter, A-I, in boxes 31-35 on your answer sheet."
       },
       {
        "num": 36,
@@ -2629,7 +2694,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 36-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 36-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 37,
@@ -2639,7 +2705,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 36-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 36-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 38,
@@ -2649,7 +2716,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 36-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 36-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 39,
@@ -2659,7 +2727,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 36-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 36-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 40,
@@ -2669,7 +2738,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 36-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 36-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       }
      ]
     }
@@ -2679,11 +2749,11 @@ const IELTS_TEST_DATA = {
    "task1": {
     "prompt": "The diagram below shows the floor plan of a public library 20 years ago and how it looks now.",
     "image": "<img src=\"images/writing_t3_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Graph\" />",
-    "modelAnswer": "TASK 1"
+    "modelAnswer": "The two floor plans illustrate the layout of Central Library 20 years ago compared with its present-day configuration.\n\nOverall, the library has undergone substantial modernisation, moving away from paper-based reading rooms and central seating towards digital facilities, self-service technology, and dedicated spaces for community events and refreshments. Only the main entrance at the bottom centre remains unchanged.\n\nTwenty years ago, the central hall housed two large sets of tables and chairs. Along the left side, visitors found CDs, videos, and computer games at the top, adult fiction in the middle, and a reading room for newspapers and magazines in the bottom-left corner. On the right-hand side were children's books at the top, adult non-fiction in the middle, and a curved enquiry desk for tickets and returns at the bottom right.\n\nToday, the central tables and chairs have been removed to create an open walkway space. The top-left section has been expanded into a storytelling events zone with sofas and children's fiction, while the former reading room at the bottom left is now a computer room, with all reference books relocated to the mid-left wall. On the right, children's books have been replaced by a lecture room, adult fiction has moved across to the mid-right alongside a new information desk and three self-service machines, and the old enquiry desk has given way to a café."
    },
    "task2": {
     "prompt": "In many countries around the world, rural people are moving to cities, so the population in the countryside is decreasing. Do you think this is a positive or a negative development?",
-    "modelAnswer": "TASK 2"
+    "modelAnswer": "Rapid urbanisation has led millions of rural inhabitants to relocate to cities, resulting in shrinking countryside populations across many parts of the world. In my opinion, although urban migration can broaden individual opportunities, on balance it represents a largely negative development due to the severe strains it places on both rural communities and urban infrastructure.\n\nAdmittedly, moving to major cities offers tangible economic and social advantages for many ambitious individuals and families. Metropolitan centres generally provide higher-paying jobs, better-equipped hospitals, and wider access to prestigious universities and cultural amenities than remote villages. From a national economic perspective, concentrating skilled workers, research institutions, and diverse industries in urban hubs can also boost overall productivity and accelerate technological innovation.\n\nHowever, the drawbacks of large-scale rural depopulation are far-reaching and socially damaging. When working-age adults leave the countryside in large numbers, villages suffer acute labour shortages, weakening agricultural output and threatening domestic food production. Essential services such as rural schools, medical clinics, and local bus routes frequently close once populations fall below viable thresholds, leaving elderly residents isolated without adequate support. Simultaneously, receiving cities struggle to cope with the rapid influx of newcomers. Acute housing shortages, soaring rents, chronic traffic congestion, severe air pollution, and overcrowded public transport steadily erode urban living standards, while informal settlements often expand faster than sanitation, clean water, and policing infrastructure can keep pace.\n\nIn conclusion, while urban migration benefits certain individuals seeking employment and education, unchecked depopulation of the countryside creates deep regional imbalances and overwhelms city systems. Governments should therefore invest in rural broadband, transport links, and regional industries so citizens can prosper without abandoning their home communities."
    }
   },
   "speaking": {
@@ -3167,7 +3237,8 @@ const IELTS_TEST_DATA = {
         "C",
         "D",
         "E"
-       ]
+       ],
+       "instruction": "Questions 1-5<br/>Reading Passage 1 has five paragraphs, A-E.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-E, in boxes 1-5 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 2,
@@ -3179,7 +3250,8 @@ const IELTS_TEST_DATA = {
         "C",
         "D",
         "E"
-       ]
+       ],
+       "instruction": "Questions 1-5<br/>Reading Passage 1 has five paragraphs, A-E.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-E, in boxes 1-5 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 3,
@@ -3191,7 +3263,8 @@ const IELTS_TEST_DATA = {
         "C",
         "D",
         "E"
-       ]
+       ],
+       "instruction": "Questions 1-5<br/>Reading Passage 1 has five paragraphs, A-E.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-E, in boxes 1-5 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 4,
@@ -3203,7 +3276,8 @@ const IELTS_TEST_DATA = {
         "C",
         "D",
         "E"
-       ]
+       ],
+       "instruction": "Questions 1-5<br/>Reading Passage 1 has five paragraphs, A-E.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-E, in boxes 1-5 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 5,
@@ -3215,27 +3289,32 @@ const IELTS_TEST_DATA = {
         "C",
         "D",
         "E"
-       ]
+       ],
+       "instruction": "Questions 1-5<br/>Reading Passage 1 has five paragraphs, A-E.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-E, in boxes 1-5 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 6,
        "type": "FILL",
-       "text": "City rooftops covered with greenery have many advantages. These include lessening the likelihood that floods will occur, reducing how much money is spent on _________ , and creating environments that are suitable for wildlife."
+       "text": "City rooftops covered with greenery have many advantages. These include lessening the likelihood that floods will occur, reducing how much money is spent on _________ , and creating environments that are suitable for wildlife.",
+       "instruction": "Questions 6-9<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 6-9 on your answer sheet."
       },
       {
        "num": 7,
        "type": "FILL",
-       "text": "In many cases, they can also be used for producing _________ ."
+       "text": "In many cases, they can also be used for producing _________ .",
+       "instruction": "Questions 6-9<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 6-9 on your answer sheet."
       },
       {
        "num": 8,
        "type": "FILL",
-       "text": "There are also social benefits of green roofs. For example, the medical profession recommends _________ as an activity to help people cope with mental health issues."
+       "text": "There are also social benefits of green roofs. For example, the medical profession recommends _________ as an activity to help people cope with mental health issues.",
+       "instruction": "Questions 6-9<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 6-9 on your answer sheet."
       },
       {
        "num": 9,
        "type": "FILL",
-       "text": "Studies have also shown that the availability of green spaces can prevent physical problems such as _________ ."
+       "text": "Studies have also shown that the availability of green spaces can prevent physical problems such as _________ .",
+       "instruction": "Questions 6-9<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 6-9 on your answer sheet."
       },
       {
        "num": 10,
@@ -3247,7 +3326,8 @@ const IELTS_TEST_DATA = {
         "C. greater water-storage capacity",
         "D. ability to cultivate more plant types",
         "E. a large surface area for growing plants"
-       ]
+       ],
+       "instruction": "Questions 10 and 11<br/>Choose TWO letters, A-E.<br/>Write the correct letters in boxes 10 and 11 on your answer sheet."
       },
       {
        "num": 11,
@@ -3259,7 +3339,8 @@ const IELTS_TEST_DATA = {
         "C. greater water-storage capacity",
         "D. ability to cultivate more plant types",
         "E. a large surface area for growing plants"
-       ]
+       ],
+       "instruction": "Questions 10 and 11<br/>Choose TWO letters, A-E.<br/>Write the correct letters in boxes 10 and 11 on your answer sheet."
       },
       {
        "num": 12,
@@ -3271,7 +3352,8 @@ const IELTS_TEST_DATA = {
         "C. to regulate the temperature of the immediate environment",
         "D. to generate power from a sustainable source",
         "E. to collect water to supply other buildings"
-       ]
+       ],
+       "instruction": "Questions 12 and 13<br/>Choose TWO letters, A-E.<br/>Write the correct letters in boxes 12 and 13 on your answer sheet."
       },
       {
        "num": 13,
@@ -3283,7 +3365,8 @@ const IELTS_TEST_DATA = {
         "C. to regulate the temperature of the immediate environment",
         "D. to generate power from a sustainable source",
         "E. to collect water to supply other buildings"
-       ]
+       ],
+       "instruction": "Questions 12 and 13<br/>Choose TWO letters, A-E.<br/>Write the correct letters in boxes 12 and 13 on your answer sheet."
       }
      ]
     },
@@ -3300,7 +3383,8 @@ const IELTS_TEST_DATA = {
         "B. when ideas about the nature of intelligence began to shift",
         "C. how scientists have responded to changing views of intelligence",
         "D. why thinkers turned away from the idea of intelligence being fixed"
-       ]
+       ],
+       "instruction": "Questions 14-16<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 14-16 on your answer sheet."
       },
       {
        "num": 15,
@@ -3311,7 +3395,8 @@ const IELTS_TEST_DATA = {
         "B. help each other to realise their goals.",
         "C. have confidence in their potential to succeed.",
         "D. concentrate on where their particular strengths lie."
-       ]
+       ],
+       "instruction": "Questions 14-16<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 14-16 on your answer sheet."
       },
       {
        "num": 16,
@@ -3322,7 +3407,8 @@ const IELTS_TEST_DATA = {
         "B. generally have a low sense of self-esteem.",
         "C. will only work hard if they are given constant encouragement.",
         "D. are afraid to push themselves beyond what they see as their limitations."
-       ]
+       ],
+       "instruction": "Questions 14-16<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 14-16 on your answer sheet."
       },
       {
        "num": 17,
@@ -3334,7 +3420,8 @@ const IELTS_TEST_DATA = {
         "C. Andrew Gelman",
         "D. Timothy Bates",
         "E. David Yeager and Gregory Walton"
-       ]
+       ],
+       "instruction": "Questions 17-22<br/>Look at the following statements (Questions 17-22) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 17-22 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 18,
@@ -3346,7 +3433,8 @@ const IELTS_TEST_DATA = {
         "C. Andrew Gelman",
         "D. Timothy Bates",
         "E. David Yeager and Gregory Walton"
-       ]
+       ],
+       "instruction": "Questions 17-22<br/>Look at the following statements (Questions 17-22) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 17-22 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 19,
@@ -3358,7 +3446,8 @@ const IELTS_TEST_DATA = {
         "C. Andrew Gelman",
         "D. Timothy Bates",
         "E. David Yeager and Gregory Walton"
-       ]
+       ],
+       "instruction": "Questions 17-22<br/>Look at the following statements (Questions 17-22) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 17-22 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 20,
@@ -3370,7 +3459,8 @@ const IELTS_TEST_DATA = {
         "C. Andrew Gelman",
         "D. Timothy Bates",
         "E. David Yeager and Gregory Walton"
-       ]
+       ],
+       "instruction": "Questions 17-22<br/>Look at the following statements (Questions 17-22) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 17-22 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 21,
@@ -3382,7 +3472,8 @@ const IELTS_TEST_DATA = {
         "C. Andrew Gelman",
         "D. Timothy Bates",
         "E. David Yeager and Gregory Walton"
-       ]
+       ],
+       "instruction": "Questions 17-22<br/>Look at the following statements (Questions 17-22) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 17-22 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 22,
@@ -3394,7 +3485,8 @@ const IELTS_TEST_DATA = {
         "C. Andrew Gelman",
         "D. Timothy Bates",
         "E. David Yeager and Gregory Walton"
-       ]
+       ],
+       "instruction": "Questions 17-22<br/>Look at the following statements (Questions 17-22) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 17-22 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>"
       },
       {
        "num": 23,
@@ -3404,7 +3496,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 23-26<br/>Do the following statements agree with the claims of the writer in Reading Passage 2?<br/>In boxes 23-26 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 24,
@@ -3414,7 +3507,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 23-26<br/>Do the following statements agree with the claims of the writer in Reading Passage 2?<br/>In boxes 23-26 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 25,
@@ -3424,7 +3518,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 23-26<br/>Do the following statements agree with the claims of the writer in Reading Passage 2?<br/>In boxes 23-26 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 26,
@@ -3434,7 +3529,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 23-26<br/>Do the following statements agree with the claims of the writer in Reading Passage 2?<br/>In boxes 23-26 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       }
      ]
     },
@@ -3450,7 +3546,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 27-30 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 28,
@@ -3460,7 +3557,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 27-30 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 29,
@@ -3470,7 +3568,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 27-30 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 30,
@@ -3480,7 +3579,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 27-30 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 31,
@@ -3497,7 +3597,8 @@ const IELTS_TEST_DATA = {
         "H. hazardous exploration",
         "I. biographer's perspective",
         "J. narrow investigation"
-       ]
+       ],
+       "instruction": "Questions 31-36<br/>Complete the summary using the list of words and phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet."
       },
       {
        "num": 32,
@@ -3514,7 +3615,8 @@ const IELTS_TEST_DATA = {
         "H. hazardous exploration",
         "I. biographer's perspective",
         "J. narrow investigation"
-       ]
+       ],
+       "instruction": "Questions 31-36<br/>Complete the summary using the list of words and phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet."
       },
       {
        "num": 33,
@@ -3531,7 +3633,8 @@ const IELTS_TEST_DATA = {
         "H. hazardous exploration",
         "I. biographer's perspective",
         "J. narrow investigation"
-       ]
+       ],
+       "instruction": "Questions 31-36<br/>Complete the summary using the list of words and phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet."
       },
       {
        "num": 34,
@@ -3548,7 +3651,8 @@ const IELTS_TEST_DATA = {
         "H. hazardous exploration",
         "I. biographer's perspective",
         "J. narrow investigation"
-       ]
+       ],
+       "instruction": "Questions 31-36<br/>Complete the summary using the list of words and phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet."
       },
       {
        "num": 35,
@@ -3565,7 +3669,8 @@ const IELTS_TEST_DATA = {
         "H. hazardous exploration",
         "I. biographer's perspective",
         "J. narrow investigation"
-       ]
+       ],
+       "instruction": "Questions 31-36<br/>Complete the summary using the list of words and phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet."
       },
       {
        "num": 36,
@@ -3582,7 +3687,8 @@ const IELTS_TEST_DATA = {
         "H. hazardous exploration",
         "I. biographer's perspective",
         "J. narrow investigation"
-       ]
+       ],
+       "instruction": "Questions 31-36<br/>Complete the summary using the list of words and phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet."
       },
       {
        "num": 37,
@@ -3593,7 +3699,8 @@ const IELTS_TEST_DATA = {
         "B. explaining why it is desirable to read the whole book",
         "C. suggesting why Wegener pursued so many different careers",
         "D. indicating what aspects of Wegener’s life interested him most"
-       ]
+       ],
+       "instruction": "Questions 37-40<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 37-40 on your answer sheet."
       },
       {
        "num": 38,
@@ -3604,7 +3711,8 @@ const IELTS_TEST_DATA = {
         "B. He kept a record of all his scientific observations.",
         "C. He did not adopt many of the scientific practices of the time.",
         "D. He enjoyed discussing new discoveries with other scientists."
-       ]
+       ],
+       "instruction": "Questions 37-40<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 37-40 on your answer sheet."
       },
       {
        "num": 39,
@@ -3615,7 +3723,8 @@ const IELTS_TEST_DATA = {
         "B. They had fewer doubts about their scientific ideas than Wegener did.",
         "C. Their scientific ideas were more controversial than Wegener's.",
         "D. They are easier subjects to write about than Wegener."
-       ]
+       ],
+       "instruction": "Questions 37-40<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 37-40 on your answer sheet."
       },
       {
        "num": 40,
@@ -3626,7 +3735,8 @@ const IELTS_TEST_DATA = {
         "B. People need to plan carefully if they want to succeed.",
         "C. People have little control over many aspects of their lives.",
         "D. It is important that people ensure they have the freedom to act."
-       ]
+       ],
+       "instruction": "Questions 37-40<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 37-40 on your answer sheet."
       }
      ]
     }
@@ -3636,11 +3746,11 @@ const IELTS_TEST_DATA = {
    "task1": {
     "prompt": "The graph below shows the average monthly change in the prices of three metals during 2014.",
     "image": "<img src=\"images/writing_t4_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Graph\" />",
-    "modelAnswer": "TASK 1"
+    "modelAnswer": "The line graph depicts the average monthly percentage change in the prices of copper, nickel, and zinc throughout 2014.\n\nOverall, nickel recorded the greatest price volatility, plunging from the largest monthly increase in January to the steepest decline at mid-year. By contrast, copper experienced the mildest fluctuations, while zinc finished the year with the strongest monthly gain despite a mid-year dip.\n\nIn January, nickel rose sharply by 6%, well ahead of copper at 2% and zinc at 1%. However, nickel's monthly growth fell steeply to 1% in March and April and turned sharply negative in June, hitting the lowest point on the chart at -3%. After remaining in negative territory between July and October (-1% to -2%), nickel recovered modestly to +1% in both November and December.\n\nZinc showed a distinct trajectory, climbing to a peak growth rate of 3% in February before declining steadily to -1% in June. Following minor contractions between July and October (-0.5% to -1%), zinc rebounded strongly to +1.5% in November and ended December highest at +2%. Meanwhile, copper moved within a narrow band throughout 2014, easing from +2% in January to -0.5% in May and June, holding steady at +1% during the third quarter, and finishing December at +1.5%."
    },
    "task2": {
     "prompt": "In many countries, people are now living longer than ever before. Some people say an ageing population creates problems for governments. Other people think there are benefits if society has more elderly people. To what extent do the advantages of having an ageing population outweigh the disadvantages?",
-    "modelAnswer": "TASK 2"
+    "modelAnswer": "Rising life expectancy means that elderly citizens make up an ever-larger share of the population in many countries. While an ageing society certainly creates economic and healthcare pressures for governments, I believe that the social and economic advantages of having more older citizens ultimately outweigh the disadvantages, provided public policies adapt effectively.\n\nOn the negative side, a growing retired population places significant strain on state budgets and public services. As the ratio of retirees to working-age taxpayers rises, governments face substantially higher expenditure on state pensions, chronic-disease treatment, and long-term residential care, alongside potential labour shortages in physically demanding or fast-growing industries. Without timely structural reform, this demographic shift can slow economic growth and place a progressively heavier tax burden on younger working generations.\n\nNevertheless, the benefits of an older population are substantial and frequently underestimated by policymakers. Far from being passive dependants, many people in their sixties and seventies remain healthy, highly skilled, and economically active. Experienced older workers offer invaluable institutional memory, workplace mentorship, and reliability, helping employers offset youth skill gaps. Outside paid employment, retirees contribute immense unpaid social value by caring for grandchildren—enabling younger parents to remain in full-time careers—and by sustaining local charities, community groups, and civic organisations through consistent volunteering. Furthermore, an ageing demographic drives welcome innovation in healthcare technology, accessible housing design, and lifelong learning programmes.\n\nIn conclusion, although demographic ageing challenges traditional pension and medical funding models, these pressures can be managed through flexible retirement options and preventative healthcare. With thoughtful adaptation, society gains enormously from the accumulated wisdom, labour, and community support of a longer-living population."
    }
   },
   "speaking": {
@@ -4132,7 +4242,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 2,
@@ -4142,7 +4253,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 3,
@@ -4152,7 +4264,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 4,
@@ -4162,7 +4275,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 5,
@@ -4172,7 +4286,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 6,
@@ -4182,7 +4297,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 7,
@@ -4192,37 +4308,44 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 8,
        "type": "FILL",
-       "text": "Mike and Bob Bryan made changes to the types of _________ used on their racket frames."
+       "text": "Mike and Bob Bryan made changes to the types of _________ used on their racket frames.",
+       "instruction": "Questions 8-13<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 9,
        "type": "FILL",
-       "text": "Players were not allowed to use the spaghetti-strung racket because of the amount of _________ it created."
+       "text": "Players were not allowed to use the spaghetti-strung racket because of the amount of _________ it created.",
+       "instruction": "Questions 8-13<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 10,
        "type": "FILL",
-       "text": "Changes to rackets can be regarded as being as important as players' diets or the _________ they do."
+       "text": "Changes to rackets can be regarded as being as important as players' diets or the _________ they do.",
+       "instruction": "Questions 8-13<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 11,
        "type": "FILL",
-       "text": "All rackets used to have natural strings made from the _________ of animals."
+       "text": "All rackets used to have natural strings made from the _________ of animals.",
+       "instruction": "Questions 8-13<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 12,
        "type": "FILL",
-       "text": "Pete Sampras had metal _________ put into the frames of his rackets."
+       "text": "Pete Sampras had metal _________ put into the frames of his rackets.",
+       "instruction": "Questions 8-13<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 13,
        "type": "FILL",
-       "text": "Gonçalo Oliveira changed the _________ on his racket handles."
+       "text": "Gonçalo Oliveira changed the _________ on his racket handles.",
+       "instruction": "Questions 8-13<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       }
      ]
     },
@@ -4371,9 +4494,9 @@ const IELTS_TEST_DATA = {
       {
        "num": 23,
        "type": "MCQ",
-       "text": "Which TWO of the following statements does the writer make about piracy and ancient Greece?",
+       "text": "Which TWO of the following statements does the writer make about piracy and ancient Greece? (Select second statement)",
        "location": "Passage 2",
-       "instruction": "Questions 22 and 23<br/>Choose TWO letters, A-E.<br/>Write the correct letters in boxes 22 and 23 on your answer sheet.<br/>Which TWO of the following statements does the writer make about piracy and<br/>ancient Greece?<br/>A The state estimated that very few people were involved in piracy.<br/>B Attitudes towards piracy changed shortly after the Iliad and the Odyssey<br/>were written.<br/>C Important officials were known to occasionally take part in piracy.<br/>D Every citizen regarded pirate attacks on cities as unacceptable.<br/>E A favourable view of piracy is evident in certain ancient Greek texts.",
+       "instruction": "Questions 22 and 23<br/>Choose TWO letters, A-E.",
        "options": [
         "A. The state estimated that very few people were involved in piracy.",
         "B. Attitudes towards piracy changed shortly after the Iliad and the Odyssey were written.",
@@ -4466,7 +4589,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "Although people have _________ to misinformation, there is debate about precisely how and when we label something as true or untrue.",
        "location": "Passage 3",
-       "instruction": "Questions 31-36<br/>Complete the summary using the list of phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet.<br/>What happens when people encounter misinformation?<br/>Although people have 31 ........................................... to misinformation, there is debate about<br/>precisely how and when we label something as true or untrue. The philosophers<br/>Descartes and Spinoza had 32 ........................................... about how people engage with<br/>information. While Descartes believed that people accept or reject information<br/>after considering whether it is true or not, Spinoza argued that people accepted<br/>all information they encountered (and by default misinformation) and did not<br/>verify or reject it until afterwards. Moreover, Spinoza believed that a distinct",
+       "instruction": "Questions 31-36<br/>Complete the summary using the list of phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet.<br/><br/><b>What happens when people encounter misinformation?</b><br/>Although people have <b>(31) _________</b> to misinformation, there is debate about precisely how and when we label something as true or untrue. The philosophers Descartes and Spinoza had <b>(32) _________</b> about how people engage with information. While Descartes believed that people accept or reject information after considering whether it is true or not, Spinoza argued that people accepted all information they encountered (and by default misinformation) and did not verify or reject it until afterwards. Moreover, Spinoza believed that a distinct <b>(33) _________</b> is involved in these stages. Recent research has provided <b>(34) _________</b> for Spinoza's theory and it would appear that people accept all encountered information as if it were true, even if this is for an extremely <b>(35) _________</b>, and do not label the information as true or false until later. This is consistent with the fact that the resources for scepticism and the resources for perceiving and encoding information are in <b>(36) _________</b> in the brain.",
        "options": [
         "A. constant conflict",
         "B. additional evidence",
@@ -4483,9 +4606,9 @@ const IELTS_TEST_DATA = {
       {
        "num": 32,
        "type": "MCQ",
-       "text": "Descartes and Spinoza had 32 _________ about how people engage with",
+       "text": "Descartes and Spinoza had _________ about how people engage with information.",
        "location": "Passage 3",
-       "instruction": "Questions 31-36<br/>Complete the summary using the list of phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet.<br/>What happens when people encounter misinformation?<br/>Although people have 31 ........................................... to misinformation, there is debate about<br/>precisely how and when we label something as true or untrue. The philosophers<br/>Descartes and Spinoza had 32 ........................................... about how people engage with<br/>information. While Descartes believed that people accept or reject information<br/>after considering whether it is true or not, Spinoza argued that people accepted<br/>all information they encountered (and by default misinformation) and did not<br/>verify or reject it until afterwards. Moreover, Spinoza believed that a distinct",
+       "instruction": "Questions 31-36<br/>Complete the summary using the list of phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet.<br/><br/><b>What happens when people encounter misinformation?</b><br/>Although people have <b>(31) _________</b> to misinformation, there is debate about precisely how and when we label something as true or untrue. The philosophers Descartes and Spinoza had <b>(32) _________</b> about how people engage with information. While Descartes believed that people accept or reject information after considering whether it is true or not, Spinoza argued that people accepted all information they encountered (and by default misinformation) and did not verify or reject it until afterwards. Moreover, Spinoza believed that a distinct <b>(33) _________</b> is involved in these stages. Recent research has provided <b>(34) _________</b> for Spinoza's theory and it would appear that people accept all encountered information as if it were true, even if this is for an extremely <b>(35) _________</b>, and do not label the information as true or false until later. This is consistent with the fact that the resources for scepticism and the resources for perceiving and encoding information are in <b>(36) _________</b> in the brain.",
        "options": [
         "A. constant conflict",
         "B. additional evidence",
@@ -4502,9 +4625,9 @@ const IELTS_TEST_DATA = {
       {
        "num": 33,
        "type": "MCQ",
-       "text": "........................................... is involved in these stages. Recent research has provided",
+       "text": "Moreover, Spinoza believed that a distinct _________ is involved in these stages.",
        "location": "Passage 3",
-       "instruction": "Questions 31-36<br/>Complete the summary using the list of phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet.<br/>What happens when people encounter misinformation?<br/>Although people have 31 ........................................... to misinformation, there is debate about<br/>precisely how and when we label something as true or untrue. The philosophers<br/>Descartes and Spinoza had 32 ........................................... about how people engage with<br/>information. While Descartes believed that people accept or reject information<br/>after considering whether it is true or not, Spinoza argued that people accepted<br/>all information they encountered (and by default misinformation) and did not<br/>verify or reject it until afterwards. Moreover, Spinoza believed that a distinct",
+       "instruction": "Questions 31-36<br/>Complete the summary using the list of phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet.<br/><br/><b>What happens when people encounter misinformation?</b><br/>Although people have <b>(31) _________</b> to misinformation, there is debate about precisely how and when we label something as true or untrue. The philosophers Descartes and Spinoza had <b>(32) _________</b> about how people engage with information. While Descartes believed that people accept or reject information after considering whether it is true or not, Spinoza argued that people accepted all information they encountered (and by default misinformation) and did not verify or reject it until afterwards. Moreover, Spinoza believed that a distinct <b>(33) _________</b> is involved in these stages. Recent research has provided <b>(34) _________</b> for Spinoza's theory and it would appear that people accept all encountered information as if it were true, even if this is for an extremely <b>(35) _________</b>, and do not label the information as true or false until later. This is consistent with the fact that the resources for scepticism and the resources for perceiving and encoding information are in <b>(36) _________</b> in the brain.",
        "options": [
         "A. constant conflict",
         "B. additional evidence",
@@ -4521,9 +4644,9 @@ const IELTS_TEST_DATA = {
       {
        "num": 34,
        "type": "MCQ",
-       "text": "........................................... for Spinoza's theory and it would appear that people accept all encountered information as if it were true, even if this is for an extremely",
+       "text": "Recent research has provided _________ for Spinoza's theory.",
        "location": "Passage 3",
-       "instruction": "Questions 31-36<br/>Complete the summary using the list of phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet.<br/>What happens when people encounter misinformation?<br/>Although people have 31 ........................................... to misinformation, there is debate about<br/>precisely how and when we label something as true or untrue. The philosophers<br/>Descartes and Spinoza had 32 ........................................... about how people engage with<br/>information. While Descartes believed that people accept or reject information<br/>after considering whether it is true or not, Spinoza argued that people accepted<br/>all information they encountered (and by default misinformation) and did not<br/>verify or reject it until afterwards. Moreover, Spinoza believed that a distinct",
+       "instruction": "Questions 31-36<br/>Complete the summary using the list of phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet.<br/><br/><b>What happens when people encounter misinformation?</b><br/>Although people have <b>(31) _________</b> to misinformation, there is debate about precisely how and when we label something as true or untrue. The philosophers Descartes and Spinoza had <b>(32) _________</b> about how people engage with information. While Descartes believed that people accept or reject information after considering whether it is true or not, Spinoza argued that people accepted all information they encountered (and by default misinformation) and did not verify or reject it until afterwards. Moreover, Spinoza believed that a distinct <b>(33) _________</b> is involved in these stages. Recent research has provided <b>(34) _________</b> for Spinoza's theory and it would appear that people accept all encountered information as if it were true, even if this is for an extremely <b>(35) _________</b>, and do not label the information as true or false until later. This is consistent with the fact that the resources for scepticism and the resources for perceiving and encoding information are in <b>(36) _________</b> in the brain.",
        "options": [
         "A. constant conflict",
         "B. additional evidence",
@@ -4540,9 +4663,9 @@ const IELTS_TEST_DATA = {
       {
        "num": 35,
        "type": "MCQ",
-       "text": "........................................... , and do not label the information as true or false until later. This is consistent with the fact that the resources for scepticism and the resources for perceiving and encoding are in 36 ........................................... in the brain.",
+       "text": "It would appear that people accept all encountered information as if it were true, even if this is for an extremely _________, and do not label the information as true or false until later.",
        "location": "Passage 3",
-       "instruction": "Questions 31-36<br/>Complete the summary using the list of phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet.<br/>What happens when people encounter misinformation?<br/>Although people have 31 ........................................... to misinformation, there is debate about<br/>precisely how and when we label something as true or untrue. The philosophers<br/>Descartes and Spinoza had 32 ........................................... about how people engage with<br/>information. While Descartes believed that people accept or reject information<br/>after considering whether it is true or not, Spinoza argued that people accepted<br/>all information they encountered (and by default misinformation) and did not<br/>verify or reject it until afterwards. Moreover, Spinoza believed that a distinct",
+       "instruction": "Questions 31-36<br/>Complete the summary using the list of phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet.<br/><br/><b>What happens when people encounter misinformation?</b><br/>Although people have <b>(31) _________</b> to misinformation, there is debate about precisely how and when we label something as true or untrue. The philosophers Descartes and Spinoza had <b>(32) _________</b> about how people engage with information. While Descartes believed that people accept or reject information after considering whether it is true or not, Spinoza argued that people accepted all information they encountered (and by default misinformation) and did not verify or reject it until afterwards. Moreover, Spinoza believed that a distinct <b>(33) _________</b> is involved in these stages. Recent research has provided <b>(34) _________</b> for Spinoza's theory and it would appear that people accept all encountered information as if it were true, even if this is for an extremely <b>(35) _________</b>, and do not label the information as true or false until later. This is consistent with the fact that the resources for scepticism and the resources for perceiving and encoding information are in <b>(36) _________</b> in the brain.",
        "options": [
         "A. constant conflict",
         "B. additional evidence",
@@ -4561,7 +4684,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "This is consistent with the fact that the resources for scepticism and the resources for perceiving and encoding information are in _________ in the brain.",
        "location": "Passage 3",
-       "instruction": "Questions 31-36<br/>Complete the summary using the list of phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet.<br/>What happens when people encounter misinformation?<br/>Although people have 31 ........................................... to misinformation, there is debate about<br/>precisely how and when we label something as true or untrue. The philosophers<br/>Descartes and Spinoza had 32 ........................................... about how people engage with<br/>information. While Descartes believed that people accept or reject information<br/>after considering whether it is true or not, Spinoza argued that people accepted<br/>all information they encountered (and by default misinformation) and did not<br/>verify or reject it until afterwards. Moreover, Spinoza believed that a distinct",
+       "instruction": "Questions 31-36<br/>Complete the summary using the list of phrases, A-J, below.<br/>Write the correct letter, A-J, in boxes 31-36 on your answer sheet.<br/><br/><b>What happens when people encounter misinformation?</b><br/>Although people have <b>(31) _________</b> to misinformation, there is debate about precisely how and when we label something as true or untrue. The philosophers Descartes and Spinoza had <b>(32) _________</b> about how people engage with information. While Descartes believed that people accept or reject information after considering whether it is true or not, Spinoza argued that people accepted all information they encountered (and by default misinformation) and did not verify or reject it until afterwards. Moreover, Spinoza believed that a distinct <b>(33) _________</b> is involved in these stages. Recent research has provided <b>(34) _________</b> for Spinoza's theory and it would appear that people accept all encountered information as if it were true, even if this is for an extremely <b>(35) _________</b>, and do not label the information as true or false until later. This is consistent with the fact that the resources for scepticism and the resources for perceiving and encoding information are in <b>(36) _________</b> in the brain.",
        "options": [
         "A. constant conflict",
         "B. additional evidence",
@@ -4631,11 +4754,11 @@ const IELTS_TEST_DATA = {
    "task1": {
     "prompt": "The graph below gives information on the numbers of participants for different activities at one social centre in Melbourne, Australia for the period 2000 to 2020.",
     "image": "<img src=\"images/writing_t5_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Graph\" />",
-    "modelAnswer": ""
+    "modelAnswer": "The line graph compares participant numbers across five activities at a social centre in Melbourne, Australia, between 2000 and 2020.\n\nOverall, the film club remained the most popular activity throughout the entire 20-year period, while table tennis experienced dramatic growth to overtake martial arts and amateur dramatics by 2020. Conversely, amateur dramatics declined sharply after 2005, and musical performances emerged as a new option only after 2005.\n\nIn 2000, the film club attracted roughly 64 members—nearly double the figure for martial arts (about 36) and well above amateur dramatics (around 26) and table tennis (roughly 16). Film club attendance dipped slightly to 60 in 2010 before climbing back to its peak of approximately 66 in 2020. Martial arts fluctuated modestly between 32 and 38 participants over the two decades, ending right back where it started at around 36.\n\nThe sharpest shifts occurred in the remaining three categories. Table tennis rose gradually to 20 participants by 2010 and then surged to 36 in 2015 and approximately 54 in 2020, securing second place. Musical performances, which had zero attendees in 2000 and 2005, grew steadily after its introduction to reach around 18 by 2020. By contrast, amateur dramatics edged up to roughly 28 in 2005 before declining steeply to just 6 participants in 2020."
    },
    "task2": {
     "prompt": "Some people think that competition at work, at school and in daily life is a good thing. Others believe that we should try to cooperate more, rather than competing against each other. Discuss both these views and give your own opinion.",
-    "modelAnswer": "TASK 2 This is an answer written by a candidate who achieved a Band 6.0 score. In mi opinion lompe.tition at wor\\c, at f>lhool and in daili lifo lan both be. a good thing and a bad thing. Wh'{? be.laUf>e. I thin\\:: too mulh of an1thin9 lan be. de.f>trudive.. Ye.fl, if 5 a VC.r\"{ good thing to be. lOmpe.titive. but don't overdo it! Having no lOmpe.tition in 1our lifo at all lan be. ve.r\"/ de.pre.f>f>in9, be.lau5e. 1ou have. no motivation, no goalf> 1ou want to alhie.ve., e.ve.r\"{time. 1ou wa\\ce. up in the. morning. I don't believe. that the.re. if> f>Ulh thing af> \"lo-ope.rating\" too mulh, when 1ou wor\\c with f>ome.one. 1ou f>nould wor\\c together af> a team and lo-ope.rate., but alf>O do tningf> for 1our5e.lf, li\\ce. 5ome.tl1ing lare.e.r-wif>e.. You f>nould tnin\\c of 1our future. in 1our wor\\c. That goe.5 tl1e. flame. if 1ou are. f>till in f>lnool, ta\\ce. mi f>lhool lifo for e.iample.. If I am ve.r\"/ good at one. 5ubje.d in partiwlar, lotf> of otl1e.r f>tude.nt mai wme. up to me. and a5\\c for pointe.rn. I would be. ve.r\"{ glad to he.Ip tl1e.m. If the.re. if> ani 11ome.wor\\c, f>lnool mate.fl mai lOme. over to do it toge.tl1e.r. thif> if> alf>o fine. and ve.r-t good for building re.lation511ip. But 5ome.time.5 t11e.re. are. people. w\\10 tl1in\\c 1ou are. 50 nile. and a5\\c 1ou to do their wor\\c for tl1e.m. 1hif> if> wl1e.re. 1ou f>hould draw tl1e. line., ie.5 1ou are. frie.ndf> and iOU f>hould he.Ip e.alh otl1e.r, but that doe.5n't me.an t11at iOU have. to do their 11ome.wor\\c or give. tl1e.m an5we.r when the.re. if> a te.f>t. \\Z.e.me.mbe.r lifo if> a wmpe.tition, be. a winner. Here is the examiner's comment: This response covers the task and is engaging to read. The candidate starts by saying competition can be good and bad, too much can be [destructive] and too little can be [depressing] as you would have [no motivation, no goals]. No specific examples are given, and they would improve the response. The rest of the response addresses 'cooperation' but is mostly about how people can cooperate rather than comparing 'cooperation' with 'competition' in line with the question. The conclusion [ ... be a winner] slightly contradicts the earlier point [/ don't believe that there is such a thing as \"co-operating\" too much]. Unfortunately, there is no paragraphing to group ideas together or indicate main topics. This affects the rating for coherence and cohesion. There is some higher-level vocabulary [destructive I motivation I career-wise] with some idiomatic use [draw the line] which makes vocabulary the strongest area in this response. A wider range would be needed for a higher score. There is a range of grammatical structures, including comparative forms and conditional [i� structures. Although they do address the task and present relevant ideas, to achieve a higher score, the candidate should organise the response into paragraphs and discuss both views. They could also demonstrate a greater level of accuracy with vocabulary and grammatical structures ---"
+    "modelAnswer": "People hold contrasting views on whether society functions better when individuals compete against one another or when they prioritise cooperation. While healthy rivalry can sharpen personal ambition and efficiency, I believe that cooperation brings broader and more sustainable benefits in education, employment, and everyday community life.\n\nSupporters of competition point out that rivalry motivates individuals to push beyond their comfort zones. In schools and workplaces, grades, performance bonuses, and promotions encourage students and employees to acquire new skills, work productively, and pursue excellence. Similarly, in the commercial world, competitive markets compel businesses to innovate, eliminate waste, lower prices, and improve product quality for consumers. From this perspective, removing competitive incentives risks fostering complacency and mediocrity.\n\nHowever, placing excessive emphasis on winning at the expense of others often undermines collective progress. When students or employees view peers purely as rivals, they become reluctant to share knowledge or assist struggling colleagues, leading to heightened anxiety and a toxic environment. By contrast, cooperative approaches recognise that complex modern challenges—from medical breakthroughs and hospital care to climate mitigation—require coordinated teamwork across diverse specialisms rather than isolated individual effort. Even within daily life, neighbourhoods built on mutual trust, shared responsibility, and civic generosity enjoy stronger social cohesion and higher wellbeing than those driven by status rivalry.\n\nIn conclusion, although a measured degree of competition can stimulate individual effort and market efficiency, it should remain secondary to a culture of collaboration. Encouraging people to work towards shared goals creates healthier workplaces, more supportive classrooms, and a far more resilient society overall."
    }
   }
  },
@@ -4654,13 +4777,13 @@ const IELTS_TEST_DATA = {
       {
        "num": 1,
        "type": "FILL",
-       "text": "Gary _________ (Gary Mathieson).",
+       "text": "Coordinator: Gary _________.",
        "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
       },
       {
        "num": 2,
        "type": "FILL",
-       "text": "Level: _________ ..",
+       "text": "Level: _________.",
        "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
       },
       {
@@ -4690,19 +4813,19 @@ const IELTS_TEST_DATA = {
       {
        "num": 7,
        "type": "FILL",
-       "text": "··········································· keeping time while the teacher is 8 _________ often listening to a",
+       "text": "Tuning guitars: using an app or by _________.",
        "instruction": "Questions 7-10<br/>Complete the table below.<br/>Write ONE WORD ONLY for each answer.<br/>A typical 45-minute guitar lesson<br/>Time Activity"
       },
       {
        "num": 8,
        "type": "FILL",
-       "text": "is _________",
+       "text": "Strumming chords (using thumbs): keeping time while the teacher is _________.",
        "instruction": "Questions 7-10<br/>Complete the table below.<br/>Write ONE WORD ONLY for each answer.<br/>A typical 45-minute guitar lesson<br/>Time Activity"
       },
       {
        "num": 9,
        "type": "FILL",
-       "text": "_________ of a song playing together, then",
+       "text": "Playing a song: often listening to a _________ of a song, playing together, then practising new chords.",
        "instruction": "Questions 7-10<br/>Complete the table below.<br/>Write ONE WORD ONLY for each answer.<br/>A typical 45-minute guitar lesson<br/>Time Activity"
       },
       {
@@ -5343,9 +5466,9 @@ const IELTS_TEST_DATA = {
       {
        "num": 27,
        "type": "MCQ",
-       "text": "Maryam Mirzakhani is regarded as _________ in the field of mathematics because she was the only female holder of the prestigious Fields Medal.",
+       "text": "Maryam Mirzakhani is regarded as _________ in the field of mathematics because she was the only female holder of the prestigious Fields Medal – a record that she retained at the time of her death.",
        "location": "Passage 3",
-       "instruction": "Questions 27-32<br/>Complete the summary using the list of phrases, A-K, below.<br/>Write the correct letter, A-K, in boxes 27-32 on your answer sheet.<br/>Maryam Mirzakhani<br/>Maryam Mirzakhani is regarded as 27 ........................................... in the field of mathematics<br/>because she was the only female holder of the prestigious Fields Medal -<br/>a record that she retained at the time of her death. However, maths held little",
+       "instruction": "Questions 27-32<br/>Complete the summary using the list of phrases, A-K, below.<br/>Write the correct letter, A-K, in boxes 27-32 on your answer sheet.<br/><br/><b>Maryam Mirzakhani</b><br/>Maryam Mirzakhani is regarded as <b>(27) _________</b> in the field of mathematics because she was the only female holder of the prestigious Fields Medal – a record that she retained at the time of her death. However, maths held little <b>(28) _________</b> for her as a child, and in fact her performance was below average until she was <b>(29) _________</b> by a difficult puzzle that one of her siblings showed her. Later, as a professional mathematician, she had an inquiring mind and proved herself to be <b>(30) _________</b> when things did not go smoothly. She said she got the greatest <b>(31) _________</b> from making ground-breaking discoveries, and in fact she was responsible for some extremely <b>(32) _________</b> mathematical studies.",
        "options": [
         "A. appeal",
         "B. determined",
@@ -5363,9 +5486,9 @@ const IELTS_TEST_DATA = {
       {
        "num": 28,
        "type": "MCQ",
-       "text": "........................................... for her as a child and in fact her performance was below average until she was 29 ........................................... by a difficult puzzle that one of her siblings showed her. Later, as a professional mathematician, she had an inquiring mind and proved herself to be 30 ........................................... when things did not go smoothly. She said she got the greatest 31 ........................................... from making ground-breaking discoveries and in fact she was responsible for some extremely 32 ......................................... .. mathematical studies.",
+       "text": "However, maths held little _________ for her as a child, and in fact her performance was below average.",
        "location": "Passage 3",
-       "instruction": "Questions 27-32<br/>Complete the summary using the list of phrases, A-K, below.<br/>Write the correct letter, A-K, in boxes 27-32 on your answer sheet.<br/>Maryam Mirzakhani<br/>Maryam Mirzakhani is regarded as 27 ........................................... in the field of mathematics<br/>because she was the only female holder of the prestigious Fields Medal -<br/>a record that she retained at the time of her death. However, maths held little",
+       "instruction": "Questions 27-32<br/>Complete the summary using the list of phrases, A-K, below.<br/>Write the correct letter, A-K, in boxes 27-32 on your answer sheet.<br/><br/><b>Maryam Mirzakhani</b><br/>Maryam Mirzakhani is regarded as <b>(27) _________</b> in the field of mathematics because she was the only female holder of the prestigious Fields Medal – a record that she retained at the time of her death. However, maths held little <b>(28) _________</b> for her as a child, and in fact her performance was below average until she was <b>(29) _________</b> by a difficult puzzle that one of her siblings showed her. Later, as a professional mathematician, she had an inquiring mind and proved herself to be <b>(30) _________</b> when things did not go smoothly. She said she got the greatest <b>(31) _________</b> from making ground-breaking discoveries, and in fact she was responsible for some extremely <b>(32) _________</b> mathematical studies.",
        "options": [
         "A. appeal",
         "B. determined",
@@ -5383,9 +5506,9 @@ const IELTS_TEST_DATA = {
       {
        "num": 29,
        "type": "MCQ",
-       "text": "average until she was 29 _________ by a difficult puzzle that one of her",
+       "text": "Her performance was below average until she was _________ by a difficult puzzle that one of her siblings showed her.",
        "location": "Passage 3",
-       "instruction": "Questions 27-32<br/>Complete the summary using the list of phrases, A-K, below.<br/>Write the correct letter, A-K, in boxes 27-32 on your answer sheet.<br/>Maryam Mirzakhani<br/>Maryam Mirzakhani is regarded as 27 ........................................... in the field of mathematics<br/>because she was the only female holder of the prestigious Fields Medal -<br/>a record that she retained at the time of her death. However, maths held little",
+       "instruction": "Questions 27-32<br/>Complete the summary using the list of phrases, A-K, below.<br/>Write the correct letter, A-K, in boxes 27-32 on your answer sheet.<br/><br/><b>Maryam Mirzakhani</b><br/>Maryam Mirzakhani is regarded as <b>(27) _________</b> in the field of mathematics because she was the only female holder of the prestigious Fields Medal – a record that she retained at the time of her death. However, maths held little <b>(28) _________</b> for her as a child, and in fact her performance was below average until she was <b>(29) _________</b> by a difficult puzzle that one of her siblings showed her. Later, as a professional mathematician, she had an inquiring mind and proved herself to be <b>(30) _________</b> when things did not go smoothly. She said she got the greatest <b>(31) _________</b> from making ground-breaking discoveries, and in fact she was responsible for some extremely <b>(32) _________</b> mathematical studies.",
        "options": [
         "A. appeal",
         "B. determined",
@@ -5403,9 +5526,9 @@ const IELTS_TEST_DATA = {
       {
        "num": 30,
        "type": "MCQ",
-       "text": "herself to be 30 _________ when things did not go smoothly. She said she",
+       "text": "Later, as a professional mathematician, she had an inquiring mind and proved herself to be _________ when things did not go smoothly.",
        "location": "Passage 3",
-       "instruction": "Questions 27-32<br/>Complete the summary using the list of phrases, A-K, below.<br/>Write the correct letter, A-K, in boxes 27-32 on your answer sheet.<br/>Maryam Mirzakhani<br/>Maryam Mirzakhani is regarded as 27 ........................................... in the field of mathematics<br/>because she was the only female holder of the prestigious Fields Medal -<br/>a record that she retained at the time of her death. However, maths held little",
+       "instruction": "Questions 27-32<br/>Complete the summary using the list of phrases, A-K, below.<br/>Write the correct letter, A-K, in boxes 27-32 on your answer sheet.<br/><br/><b>Maryam Mirzakhani</b><br/>Maryam Mirzakhani is regarded as <b>(27) _________</b> in the field of mathematics because she was the only female holder of the prestigious Fields Medal – a record that she retained at the time of her death. However, maths held little <b>(28) _________</b> for her as a child, and in fact her performance was below average until she was <b>(29) _________</b> by a difficult puzzle that one of her siblings showed her. Later, as a professional mathematician, she had an inquiring mind and proved herself to be <b>(30) _________</b> when things did not go smoothly. She said she got the greatest <b>(31) _________</b> from making ground-breaking discoveries, and in fact she was responsible for some extremely <b>(32) _________</b> mathematical studies.",
        "options": [
         "A. appeal",
         "B. determined",
@@ -5423,9 +5546,9 @@ const IELTS_TEST_DATA = {
       {
        "num": 31,
        "type": "MCQ",
-       "text": "got the greatest 31 _________ from making ground-breaking discoveries",
+       "text": "She said she got the greatest _________ from making ground-breaking discoveries.",
        "location": "Passage 3",
-       "instruction": "Questions 27-32<br/>Complete the summary using the list of phrases, A-K, below.<br/>Write the correct letter, A-K, in boxes 27-32 on your answer sheet.<br/>Maryam Mirzakhani<br/>Maryam Mirzakhani is regarded as 27 ........................................... in the field of mathematics<br/>because she was the only female holder of the prestigious Fields Medal -<br/>a record that she retained at the time of her death. However, maths held little",
+       "instruction": "Questions 27-32<br/>Complete the summary using the list of phrases, A-K, below.<br/>Write the correct letter, A-K, in boxes 27-32 on your answer sheet.<br/><br/><b>Maryam Mirzakhani</b><br/>Maryam Mirzakhani is regarded as <b>(27) _________</b> in the field of mathematics because she was the only female holder of the prestigious Fields Medal – a record that she retained at the time of her death. However, maths held little <b>(28) _________</b> for her as a child, and in fact her performance was below average until she was <b>(29) _________</b> by a difficult puzzle that one of her siblings showed her. Later, as a professional mathematician, she had an inquiring mind and proved herself to be <b>(30) _________</b> when things did not go smoothly. She said she got the greatest <b>(31) _________</b> from making ground-breaking discoveries, and in fact she was responsible for some extremely <b>(32) _________</b> mathematical studies.",
        "options": [
         "A. appeal",
         "B. determined",
@@ -5445,7 +5568,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "She was responsible for some extremely _________ mathematical studies.",
        "location": "Passage 3",
-       "instruction": "Questions 27-32<br/>Complete the summary using the list of phrases, A-K, below.<br/>Write the correct letter, A-K, in boxes 27-32 on your answer sheet.<br/>Maryam Mirzakhani<br/>Maryam Mirzakhani is regarded as 27 ........................................... in the field of mathematics<br/>because she was the only female holder of the prestigious Fields Medal -<br/>a record that she retained at the time of her death. However, maths held little",
+       "instruction": "Questions 27-32<br/>Complete the summary using the list of phrases, A-K, below.<br/>Write the correct letter, A-K, in boxes 27-32 on your answer sheet.<br/><br/><b>Maryam Mirzakhani</b><br/>Maryam Mirzakhani is regarded as <b>(27) _________</b> in the field of mathematics because she was the only female holder of the prestigious Fields Medal – a record that she retained at the time of her death. However, maths held little <b>(28) _________</b> for her as a child, and in fact her performance was below average until she was <b>(29) _________</b> by a difficult puzzle that one of her siblings showed her. Later, as a professional mathematician, she had an inquiring mind and proved herself to be <b>(30) _________</b> when things did not go smoothly. She said she got the greatest <b>(31) _________</b> from making ground-breaking discoveries, and in fact she was responsible for some extremely <b>(32) _________</b> mathematical studies.",
        "options": [
         "A. appeal",
         "B. determined",
@@ -5567,11 +5690,11 @@ const IELTS_TEST_DATA = {
    "task1": {
     "prompt": "The plans below show a harbour in 2000 and how it looks today.",
     "image": "<svg viewBox='0 0 620 750' style='width:100%;height:auto;display:block;background:#fff;border:1px solid #e5e7eb;border-radius:10px;font-family:Inter,Arial,sans-serif;' aria-label='Porth Harbour in 2000 and today'><defs><marker id='arr6' viewBox='0 0 10 10' refX='6' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#374151'/></marker></defs><g><text x='310' y='24' text-anchor='middle' font-size='14' font-weight='800' fill='#111827'>Porth Harbour (2000)</text><g transform='translate(88,68)' stroke='#374151' stroke-width='1.3'><line x1='0' y1='-16' x2='0' y2='16'/><line x1='-16' y1='0' x2='16' y2='0'/><text x='0' y='-20' text-anchor='middle' font-size='10' font-weight='700' stroke='none' fill='#374151'>N</text><text x='0' y='27' text-anchor='middle' font-size='10' font-weight='700' stroke='none' fill='#374151'>S</text><text x='-22' y='4' text-anchor='middle' font-size='10' font-weight='700' stroke='none' fill='#374151'>W</text><text x='22' y='4' text-anchor='middle' font-size='10' font-weight='700' stroke='none' fill='#374151'>E</text></g><path d='M 38 35 L 38 340' stroke='#374151' stroke-width='1.5'/><path d='M 50 35 L 50 340' stroke='#374151' stroke-width='1.5'/><text x='44' y='190' text-anchor='middle' font-size='10' fill='#374151' transform='rotate(-90 44 190)'>Main road</text><path d='M 210 38 Q 220 75 245 78 L 280 58 L 295 108 L 315 98 L 296 48 L 330 42 L 368 122 L 392 108 L 352 38' fill='#f8fafc' stroke='#374151' stroke-width='1.3'/><path d='M 390 38 Q 415 110 475 150' fill='none' stroke='#374151' stroke-width='1.3'/><text x='392' y='48' font-size='10' fill='#374151'>Public beach</text><line x1='408' y1='55' x2='424' y2='38' stroke='#374151' stroke-width='1.2' marker-end='url(#arr6)'/><rect x='262' y='64' width='12' height='34' rx='5' transform='rotate(-25 268 81)' fill='#e5e7eb' stroke='#374151' stroke-width='1'/><rect x='342' y='92' width='12' height='36' rx='5' transform='rotate(-45 348 110)' fill='#e5e7eb' stroke='#374151' stroke-width='1'/><text x='320' y='92' font-size='10' font-weight='700' fill='#111827'>Dock</text><text x='352' y='152' text-anchor='middle' font-size='10' fill='#374151'>Passenger</text><text x='352' y='163' text-anchor='middle' font-size='10' fill='#374151'>ferries</text><rect x='66' y='88' width='66' height='32' fill='#fff' stroke='#374151' stroke-width='1.2'/><text x='99' y='102' text-anchor='middle' font-size='9.5' fill='#111827'>Showers</text><text x='99' y='113' text-anchor='middle' font-size='9.5' fill='#111827'>&amp; toilets</text><rect x='76' y='128' width='56' height='32' fill='#fff' stroke='#374151' stroke-width='1.2'/><text x='104' y='142' text-anchor='middle' font-size='9.5' fill='#111827'>Car</text><text x='104' y='153' text-anchor='middle' font-size='9.5' fill='#111827'>park</text><path d='M 50 144 L 76 144' stroke='#374151' stroke-width='1.3'/><rect x='145' y='84' width='62' height='64' fill='#f8fafc' stroke='#374151' stroke-width='1.2'/><text x='176' y='110' text-anchor='middle' font-size='10' font-weight='600' fill='#111827'>Marina</text><text x='176' y='122' text-anchor='middle' font-size='9' fill='#4b5563'>(private</text><text x='176' y='132' text-anchor='middle' font-size='9' fill='#4b5563'>yachts)</text><rect x='76' y='198' width='56' height='46' fill='#fff' stroke='#374151' stroke-width='1.2'/><text x='104' y='219' text-anchor='middle' font-size='9.5' fill='#111827'>Car</text><text x='104' y='230' text-anchor='middle' font-size='9.5' fill='#111827'>park</text><path d='M 104 244 L 104 300' stroke='#374151' stroke-width='1.3'/><rect x='145' y='178' width='62' height='74' fill='#f8fafc' stroke='#374151' stroke-width='1.2'/><text x='176' y='212' text-anchor='middle' font-size='10' font-weight='600' fill='#111827'>Fishing</text><text x='176' y='224' text-anchor='middle' font-size='10' font-weight='600' fill='#111827'>boats</text><path d='M 207 252 L 320 252 L 320 245 L 405 245 Q 430 165 452 170 Q 478 175 495 250 Q 528 310 510 340 L 50 340' fill='#fff' stroke='#374151' stroke-width='1.3'/><path d='M 50 304 L 245 292 L 330 264' fill='none' stroke='#374151' stroke-width='1.3'/><path d='M 50 312 L 248 300 L 348 268' fill='none' stroke='#374151' stroke-width='1.3'/><text x='220' y='288' font-size='10' fill='#374151'>Road</text><rect x='330' y='246' width='52' height='18' fill='#fff' stroke='#374151' stroke-width='1.2'/><text x='356' y='258' text-anchor='middle' font-size='9.5' font-weight='600' fill='#111827'>Lifeboat</text><polygon points='452,258 478,258 492,276 478,298 452,298 438,276' fill='#f8fafc' stroke='#374151' stroke-width='1.3'/><text x='465' y='276' text-anchor='middle' font-size='9.5' font-weight='600' fill='#111827'>Castle</text><text x='465' y='287' text-anchor='middle' font-size='8.5' fill='#4b5563'>(disused)</text><path d='M 325 322 Q 395 295 430 330' fill='#fef3c7' stroke='#92400e' stroke-width='1' stroke-dasharray='2 2'/><text x='385' y='324' text-anchor='middle' font-size='9.5' fill='#374151'>Public beach</text></g><line x1='24' y1='365' x2='596' y2='365' stroke='#e5e7eb' stroke-width='1.5' stroke-dasharray='4 4'/><g transform='translate(0,382)'><text x='310' y='22' text-anchor='middle' font-size='14' font-weight='800' fill='#111827'>Porth Harbour (today)</text><g transform='translate(88,66)' stroke='#374151' stroke-width='1.3'><line x1='0' y1='-16' x2='0' y2='16'/><line x1='-16' y1='0' x2='16' y2='0'/><text x='0' y='-20' text-anchor='middle' font-size='10' font-weight='700' stroke='none' fill='#374151'>N</text><text x='0' y='27' text-anchor='middle' font-size='10' font-weight='700' stroke='none' fill='#374151'>S</text><text x='-22' y='4' text-anchor='middle' font-size='10' font-weight='700' stroke='none' fill='#374151'>W</text><text x='22' y='4' text-anchor='middle' font-size='10' font-weight='700' stroke='none' fill='#374151'>E</text></g><path d='M 38 35 L 38 355' stroke='#374151' stroke-width='1.5'/><path d='M 50 35 L 50 355' stroke='#374151' stroke-width='1.5'/><text x='44' y='195' text-anchor='middle' font-size='10' fill='#374151' transform='rotate(-90 44 195)'>Main road</text><path d='M 210 38 Q 218 75 235 78 L 265 128 L 285 118 L 250 48 L 280 42 L 306 112 L 325 102 L 296 42 L 330 42 L 368 122 L 392 108 L 352 38' fill='#f8fafc' stroke='#374151' stroke-width='1.3'/><path d='M 390 38 Q 415 110 475 150' fill='none' stroke='#374151' stroke-width='1.3'/><text x='392' y='48' font-size='10' fill='#374151'>Public beach</text><line x1='408' y1='55' x2='424' y2='38' stroke='#374151' stroke-width='1.2' marker-end='url(#arr6)'/><rect x='232' y='74' width='12' height='34' rx='5' transform='rotate(-25 238 91)' fill='#e5e7eb' stroke='#374151' stroke-width='1'/><rect x='282' y='62' width='12' height='34' rx='5' transform='rotate(-25 288 79)' fill='#e5e7eb' stroke='#374151' stroke-width='1'/><rect x='344' y='94' width='12' height='36' rx='5' transform='rotate(-45 350 112)' fill='#e5e7eb' stroke='#374151' stroke-width='1'/><text x='314' y='100' font-size='10' font-weight='700' fill='#111827'>Dock</text><text x='352' y='152' text-anchor='middle' font-size='10' fill='#374151'>Passenger</text><text x='352' y='163' text-anchor='middle' font-size='10' fill='#374151'>ferries</text><rect x='66' y='88' width='66' height='30' fill='#fff' stroke='#374151' stroke-width='1.2'/><text x='99' y='101' text-anchor='middle' font-size='9.5' fill='#111827'>Showers</text><text x='99' y='112' text-anchor='middle' font-size='9.5' fill='#111827'>&amp; toilets</text><rect x='76' y='125' width='56' height='30' fill='#fff' stroke='#374151' stroke-width='1.2'/><text x='104' y='138' text-anchor='middle' font-size='9.5' fill='#111827'>Car</text><text x='104' y='149' text-anchor='middle' font-size='9.5' fill='#111827'>park</text><path d='M 50 140 L 76 140' stroke='#374151' stroke-width='1.3'/><rect x='66' y='164' width='66' height='30' fill='#fef9c3' stroke='#374151' stroke-width='1.2'/><text x='99' y='177' text-anchor='middle' font-size='9.5' fill='#111827'>Showers</text><text x='99' y='188' text-anchor='middle' font-size='9.5' fill='#111827'>&amp; toilets</text><rect x='76' y='202' width='56' height='44' fill='#fff' stroke='#374151' stroke-width='1.2'/><text x='104' y='222' text-anchor='middle' font-size='9.5' fill='#111827'>Car</text><text x='104' y='233' text-anchor='middle' font-size='9.5' fill='#111827'>park</text><path d='M 50 224 L 76 224' stroke='#374151' stroke-width='1.3'/><rect x='145' y='88' width='62' height='64' fill='#f8fafc' stroke='#374151' stroke-width='1.2'/><text x='176' y='117' text-anchor='middle' font-size='10' font-weight='600' fill='#111827'>Fishing</text><text x='176' y='129' text-anchor='middle' font-size='10' font-weight='600' fill='#111827'>boats</text><rect x='145' y='178' width='62' height='74' fill='#f8fafc' stroke='#374151' stroke-width='1.2'/><text x='176' y='208' text-anchor='middle' font-size='10' font-weight='600' fill='#111827'>Marina</text><text x='176' y='220' text-anchor='middle' font-size='9' fill='#4b5563'>(private</text><text x='176' y='230' text-anchor='middle' font-size='9' fill='#4b5563'>yachts)</text><path d='M 207 252 L 320 252 L 320 245 L 405 245 Q 430 165 452 170 Q 478 175 495 250 Q 528 310 510 355 L 50 355' fill='#fff' stroke='#374151' stroke-width='1.3'/><rect x='224' y='244' width='84' height='19' fill='#fef9c3' stroke='#374151' stroke-width='1.2'/><text x='266' y='257' text-anchor='middle' font-size='9.5' font-weight='600' fill='#111827'>Cafés &amp; shops</text><rect x='330' y='246' width='52' height='18' fill='#fff' stroke='#374151' stroke-width='1.2'/><text x='356' y='258' text-anchor='middle' font-size='9.5' font-weight='600' fill='#111827'>Lifeboat</text><path d='M 50 310 L 245 296 L 330 264' fill='none' stroke='#374151' stroke-width='1.3'/><path d='M 50 318 L 248 304 L 348 268' fill='none' stroke='#374151' stroke-width='1.3'/><path d='M 340 278 L 438 278' fill='none' stroke='#374151' stroke-width='1.3'/><text x='220' y='292' font-size='10' fill='#374151'>Road</text><polygon points='452,258 478,258 492,276 478,298 452,298 438,276' fill='#fef9c3' stroke='#374151' stroke-width='1.3'/><text x='465' y='282' text-anchor='middle' font-size='10' font-weight='700' fill='#111827'>Hotel</text><path d='M 325 332 Q 395 305 430 340' fill='#fef3c7' stroke='#92400e' stroke-width='1' stroke-dasharray='2 2'/><text x='382' y='330' text-anchor='middle' font-size='9' fill='#374151'>Private beach</text><text x='382' y='342' text-anchor='middle' font-size='8.5' fill='#4b5563'>(for the hotel)</text></g></svg>",
-    "modelAnswer": "TASK 1 This is an answer written by a candidate who achieved a Band 6.5 score. The. map& give. the. information about the. improve.me.nt of the. forth Harbour from 2.000 to toda'{­ The. firnt impre.&&ion i& that the. Harbour todai made. u&e. of more. are.a& than in the. pa&t. It c.an be. &e.e.n that the.re. are. &e.ve.ral are.a& that &till &tai the. &ame. todai a& in 2.000. The.&e. inc.lude. the. C.arpar\\:: and the. 'Showe.rn and 1oile.t& whic.h are. loc.ate.d in the. north we.&t of the. map. Howe.ve.r, one. more. 'Showe.r& and Toile.t& are. built be.twe.e.n the. two C.arpar\\:: toda'{- \\3e.&ide.&, the. forth Harbour todai al&o ha& one. more. fa&&e.n9e.r fe.rrie.& whic.h right ne.r-t to the. le.ft of the. e.r-i&tin9 one. from 2.000. More.over, an are.a for C.afi& and &hop& i& adde.d ne.r-t to the. Life.boat one.. Another &i9nific.ant diffe.re.nc.e. i& the. re.loc.ation of the. Marina (private. iac.ht&) and the. fi&hin9 boat& are.a&. 1odai, the. Marina i& move.d down to the. plac.e. of the. old fi&hin9 boat& are.a to have. more. &pac.e. and vic.e.­ ve.rna, the. f i&hin9 boat& are.a i& re.loc.ate.d at the. old Marina are.a. The. la&t notic.e.able. c.han9e. in thi& Harbour i& the. l.on&trudion in the. 'South t-a&t. The. di&u&e.d old C.a&tle. wa& de.&troie.d and a ne.w Hote.1 wa& built the.re. todai and another Hote.\\ I& al&o adde.d in the. -Private. be.ac.h are.a. Overall, e.ve.n that the. harbour &till \\::e.e.p& &ome. are.a& unc.hange.d, the.re. are. mani re.c.on&trudion& and improve.me.nt& for the. forth Harbour toda'{- Here is the examiner's comment: 130 Overall, this is a strong response. The candidate has covered the main features of the changes and has included an overview to summarise the changes, in the first and the last paragraph. The main details are accurate, apart from the addition of [another Hoten in the private beach area. The reader can follow the ideas as they are logically organised. This is due to the linking words [However I Besides I also I Another I Overa1n and cohesive features [existing one I vice-versa], but there are some errors. Vocabulary demonstrates some flexibility [first impression I relocated I noticeable change], but there is also some inaccuracy and repetition. The weakest area, though, is the use of grammatical structures. There is a mix of sentence forms, with some good complex use [made use of I can be seen that I These include . .. which are] but some errors, such as inaccurate use of the plural [one more Showers I boats areas] (because the candidate has copied the plural form from the question) and incorrect verb form [is moved down I has been moved down]. To achieve a higher score, the candidate should present an overview to summarise the main stages, for example: The changes to the harbour between 2000 and now focus on improvements that are targeted towards attracting visitors or tourists to the harbour, and include a new hotel, with private beach, more capacity for the passenger ferries and expanded facilities "
+    "modelAnswer": "The two maps compare the layout of Porth Harbour in 2000 and the present day.\n\nOverall, the harbour has been significantly redeveloped for commercial tourism and expanded ferry capacity, with new visitor amenities and a luxury hotel replacing historic and public features, while commercial fishing boats and private yachts have exchanged mooring areas.\n\nIn 2000, the western side of the harbour featured a main road alongside a single showers-and-toilets block and two car parks. Inside the bay, private yachts occupied the upper marina near the ferry dock, whereas fishing boats were moored in the lower section. Across the southern headland stood a disused castle next to a lifeboat station and a public beach, with a second public beach located on the northern shore.\n\nToday, the ferry dock has been enlarged to accommodate two additional passenger ferry berths, and the locations of the fishing boats and private yacht marina have been swapped. On land, an extra showers-and-toilets facility has been added between the two car parks, and a new row of cafés and shops now lines the waterfront near the extended road. Most notably, the disused castle on the southeast headland has been demolished to make way for a hotel, and the adjacent southeastern public beach has been converted into a private beach exclusively for hotel guests, leaving only the northern beach open to the public."
    },
    "task2": {
     "prompt": "The working week should be shorter and workers should have a longer weekend. Do you agree or disagree?",
-    "modelAnswer": "TASK 2 This is an answer written by a candidate who achieved a Band 6.0 score. I pe.rr,onalli dir,agre.e. with the. ir,r,ue. whe.the.r the. working daifi r,hould be. one. dai le.55. Bi no me.anr, r,hould we. make. the. we.e.ke.nd thre.e. daifi long. 1he.re. are. two ar,pe.dr, that r,upport mi point of vie.w. firnt of all, now all ove.r the. world are. fac.ing an unpre.c.e.de.nte.d e.c.onomic. re.c.e.r,r,ion c.aur,e.d bi C.OVID- 1q, Mani fac.torie.r, are. forc.e.d to dor,e. and the. r,hopr, r,hut down. 1he. e.c.onomic. lor,r, if> r,ubr,tantial. Ne.ve.rthe.le.r,r,, with the. adve.nt of vac.c.ine., I pe.rc.e.ive. that now pe.ople. c.an 90 bac.k to the.ir work. 1hir, would c.e.rtainli be. c.onduc.ive. to our e.c.onomi- If we. re.duc.e. one. dai from work, e.ve.n jur,t from a we.e.k, it would c.aur,e. re.pe.rc.ur,r,ionr, on our r,oc.ie.t>( in te.rmr, of the. de.ve.lopme.nt of e.c.onomi- �e.c.ondli, I am ur,e.d to do mi le.ir,ure. ac.tivitie.fi in �aturdai and �undai, If the.re. if> one. dai more., I would wonde.r what to do on that dai, and that me.anr, I have. to re.arrange. mi we.e.ke.nd planfi. I think it would be. tiring. Mor,t importantli, I c.ome. to admit that, too r,ome. de.9re.e, I am a workaholic.. I c.annot e.ve.n image. if I am r,e.parate.d from mi favourite. plac.e. - mi offic.e.. It if> the. plac.e. whe.re. I re.tre.at to whe.n I foe.I aniiour, and want to 9e.t rid of e.ve�thin9. Working, inde.e.d, give.fl me a r,e.nr,e. of ac.hie.ve.me.nt and c.onte.ntme.nt. I, the.re.fore., would oppor,e. to the. ide.a of c.uttin9 one. working dai. 1hough r,ome. pe.ople. mai argue. that the.i ne.e.d one. dai more. in the. we.e.k to re.duc.e. the.ir r,tre.r,r, from work, it c.ould be. harmful to our e.c.onomic. growth in thir, harnh time.. f\\lr,o, I be.lie.ve. that mani pe.ople. are ur,e.d to the. c.urre.nt working fiifite.m, whic.h provide.r, two daifi for bre.ak. 1he. r,udde.n c.hange. will make. pe.ople. c.onfur,e.d. Unle.r,r, the. 9ove.rnment e.nac.tr, a c.ompre.he.nr,ive. polic.i for thir, ne.w fiifite.m, I think the. ide.a doe.r, not work, and it would r,ure.li brin9r, c.haor, in our r,oc.ie.t>(. Here is the examiner's comment: In this good response, the candidate presents their opinion at the start, then gives two main points about why the current working week should not change: economic development and the disruption to our existing pattern of a two-day weekend. In the final paragraph, they consider the other side of the argument and people who might like an additional day off. (However, a counter argument is not necessary for this type of question.) Overall, ideas are presented in a clear order, and there is some good use of linking words and expressions [First of all I Nevertheless I Most importantly I Unless]. The response contains some good vocabulary with effective collocation [unprecedented economic recession I conducive to I sense of achievement], and "
+    "modelAnswer": "There is growing support for shortening the standard working week so that employees can enjoy a three-day weekend. I strongly agree with this proposal, as reducing weekly working hours enhances worker wellbeing and can maintain or even improve organisational productivity.\n\nFirstly, a longer weekend gives employees meaningful time to rest, pursue personal interests, and fulfil family responsibilities. Under the conventional five-day schedule, one day of the weekend is frequently consumed by household chores and errands, leaving minimal opportunity for genuine physical and mental recovery. Chronic overwork contributes to burnout, anxiety, and stress-related illnesses, which in turn increase workplace absenteeism and public healthcare costs. A three-day break allows staff to return on Monday refreshed, focused, and far more engaged with their responsibilities.\n\nSecondly, shorter working weeks do not necessarily reduce economic output. Large-scale trials in countries such as Iceland and the United Kingdom have demonstrated that when companies trim unproductive meetings and streamline workflows, staff frequently accomplish the same volume of work in four days as they previously did in five. Furthermore, higher job satisfaction lowers staff turnover, saving businesses substantial recruitment and training expenses. On a broader societal level, an extra day off boosts domestic leisure and hospitality spending while cutting commuter traffic and transport emissions by one-fifth.\n\nAdmittedly, certain essential sectors such as healthcare, emergency services, and retail cannot simply close for three days, and would require carefully staggered shift rotas. Nonetheless, for the vast majority of workplaces, transitioning to a shorter working week is a practical, human-centred reform that benefits employees, employers, and the wider economy alike."
    }
   }
  },
@@ -5850,7 +5973,7 @@ const IELTS_TEST_DATA = {
        "num": 24,
        "type": "MCQ",
        "text": "What question do they decide the experiment should address?",
-       "instruction": "Question 24<br/>Choose the correct letter, A, B or C.",
+       "instruction": "Questions 21-25<br/>Choose the correct letter, A, B or C.<br/>Science experiment for Year 12 students",
        "options": [
         "A. Are mice capable of controlling their food intake?",
         "B. Does an increase in sugar lead to health problems?",
@@ -5887,7 +6010,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 27,
        "type": "MCQ",
-       "text": "Divide the mice into two groups, each with a different 27 _________ .",
+       "text": "Divide the mice into two groups, each with a different _________ .",
        "instruction": "Questions 26-30<br/>Complete the notes below.<br/><br/><b>List of Answers</b><br/>A.&nbsp; size<br/>B.&nbsp; escape<br/>C.&nbsp; age<br/>D.&nbsp; water<br/>E.&nbsp; cereal<br/>F.&nbsp; calculations<br/>G.&nbsp; changes<br/>H.&nbsp; colour",
        "options": [
         "A. size",
@@ -5903,7 +6026,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 28,
        "type": "MCQ",
-       "text": "Feed group B the same, but also sugar contained in 28 _________ .",
+       "text": "Feed group B the same, but also sugar contained in _________ .",
        "instruction": "Questions 26-30<br/>Complete the notes below.<br/><br/><b>List of Answers</b><br/>A.&nbsp; size<br/>B.&nbsp; escape<br/>C.&nbsp; age<br/>D.&nbsp; water<br/>E.&nbsp; cereal<br/>F.&nbsp; calculations<br/>G.&nbsp; changes<br/>H.&nbsp; colour",
        "options": [
         "A. size",
@@ -5919,7 +6042,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 29,
        "type": "MCQ",
-       "text": "Place them in a weighing chamber to prevent 29 _________ .",
+       "text": "Place them in a weighing chamber to prevent _________ .",
        "instruction": "Questions 26-30<br/>Complete the notes below.<br/><br/><b>List of Answers</b><br/>A.&nbsp; size<br/>B.&nbsp; escape<br/>C.&nbsp; age<br/>D.&nbsp; water<br/>E.&nbsp; cereal<br/>F.&nbsp; calculations<br/>G.&nbsp; changes<br/>H.&nbsp; colour",
        "options": [
         "A. size",
@@ -6035,7 +6158,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 2,
@@ -6045,7 +6169,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 3,
@@ -6055,7 +6180,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 4,
@@ -6065,7 +6191,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 5,
@@ -6075,7 +6202,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 6,
@@ -6085,7 +6213,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 7,
@@ -6095,37 +6224,44 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-7<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-7 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 8,
        "type": "FILL",
-       "text": "Excavations of rock shelters inside _________ near the village of Keio revealed:"
+       "text": "Excavations of rock shelters inside _________ near the village of Keio revealed:",
+       "instruction": "Questions 8-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 9,
        "type": "FILL",
-       "text": "• axes made out of _________ , dating from around 11,700 years ago"
+       "text": "• axes made out of _________ , dating from around 11,700 years ago",
+       "instruction": "Questions 8-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 10,
        "type": "FILL",
-       "text": "• mainly hunted possum-like creatures, judging by _________ found in the caves"
+       "text": "• mainly hunted possum-like creatures, judging by _________ found in the caves",
+       "instruction": "Questions 8-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 11,
        "type": "FILL",
-       "text": "• evidence of _________ which resembled ones found on other islands"
+       "text": "• evidence of _________ which resembled ones found on other islands",
+       "instruction": "Questions 8-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 12,
        "type": "FILL",
-       "text": "• had _________ as well as items made out of metal"
+       "text": "• had _________ as well as items made out of metal",
+       "instruction": "Questions 8-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 13,
        "type": "FILL",
-       "text": "probably took part in the production and sale of _________ ."
+       "text": "probably took part in the production and sale of _________ .",
+       "instruction": "Questions 8-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       }
      ]
     },
@@ -6146,7 +6282,8 @@ const IELTS_TEST_DATA = {
         "F",
         "G",
         "H"
-       ]
+       ],
+       "instruction": "Questions 14-17<br/>Reading Passage 2 has eight paragraphs, A-H.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-H, in boxes 14-17 on your answer sheet."
       },
       {
        "num": 15,
@@ -6161,7 +6298,8 @@ const IELTS_TEST_DATA = {
         "F",
         "G",
         "H"
-       ]
+       ],
+       "instruction": "Questions 14-17<br/>Reading Passage 2 has eight paragraphs, A-H.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-H, in boxes 14-17 on your answer sheet."
       },
       {
        "num": 16,
@@ -6176,7 +6314,8 @@ const IELTS_TEST_DATA = {
         "F",
         "G",
         "H"
-       ]
+       ],
+       "instruction": "Questions 14-17<br/>Reading Passage 2 has eight paragraphs, A-H.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-H, in boxes 14-17 on your answer sheet."
       },
       {
        "num": 17,
@@ -6191,32 +6330,38 @@ const IELTS_TEST_DATA = {
         "F",
         "G",
         "H"
-       ]
+       ],
+       "instruction": "Questions 14-17<br/>Reading Passage 2 has eight paragraphs, A-H.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-H, in boxes 14-17 on your answer sheet."
       },
       {
        "num": 18,
        "type": "FILL",
-       "text": "Peatlands which have been drained begin to release _________ instead of storing it."
+       "text": "Peatlands which have been drained begin to release _________ instead of storing it.",
+       "instruction": "Questions 18-22<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 18-22 on your answer sheet."
       },
       {
        "num": 19,
        "type": "FILL",
-       "text": "Once peatland areas have been cleared, _________ are more likely to occur."
+       "text": "Once peatland areas have been cleared, _________ are more likely to occur.",
+       "instruction": "Questions 18-22<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 18-22 on your answer sheet."
       },
       {
        "num": 20,
        "type": "FILL",
-       "text": "Clearing peatland forests to make way for oil palm plantations destroys the _________ of the local environment."
+       "text": "Clearing peatland forests to make way for oil palm plantations destroys the _________ of the local environment.",
+       "instruction": "Questions 18-22<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 18-22 on your answer sheet."
       },
       {
        "num": 21,
        "type": "FILL",
-       "text": "Water is drained out of peatlands through the _________ which are created by logging companies."
+       "text": "Water is drained out of peatlands through the _________ which are created by logging companies.",
+       "instruction": "Questions 18-22<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 18-22 on your answer sheet."
       },
       {
        "num": 22,
        "type": "FILL",
-       "text": "Draining peatlands leads to _________ : a serious problem which can eventually result in coastal flooding and land loss."
+       "text": "Draining peatlands leads to _________ : a serious problem which can eventually result in coastal flooding and land loss.",
+       "instruction": "Questions 18-22<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 18-22 on your answer sheet."
       },
       {
        "num": 23,
@@ -6227,7 +6372,8 @@ const IELTS_TEST_DATA = {
         "B. Pieter van Eijk",
         "C. Marcel Silvius",
         "D. Dave Tickner"
-       ]
+       ],
+       "instruction": "Questions 23-26<br/>Look at the following statements (Questions 23-26) and the list of experts below.<br/>Match each statement with the correct expert, A-D.<br/>Write the correct letter, A-D, in boxes 23-26 on your answer sheet."
       },
       {
        "num": 24,
@@ -6238,7 +6384,8 @@ const IELTS_TEST_DATA = {
         "B. Pieter van Eijk",
         "C. Marcel Silvius",
         "D. Dave Tickner"
-       ]
+       ],
+       "instruction": "Questions 23-26<br/>Look at the following statements (Questions 23-26) and the list of experts below.<br/>Match each statement with the correct expert, A-D.<br/>Write the correct letter, A-D, in boxes 23-26 on your answer sheet."
       },
       {
        "num": 25,
@@ -6249,7 +6396,8 @@ const IELTS_TEST_DATA = {
         "B. Pieter van Eijk",
         "C. Marcel Silvius",
         "D. Dave Tickner"
-       ]
+       ],
+       "instruction": "Questions 23-26<br/>Look at the following statements (Questions 23-26) and the list of experts below.<br/>Match each statement with the correct expert, A-D.<br/>Write the correct letter, A-D, in boxes 23-26 on your answer sheet."
       },
       {
        "num": 26,
@@ -6260,7 +6408,8 @@ const IELTS_TEST_DATA = {
         "B. Pieter van Eijk",
         "C. Marcel Silvius",
         "D. Dave Tickner"
-       ]
+       ],
+       "instruction": "Questions 23-26<br/>Look at the following statements (Questions 23-26) and the list of experts below.<br/>Match each statement with the correct expert, A-D.<br/>Write the correct letter, A-D, in boxes 23-26 on your answer sheet."
       }
      ]
     },
@@ -6277,7 +6426,8 @@ const IELTS_TEST_DATA = {
         "B. Neither of the speakers is familiar with their environment.",
         "C. The topic of the conversation is difficult for both speakers.",
         "D. Aspects of the conversation are challenging for both speakers."
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 27-30 on your answer sheet."
       },
       {
        "num": 28,
@@ -6288,7 +6438,8 @@ const IELTS_TEST_DATA = {
         "B. the students' reading skills",
         "C. the languages used",
         "D. the lecturers' technical ability"
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 27-30 on your answer sheet."
       },
       {
        "num": 29,
@@ -6299,7 +6450,8 @@ const IELTS_TEST_DATA = {
         "B. this book was not seriously intending to predict the future.",
         "C. artificial speech translation was not a surprising development.",
         "D. some speech translation techniques are better than others."
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 27-30 on your answer sheet."
       },
       {
        "num": 30,
@@ -6310,7 +6462,8 @@ const IELTS_TEST_DATA = {
         "B. The reluctance to do this is understandable.",
         "C. The equipment will be unnecessary in the future.",
         "D. It is something few people need to worry about."
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 27-30 on your answer sheet."
       },
       {
        "num": 31,
@@ -6323,7 +6476,8 @@ const IELTS_TEST_DATA = {
         "D. despite the noise issues.",
         "E. because translation is immediate.",
         "F. and have an awareness of good manners."
-       ]
+       ],
+       "instruction": "Questions 31-34<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F, in boxes 31-34 on your answer sheet."
       },
       {
        "num": 32,
@@ -6336,7 +6490,8 @@ const IELTS_TEST_DATA = {
         "D. despite the noise issues.",
         "E. because translation is immediate.",
         "F. and have an awareness of good manners."
-       ]
+       ],
+       "instruction": "Questions 31-34<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F, in boxes 31-34 on your answer sheet."
       },
       {
        "num": 33,
@@ -6349,7 +6504,8 @@ const IELTS_TEST_DATA = {
         "D. despite the noise issues.",
         "E. because translation is immediate.",
         "F. and have an awareness of good manners."
-       ]
+       ],
+       "instruction": "Questions 31-34<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F, in boxes 31-34 on your answer sheet."
       },
       {
        "num": 34,
@@ -6362,7 +6518,8 @@ const IELTS_TEST_DATA = {
         "D. despite the noise issues.",
         "E. because translation is immediate.",
         "F. and have an awareness of good manners."
-       ]
+       ],
+       "instruction": "Questions 31-34<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F, in boxes 31-34 on your answer sheet."
       },
       {
        "num": 35,
@@ -6372,7 +6529,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 35-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 35-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 36,
@@ -6382,7 +6540,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 35-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 35-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 37,
@@ -6392,7 +6551,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 35-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 35-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 38,
@@ -6402,7 +6562,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 35-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 35-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 39,
@@ -6412,7 +6573,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 35-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 35-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 40,
@@ -6422,7 +6584,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 35-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 35-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       }
      ]
     }
@@ -6432,11 +6595,11 @@ const IELTS_TEST_DATA = {
    "task1": {
     "prompt": "The diagram below shows how a biofuel called ethanol is produced.",
     "image": "<img src=\"images/writing_t7_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Graph\" />",
-    "modelAnswer": "TASK 1 This is an answer written by a candidate who achieved a Band 6.5 score. Toe given diagram illustrates the various stages in the process of producing ethanol, a )(ind of biofue-1. Overall, there are about q main phrases in the ethanol production, starting with growing plants and tress, and finishing with suppliing ethanol for transportation and gas mission. At the first stage in the process of mal(ing ethanol, a large number of trees and plants are grown. 1hanl(s to the source of energi from sunlight and carbon dior-ide from humman and transportattin, plants and trees grow up and are have-rested when thei are mature enough . After being c.ollec.ted bi machine, thei are put into another machine where slice them into small pieces to form cellulose. This step is c.all pre-processing. In the following stage, cellulose, are tal(en to a fac.tofi where \"processing\" stage oc.c.urs. $ubsequentli, $ugarf> are er-trac.ted from original cellulose before microbes are added to mal(e, ethanol. It if> then uf.ed as a tupe of fuel for a lot of means of transportation such as cars, trucl(s, airplanes. Finalli, a huge amount of carbon dior-ide which is released into the air become energi for procef>s of \"photof>inthesis\" of plants and treef>. Here is the examiner's comment: This is a strong response. The first short paragraph is an introduction, then the second paragraph contains an overview of the process [starting with growing plants] and [finishing with supplying ethano�. This is sufficient as an overview, but the candidate should also summarise the main stages. The rest of the response presents and highlights the process. Ideas are logically organised and the response follows the order given in the diagram. There is good use of linking words to describe a process [At the first stage I After being I Subsequently] and other linking devices, including reference and substitution [they I then used]. The candidate uses vocabulary well with some flexibility [extracted I photosynthesis], but there are a handful of errors [phrases I phases I tress I trees I humman I human I transportattin I transportation I tupe I type]. These errors do not get in the way of the meaning. Grammatical range is quite broad and there is a variety of complex structures and sentences with multiple clauses. There are a few errors [where slice them I which slices them]. To achieve a higher score, an overview which summarises the main stages should be presented, for example: This cycle for biofuel production involves three main stages: harvesting and preparing plant material for processing, producing ethanol by chemical processing, then using the fuel for transportation, before the cycle begins again "
+    "modelAnswer": "The diagram illustrates the cyclical process through which the biofuel ethanol is manufactured and used.\n\nOverall, ethanol production comprises six main stages—starting with plant growth powered by sunlight and carbon dioxide, continuing through mechanical harvesting and chemical-biological processing, and concluding with fuel combustion that releases carbon dioxide back into the atmosphere to restart the cycle.\n\nInitially, trees and plants grow naturally by absorbing energy from sunlight alongside carbon dioxide from the surrounding air. Once mature, this vegetation is harvested using agricultural machinery such as tractors and transported to a facility for pre-processing, during which the raw plant material is broken down mechanically to extract cellulose.\n\nIn the subsequent manufacturing phase, the extracted cellulose undergoes chemical processing to break it down into sugars. Microbes are then introduced to these sugars so that fermentation converts them into usable ethanol fuel. Finally, this finished biofuel is distributed to power various forms of transport, including cars, trucks, and aeroplanes. When these vehicles burn ethanol during travel, they emit carbon dioxide back into the atmosphere, where it is once again absorbed by growing trees and crops, completing a continuous, renewable carbon cycle."
    },
    "task2": {
     "prompt": "It is important for everyone, including young people, to save money for their future. To what extent do you agree or disagree with this statement?",
-    "modelAnswer": "TASK 2 This is an answer written by a candidate who achieved a Band 7.0 score. 'i>aving mone1 for tne future if> alwai5 a ve� good idea. firnt of all mone1 if> 5ometning tnat if> needed in almo5t all area5 in life. Wnetner iOU are 1oung or old 1ou need mone1 to bu1 eve�da1 tning5 like food, dotning, &te. living etl. 1oung people are � often full of entnu5ia5m about I-@. tneir future. Toei are looking forward to tneir firf>t job, to meeting new pe.ople or to getting to know a5 muc.11 of tne world a5 tne1 c.an. Mani tend to live in tne pre5ent rather tnan in tne future 50 tnat tne1 don't alwai5 plan anead. Wnen 'fBbl people get older and 5ettle down tne1 realiz.e tnat bu1ing a nou5e, 5tarting a famili or c.aring for 1our nealtn take5 up a good c.on5iderable amount of mone1 and eve�bod1 wno began 5aving mone1 in 1ounger 1ear5 if> glad to nave done 50. However, 5aving mone.1 if> not alwai5 po55ible when iOtHf'l!.--'t8�- 'i>ome.time5 unfore.5ee.n eY-pen5e5 c.annot be avoide.d, life 5ituation5 are 5udde.nl1 c.nanging or tnere if> never even enough mone1 available even for tne. mo5t nec.e.55a� tning5. io 'i>o now c.ould iOU 5ave. mone.1 for tne future in tni5 c.a5e? In general, iOU nave. to a5k iOUr5elf wnat 1our prioritie5 in life are.. Wnat are tne. tning5 iOU c.nerif>n mo5t? 15 it more. important for 1ou to plan anead or do 1ou prefer to ju5t enjoi tne. moment tnat iou live in? f-ve�bodi na5 to make own c.noic.e.5 and to c.on5ide.r wnat if> realli e55ential for nim or he.me.If. In ani age taking a mome.nt to f re.f\\e.c.t on 1our life and looking bac.k at tne. 6hoil&5 ·tobl tning5 1ou nave alread1 done if> alwa15 a good tning to do. If iOU know iOUr5elf well and \"\" about all tne tning5 tnat re.alli make iOU nappi iOU will be. able. to make. tne rignt dec.i5ion5 in financ.ial i5we5 a5 well a5 I-@. otne.r are.a5 in life. In wnat wai mone.1 plai5 an important role will be ea5i to be found out tnen. 'Pernap5 iOU nee.d le55 tnan iOU firf>t tnougnt iearn ago. Here is the examiner's comment: 134 This is a strong response to the task. In the first paragraph, the candidate makes their view clear, agreeing with the statement that saving money for the future is a good idea. In the next two paragraphs, they present ideas on how saving money is actually quite challenging: young people can [tend to live in the present], so [don't always plan ahead], the cost of housing, starting families and health care can be high, and [unforeseen expenses cannot be avoided]. The rest of the response is about how people can decide how much to spend and how much to save. The last line [Perhaps you need less than you first thought years ago] suggests that saving is not the answer for everyone. The ending gives advice to the reader, rather than summarising the main ideas "
+    "modelAnswer": "It is widely argued that everyone, including young adults, should make a habit of setting money aside for the future. I completely agree with this view, as early saving fosters financial independence, guards against unexpected crises, and takes advantage of long-term compounding.\n\nDeveloping a saving habit early in life provides crucial practical security in an unpredictable world. Medical emergencies, sudden job loss, or urgent home and vehicle repairs can occur at any stage of adulthood; individuals without accessible emergency reserves are frequently forced into high-interest loans or credit-card debt, which can take years to clear. Even modest monthly contributions steadily build a protective financial cushion that reduces chronic stress and enables young people to make career, postgraduate study, or relocation choices based on genuine opportunity rather than immediate financial desperation.\n\nMoreover, starting to save while young offers powerful mathematical advantages that cannot easily be replicated later in life. Through compound interest or diversified long-term investments, relatively small sums invested in one's twenties grow substantially more over three or four decades than larger contributions saved only in middle age. Equally important, learning to budget and delay non-essential purchases early builds lifelong financial discipline, making major life milestones such as purchasing a first home, starting a family, or retiring comfortably in old age far more achievable.\n\nAdmittedly, modest entry-level wages and rising housing costs make saving challenging for many young workers, meaning essential living expenses must naturally come first. However, setting aside even a small fixed percentage of monthly income remains both realistic and vital. Ultimately, regular saving empowers people of all ages with resilience, personal freedom, and lasting economic stability."
    }
   }
  },
@@ -6865,7 +7028,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-6<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-6 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 2,
@@ -6875,7 +7039,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-6<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-6 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 3,
@@ -6885,7 +7050,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-6<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-6 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 4,
@@ -6895,7 +7061,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-6<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-6 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 5,
@@ -6905,7 +7072,8 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-6<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-6 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 6,
@@ -6915,42 +7083,50 @@ const IELTS_TEST_DATA = {
         "TRUE",
         "FALSE",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 1-6<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 1-6 on your answer sheet, write<br/>TRUE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the information<br/>FALSE &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the information<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if there is no information on this"
       },
       {
        "num": 7,
        "type": "FILL",
-       "text": "The Small Blue lives in large _________ ."
+       "text": "The Small Blue lives in large _________ .",
+       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet."
       },
       {
        "num": 8,
        "type": "FILL",
-       "text": "The Small Blue first appears at the start of _________ ."
+       "text": "The Small Blue first appears at the start of _________ .",
+       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet."
       },
       {
        "num": 9,
        "type": "FILL",
-       "text": "The High Brown Fritillary is considered to be more _________ than other species."
+       "text": "The High Brown Fritillary is considered to be more _________ than other species.",
+       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet."
       },
       {
        "num": 10,
        "type": "FILL",
-       "text": "The High Brown Fritillary's caterpillars occupy a limited range of _________ ."
+       "text": "The High Brown Fritillary's caterpillars occupy a limited range of _________ .",
+       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet."
       },
       {
        "num": 11,
        "type": "FILL",
-       "text": "The Silver-studded Blue is already able to reproduce twice a year in warm areas of _________ ."
+       "text": "The Silver-studded Blue is already able to reproduce twice a year in warm areas of _________ .",
+       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet."
       },
       {
        "num": 12,
        "type": "FILL",
-       "text": "The White Admiral is found in _________ areas of England."
+       "text": "The White Admiral is found in _________ areas of England.",
+       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet."
       },
       {
        "num": 13,
        "type": "FILL",
-       "text": "Both climate change and the _________ of the caterpillar are possible reasons for the White Admiral's decline."
+       "text": "Both climate change and the _________ of the caterpillar are possible reasons for the White Admiral's decline.",
+       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet."
       }
      ]
     },
@@ -7023,7 +7199,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "A move away from the exploration of heavily mined reserves on land is a good idea.",
        "location": "Passage 2",
-       "instruction": "Questions 18-23<br/>Looi< at the following statements (Questions 18-23) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 18-23 on your answer sheet.<br/>NB You may use any letter more than once.",
+       "instruction": "Questions 18-23<br/>Look at the following statements (Questions 18-23) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 18-23 on your answer sheet.<br/>NB You may use any letter more than once.",
        "options": [
         "A. Professor Mat Upton",
         "B. Julie Hunter, Julian Aguon and Pradeep Singh",
@@ -7037,7 +7213,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "The negative effects of undersea exploration on local areas and their inhabitants are being ignored.",
        "location": "Passage 2",
-       "instruction": "Questions 18-23<br/>Looi< at the following statements (Questions 18-23) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 18-23 on your answer sheet.<br/>NB You may use any letter more than once.",
+       "instruction": "Questions 18-23<br/>Look at the following statements (Questions 18-23) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 18-23 on your answer sheet.<br/>NB You may use any letter more than once.",
        "options": [
         "A. Professor Mat Upton",
         "B. Julie Hunter, Julian Aguon and Pradeep Singh",
@@ -7051,7 +7227,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "There are more worthwhile things to extract from the sea than minerals.",
        "location": "Passage 2",
-       "instruction": "Questions 18-23<br/>Looi< at the following statements (Questions 18-23) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 18-23 on your answer sheet.<br/>NB You may use any letter more than once.",
+       "instruction": "Questions 18-23<br/>Look at the following statements (Questions 18-23) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 18-23 on your answer sheet.<br/>NB You may use any letter more than once.",
        "options": [
         "A. Professor Mat Upton",
         "B. Julie Hunter, Julian Aguon and Pradeep Singh",
@@ -7065,7 +7241,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "No other form of human exploration will have such a destructive impact on marine life as deep-sea mining.",
        "location": "Passage 2",
-       "instruction": "Questions 18-23<br/>Looi< at the following statements (Questions 18-23) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 18-23 on your answer sheet.<br/>NB You may use any letter more than once.",
+       "instruction": "Questions 18-23<br/>Look at the following statements (Questions 18-23) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 18-23 on your answer sheet.<br/>NB You may use any letter more than once.",
        "options": [
         "A. Professor Mat Upton",
         "B. Julie Hunter, Julian Aguon and Pradeep Singh",
@@ -7079,7 +7255,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "More is known about outer space than about what lies beneath the oceans.",
        "location": "Passage 2",
-       "instruction": "Questions 18-23<br/>Looi< at the following statements (Questions 18-23) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 18-23 on your answer sheet.<br/>NB You may use any letter more than once.",
+       "instruction": "Questions 18-23<br/>Look at the following statements (Questions 18-23) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 18-23 on your answer sheet.<br/>NB You may use any letter more than once.",
        "options": [
         "A. Professor Mat Upton",
         "B. Julie Hunter, Julian Aguon and Pradeep Singh",
@@ -7093,7 +7269,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "There is one marine life habitat where experts agree mining should not take place.",
        "location": "Passage 2",
-       "instruction": "Questions 18-23<br/>Looi< at the following statements (Questions 18-23) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 18-23 on your answer sheet.<br/>NB You may use any letter more than once.",
+       "instruction": "Questions 18-23<br/>Look at the following statements (Questions 18-23) and the list of people below.<br/>Match each statement with the correct person or people, A-E.<br/>Write the correct letter, A-E, in boxes 18-23 on your answer sheet.<br/>NB You may use any letter more than once.",
        "options": [
         "A. Professor Mat Upton",
         "B. Julie Hunter, Julian Aguon and Pradeep Singh",
@@ -7138,7 +7314,8 @@ const IELTS_TEST_DATA = {
         "B. justifying his opinion about our tendency to be greedy",
         "C. describing a commonly held belief about people's behaviour",
         "D. explaining why he thinks that humans act in a selfish manner"
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 27-30 on your answer sheet."
       },
       {
        "num": 28,
@@ -7149,7 +7326,8 @@ const IELTS_TEST_DATA = {
         "B. Its success was due to the scientific support it offered.",
         "C. It presented a view that was in line with the attitudes of its time.",
         "D. It took an innovative approach to the analysis of human psychology."
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 27-30 on your answer sheet."
       },
       {
        "num": 29,
@@ -7160,7 +7338,8 @@ const IELTS_TEST_DATA = {
         "B. Supplies of natural resources were probably relatively plentiful.",
         "C. Most estimates about population sizes are likely to be inaccurate.",
         "D. Humans moved across continents more than was previously thought."
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 27-30 on your answer sheet."
       },
       {
        "num": 30,
@@ -7171,32 +7350,38 @@ const IELTS_TEST_DATA = {
         "B. only people in isolated communities can live in an unselfish manner.",
         "C. very few lifestyles have survived unchanged since prehistoric times.",
         "D. hunter-gatherer cultures worldwide are declining in number."
-       ]
+       ],
+       "instruction": "Questions 27-30<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 27-30 on your answer sheet."
       },
       {
        "num": 31,
        "type": "FILL",
-       "text": "Bruce Knauft's research shows that contemporary hunter-gatherer societies tend to exhibit a high level of _________ in all areas of life."
+       "text": "Bruce Knauft's research shows that contemporary hunter-gatherer societies tend to exhibit a high level of _________ in all areas of life.",
+       "instruction": "Questions 31-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 31-35 on your answer sheet."
       },
       {
        "num": 32,
        "type": "FILL",
-       "text": "These societies also employ strategies to prevent differences in _________ occurring."
+       "text": "These societies also employ strategies to prevent differences in _________ occurring.",
+       "instruction": "Questions 31-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 31-35 on your answer sheet."
       },
       {
        "num": 33,
        "type": "FILL",
-       "text": "The !Kung follow a custom whereby the credit for one person's success at _________ is given to another member of the group."
+       "text": "The !Kung follow a custom whereby the credit for one person's success at _________ is given to another member of the group.",
+       "instruction": "Questions 31-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 31-35 on your answer sheet."
       },
       {
        "num": 34,
        "type": "FILL",
-       "text": "Individuals who behave in a _________ manner are punished by being excluded from the group."
+       "text": "Individuals who behave in a _________ manner are punished by being excluded from the group.",
+       "instruction": "Questions 31-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 31-35 on your answer sheet."
       },
       {
        "num": 35,
        "type": "FILL",
-       "text": "Women have a considerable amount of _________ in choices regarding work and marriage."
+       "text": "Women have a considerable amount of _________ in choices regarding work and marriage.",
+       "instruction": "Questions 31-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 31-35 on your answer sheet."
       },
       {
        "num": 36,
@@ -7206,7 +7391,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 36-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 36-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 37,
@@ -7216,7 +7402,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 36-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 36-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 38,
@@ -7226,7 +7413,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 36-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 36-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 39,
@@ -7236,7 +7424,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 36-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 36-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       },
       {
        "num": 40,
@@ -7246,7 +7435,8 @@ const IELTS_TEST_DATA = {
         "YES",
         "NO",
         "NOT GIVEN"
-       ]
+       ],
+       "instruction": "Questions 36-40<br/>Do the following statements agree with the claims of the writer in Reading Passage 3?<br/>In boxes 36-40 on your answer sheet, write<br/>YES &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement agrees with the claims of the writer<br/>NO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if the statement contradicts the claims of the writer<br/>NOT GIVEN &nbsp;&nbsp;&nbsp;if it is impossible to say what the writer thinks about this"
       }
      ]
     }
@@ -7256,11 +7446,11 @@ const IELTS_TEST_DATA = {
    "task1": {
     "prompt": "The charts below give information on the location and types of dance classes young people in a town in Australia are currently attending.",
     "image": "<img src=\"images/writing_t8_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Graph\" />",
-    "modelAnswer": "TASK 1 This is an answer written by a candidate who achieved a Band 5.0 score. ihe. table and d1art provide. information about the lolation and different �pe-5 of danle. da55 unde.rta\\Ce.n bi ioung people in Auf>tralia. ihe. lhart 5ai5 In 'Private. $tudio5 4S% ioung people are ta\\Cing danle. da55e,5_ And in wmmuniti hallf> and other IS% folK5 are ta\\Cing danle. da55e.5 And other lolation. After f>lhool da55e,5 2.4% people are ta\\Cing da55e,5 and other laf>t one lolation wlle.ge. ba5e.d f>tudiof> the.5e. are 10% pe.rle.nt people Ta\\Cing da55e.5. ihe. table re.veal in Ballet �pe. danle. IPoo students under age of 11 learning. And 300 age of 11-1(p are learning. And 42.0 5tude.ntf> age of 11-1(p learning and last �pe. of Danle. Modern the,5e, are 515 students are learning who are under age of 11 and 300 other stude.nfa who are age of !HIP. To wndusion in 'Private. $tudio the numbe.rn of people mulh higher than other lolationf>. And tipe. of ballet danle. dasse.s number of f>tude.nt Mulh higher in under age of 11 than other tipe. of danle. da55e,5_ Here is the examiner's comment: 136 This candidate has worked hard to report all data contained in the graphs. The key areas are covered, but the overall effect is rather mechanical, as each point is presented in a linear sequence. The ideas are set out in the correct order, following the order of the graphs in the question, but linking between and within the sentences is not strong. The format is quite repetitive [taking classes I learning] because of the lack of linking devices. Similarly, vocabulary is limited and a wider range would be needed for a higher score. Grammatical range is also minimal. There is a noticeable level of error, but the reader is still able to understand the message. To improve the score, this candidate should use a wider range of linking devices and take a less mechanical approach. A stronger and wider range of vocabulary and grammar would also be beneficial "
+    "modelAnswer": "The pie chart and horizontal bar chart provide data on the venues used for dance classes and the enrolment figures by dance style and age group in an Australian town.\n\nOverall, private studios account for nearly half of all dance class locations, while college-based studios are the least common venue. Regarding dance styles, ballet is overwhelmingly favoured by younger children, whereas modern dance is much more popular among older teenagers.\n\nLooking at class venues, private studios represent 48% of the total, exactly double the share of after-school hall classes (24%). Community halls and other venues make up 18% of all locations, while college-based studios comprise the smallest proportion at just 10%.\n\nIn terms of participant numbers across the two age groups, clear contrasts emerge between ballet and modern dance. Among children under 11, ballet is the most popular style with 600 students—twice as many as the 300 learners aged 11 to 16. Conversely, modern dance attracts roughly 520 teenagers aged 11–16 compared with only 300 younger children. Tap dance displays the most balanced appeal across both demographics, enrolling approximately 450 under-11s and around 420 older students."
    },
    "task2": {
     "prompt": "In many countries nowadays, consumers can go to a supermarket and buy food produced all over the world. Do you think this is a positive or negative development?",
-    "modelAnswer": "TASK 2 This is an answer written by a candidate who achieved a Band 6.0 score. Todai there are a lot of difforent r,hopr, Where we Gan bui all \\::ind of r,tuff produe,ed all over the world. Ir, it right to bui food produe,ed in other countriu,? Ir, thir, idea ur,eful for people nowadair,? I r,uppor,e tnir, to be a good idea. Wnen r,upermar\\::etr, and even r,mall r,nopr, provide people food from abroad tnen tnere are mue,n more por,r,ibilitier, for Uf, to e,noor,e r,ometning. Wnen r,nopr, nave onli food and tningr, produe,ed in our count�. it if> realli nard to ma\\::e a good e,noir,e. 'Some.timer, people want to t� r,ometning new and interer,ting maibe even r,ometning et-traordina� wniln tnei never bui before. In tnir, e,ar,er, food wnie,n if> produe,ed in otner countrier, will nelp tnem to be r,atir,fied witn tneir demandr,. Wnen r,upermar\\::etr, nave a good r,upli of different food produe,ed aniwnere tnan people e,an find deliC-iOUf, tningr, depending on tneir tar,tef>. for et-ample, people wno li\\::e frene,h produdr, can bui r,ome \\::indr, of frene,n e,neer,e or wine not onli in frane,e. food from otner countrier, if> alr,o ve� good wnen iOU want to bui r,ome frer,n vegetabler, and fruitr, in winter. It if> rea\\\\i ur,eful tning becaur,e r,ome people are vegetarianr, and tnei need vegetabler, and fruitr, during the wnole iear. 1ne onli dir,advantage of food wnicn if> produced in otner countrier, if> tne wai now it har, been delivered. in r,ome car,er, productf> e,an be not r,o frer,h er,peciali in r,ummer, when it if> ve� hot outr,ide. To wm it up, I e,an r,ureli r,ai that buiin9 produdr, from other countrier, if> a good tning to become more dor,er to other wlturief>. You can e,ertainli coo\\:: r,omethin9 unur,ial at home and it will tar,te li\\::e in ve� good et-penr,ive ref>taurant r,omewhere abroad. Here is the examiner's comment: This is a good response to the task. The candidate clearly agrees with the idea that people should be able to buy international food in supermarkets. The main reason given is that people want to try something [new and interesting] and different. Examples are given of French products and seasonal produce for vegetarians. One disadvantage is given, related to the impact of hot weather on transportation. The conclusion includes bringing cultures together through food but does not summarise the points made in the full answer. A more relevant conclusion would help the candidate achieve a higher score, as well as further extending the ideas. Generally, the candidate organises the ideas well, and we can follow them clearly. Some good linking devices are used [where I maybe even I which I who], but some errors remain [this cases I these cases I than I then]. The response is set out across five paragraphs, but three of them have only two sentences. These are short paragraphs and could be extended to illustrate the central topic in more detail "
+    "modelAnswer": "Modern supermarkets routinely stock food imported from every corner of the globe, allowing shoppers to purchase out-of-season fruit, exotic ingredients, and international staples year-round. In my view, while this convenience offers dietary variety and economic benefits for exporting nations, it is on balance a largely negative development due to its substantial environmental footprint and damage to local agriculture.\n\nAdmittedly, global food trade delivers noticeable everyday advantages. Consumers enjoy healthier, more diverse diets throughout the calendar year rather than being restricted to monotonous winter produce, and large supermarkets can source competitively priced goods from efficient overseas regions that help keep household grocery bills affordable. Furthermore, reliable access to international retail markets generates vital export revenue and rural employment for millions of agricultural producers in developing economies.\n\nNevertheless, the drawbacks of relying heavily on globally transported food are substantial and increasingly unsustainable. Shipping perishable items thousands of miles by air freight or refrigerated cargo vessels generates considerable greenhouse gas emissions and demands excessive single-use plastic packaging to preserve freshness in transit. In addition, fierce price competition from industrial overseas agribusinesses frequently undercuts domestic smallholders, forcing family farms out of business, weakening rural communities, and leaving importing nations overly dependent on fragile international supply chains for basic nutrition. Imported supermarket varieties are also often bred for long shelf life rather than superior flavour or nutritional density.\n\nIn conclusion, although worldwide food availability brings undeniable convenience and consumer choice, its ecological costs and undermining of local food resilience make it a harmful trend overall. Encouraging shoppers to prioritise seasonal, locally grown produce while reserving imports for items that cannot be cultivated domestically offers a far healthier balance."
    }
   }
  },
@@ -7285,55 +7475,55 @@ const IELTS_TEST_DATA = {
        "num": 2,
        "type": "FILL",
        "text": "The Junction comments: The _________ is a good place for a drink",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 3,
        "type": "FILL",
        "text": "Paloma: _________ food, good for sharing",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 4,
        "type": "FILL",
        "text": "Paloma comments: A limited selection of _________ food on the menu",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 5,
        "type": "FILL",
        "text": "The _________ restaurant",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 6,
        "type": "FILL",
        "text": "Audley location: At the top of a _________",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 7,
        "type": "FILL",
        "text": "Audley reason: All the _________ are very good",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 8,
        "type": "FILL",
        "text": "Audley reason: Only uses _________ ingredients",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 9,
        "type": "FILL",
        "text": "Audley comments: Set lunch costs £ _________ per person",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 10,
        "type": "FILL",
        "text": "Audley comments: Portions probably of _________ size",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       }
      ],
      "transcript": "<p>WOMAN: I&rsquo;ve been meaning to ask you for some advice about restaurants. I need to book somewhere to celebrate my sister&rsquo;s 30th birthday, and I liked the sound of that place you went to for your mum&rsquo;s 50th.</p>\n<p>MAN: The Junction. Yeah, I&rsquo;d definitely recommend that for a special occasion. We had a great time there. Everyone really enjoyed it.</p>\n<p>WOMAN: Where is it again? I can&rsquo;t remember.</p>\n<p>MAN: It on Grayson Street only about a two walk from the station</p>\n<p>WOMAN: Oh that good I prefer not to have to drive anywhere But I don want to have to walk too far either.</p>\n<p>MAN: Yes, the location&rsquo;s perfect, but that&rsquo;s not necessarily why I&rsquo;d recommend it. The food&rsquo;s amazing. If you like fish, it&rsquo;s probably the best restaurant in town for that. It&rsquo;s always really fresh and there are lots of interesting dishes to choose from But all the food is good there</p>\n<p>WOMAN: Is it really expensive?</p>\n<p>MAN: It&rsquo;s certainly not cheap, but for a special occasion I think it&rsquo;s fine It&rsquo;s got a great atmosphere and before dinner you can go up on the roof and have a drink It&rsquo;s really nice up there, but you need to book It&rsquo;s very popular as the views are spectacular.</p>\n<p>WOMAN: Sounds good. So that&rsquo;s definitely a possibility then. Is there anywhere else you can think of?</p>\n<p>MAN: If you want somewhere a bit less formal, then you could try Paloma.</p>\n<p>WOMAN:Where&rsquo;s that? I haven&rsquo;t heard of it.</p>\n<p>MAN: No, it&rsquo;s quite new. It&rsquo;s only been open a few months, but it&rsquo;s got a great reputation already. It&rsquo;s in a really beautiful old building on Bow Street.</p>\n<p>WOMAN:Oh, I think I know where you mean. Right beside the cinema.</p>\n<p>MAN: Yes, that&rsquo;s it. I&rsquo;ve only been there a couple of times, but I was really impressed. The chef used to work at Don Felipe&rsquo;s, apparently. I was really sorry when that closed down.</p>\n<p>WOMAN: So is all the food they serve Spanish, then?</p>\n<p>MAN: Yeah. You can get lots of small dishes to share, which always works really well if you&rsquo;re in a group.</p>\n<p>WOMAN: Hmm. Worth thinking about.</p>\n<p>MAN: Yeah. There&rsquo;s a lively atmosphere and the waiters are really friendly. The only thing is that you need to pay a &pound;50 deposit to book a table.</p>\n<p>WOMAN: A lot of restaurants are doing that these days. I should have a look at the menu to check there a good choice of vegetarian dishes. A couple of my friends have stopped eating meat.</p>\n<p>MAN: Not sure I say the selection of those would be quite limited.</p>\n<p>-------------------------------------</p>\n<p>MAN: I&rsquo;ve just thought of another idea. Have you been to the Audley?</p>\n<p>WOMAN: No, don&rsquo;t think I&rsquo;ve heard of it. How&rsquo;s it spelt?</p>\n<p>MAN: A-U-D-L-E-Y. You must have heard of it. There&rsquo;s been a lot about it in the press.</p>\n<p>WOMAN: I don&rsquo;t tend to pay much attention to that kind of thing. So where is it exactly?</p>\n<p>MAN: It&rsquo;s in that hotel near Baxter Bridge, on the top floor.</p>\n<p>WOMAN: Oh, the views would be incredible from up there.</p>\n<p>MAN: Yeah, I&rsquo;d love to go. I can&rsquo;t think of the chef&rsquo;s name, but she was a judge on that TV cookery show recently. And she&rsquo;s written a couple of cookery books.</p>\n<p>WOMAN: Oh, Angela Frayne.</p>\n<p>MAN: That&rsquo;s the one. Anyway, it&rsquo;s had excellent reviews from all the newspapers.</p>\n<p>WOMAN: That would be a memorable place for a celebration.</p>\n<p>MAN: Definitely. Obviously it&rsquo;s worth going there just for the view, but the food is supposed to be really special.</p>\n<p>WOMAN: She only likes cooking with local products doesn't she?</p>\n<p>MAN: Yes. Everything at the restaurant has to be sourced within a short distance and absolutely nothing flown in from abroad.</p>\n<p>WOMAN: I imagine it&rsquo;s really expensive, though.</p>\n<p>MAN: Well, you could go for the set lunch. That&rsquo;s quite reasonable for a top-class restaurant. &pound;30 a head. In the evening, I think it&rsquo;d be more like &pound;50.</p>\n<p>WOMAN: At least that, I should think. But I&rsquo;m sure everyone would enjoy it. It&rsquo;s not the kind of place you leave feeling hungry, though, is it? With tiny portions?</p>\n<p>MAN: No, the reviews I&rsquo;ve read didn&rsquo;t mention that. I imagine they&rsquo;d be average.</p>\n<p>WOMAN: Well, that&rsquo;s all great. Thanks so much.</p>"
@@ -8172,7 +8362,7 @@ const IELTS_TEST_DATA = {
    },
    "task2": {
     "prompt": "Access to clean water is a basic human right. Therefore every home should have a water supply that is provided free of charge. Do you agree or disagree?",
-    "modelAnswer": "Clean water is essential for human survival and health, leading many to argue that it should be provided free of charge to all households. While I agree that access to water is a basic right, I disagree that it should be entirely free due to the costs of treatment and infrastructure.\n\nOn the one hand, water is fundamental to life. Denying people water because they cannot afford it is a violation of their human rights. Free basic water allocation prevents diseases and supports public health, which benefits society as a whole.\n\nHowever, providing water to homes requires significant infrastructure, maintenance, and treatment costs. If water were completely free, there would be no incentive for conservation, leading to waste. Charging a fee ensures that water treatment facilities can operate effectively and encourages people to use water responsibly.",
+    "modelAnswer": "Access to safe drinking water is undeniably fundamental to human survival and public health, prompting some to propose that governments should supply water free of charge to every household. While I strongly agree that no person should be deprived of basic water due to poverty, I disagree with making domestic water supplies entirely free, as doing so would encourage waste and undermine essential infrastructure funding.\n\nOn the one hand, treating water as a basic human right rather than a purely commercial commodity carries compelling moral and social justification. Without reliable access to clean water for drinking, cooking, and sanitation, communities suffer outbreaks of preventable waterborne diseases, disproportionately harming children and low-income families. Guaranteeing a minimum life-sustaining allowance at zero cost ensures dignity and protects collective public health.\n\nOn the other hand, collecting, purifying, testing, and piping water directly into homes requires continuous, large-scale investment in treatment plants, reservoirs, and maintenance crews. If households paid nothing regardless of consumption, there would be little financial incentive to fix leaking taps, conserve water during dry seasons, or avoid excessive lawn irrigation and car washing. Overconsumption would deplete local aquifers and strain municipal budgets, ultimately forcing utilities to raise general taxes or cut maintenance, which degrades water quality for everyone.\n\nA balanced solution is a tiered pricing model in which a basic daily per-person quota is subsidised or free for low-income households, while usage above that essential threshold is charged progressively. Such a system upholds the human right to clean water while promoting responsible conservation and long-term financial sustainability.",
     "examinerComment": "The candidate presents a balanced argument and clear opinion. The structure is logical and vocabulary is appropriate. To achieve a higher score, the candidate could develop the counter-argument about water conservation in more detail."
    }
   },
@@ -8254,55 +8444,55 @@ const IELTS_TEST_DATA = {
        "num": 2,
        "type": "FILL",
        "text": "Assessment of mother's needs: • how much _________ the caring involves",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 3,
        "type": "FILL",
        "text": "• helping her have a _________",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 4,
        "type": "FILL",
        "text": "• dealing with _________",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 5,
        "type": "FILL",
        "text": "• loss of _________",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 6,
        "type": "FILL",
        "text": "• _________ her",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 7,
        "type": "FILL",
        "text": "• preventing a _________",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 8,
        "type": "FILL",
        "text": "• transport costs, e.g. cost of a _________",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 9,
        "type": "FILL",
        "text": "• car-related costs, e.g. fuel and _________",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 10,
        "type": "FILL",
        "text": "• help to reduce _________",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       }
      ],
      "transcript": "<p><strong>WOMAN</strong> It&rsquo;s really good to see you, Tom. Since I had to give up work, I feel I&rsquo;m losing touch with my friends and colleagues.</p>\n<p><strong>MAN</strong> We really miss you in the office. We were all so sorry you had to leave. But you must be relieved to have more time to look after your mother. How is she?</p>\n<p><strong>WOMAN</strong> Well she is very cheerful, but she needs a lot of help.</p>\n<p><strong>MAN</strong> Have you tried to get any support from the local council?</p>\n<p><strong>WOMAN</strong> No, I didn&rsquo;t know I could.</p>\n<p><strong>MAN</strong> Yes, they offer different kinds of practical support. They realise that carers sometimes need time for all the other responsibilities they have, apart from the person they&rsquo;re caring for, and also that they sometimes need a break.</p>\n<p><strong>WOMAN</strong> Absolutely. OK, so tell me more. How do I go about getting this support?</p>\n<p><strong>MAN</strong> Well, you&rsquo;d have to have an assessment of your mother&rsquo;s needs. That means someone would come round and talk to you about the situation and what you need. So, for a start, they&rsquo;d want to know the amount of time you spend looking after your mother every day.</p>\n<p><strong>WOMAN</strong> OK.</p>\n<p><strong>MAN</strong> Then they&rsquo;ll probably ask you what sorts of tasks you do for your mother during the day. Things like if she needs help with getting dressed, for example.</p>\n<p><strong>WOMAN</strong> Right. I help her with that. And also I help her get into the shower in the morning.</p>\n<p><strong>MAN</strong> Yes, that sort of thing. They&rsquo;ll probably ask you if you do the shopping for her and help her at mealtimes, and whether she can cope using money.</p>\n<p><strong>WOMAN</strong> Yes, that&rsquo;s becoming a bit of a problem. She used to be very good at it, but not anymore.</p>\n<p><em>---------------------</em></p>\n<p><strong>MAN</strong> And be ready to tell them about anything you find particularly difficult about caring for your mother.</p>\n<p><strong>WOMAN</strong> So, recently I&rsquo;ve noticed she&rsquo;s started to have quite bad problems with her memory. If I wasn&rsquo;t there, I think she&rsquo;d forget to eat, for example. And often she doesn&rsquo;t seem quite sure what day it is.</p>\n<p>MAN Yes, tell them about that. And are there any physical difficulties you have caring for her? Lifting her, for example?</p>\n<p><strong>WOMAN</strong> Yes, she&rsquo;s quite heavy and I&rsquo;m afraid of hurting my back. I&rsquo;d be in real trouble if that happened.</p>\n<p><strong>MAN</strong> They can give you advice about that and also about how to avoid the possibility of your mum having a fall.</p>\n<p><strong>WOMAN</strong> Great. So once they&rsquo;ve done this assessment, if I&rsquo;m eligible, what happens next?</p>\n<p><strong>MAN</strong> Well, they might support you financially. So they might help you with transport costs, like if you have to get a taxi to take your mother for an appointment, for example.</p>\n<p><strong>WOMAN</strong> I usually drive her myself, actually. So, could I claim the petrol?</p>\n<p><strong>MAN</strong> You could. And you can claim for the insurance too.</p>\n<p><strong>WOMAN</strong> Oh, right.</p>\n<p><strong>MAN</strong> And if you need help with the housework, they can arrange for someone to come along once or twice a week. And one other thing. I hope you don&rsquo;t mind me saying this, but it important you</p>\n<p>look after yourself And it seems to me you under quite a bit of stress</p>\n<p><strong>WOMAN</strong> I am yes</p>\n<p><strong>MAN</strong> Well tell the council because they may be able to give you some advice on how to minimise it</p>\n<p><strong>WOMAN</strong> Really? Though, actually, I feel so much better having talked to you. I&rsquo;ll get in touch with the council straight away. Now, shall we go for coffee or something?</p>"
@@ -8345,7 +8535,7 @@ const IELTS_TEST_DATA = {
         "H. encouraging cooperation between local organisations",
         "I. helping people find their seats"
        ],
-       "instruction": "Questions 11-16<br/>Choose SIX answers from the box."
+       "instruction": "Questions 11-16<br/>What is the role of the volunteers in each of the following activities? Choose SIX answers from the box and write the correct letter, A-I."
       },
       {
        "num": 13,
@@ -8362,7 +8552,7 @@ const IELTS_TEST_DATA = {
         "H. encouraging cooperation between local organisations",
         "I. helping people find their seats"
        ],
-       "instruction": "Questions 11-16<br/>Choose SIX answers from the box."
+       "instruction": "Questions 11-16<br/>What is the role of the volunteers in each of the following activities? Choose SIX answers from the box and write the correct letter, A-I."
       },
       {
        "num": 14,
@@ -8379,7 +8569,7 @@ const IELTS_TEST_DATA = {
         "H. encouraging cooperation between local organisations",
         "I. helping people find their seats"
        ],
-       "instruction": "Questions 11-16<br/>Choose SIX answers from the box."
+       "instruction": "Questions 11-16<br/>What is the role of the volunteers in each of the following activities? Choose SIX answers from the box and write the correct letter, A-I."
       },
       {
        "num": 15,
@@ -8396,7 +8586,7 @@ const IELTS_TEST_DATA = {
         "H. encouraging cooperation between local organisations",
         "I. helping people find their seats"
        ],
-       "instruction": "Questions 11-16<br/>Choose SIX answers from the box."
+       "instruction": "Questions 11-16<br/>What is the role of the volunteers in each of the following activities? Choose SIX answers from the box and write the correct letter, A-I."
       },
       {
        "num": 16,
@@ -8413,7 +8603,7 @@ const IELTS_TEST_DATA = {
         "H. encouraging cooperation between local organisations",
         "I. helping people find their seats"
        ],
-       "instruction": "Questions 11-16<br/>Choose SIX answers from the box."
+       "instruction": "Questions 11-16<br/>What is the role of the volunteers in each of the following activities? Choose SIX answers from the box and write the correct letter, A-I."
       },
       {
        "num": 17,
@@ -8496,7 +8686,7 @@ const IELTS_TEST_DATA = {
         "F. No useful research has been done on this.",
         "G. The information provided about this was interesting."
        ],
-       "instruction": "Questions 21-25<br/>Choose FIVE answers from the box."
+       "instruction": "Questions 21-25<br/>What is Colin's opinion about each of the following aspects of geography? Choose FIVE answers from the box and write the correct letter, A-G."
       },
       {
        "num": 23,
@@ -8511,7 +8701,7 @@ const IELTS_TEST_DATA = {
         "F. No useful research has been done on this.",
         "G. The information provided about this was interesting."
        ],
-       "instruction": "Questions 21-25<br/>Choose FIVE answers from the box."
+       "instruction": "Questions 21-25<br/>What is Colin's opinion about each of the following aspects of geography? Choose FIVE answers from the box and write the correct letter, A-G."
       },
       {
        "num": 24,
@@ -8526,7 +8716,7 @@ const IELTS_TEST_DATA = {
         "F. No useful research has been done on this.",
         "G. The information provided about this was interesting."
        ],
-       "instruction": "Questions 21-25<br/>Choose FIVE answers from the box."
+       "instruction": "Questions 21-25<br/>What is Colin's opinion about each of the following aspects of geography? Choose FIVE answers from the box and write the correct letter, A-G."
       },
       {
        "num": 25,
@@ -8541,7 +8731,7 @@ const IELTS_TEST_DATA = {
         "F. No useful research has been done on this.",
         "G. The information provided about this was interesting."
        ],
-       "instruction": "Questions 21-25<br/>Choose FIVE answers from the box."
+       "instruction": "Questions 21-25<br/>What is Colin's opinion about each of the following aspects of geography? Choose FIVE answers from the box and write the correct letter, A-G."
       },
       {
        "num": 26,
@@ -8725,7 +8915,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "West Indian manatees can be found in a variety of different aquatic habitats.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 7-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 7-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -8737,7 +8927,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "The Florida manatee lives in warmer waters than the Antillean manatee.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 7-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 7-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -8749,7 +8939,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "The African manatee&rsquo;s range is limited to coastal waters between the West African countries of Mauritania and Angola.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 7-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 7-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -8761,7 +8951,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "The extent of the loss of Amazonian manatees in the mid-twentieth century was only revealed many years later.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 7-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 7-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -8773,7 +8963,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "It is predicted that West Indian manatee populations will fall in the coming decades.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 7-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 7-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -8785,7 +8975,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "The risk to manatees from entanglement and plastic consumption increased significantly in the period 2009-2020.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 7-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 7-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -8797,7 +8987,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "There is some legislation in place which aims to reduce the likelihood of boat strikes on manatees in Florida.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 7-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 7-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -8815,7 +9005,7 @@ const IELTS_TEST_DATA = {
        "type": "MATCHING_INFO",
        "text": "mention of false assumptions about why people procrastinate",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-18 on your answer sheet.",
+       "instruction": "Questions 14-16<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-16 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>",
        "options": [
         "A",
         "B",
@@ -8831,7 +9021,7 @@ const IELTS_TEST_DATA = {
        "type": "MATCHING_INFO",
        "text": "reference to the realisation that others also procrastinate",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-18 on your answer sheet.",
+       "instruction": "Questions 14-16<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-16 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>",
        "options": [
         "A",
         "B",
@@ -8847,7 +9037,7 @@ const IELTS_TEST_DATA = {
        "type": "MATCHING_INFO",
        "text": "neurological evidence of a link between procrastination and emotion",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-18 on your answer sheet.",
+       "instruction": "Questions 14-16<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-16 on your answer sheet.<br/><i>NB &nbsp;You may use any letter more than once.</i>",
        "options": [
         "A",
         "B",
@@ -8905,7 +9095,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "Which TWO comparisons between employees who often procrastinate and those who do not are mentioned in the text? (Select first answer)",
        "location": "Passage 2",
-       "instruction": "Questions 19-23<br/>Look at the following statements (Questions 19-23) and the list of people below.<br/>Match each statement with the correct person, A, B or C.<br/>Write the correct letter, A, B or C, in boxes 19-23 on your answer sheet.",
+       "instruction": "Questions 23 and 24<br/>Choose TWO letters, A-E.",
        "options": [
         "A. Their salaries are lower.",
         "B. The quality of their work is inferior.",
@@ -8919,7 +9109,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "Which TWO comparisons between employees who often procrastinate and those who do not are mentioned in the text? (Select second answer)",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 24-26 on your answer sheet.",
+       "instruction": "Questions 23 and 24<br/>Choose TWO letters, A-E.",
        "options": [
         "A. Their salaries are lower.",
         "B. The quality of their work is inferior.",
@@ -8933,7 +9123,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "Which TWO recommendations for getting out of a cycle of procrastination does the writer give? (Select first answer)",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 24-26 on your answer sheet.",
+       "instruction": "Questions 25 and 26<br/>Choose TWO letters, A-E.",
        "options": [
         "A. not judging ourselves harshly",
         "B. setting ourselves manageable aims",
@@ -8947,7 +9137,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "Which TWO recommendations for getting out of a cycle of procrastination does the writer give? (Select second answer)",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 24-26 on your answer sheet.",
+       "instruction": "Questions 25 and 26<br/>Choose TWO letters, A-E.",
        "options": [
         "A. not judging ourselves harshly",
         "B. setting ourselves manageable aims",
@@ -9166,12 +9356,12 @@ const IELTS_TEST_DATA = {
    "task1": {
     "prompt": "Beechwood Farm: The plans below show the site of a farm in 1950 and the same site today. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
     "image": "<svg viewBox='0 0 620 690' style='width:100%;height:auto;display:block;background:#fff;border:1px solid #e5e7eb;border-radius:10px;font-family:Inter,Arial,sans-serif;' aria-label='Beechwood Farm in 1950 and today'><g><text x='310' y='24' text-anchor='middle' font-size='14' font-weight='800' fill='#111827'>Beechwood Farm (1950)</text><rect x='24' y='38' width='572' height='12' fill='#9ca3af'/><text x='310' y='47' text-anchor='middle' font-size='9.5' font-weight='700' fill='#fff'>Main road</text><path d='M 44 50 Q 34 150 48 250 Q 65 292 150 300 L 584 300' fill='none' stroke='#60a5fa' stroke-width='10' stroke-linecap='round'/><text x='530' y='293' font-size='10' font-weight='700' fill='#1d4ed8'>River</text><g transform='translate(558,80)' stroke='#374151' stroke-width='1.2'><line x1='0' y1='-13' x2='0' y2='13'/><line x1='-13' y1='0' x2='13' y2='0'/><text x='0' y='-16' text-anchor='middle' font-size='9' font-weight='700' stroke='none' fill='#374151'>N</text><text x='0' y='23' text-anchor='middle' font-size='9' font-weight='700' stroke='none' fill='#374151'>S</text><text x='-19' y='3' text-anchor='middle' font-size='9' font-weight='700' stroke='none' fill='#374151'>W</text><text x='19' y='3' text-anchor='middle' font-size='9' font-weight='700' stroke='none' fill='#374151'>E</text></g><rect x='74' y='74' width='105' height='74' rx='6' fill='#ecfdf5' stroke='#059669' stroke-width='1.2'/><text x='126' y='114' text-anchor='middle' font-size='11' font-weight='600' fill='#065f46'>Fruit trees</text><rect x='74' y='162' width='105' height='76' rx='6' fill='#ecfdf5' stroke='#059669' stroke-width='1.2'/><text x='126' y='204' text-anchor='middle' font-size='11' font-weight='600' fill='#065f46'>Soft fruits</text><rect x='192' y='120' width='95' height='92' rx='6' fill='#ecfdf5' stroke='#059669' stroke-width='1.2'/><text x='239' y='169' text-anchor='middle' font-size='11' font-weight='600' fill='#065f46'>Vegetables</text><rect x='305' y='74' width='222' height='100' rx='6' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.2'/><text x='416' y='127' text-anchor='middle' font-size='12' font-weight='700' fill='#166534'>Sheep field</text><path d='M 294 50 L 294 235 L 470 235 M 294 188 L 460 188' fill='none' stroke='#92400e' stroke-width='2.5' stroke-dasharray='6 4'/><text x='338' y='249' font-size='9.5' font-style='italic' fill='#78350f'>Track</text><rect x='338' y='198' width='56' height='28' fill='#fef3c7' stroke='#92400e' stroke-width='1.2'/><text x='366' y='215' text-anchor='middle' font-size='10' font-weight='600' fill='#78350f'>Barn</text><rect x='462' y='182' width='68' height='30' fill='#fff7ed' stroke='#c2410c' stroke-width='1.2'/><text x='496' y='200' text-anchor='middle' font-size='10' font-weight='600' fill='#9a3412'>Chickens</text><rect x='462' y='224' width='80' height='36' fill='#f3f4f6' stroke='#374151' stroke-width='1.3'/><text x='502' y='246' text-anchor='middle' font-size='10.5' font-weight='700' fill='#111827'>Farmhouse</text></g><line x1='24' y1='328' x2='596' y2='328' stroke='#e5e7eb' stroke-width='1.5' stroke-dasharray='4 4'/><g transform='translate(0,344)'><text x='310' y='24' text-anchor='middle' font-size='14' font-weight='800' fill='#111827'>Beechwood Farm (today)</text><rect x='24' y='38' width='572' height='12' fill='#9ca3af'/><text x='310' y='47' text-anchor='middle' font-size='9.5' font-weight='700' fill='#fff'>Main road</text><path d='M 44 50 Q 34 150 48 250 Q 65 292 150 300 L 584 300' fill='none' stroke='#60a5fa' stroke-width='10' stroke-linecap='round'/><text x='530' y='293' font-size='10' font-weight='700' fill='#1d4ed8'>River</text><g transform='translate(558,80)' stroke='#374151' stroke-width='1.2'><line x1='0' y1='-13' x2='0' y2='13'/><line x1='-13' y1='0' x2='13' y2='0'/><text x='0' y='-16' text-anchor='middle' font-size='9' font-weight='700' stroke='none' fill='#374151'>N</text><text x='0' y='23' text-anchor='middle' font-size='9' font-weight='700' stroke='none' fill='#374151'>S</text><text x='-19' y='3' text-anchor='middle' font-size='9' font-weight='700' stroke='none' fill='#374151'>W</text><text x='19' y='3' text-anchor='middle' font-size='9' font-weight='700' stroke='none' fill='#374151'>E</text></g><rect x='74' y='74' width='105' height='74' rx='6' fill='#ecfdf5' stroke='#059669' stroke-width='1.2'/><text x='126' y='114' text-anchor='middle' font-size='11' font-weight='600' fill='#065f46'>Fruit trees</text><rect x='74' y='162' width='105' height='76' rx='6' fill='#ecfdf5' stroke='#059669' stroke-width='1.2'/><text x='126' y='204' text-anchor='middle' font-size='11' font-weight='600' fill='#065f46'>Soft fruits</text><rect x='196' y='62' width='80' height='28' rx='4' fill='#fef08a' stroke='#ca8a04' stroke-width='1.3'/><text x='236' y='80' text-anchor='middle' font-size='10' font-weight='700' fill='#713f12'>Farm shop</text><rect x='192' y='120' width='92' height='92' rx='6' fill='#ecfdf5' stroke='#059669' stroke-width='1.2'/><text x='238' y='169' text-anchor='middle' font-size='11' font-weight='600' fill='#065f46'>Vegetables</text><rect x='305' y='72' width='106' height='72' rx='6' fill='#dcfce7' stroke='#16a34a' stroke-width='1.2'/><text x='358' y='105' text-anchor='middle' font-size='10.5' font-weight='700' fill='#166534'>Camping</text><text x='358' y='118' text-anchor='middle' font-size='10.5' font-weight='700' fill='#166534'>field</text><rect x='424' y='72' width='104' height='72' rx='6' fill='#eff6ff' stroke='#2563eb' stroke-width='1.2'/><text x='476' y='105' text-anchor='middle' font-size='10.5' font-weight='700' fill='#1e40af'>Solar</text><text x='476' y='118' text-anchor='middle' font-size='10.5' font-weight='700' fill='#1e40af'>panels</text><rect x='305' y='152' width='68' height='24' rx='3' fill='#e5e7eb' stroke='#4b5563' stroke-width='1.1'/><text x='339' y='168' text-anchor='middle' font-size='9.5' font-weight='700' fill='#111827'>Parking</text><rect x='460' y='152' width='68' height='24' rx='3' fill='#e5e7eb' stroke='#4b5563' stroke-width='1.1'/><text x='494' y='168' text-anchor='middle' font-size='9.5' font-weight='700' fill='#111827'>Parking</text><path d='M 294 50 L 294 238 L 462 238 M 294 188 L 460 188' fill='none' stroke='#6b7280' stroke-width='5'/><text x='314' y='252' font-size='9.5' font-weight='600' fill='#4b5563'>Paved road</text><rect x='232' y='224' width='52' height='28' fill='#fef3c7' stroke='#92400e' stroke-width='1.2'/><text x='258' y='242' text-anchor='middle' font-size='9.5' font-weight='700' fill='#78350f'>New barn</text><rect x='336' y='198' width='86' height='32' fill='#fef08a' stroke='#ca8a04' stroke-width='1.2'/><text x='379' y='212' text-anchor='middle' font-size='9.5' font-weight='700' fill='#713f12'>Holiday</text><text x='379' y='223' text-anchor='middle' font-size='9.5' font-weight='700' fill='#713f12'>cottages</text><rect x='474' y='188' width='56' height='24' fill='#fff7ed' stroke='#c2410c' stroke-width='1.2'/><text x='502' y='204' text-anchor='middle' font-size='9.5' font-weight='600' fill='#9a3412'>Chickens</text><rect x='462' y='224' width='80' height='36' fill='#f3f4f6' stroke='#374151' stroke-width='1.3'/><text x='502' y='246' text-anchor='middle' font-size='10.5' font-weight='700' fill='#111827'>Farmhouse</text></g></svg>",
-    "modelAnswer": "The maps illustrate the changes that have occurred at Beechwood Farm from 1950 to the present day.\n\nOverall, the farm has transitioned from a traditional agricultural business to one focused on tourism and sustainable energy, while retaining its core residential structure.\n\nIn 1950, the farm was primarily agricultural, with areas dedicated to sheep and chickens, alongside fruit and vegetable plots and a farmhouse. Today, the sheep field has been replaced by a camping field, solar panels, and visitor parking, while the old barn has been converted into holiday cottages. The chickens remain in a smaller area, a farm shop and new barn have been built, and the tracks have been upgraded to paved roads.",
+    "modelAnswer": "The two maps illustrate the transformation of Beechwood Farm from 1950 to the present day.\n\nOverall, the farm has shifted from traditional livestock and crop agriculture towards visitor accommodation, retail, and renewable energy, with improved paved road access replacing an unpaved track, while the farmhouse and fruit-growing areas have remained largely intact.\n\nIn 1950, an unpaved track branched southward from the main road past an empty central space towards a barn and a farmhouse in the southeast corner, with a river running alongside the eastern boundary. The western side was devoted to fruit trees and soft fruits, the central strip grew vegetables, and the northeastern section comprised a sheep field above an area for chickens.\n\nToday, the track has been upgraded to a paved road with branches serving newly constructed visitor facilities. Although fruit trees, soft fruits, vegetables, the chickens, and the farmhouse remain in their original positions, a farm shop has opened near the main road north of the vegetable plots. Meanwhile, the former sheep field has been replaced by a camping field and solar panels, accompanied by two parking areas. Further south, the old barn has been converted into holiday cottages, and a new barn has been built west of the road.",
     "examinerComment": "This is a clear response that highlights the main transitions on the farm site. The comparison between the agricultural past and the tourist-oriented present is well developed."
    },
    "task2": {
     "prompt": "In many countries, primary and secondary schools close for two months or more in the summer holidays. What is the value of long school holidays? What are the arguments in favour of shorter school holidays?",
-    "modelAnswer": "Long summer holidays have been a staple of the school calendar for generations, but many are now questioning their value. While long holidays offer a much-needed break, there are strong arguments in favor of shorter school holidays.\n\nOn the one hand, a long break allows children to relax, pursue hobbies, and spend quality time with family. It also gives teachers time to recharge and plan for the next academic year. However, long holidays can lead to 'summer learning loss', where students forget what they learned. Shorter holidays, with more frequent shorter breaks, would help maintain learning momentum and reduce the financial burden on working parents who need to find childcare during the long summer.",
+    "modelAnswer": "In many education systems, primary and secondary schools close for two months or more each summer. While extended summer breaks offer genuine benefits for rest and family life, growing numbers of educators, policymakers, and parents argue convincingly in favour of shorter, more evenly spaced school holidays throughout the calendar year.\n\nExtended summer holidays are valued primarily because they allow both students and teachers to recover fully from an intense and demanding academic year. Uninterrupted weeks away from classrooms relieve exam pressure, reduce professional burnout among teaching staff, and give older teenagers valuable opportunities to take seasonal part-time jobs, volunteer in their communities, or travel. Longer breaks also enable younger children to develop independence and social confidence through summer camps, outdoor sports, and extended quality time with grandparents or relatives living far away.\n\nHowever, compelling educational and practical arguments support shortening the summer closure in favour of more frequent, shorter breaks across all terms. Research consistently highlights 'summer learning loss', whereby students—particularly those from disadvantaged backgrounds without access to private tutoring, books, or paid enrichment camps—forget foundational literacy and numeracy skills over an eight-to-ten-week break, forcing teachers to spend several weeks re-teaching old material every autumn. In addition, long summer closures place considerable financial and logistical strain on working parents who must pay for full-time holiday childcare or take unpaid leave while still covering everyday household bills.\n\nIn balance, while school children clearly need meaningful periods of rest outside the classroom, spreading vacation weeks more evenly across terms—reducing summer closure to around four or five weeks—preserves recovery and family time while protecting educational continuity and easing childcare pressures.",
     "examinerComment": "A well-structured essay that addresses both sides of the prompt. The language is natural and cohesive devices are used effectively."
    }
   },
@@ -9253,55 +9443,55 @@ const IELTS_TEST_DATA = {
        "num": 2,
        "type": "FILL",
        "text": "Peak Rentals comments: The furniture is very _________",
-       "instruction": "Questions 1-10<br/>Complete the table below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 3,
        "type": "FILL",
        "text": "Peak Rentals special offer: free _________ with every living room set",
-       "instruction": "Questions 1-10<br/>Complete the table below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 4,
        "type": "FILL",
        "text": "_________ and Oliver",
-       "instruction": "Questions 1-10<br/>Complete the table below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 5,
        "type": "FILL",
        "text": "Aaron and Oliver: 12% monthly fee for _________",
-       "instruction": "Questions 1-10<br/>Complete the table below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 6,
        "type": "FILL",
        "text": "Larch Furniture: Offers cheapest prices for renting furniture and _________ items",
-       "instruction": "Questions 1-10<br/>Complete the table below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 7,
        "type": "FILL",
        "text": "Larch Furniture comments: Must have own _________",
-       "instruction": "Questions 1-10<br/>Complete the table below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 8,
        "type": "FILL",
        "text": "_________ Rentals",
-       "instruction": "Questions 1-10<br/>Complete the table below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 9,
        "type": "FILL",
        "text": "Space Rentals: See the _________ for the most up-to-date prices",
-       "instruction": "Questions 1-10<br/>Complete the table below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 10,
        "type": "FILL",
        "text": "Space Rentals: _________ are allowed within 7 days of delivery",
-       "instruction": "Questions 1-10<br/>Complete the table below."
+       "instruction": "Questions 1-10<br/>Complete the table below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       }
      ],
      "transcript": "<p><strong>MAN</strong> Good morning</p>\n<p><strong>WOMAN</strong> Hi, this is Michelin Meyer. I&rsquo;m renting your house on Archwood Avenue. I&rsquo;m due to move in next week.</p>\n<p><strong>MAN</strong> Oh, yes. Hello, Ms. Meyer. What can I do for you?</p>\n<p><strong>WOMAN</strong> When I viewed the house, I told you I&rsquo;ll most probably need to rent some furniture, at least until I know whether my temporary work contract is going to be made permanent.</p>\n<p><strong>MAN</strong> Yes, of course. I remember. And I said I could give you some information about furniture rental companies in the city.</p>\n<p><strong>WOMAN</strong> That&rsquo;s right.</p>\n<p><strong>MAN</strong> Well, the biggest company is called Peak Rentals. I&rsquo;ve recommended them to other people and have always heard positive reports about them.</p>\n<p><strong>WOMAN</strong> Could you give me an idea of their costs?</p>\n<p><strong>MAN</strong> Sure. I actually have one of their brochures here. It says the monthly price per room starts at $105 and goes up to $239. That depends on which rooms you need furniture for, of course.</p>\n<p><strong>WOMAN</strong> Sure. It&rsquo;s just to get a general idea of how much it&rsquo;s going to cost. And you said you had some positive feedback about this company?</p>\n<p><strong>MAN</strong> Yes. People have mentioned that the furniture from Peak Rentals is more modern than any of the other companies. And also, once you place an order, the furniture will be delivered to you in just one or two days.</p>\n<p><strong>WOMAN</strong> That would be really helpful.</p>\n<p><strong>MAN</strong> Oh, and the brochure says that there&rsquo;s a special offer at the moment. If you rent living room furniture, I believe that&rsquo;s a set of chairs and a TV table, you&rsquo;ll also get a lamp at no extra cost.</p>\n<p><strong>WOMAN</strong> Okay, but you know, that price range you gave is more than I was hoping to pay.</p>\n<p><strong>MAN</strong> Then you could try Aaron and Oliver.</p>\n<p><strong>WOMAN</strong> Sorry, what and Oliver?</p>\n<p><strong>MAN</strong> Aaron, double A-R-O-N</p>\n<p><strong>WOMAN</strong> OK, are they cheaper</p>\n<p><strong>MAN</strong> I say they are a mid company. But if you chose them you need to be aware that they charge an extra 12% every month in case of damage</p>\n<p><strong>WOMAN</strong> Oh, I see. I&rsquo;d have to do the math carefully then.</p>\n<p><strong>MAN</strong> Right. But one helpful thing is that they also do cleaning for customers.</p>\n<p><strong>WOMAN</strong> For the furniture?</p>\n<p><strong>MAN</strong> For the house.</p>\n<p><strong>WOMAN</strong> Oh, I see. I probably won&rsquo;t need that.</p>\n<p><em>-----------------------</em></p>\n<p><strong>MAN</strong> There&rsquo;s another company called Larch Furniture. It&rsquo;s quite new, and it has the lowest prices in town. That&rsquo;s for both furniture and also electronic equipment.</p>\n<p><strong>WOMAN</strong> Well, that would be good. I&rsquo;m not bringing much with me, and I won&rsquo;t have much time to go shopping after I start my job.</p>\n<p><strong>MAN</strong> There are two things you need to know about large furniture. First of all you have to take out insurance on the furniture and you need to organize that yourself</p>\n<p><strong>WOMAN</strong> That wouldn&rsquo;t be too hard.</p>\n<p>MAN Also you can take out a contract for less than six months but I figure that might not be a problem for you. You&rsquo;re renting the house for 12 months after all, aren&rsquo;t you?</p>\n<p><strong>WOMAN</strong> Yes, okay. Well, I&hellip;</p>\n<p>MAN Sorry to interrupt. I just thought of another furniture rental company. It&rsquo;s called Space Rentals, and it&rsquo;s located very near to the house.</p>\n<p><strong>WOMAN</strong> Okay.</p>\n<p><strong>MAN</strong> I don&rsquo;t have any information about their charges, so it&rsquo;s best to use their app to find out what it would cost you to use them.</p>\n<p><strong>WOMAN</strong> Okay, thanks. I&rsquo;ll do that.</p>\n<p><strong>MAN</strong> One good thing about that company is that if you don&rsquo;t like the furniture once it&rsquo;s delivered, you can request exchanges, as long as you do that within a week of receiving it.</p>\n<p><strong>WOMAN</strong> That sounds really great. Okay, well, thanks very much. That&rsquo;s so helpful</p>"
@@ -9406,7 +9596,7 @@ const IELTS_TEST_DATA = {
         "F",
         "G"
        ],
-       "instruction": "Questions 17-20<br/>Choose the correct letter, A-G."
+       "instruction": "Questions 17-20<br/>Label the map below. Choose the correct letter, A-G."
       },
       {
        "num": 19,
@@ -9421,7 +9611,7 @@ const IELTS_TEST_DATA = {
         "F",
         "G"
        ],
-       "instruction": "Questions 17-20<br/>Choose the correct letter, A-G."
+       "instruction": "Questions 17-20<br/>Label the map below. Choose the correct letter, A-G."
       },
       {
        "num": 20,
@@ -9436,7 +9626,7 @@ const IELTS_TEST_DATA = {
         "F",
         "G"
        ],
-       "instruction": "Questions 17-20<br/>Choose the correct letter, A-G."
+       "instruction": "Questions 17-20<br/>Label the map below. Choose the correct letter, A-G."
       }
      ],
      "transcript": "<p>Hello, I&rsquo;m Hayden. I&rsquo;m one of the archaeologists investigating the site here at Bidcuster. This is the third summer for this community project, and most of the people digging here are volunteers. I&rsquo;m a full-time archaeologist for the town council, but I was asked to join the project by NHA, a charity which sets up projects like this up and down the country. As you can see, we&rsquo;re next to Bidcaster Castle, which is great because the owners let us use their facilities. So, how did we get to where we are today?</p>\n<p>Many archaeology projects happen when an ancient object is found, and in our case that object was a gold coin. Coins are often found by people using metal detectors to look for things buried in the ground or coins are uncovered when wild animals like rabbits have been digging tunnels. Here, a walker found it on the ground after a rainstorm washed away some of the earth and sand. When the story of the gold coin hit the news, Peter Swift, an amateur historian, contacted me to say he believed there had been a village on this site, centuries before the castle was built. Just by chance, the team found some old maps and documents in our library, which showed 500-year-old drawings of ruined buildings on the grassy area between the outer stone walls of the castle and the river. We knew then we were onto something. Over the three summers the team has been here, we&rsquo;ve found the remains of several buildings, and more broken pots than you can count. Normally you&rsquo;d expect to find brooches and other jewellery, but we&rsquo;re still waiting to uncover any such items. The people who once lived here were skilled at making tools from animal bones, as you&rsquo;ll see when you visit the exhibition. Besides the discovery of the village, we&rsquo;ve also found evidence of human activity on the other side of the river. No other houses or huts so far, but we can see the borders of an ancient field system. At one point we found a long wall and thought it was an ancient palace, but it turned out to be a modern wall. This summer&rsquo;s work will end soon, but we&rsquo;ll be back next summer. In the meantime, we&rsquo;re putting on a series of guided tours for school groups this autumn. Oh, and maybe you saw the TV documentary about our project. That suggests the objects we&rsquo;ve found are going to the town&rsquo;s museum, but we don&rsquo;t know that for sure yet.</p>\n<p><em>----------------------</em></p>\n<p>When you enter the site, please make sure you keep to the paths at all times. There are a few other things, the highlights of the site if you like, that I want to mention. Take a look at the map. Our present location is marked at the bottom. This year, we&rsquo;ve identified the foundations of an ancient bridge, and it&rsquo;s really exciting today because a team of divers are in the river searching for lost objects. To reach the bridge, take the main path ahead of you, go straight on, and keep going till the path bends to the left. You&rsquo;ll see a smaller track leading off to the right. Follow that to take you to the river, where the divers are. You might be interested to see the rubbish pit. This is very near the castle walls in the north-west corner of the site. It actually dates to the time of the castle and not the ancient village. We found oyster shells and fish bones, and we assumed they were thrown from the castle kitchen above. One area we excavated in the first summer uncovered the site of a meeting hall. We knew it was an important building because it had two rows of post holes, deep enough to support a large roof. It is the largest structure in the central area of the site next to the current excavation area. Last year we discovered a fish pond in the ancient village. Normally these were beside a river. The pond here is further away, but it&rsquo;s possible the river has moved slightly. Anyway, to get there from here, you turn right at the first information board you come to and follow the path into the trees. Before you come out of the trees, you&rsquo;ll see it on your right. If you reach the river, you&rsquo;ve gone too far. So, does anyone have&hellip;</p>",
@@ -9540,7 +9730,7 @@ const IELTS_TEST_DATA = {
         "E. It contains insights into the show.",
         "F. It resembles an artwork."
        ],
-       "instruction": "Questions 27-30<br/>Choose FOUR answers from the box."
+       "instruction": "Questions 27-30<br/>What comment is made about the programme for each of the following shows? Choose FOUR answers from the box and write the correct letter, A-F."
       },
       {
        "num": 29,
@@ -9554,7 +9744,7 @@ const IELTS_TEST_DATA = {
         "E. It contains insights into the show.",
         "F. It resembles an artwork."
        ],
-       "instruction": "Questions 27-30<br/>Choose FOUR answers from the box."
+       "instruction": "Questions 27-30<br/>What comment is made about the programme for each of the following shows? Choose FOUR answers from the box and write the correct letter, A-F."
       },
       {
        "num": 30,
@@ -9568,7 +9758,7 @@ const IELTS_TEST_DATA = {
         "E. It contains insights into the show.",
         "F. It resembles an artwork."
        ],
-       "instruction": "Questions 27-30<br/>Choose FOUR answers from the box."
+       "instruction": "Questions 27-30<br/>What comment is made about the programme for each of the following shows? Choose FOUR answers from the box and write the correct letter, A-F."
       }
      ],
      "transcript": "<p><strong>MAYA</strong> So, Finn, I&rsquo;ve done as much as I can for our project on theatre programmes. How&rsquo;s your research coming along?</p>\n<p><strong>FINN</strong> OK, Maya. I didn&rsquo;t know theatre programmes are called playbills in the USA till I started looking into the topic. Even though I struggled to find many useful websites, I&rsquo;m glad we picked this subject. No one else on the course is doing the same as us, although it is one of the research areas of the module convener.</p>\n<p><strong>MAYA</strong> That might actually put some people off.</p>\n<p><strong>FINN</strong> I suppose so. Anyway I hadn&rsquo;t realised there are actually companies specialising in creating theatre programmes</p>\n<p><strong>MAYA</strong> Yes they are quite common nowadays. Contrary to what many people think, theatres don&rsquo;t hire people to do the programmes. In fact, companies buy the rights to publish programmes on the theatre&rsquo;s behalf and then make their money selling advertising space within the programme booklet.</p>\n<p><strong>FINN</strong> It must be easier for theatres to do it that way.</p>\n<p><strong>MAYA</strong> Yes.</p>\n<p><strong>FINN</strong> I remember reading something about programmes in early British theatre. It said that the cast was always very important.</p>\n<p><strong>MAYA</strong> Yeah, audiences were very familiar with leading actors and big names would draw huge crowds.</p>\n<p><strong>FINN</strong> But I hadn&rsquo;t realised that if the programme named a famous actor, that&rsquo;s who the public expected to perform. And if that didn&rsquo;t happen, people accused the theatre of breaking their agreement with the audience. They would demand refunds and if they didn&rsquo;t get them, there were riots.</p>\n<p><strong>MAYA</strong> Outrageous! That&rsquo;d never happen now.</p>\n<p><strong>FINN</strong> No, people are too polite, even when they&rsquo;re disappointed if the star of the show misses a performance.</p>\n<p><strong>MAYA</strong> We should definitely include that information about early audiences in our project. I also think it&rsquo;s important to mention that lots of ordinary people at that time were illiterate, so theatre programmes were of limited value in advertising plays. When a company of actors arrived in a town, they&rsquo;d parade around the streets in their costumes, beating drums and announcing their upcoming performances.</p>\n<p><strong>FINN</strong> Interesting. I couldn&rsquo;t imagine that happening now either.</p>\n<p><strong>MAYA</strong> There&rsquo;s also an interesting comparison to make between 18th and 19th century programmes.</p>\n<p><strong>FINN</strong> Wasn&rsquo;t it in the 19th century that theatre programmes started to resemble programs today</p>\n<p><strong>MAYA</strong> Yes and unlike programs from the 18th century they always used colour</p>\n<p><strong>FINN</strong> And there was a greater variety of designs. But personally I think 18th century programmes were superior because they told the theatregoers so many things, including about the actors.</p>\n<p><strong>MAYA</strong> And about the writer, the plot and sometimes the history of the play.</p>\n<p><strong>FINN</strong> That&rsquo;s right. What should we say about theatre programmes in the 20th century?</p>\n<p><strong>MAYA</strong> I reckon the most important thing is the dramatic change they underwent during World War II.</p>\n<p><strong>FINN</strong> When the government imposed restrictions on the use of paper.</p>\n<p><strong>MAYA</strong> Yeah, but that was only in the UK. In the USA, programmes, or rather playbills, continued to be published in the same format.</p>\n<p><strong>FINN</strong> While here in the UK, programmes became merely a single sheet of paper folded to create four pages for text.</p>\n<p><strong>MAYA</strong> What I don&rsquo;t really get is that after the war they didn&rsquo;t go back to being more than one sheet or change in any way for over 25 years. I know there were paper shortages after the war, but only for five or ten years.</p>\n<p><strong>FINN</strong> Strange.</p>\n<p><em>--------------------------------</em></p>\n<p><strong>MAYA</strong> I got some pictures of programmes we could include on the slides for our presentation.</p>\n<p><strong>FINN</strong> I found a couple too Maya. Let go through and see what we think</p>\n<p><strong>MAYA</strong> Um oh this is an old one for a play called Ruey Blass</p>\n<p><strong>FINN</strong> Never heard of that. But the programme looks very decorative.</p>\n<p><strong>MAYA</strong> Good enough to put in a frame on the wall. The images are just beautiful. Finn, what did you find?</p>\n<p><strong>FINN</strong> I&rsquo;ve got some pages from a programme for Man of La Mancha. I thought this was a good programme to show, not because of the pictures, but because it contains articles written by members of the theatre company, so we can learn how the production was created and the thoughts and feelings of the cast.</p>\n<p><strong>MAYA</strong> Good. I&rsquo;ve got a copy of a programme that&rsquo;s now in a museum. It&rsquo;s for The Tragedy of Jane Shore and it&rsquo;s said to be the earliest surviving document to have been printed on Australia&rsquo;s first printing press</p>\n<p><strong>FINN</strong> Fantastic!</p>\n<p><strong>MAYA</strong> Another programme to talk about is for The Sailors Festival. It comes from the British Library&rsquo;s digitised collection of programmes that was started a few years ago. It already comprises over 200,000 programmes which is amazing!</p>\n<p><strong>FINN</strong> Huh. Wish I&rsquo;d known about it while I was doing my research.</p>"
@@ -9704,7 +9894,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "The ice transportation business made some Boston ship owners very wealthy in the early 1800s.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 8-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 8-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -9716,7 +9906,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "A disadvantage of the freezing process invented in Australia was that it affected the taste of food.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 8-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 8-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -9728,7 +9918,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "Clarence Birdseye travelled to Labrador in order to learn how the Inuit people froze fish.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 8-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 8-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -9740,7 +9930,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "Swanson Foods invested a great deal of money in the promotion of the TV Dinner.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 8-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 8-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -9752,7 +9942,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "Swanson Foods developed a new style of container for the launch of the TV Dinner.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 8-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 8-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -9764,7 +9954,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "The US frozen food industry is currently the largest in the world.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 8-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 8-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -10139,12 +10329,12 @@ const IELTS_TEST_DATA = {
    "task1": {
     "prompt": "Little Chalfont Library: The charts below give information about a public library in a town called Little Chalfont. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
     "image": "<div style='text-align:left;font-family:Inter,Arial,sans-serif;font-size:11.5px;color:#111827;display:flex;flex-direction:column;gap:14px;'><div style='display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;'><div style='border:1px solid #d1d5db;border-radius:8px;padding:10px;background:#fff;'><div style='font-weight:700;font-size:11.5px;text-align:center;margin-bottom:8px;'>Age of library members (2016)</div><svg viewBox='0 0 210 175' style='width:100%;height:auto;display:block;'><g transform='translate(105,66)'><path d='M 0 0 L 0 -54 A 54 54 0 1 1 -3.4 53.9 Z' fill='#1d4ed8' stroke='#fff' stroke-width='1.5'/><path d='M 0 0 L -3.4 53.9 A 54 54 0 0 1 -53.5 -7.5 Z' fill='#059669' stroke='#fff' stroke-width='1.5'/><path d='M 0 0 L -53.5 -7.5 A 54 54 0 0 1 -36.9 -39.4 Z' fill='#eab308' stroke='#fff' stroke-width='1.5'/><path d='M 0 0 L -36.9 -39.4 A 54 54 0 0 1 0 -54 Z' fill='#dc2626' stroke='#fff' stroke-width='1.5'/><text x='28' y='4' text-anchor='middle' font-size='10.5' font-weight='800' fill='#fff'>51%</text><text x='-24' y='24' text-anchor='middle' font-size='10' font-weight='800' fill='#fff'>22%</text><text x='-34' y='-16' text-anchor='middle' font-size='9.5' font-weight='800' fill='#111827'>15%</text><text x='-14' y='-36' text-anchor='middle' font-size='9.5' font-weight='800' fill='#fff'>12%</text></g><g font-size='9.5' fill='#374151'><rect x='6' y='132' width='9' height='9' rx='2' fill='#1d4ed8'/><text x='18' y='140'>Adults 18–64 (51%)</text><rect x='114' y='132' width='9' height='9' rx='2' fill='#059669'/><text x='126' y='140'>Children (22%)</text><rect x='6' y='150' width='9' height='9' rx='2' fill='#eab308'/><text x='18' y='158'>Age 13–17 (15%)</text><rect x='114' y='150' width='9' height='9' rx='2' fill='#dc2626'/><text x='126' y='158'>Adults 65+ (12%)</text></g></svg></div><div style='border:1px solid #d1d5db;border-radius:8px;overflow:hidden;background:#fff;'><div style='background:#f3f4f6;padding:7px 10px;font-weight:700;font-size:11.5px;border-bottom:1px solid #d1d5db;text-align:center;'>Total loans by category (2016)</div><table style='width:100%;border-collapse:collapse;font-size:11px;'><tbody><tr style='border-bottom:1px solid #f3f4f6;'><td style='padding:5px 9px;'>Children&rsquo;s fiction</td><td style='padding:5px 9px;text-align:right;font-weight:700;'>38%</td></tr><tr style='border-bottom:1px solid #f3f4f6;'><td style='padding:5px 9px;'>Adult fiction</td><td style='padding:5px 9px;text-align:right;font-weight:700;'>38%</td></tr><tr style='border-bottom:1px solid #f3f4f6;'><td style='padding:5px 9px;'>Adult non-fiction</td><td style='padding:5px 9px;text-align:right;font-weight:700;'>13%</td></tr><tr style='border-bottom:1px solid #f3f4f6;'><td style='padding:5px 9px;'>Children&rsquo;s non-fiction</td><td style='padding:5px 9px;text-align:right;font-weight:700;'>6%</td></tr><tr style='border-bottom:1px solid #f3f4f6;'><td style='padding:5px 9px;'>Adult audiobooks</td><td style='padding:5px 9px;text-align:right;font-weight:700;'>2%</td></tr><tr style='border-bottom:1px solid #f3f4f6;'><td style='padding:5px 9px;'>Young adults</td><td style='padding:5px 9px;text-align:right;font-weight:700;'>2%</td></tr><tr><td style='padding:5px 9px;'>Children&rsquo;s DVDs</td><td style='padding:5px 9px;text-align:right;font-weight:700;'>1%</td></tr></tbody></table></div></div><div style='border:1px solid #d1d5db;border-radius:8px;padding:10px;background:#fff;'><div style='font-weight:700;font-size:12px;text-align:center;margin-bottom:6px;'>Total number of library loans (2007–2016)</div><svg viewBox='0 0 460 190' style='width:100%;height:auto;display:block;'><g stroke='#e5e7eb' stroke-width='1'><line x1='52' y1='20' x2='445' y2='20'/><line x1='52' y1='48' x2='445' y2='48'/><line x1='52' y1='76' x2='445' y2='76'/><line x1='52' y1='104' x2='445' y2='104'/><line x1='52' y1='132' x2='445' y2='132'/></g><line x1='52' y1='20' x2='52' y2='160' stroke='#374151' stroke-width='1.2'/><line x1='52' y1='160' x2='445' y2='160' stroke='#374151' stroke-width='1.2'/><g font-size='9.5' fill='#4b5563' text-anchor='end'><text x='47' y='24'>25,000</text><text x='47' y='52'>20,000</text><text x='47' y='80'>15,000</text><text x='47' y='108'>10,000</text><text x='47' y='136'>5,000</text><text x='47' y='163'>0</text></g><g fill='#2563eb'><rect x='64' y='70.4' width='22' height='89.6'/><rect x='102' y='62.0' width='22' height='98.0'/><rect x='140' y='50.8' width='22' height='109.2'/><rect x='178' y='45.2' width='22' height='114.8'/><rect x='216' y='42.4' width='22' height='117.6'/><rect x='254' y='53.6' width='22' height='106.4'/><rect x='292' y='67.6' width='22' height='92.4'/><rect x='330' y='56.4' width='22' height='103.6'/><rect x='368' y='45.2' width='22' height='114.8'/><rect x='406' y='36.8' width='22' height='123.2'/></g><g font-size='9.5' fill='#374151' text-anchor='middle' font-weight='600'><text x='75' y='174'>2007</text><text x='113' y='174'>2008</text><text x='151' y='174'>2009</text><text x='189' y='174'>2010</text><text x='227' y='174'>2011</text><text x='265' y='174'>2012</text><text x='303' y='174'>2013</text><text x='341' y='174'>2014</text><text x='379' y='174'>2015</text><text x='417' y='174'>2016</text></g></svg></div></div>",
-    "modelAnswer": "The charts present data on the membership, loan categories, and total loans at Little Chalfont Library in 2016 and over the 10-year period from 2007 to 2016.\n\nOverall, total library loans followed a general upward trend over the decade, rising from 16,000 in 2007 to a peak of around 22,000 in 2016 despite a dip between 2011 and 2013. In 2016, adults aged 18–64 accounted for just over half of all members (51%), while children's fiction and adult fiction were equally the most popular borrowing categories at 38% each.",
+    "modelAnswer": "The pie chart, table, and bar chart provide information on member age distribution and loan categories in 2016, alongside annual loan totals from 2007 to 2016 at Little Chalfont Library.\n\nOverall, working-age adults formed the majority of library members in 2016, while adult and children's fiction dominated borrowing. Over the decade, annual loans followed an upward trend overall despite a temporary decline between 2011 and 2013.\n\nIn 2016, adults aged 18–64 accounted for 51% of all members, followed by children at 22%, teenagers aged 13–17 at 15%, and adults aged 65 and over at 12%. That same year, children's fiction and adult fiction tied as the most borrowed categories at 38% each, together representing over three-quarters of total loans. Adult non-fiction ranked third at 13%, ahead of children's non-fiction (6%), while adult audiobooks, young adult items, and children's DVDs comprised only 1%–2% each.\n\nLooking at total borrowing between 2007 and 2016, loans grew steadily from 16,000 in 2007 to 21,000 in 2011. Numbers then declined for two consecutive years to 16,500 in 2013 before recovering strongly to reach a ten-year high of 22,000 in 2016.",
     "examinerComment": "The response identifies the main trends in the charts. The integration of different data points is successful, showing a clear overview."
    },
    "task2": {
     "prompt": "Some people have decided to reduce the number of times they fly every year or to stop flying altogether. Do you think the environmental benefits of this development outweigh the disadvantages for individuals and businesses?",
-    "modelAnswer": "With growing concerns about carbon emissions, many individuals are choosing to limit or stop air travel. While this has clear environmental benefits, it also presents significant challenges for individuals and businesses.\n\nOn the one hand, air travel is a major contributor to greenhouse gases. Reducing flights is one of the most effective ways for individuals to lower their carbon footprint. On the other hand, air travel is crucial for global business, tourism, and international relations. Restricting flights could damage tourism-dependent economies and make global collaboration more difficult.",
+    "modelAnswer": "Driven by concern over climate change, an increasing number of people are choosing to cut back on air travel or abandon flying entirely. Although reducing aviation brings genuine environmental gains, I believe that widespread avoidance of flying would create economic and social disadvantages for individuals and businesses that outweigh the modest ecological savings of individual boycotts unless cleaner aviation alternatives are developed.\n\nAdmittedly, curbing air travel lowers carbon emissions per passenger more rapidly than almost any other personal lifestyle change. Because commercial aircraft burn large volumes of jet fuel at high altitudes, even a single long-haul return flight generates a substantial carbon footprint. If large numbers of travellers shift to high-speed rail for domestic and short regional journeys, emissions can be cut significantly without sacrificing mobility.\n\nNevertheless, the disadvantages for businesses and ordinary citizens of drastically curtailing air travel are considerable. Modern supply chains, international trade negotiations, academic collaboration, and multinational firms rely on rapid face-to-face contact across continents that video calls cannot wholly replace. Furthermore, entire developing and island economies depend heavily on international tourism for employment, small-business survival, and foreign exchange. At a personal level, banning or severely restricting flights cuts off migrant workers and dispersed families from visiting relatives abroad and limits cultural exchange.\n\nIn conclusion, while replacing short-haul flights with rail is sensible, widespread abandonment of air travel imposes disproportionate harm on global commerce, tourism-dependent communities, and personal connections. Investing in sustainable aviation fuels, aircraft efficiency, and carbon-pricing reforms offers a far more practical route to decarbonising travel without isolating societies.",
     "examinerComment": "This is a well-reasoned response that addresses both sides of the issue. Vocabulary is sophisticated and grammatical structures are accurate."
    }
   },
@@ -10226,55 +10416,55 @@ const IELTS_TEST_DATA = {
        "num": 2,
        "type": "FILL",
        "text": "George Street Hotel cost of family room per night: £ _________",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 3,
        "type": "FILL",
        "text": "Recommended trips: a _________ tour of the city centre (starts in Carlton Square)",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 4,
        "type": "FILL",
        "text": "Recommended trips: a trip by _________ to the old fort",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 5,
        "type": "FILL",
        "text": "Science Museum: best day to visit: _________",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 6,
        "type": "FILL",
        "text": "Science Museum: see the exhibition about _________",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 7,
        "type": "FILL",
        "text": "Clacton Market: good for _________ food",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 8,
        "type": "FILL",
        "text": "Clacton Market: need to have lunch before _________ p.m.",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 9,
        "type": "FILL",
        "text": "Theatre tickets: save up to _________ % on ticket prices",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 10,
        "type": "FILL",
        "text": "Blakewell Gardens: climb Telegraph Hill to see a view of the _________",
-       "instruction": "Questions 1-10<br/>Complete the notes below."
+       "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       }
      ],
      "transcript": "<p><strong>MAN</strong> Sandra, I seem to remember you had some family visitors staying with you recently</p>\n<p><strong>WOMAN</strong> Yeah that right. My brother and his family were here a couple of months ago.</p>\n<p><strong>MAN</strong> OK, good. Well, I wanted to ask for your advice. I got my cousin and her family visiting next month and as I don&rsquo;t have kids, I&rsquo;ve no idea where to take them.</p>\n<p><strong>WOMAN</strong> Right. What about accommodation? Are they going to stay with you in your flat?</p>\n<p><strong>MAN</strong> No, thankfully. There wouldn&rsquo;t be room. My cousin wants me to recommend a hotel. Do you know anywhere?</p>\n<p><strong>WOMAN</strong> Yes, I do actually. I always recommend people stay at the Kings Hotel.</p>\n<p><strong>MAN</strong> Where&rsquo;s that near?</p>\n<p><strong>WOMAN</strong> It&rsquo;s about a five minutes walk from Murray Station, so nice and central. It&rsquo;s actually on George Street.</p>\n<p><strong>MAN</strong> Oh yes, I know.</p>\n<p><strong>WOMAN</strong> I think they&rsquo;re on quite a tight budget, so how much roughly is it to stay there? If you book a family room, it&rsquo;s about &pound;125 per night. My brother paid for two double rooms in the end, and I think that was around &pound;95 for each room.</p>\n<p><strong>MAN</strong> Oh, that&rsquo;s not too bad.</p>\n<p><strong>WOMAN</strong> So how old are your cousins&rsquo; kids?</p>\n<p><strong>MAN</strong> Twelve and nine. So I want to organise some trips while they&rsquo;re here. I was thinking of doing a bus tour of the city centre, as none of them have been here before.</p>\n<p><strong>WOMAN</strong> Those bus tours are quite expensive. I think it&rsquo;s better to do a walking tour. It gives you a much better feel for the city. There&rsquo;s one that starts from Colton Square. It takes a couple of hours and doesn&rsquo;t cost that much.</p>\n<p><strong>MAN</strong> Sounds good. I&rsquo;ll look that up. Thanks.</p>\n<p><strong>WOMAN</strong> If the weather&rsquo;s nice, one thing you could do is visit the old fort. You could get there by boat. The whole trip takes half a day.</p>\n<p><strong>MAN</strong> That&rsquo;s a really good idea. I&rsquo;d like to do that myself. And if the weather bad I was thinking they could go to the science museum. But maybe they could do that when I'm at work.</p>\n<p><strong>WOMAN</strong> Yeah don't forget it closed on Mondays</p>\n<p><strong>MAN</strong> They're here from Saturday for four nights so Tuesday would be best I think</p>\n<p><strong>WOMAN</strong> And it won&rsquo;t be so crowded then. Saturdays are terrible. I took my kids to the exhibition on old computers there and it was far too crowded. I wanted to go back but it&rsquo;s finished now.</p>\n<p><strong>MAN</strong> That&rsquo;s a shame. My cousin&rsquo;s kids would have enjoyed that.</p>\n<p><strong>WOMAN</strong> There&rsquo;s another one starting soon on space, which looks really good too.</p>\n<p><strong>MAN</strong> OK, well, I&rsquo;ll mention that to my cousin.</p>\n<p><em>------------------------</em></p>\n<p><strong>WOMAN</strong> Have you thought about where to take them to eat?</p>\n<p><strong>MAN</strong> Well, I really like all the food stalls at Clacton Market. My cousin&rsquo;s vegetarian. I know it&rsquo;s one of the best places for that kind of food.</p>\n<p><strong>WOMAN</strong> Definitely, and there&rsquo;ll be loads of choices for the kids too. You need to get there quite early, though. At the weekend, most of the stores stop serving lunch at 2.30.</p>\n<p>MAN Good point. It&rsquo;s all going to need careful planning. My cousin said she&rsquo;d love to take the kids to a show at the theatre, but tickets are so expensive.</p>\n<p><strong>WOMAN</strong> I know. But you can get some good deals if you book online with bargainedtickets.com for the following day. On some seats there a 75% discount</p>\n<p><strong>MAN</strong> Really. I must try and get some</p>\n<p><strong>WOMAN</strong> Yeah There are lots of things you can do for free as well. No need to spend a fortune.</p>\n<p><strong>MAN</strong> Like what?</p>\n<p><strong>WOMAN</strong> They&rsquo;re coming next month, right? Well, check and see if it&rsquo;s the same weekend as the Roots Music Festival in Blakewell Gardens.</p>\n<p><strong>MAN</strong> R-O-O-T-S?</p>\n<p><strong>WOMAN</strong> Yeah, check it out online. It&rsquo;s always a family-friendly event and there&rsquo;s no entry charge.</p>\n<p><strong>MAN</strong> That sounds perfect.</p>\n<p><strong>WOMAN</strong> And if you&rsquo;re in Blakewell Gardens, climb Telegraph Hill. You&rsquo;ll be able to look right down on the port. Everyone&rsquo;s always really impressed because it&rsquo;s so huge.</p>\n<p><strong>MAN</strong> Oh yeah, I&rsquo;ve been meaning to do that for ages. I&rsquo;ve heard the view&rsquo;s amazing.</p>\n<p><strong>WOMAN</strong> Yeah, it&rsquo;s really worth the effort.</p>\n<p><strong>MAN</strong> Well, that&rsquo;s given me loads of ideas. Thanks so much.</p>"
@@ -10367,7 +10557,7 @@ const IELTS_TEST_DATA = {
         "G. the introduction of a fee for spectators",
         "H. the length of a game"
        ],
-       "instruction": "Questions 15-20<br/>Choose SIX answers from the box."
+       "instruction": "Questions 15-20<br/>Which event in the history of football in the UK took place in each of the following years? Choose SIX answers from the box and write the correct letter, A-H."
       },
       {
        "num": 17,
@@ -10383,7 +10573,7 @@ const IELTS_TEST_DATA = {
         "G. the introduction of a fee for spectators",
         "H. the length of a game"
        ],
-       "instruction": "Questions 15-20<br/>Choose SIX answers from the box."
+       "instruction": "Questions 15-20<br/>Which event in the history of football in the UK took place in each of the following years? Choose SIX answers from the box and write the correct letter, A-H."
       },
       {
        "num": 18,
@@ -10399,7 +10589,7 @@ const IELTS_TEST_DATA = {
         "G. the introduction of a fee for spectators",
         "H. the length of a game"
        ],
-       "instruction": "Questions 15-20<br/>Choose SIX answers from the box."
+       "instruction": "Questions 15-20<br/>Which event in the history of football in the UK took place in each of the following years? Choose SIX answers from the box and write the correct letter, A-H."
       },
       {
        "num": 19,
@@ -10415,7 +10605,7 @@ const IELTS_TEST_DATA = {
         "G. the introduction of a fee for spectators",
         "H. the length of a game"
        ],
-       "instruction": "Questions 15-20<br/>Choose SIX answers from the box."
+       "instruction": "Questions 15-20<br/>Which event in the history of football in the UK took place in each of the following years? Choose SIX answers from the box and write the correct letter, A-H."
       },
       {
        "num": 20,
@@ -10431,7 +10621,7 @@ const IELTS_TEST_DATA = {
         "G. the introduction of a fee for spectators",
         "H. the length of a game"
        ],
-       "instruction": "Questions 15-20<br/>Choose SIX answers from the box."
+       "instruction": "Questions 15-20<br/>Which event in the history of football in the UK took place in each of the following years? Choose SIX answers from the box and write the correct letter, A-H."
       }
      ],
      "transcript": "<p>Good morning and welcome to City Football Club. I&rsquo;d like to give you some useful information about your visit to the stadium today and then we&rsquo;ll start the tour of the areas of the stadium that are open to visitors. I can see lots of children here today, so just to let mums and dads know a few things before we start. The stadium has lots of stairs and the players&rsquo; tunnel is very dark. Please don&rsquo;t let your children wander off on their own, even for a minute. We don&rsquo;t want any accidents or anyone getting frightened. Cameras are permitted everywhere and you can take pictures of your child shooting a penalty. Assistants are helping to organise this and hopefully the queue won&rsquo;t be too long. It&rsquo;s very hot and sunny out on the pitch today. You can get food and drink at the cafe and I really recommend the healthy lunch boxes for children Also in the cafe, children are invited to do a football drawing. We pick the best one at the end of the afternoon. So don&rsquo;t forget to put your name and contact details on the back. That way if you&rsquo;ve left the stadium before then, we&rsquo;ll send your prize, but sadly we can&rsquo;t return drawings. I&rsquo;d like to mention some features of the tour. We&rsquo;ll start with the 360 cinema experience, which has been very popular over the years, and then I&rsquo;ll take you to the players&rsquo; dressing rooms, before going outside to the seating area and the pitch. I should say, if you&rsquo;d prefer your visit to be self-guided, please collect headphones from the reception, and then you can listen to the pre-recorded information at your own speed. We&rsquo;ve only just introduced this feature and would appreciate your feedback. We&rsquo;re thinking of offering tours in other languages in future, so if you have any thoughts on that, we&rsquo;d welcome those too. If you plan to return another time, you might like to book one of our VIP tours. We&rsquo;ve only just started offering these and they can be booked online.</p>\n<p>----------------</p>\n<p>Now, the stadium you see today was built in 1989 as part of a three-year redevelopment project. While that project was going on, the team had to play its matches at the ground of another club. Apart from that, the club has been here on this site since 1870. As some of you may know, that was the start of a really important decade in the history of football in this country. For example, 1870 was also the year that football teams started to include a player whose role it was to guard the goal. It&rsquo;s hard to imagine what the game must have been like without someone in that position, isn&rsquo;t it? In 1872 and 73, many other clubs were established, both here and abroad. And the following year, in 1874, referees were allowed to send players off if they committed certain offences. And also in that year, teams started having to swap ends at half-time. One fact I was interested to discover was that in early football games the aim was for the scorer to get the ball between two flag posts and later between sticks joined at the top with a piece of tape. In 1875, that tape was replaced with the solid crossbar that we&rsquo;re familiar with today. 1877 saw the founding of further new clubs and the history books tell us that in the same year all the clubs decided to set a limit of 90 minutes for each match Before that it was a more casual arrangement and this sometimes caused huge arguments and sometimes fights during matches when one team called the end of the game and the other team wanted to play on to try and score a winning goal. By 1878, the number of teams in the Football League increased again. In addition, referees started using whistles and electric lamps were installed on certain pitches. This was a significant change, as games could then be played in the evenings all year round. In 1880, clubs began to charge fans for admission to games, even though players were still amateurs and had other proper jobs. That&rsquo;s hard to imagine in the modern professional game. where top players earn significant sums of money from both playing and commercial activities.</p>"
@@ -10694,7 +10884,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "Georgia O&rsquo;Keeffe&rsquo;s style was greatly influenced by the changing fashions in art over the seven decades of her career.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 8-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 8-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -10706,7 +10896,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "When O&rsquo;Keeffe finished high school, she had already made her mind up about the career that she wanted.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 8-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 8-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -10718,7 +10908,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "Alfred Stieglitz first discovered O&rsquo;Keeffe&rsquo;s work when she sent some abstract drawings to his gallery in New York City.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 8-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 8-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -10730,7 +10920,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "O&rsquo;Keeffe was the subject of Stieglitz&rsquo;s photographic work for many years.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 8-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 8-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -10742,7 +10932,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "O&rsquo;Keeffe&rsquo;s paintings of the patio of her house in Abiquiu were among the artist&rsquo;s favourite works.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 8-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 8-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -10754,7 +10944,7 @@ const IELTS_TEST_DATA = {
        "type": "TFNG",
        "text": "O&rsquo;Keeffe produced a greater quantity of work during the 1950s to 1970s than at any other time in her life.",
        "location": "Passage 1",
-       "instruction": "Questions 7-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 7-13 on your answer sheet.",
+       "instruction": "Questions 8-13<br/>Do the following statements agree with the information given in Reading Passage 1?<br/>In boxes 8-13 on your answer sheet, write:<br/>TRUE — if the statement agrees with the information<br/>FALSE — if the statement contradicts the information<br/>NOT GIVEN — if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -10772,7 +10962,7 @@ const IELTS_TEST_DATA = {
        "type": "MATCHING_INFO",
        "text": "how a type of plant functions as a natural protection for coastlines",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-18 on your answer sheet.",
+       "instruction": "Questions 14-17<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-17 on your answer sheet.",
        "options": [
         "A",
         "B",
@@ -10787,7 +10977,7 @@ const IELTS_TEST_DATA = {
        "type": "MATCHING_INFO",
        "text": "a prediction about how long it could take to stop noticing the effects of climate change",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-18 on your answer sheet.",
+       "instruction": "Questions 14-17<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-17 on your answer sheet.",
        "options": [
         "A",
         "B",
@@ -10802,7 +10992,7 @@ const IELTS_TEST_DATA = {
        "type": "MATCHING_INFO",
        "text": "a reference to the fact that a solution is particularly cost-effective",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-18 on your answer sheet.",
+       "instruction": "Questions 14-17<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-17 on your answer sheet.",
        "options": [
         "A",
         "B",
@@ -10817,7 +11007,7 @@ const IELTS_TEST_DATA = {
        "type": "MATCHING_INFO",
        "text": "a mention of a technology used to locate areas most in need of intervention",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-18 on your answer sheet.",
+       "instruction": "Questions 14-17<br/>Reading Passage 2 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G, in boxes 14-17 on your answer sheet.",
        "options": [
         "A",
         "B",
@@ -11110,12 +11300,12 @@ const IELTS_TEST_DATA = {
    "task1": {
     "prompt": "How bamboo fabric is made: The diagram below shows how fabric is manufactured from bamboo. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
     "image": "<svg viewBox='0 0 620 490' style='width:100%;height:auto;display:block;background:#fff;border:1px solid #e5e7eb;border-radius:10px;font-family:Inter,Arial,sans-serif;' aria-label='How bamboo fabric is made diagram'><defs><marker id='arr12' viewBox='0 0 10 10' refX='7' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M 0 1 L 10 5 L 0 9 z' fill='#4b5563'/></marker></defs><text x='310' y='26' text-anchor='middle' font-size='14' font-weight='800' fill='#111827'>How bamboo fabric is made</text><g><rect x='22' y='44' width='168' height='118' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.3'/><circle cx='39' cy='61' r='11' fill='#111827'/><text x='39' y='65' text-anchor='middle' font-size='11' font-weight='800' fill='#facc15'>1</text><line x1='82' y1='116' x2='82' y2='66' stroke='#16a34a' stroke-width='3.5'/><line x1='106' y1='116' x2='106' y2='60' stroke='#16a34a' stroke-width='3.5'/><line x1='130' y1='116' x2='130' y2='70' stroke='#16a34a' stroke-width='3.5'/><line x1='66' y1='116' x2='146' y2='116' stroke='#92400e' stroke-width='2.5'/><text x='106' y='136' text-anchor='middle' font-size='10.5' font-weight='700' fill='#111827'>Plant bamboo</text><text x='106' y='150' text-anchor='middle' font-size='10' fill='#4b5563'>(in spring)</text><line x1='194' y1='103' x2='220' y2='103' stroke='#4b5563' stroke-width='2' marker-end='url(#arr12)'/><rect x='226' y='44' width='168' height='118' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.3'/><circle cx='243' cy='61' r='11' fill='#111827'/><text x='243' y='65' text-anchor='middle' font-size='11' font-weight='800' fill='#facc15'>2</text><line x1='282' y1='104' x2='342' y2='96' stroke='#65a30d' stroke-width='4'/><line x1='284' y1='112' x2='344' y2='104' stroke='#65a30d' stroke-width='4'/><rect x='308' y='92' width='10' height='24' fill='#92400e'/><text x='310' y='136' text-anchor='middle' font-size='10.5' font-weight='700' fill='#111827'>Harvest bamboo</text><text x='310' y='150' text-anchor='middle' font-size='10' fill='#4b5563'>(in autumn)</text><line x1='398' y1='103' x2='424' y2='103' stroke='#4b5563' stroke-width='2' marker-end='url(#arr12)'/><rect x='430' y='44' width='168' height='118' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.3'/><circle cx='447' cy='61' r='11' fill='#111827'/><text x='447' y='65' text-anchor='middle' font-size='11' font-weight='800' fill='#facc15'>3</text><circle cx='492' cy='90' r='16' fill='#e2e8f0' stroke='#475569' stroke-width='1.5' stroke-dasharray='4 2'/><rect x='518' y='74' width='48' height='6' fill='#84cc16'/><rect x='518' y='86' width='48' height='6' fill='#84cc16'/><rect x='518' y='98' width='48' height='6' fill='#84cc16'/><text x='514' y='136' text-anchor='middle' font-size='10.5' font-weight='700' fill='#111827'>Cut into strips</text><text x='514' y='150' text-anchor='middle' font-size='10' fill='#4b5563'>(using saw)</text></g><line x1='514' y1='166' x2='514' y2='190' stroke='#4b5563' stroke-width='2' marker-end='url(#arr12)'/><g transform='translate(0,152)'><rect x='430' y='44' width='168' height='118' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.3'/><circle cx='447' cy='61' r='11' fill='#111827'/><text x='447' y='65' text-anchor='middle' font-size='11' font-weight='800' fill='#facc15'>4</text><path d='M 484 72 L 488 114 L 544 114 L 548 72' fill='#fef3c7' stroke='#475569' stroke-width='1.5'/><rect x='496' y='64' width='40' height='14' fill='#94a3b8' stroke='#475569' stroke-width='1.2'/><text x='514' y='136' text-anchor='middle' font-size='10.5' font-weight='700' fill='#111827'>Crush strips</text><text x='514' y='150' text-anchor='middle' font-size='10' fill='#4b5563'>to make liquid pulp</text><line x1='426' y1='103' x2='400' y2='103' stroke='#4b5563' stroke-width='2' marker-end='url(#arr12)'/><rect x='226' y='44' width='168' height='118' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.3'/><circle cx='243' cy='61' r='11' fill='#111827'/><text x='243' y='65' text-anchor='middle' font-size='11' font-weight='800' fill='#facc15'>5</text><rect x='282' y='84' width='56' height='12' fill='#e2e8f0' stroke='#475569' stroke-width='1.3' stroke-dasharray='3 2'/><path d='M 294 100 L 298 116 M 310 100 L 310 116 M 326 100 L 322 116' stroke='#ca8a04' stroke-width='2'/><text x='310' y='136' text-anchor='middle' font-size='10.5' font-weight='700' fill='#111827'>Filter liquid pulp</text><text x='310' y='150' text-anchor='middle' font-size='10' fill='#4b5563'>to separate long fibres</text><line x1='222' y1='103' x2='196' y2='103' stroke='#4b5563' stroke-width='2' marker-end='url(#arr12)'/><rect x='22' y='44' width='168' height='118' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.3'/><circle cx='39' cy='61' r='11' fill='#111827'/><text x='39' y='65' text-anchor='middle' font-size='11' font-weight='800' fill='#facc15'>6</text><path d='M 84 68 L 72 110 L 140 110 L 128 68 Z' fill='#dbeafe' stroke='#2563eb' stroke-width='1.4'/><text x='106' y='92' text-anchor='middle' font-size='8.5' font-weight='700' fill='#1e40af'>Water +</text><text x='106' y='103' text-anchor='middle' font-size='8.5' font-weight='700' fill='#1e40af'>amine oxide</text><text x='106' y='136' text-anchor='middle' font-size='10.5' font-weight='700' fill='#111827'>Soften fibres</text><text x='106' y='150' text-anchor='middle' font-size='10' fill='#4b5563'>(water &amp; amine oxide)</text></g><line x1='106' y1='318' x2='106' y2='342' stroke='#4b5563' stroke-width='2' marker-end='url(#arr12)'/><g transform='translate(0,304)'><rect x='22' y='44' width='168' height='118' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.3'/><circle cx='39' cy='61' r='11' fill='#111827'/><text x='39' y='65' text-anchor='middle' font-size='11' font-weight='800' fill='#facc15'>7</text><rect x='88' y='68' width='36' height='44' rx='4' fill='#fef08a' stroke='#ca8a04' stroke-width='1.4'/><line x1='88' y1='80' x2='124' y2='80' stroke='#a16207' stroke-width='1.2'/><line x1='88' y1='92' x2='124' y2='92' stroke='#a16207' stroke-width='1.2'/><line x1='88' y1='104' x2='124' y2='104' stroke='#a16207' stroke-width='1.2'/><text x='106' y='136' text-anchor='middle' font-size='10.5' font-weight='700' fill='#111827'>Spin fibres</text><text x='106' y='150' text-anchor='middle' font-size='10' fill='#4b5563'>to make yarn</text><line x1='194' y1='103' x2='220' y2='103' stroke='#4b5563' stroke-width='2' marker-end='url(#arr12)'/><rect x='226' y='44' width='168' height='118' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.3'/><circle cx='243' cy='61' r='11' fill='#111827'/><text x='243' y='65' text-anchor='middle' font-size='11' font-weight='800' fill='#facc15'>8</text><rect x='282' y='68' width='56' height='44' fill='#ecfdf5' stroke='#059669' stroke-width='1.4'/><line x1='296' y1='68' x2='296' y2='112' stroke='#059669' stroke-width='1'/><line x1='310' y1='68' x2='310' y2='112' stroke='#059669' stroke-width='1'/><line x1='324' y1='68' x2='324' y2='112' stroke='#059669' stroke-width='1'/><line x1='282' y1='83' x2='338' y2='83' stroke='#059669' stroke-width='1'/><line x1='282' y1='97' x2='338' y2='97' stroke='#059669' stroke-width='1'/><text x='310' y='136' text-anchor='middle' font-size='10.5' font-weight='700' fill='#111827'>Weave yarn</text><text x='310' y='150' text-anchor='middle' font-size='10' fill='#4b5563'>to make fabric</text><line x1='398' y1='103' x2='424' y2='103' stroke='#4b5563' stroke-width='2' marker-end='url(#arr12)'/><rect x='430' y='44' width='168' height='118' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.3'/><circle cx='447' cy='61' r='11' fill='#111827'/><text x='447' y='65' text-anchor='middle' font-size='11' font-weight='800' fill='#facc15'>9</text><path d='M 476 74 L 490 68 L 502 68 L 516 74 L 512 86 L 506 84 L 506 112 L 486 112 L 486 84 L 480 86 Z' fill='#dbeafe' stroke='#2563eb' stroke-width='1.3'/><path d='M 532 76 L 544 76 L 544 98 L 556 106 L 548 113 L 532 104 Z' fill='#fef08a' stroke='#ca8a04' stroke-width='1.3'/><text x='514' y='136' text-anchor='middle' font-size='10.5' font-weight='700' fill='#111827'>Make clothes</text><text x='514' y='150' text-anchor='middle' font-size='10' fill='#4b5563'>(T-shirts, socks)</text></g></svg>",
-    "modelAnswer": "The diagram illustrates the process of producing fabric from bamboo plants.\n\nOverall, the manufacturing process is a multi-stage operation consisting of harvesting, chemical processing, spinning, and weaving, transforming raw bamboo stems into finished fabric.\n\nFirst, bamboo is planted in spring and harvested in autumn. The stems are then cut into strips and crushed into a liquid pulp. This pulp is filtered to extract long fibers, which are softened with water and amine oxide. Finally, the softened fibers are spun into yarn, which is then woven to create fabric.",
-    "examinerComment": "The response describes all key stages of the process in a logical order. The passive voice is used appropriately, though there are minor errors."
+    "modelAnswer": "The diagram illustrates the nine-stage industrial process used to manufacture clothing fabric and finished garments from bamboo plants.\n\nOverall, bamboo textile production follows a linear sequence moving from agricultural cultivation and harvesting, through mechanical crushing and filtration, to chemical softening and finally spinning, weaving, and garment assembly.\n\nAt the agricultural stage, bamboo stalks are planted in spring and harvested once mature in autumn. Using a saw, workers cut the harvested stems into thin strips, which are then crushed inside a processing tank to create a thick liquid pulp. Next, this pulp is passed through a mesh filter in order to separate and extract the long natural fibres suitable for textile use.\n\nDuring the chemical and manufacturing phases, the extracted fibres are soaked in a mixture of water and amine oxide to soften them. Once softened, the fibres are spun onto spools to form yarn, which is subsequently woven on looms into sheets of bamboo fabric. In the final stage, this woven material is cut and sewn into wearable clothes such as T-shirts and socks.",
+    "examinerComment": "The response clearly summarises the overview and accurately describes all nine stages of the bamboo fabric manufacturing process in logical sequence using appropriate passive structures."
    },
    "task2": {
     "prompt": "Many aspects of the way people dress today are influenced by global fashion trends. How has global fashion become such a strong influence on people's lives? Do you think this is a positive or negative development?",
-    "modelAnswer": "In the modern era, global fashion trends have a powerful influence on what people choose to wear. This is primarily due to the rise of social media and global advertising, and I believe it is a mixed development with both positive and negative implications.\n\nOn the one hand, global fashion allows people to express themselves and feel connected to global culture. It also drives the global economy. On the other hand, the fast fashion industry has a devastating environmental impact, and global trends can lead to a loss of cultural diversity in clothing.",
+    "modelAnswer": "Global fashion trends increasingly dictate what people wear across every continent. This worldwide convergence in clothing styles has been driven primarily by social media and multinational retail brands, and I view it as a largely negative development because of its severe ecological costs and steady erosion of regional cultural diversity.\n\nGlobal fashion has achieved such pervasive influence through two interconnected modern forces. Digital platforms such as Instagram and TikTok instantly broadcast designer runway looks, celebrity outfits, and fleeting micro-trends to billions of smartphones, creating intense social pressure—especially among young consumers—to refresh their wardrobes constantly. At the same time, multinational fast-fashion retailers operate highly automated global supply chains capable of replicating trending designs and shipping inexpensive garments worldwide within days, making uniform international styles affordable and accessible in almost every city.\n\nAlthough shared fashion trends offer affordable self-expression and generate retail and logistics employment, their negative consequences are profound. Rapid fast-fashion manufacturing consumes vast quantities of freshwater, relies on toxic synthetic dyes, and releases microplastics into rivers and oceans, while millions of tonnes of cheaply stitched garments end up in landfills or incinerators after just a handful of wears. Equally troubling, the dominance of homogenised globalised street styles frequently displaces traditional handwoven textiles, regional tailoring techniques, and indigenous dress, weakening younger generations' connection to their cultural heritage and threatening independent local artisans' livelihoods.\n\nIn conclusion, digital marketing and fast-fashion distribution have turned global trends into a dominant cultural force, yet the resulting environmental damage and loss of regional identity make this trend harmful overall unless consumers and regulators shift toward slower, sustainable, and locally rooted fashion.",
     "examinerComment": "This is a high-level response. The candidate has addressed all parts of the prompt with relevant examples. Cohesive devices are used naturally."
    }
   },

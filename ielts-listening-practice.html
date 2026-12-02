@@ -479,41 +479,81 @@
       uAns = (uAns || '').trim().toLowerCase();
       cAns = (cAns || '').trim().toLowerCase();
       if (!uAns || !cAns) return false;
-      if (uAns === cAns) return true;
 
       function normalize(str) {
-        str = str.replace(/^(a|an|the)\s+/i, '').replace(/[^a-z0-9\s]/g, '').trim();
-        return str;
+        return str.replace(/^(a|an|the)\s+/i, '').replace(/['’]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
       }
 
-      const uNorm = normalize(uAns);
-      const cNorm = normalize(cAns);
-      if (uNorm === cNorm) return true;
+      function canonicalSpelling(str) {
+        return str
+          .replace(/isation\b/g, 'ization').replace(/ising\b/g, 'izing').replace(/ised\b/g, 'ized')
+          .replace(/iser(s)?\b/g, 'izer$1').replace(/([a-z]{3,})ise\b/g, '$1ize').replace(/([a-z]{3,})yse\b/g, '$1yze')
+          .replace(/\b(flav|harb|col|lab|hon|fav|behav|neighb|rum|hum|tum|splend|vig)our([a-z]*)\b/g, '$1or$2')
+          .replace(/\b(cent|met|lit|theat|fib)re(s)?\b/g, '$1er$2')
+          .replace(/\btravell(ed|ing|er|ers)\b/g, 'travel$1')
+          .replace(/\bcancell(ed|ing)\b/g, 'cancel$1')
+          .replace(/\bdefence\b/g, 'defense').replace(/\blicence\b/g, 'license')
+          .replace(/\bpractise\b/g, 'practice').replace(/\bprogramme\b/g, 'program');
+      }
 
       function getSingulars(str) {
-        const res = [str];
-        if (str.endsWith('ies') && str.length > 3) {
-          res.push(str.slice(0, -3) + 'y');
-        }
-        if (str.endsWith('es') && str.length > 2) {
-          res.push(str.slice(0, -2));
-          res.push(str.slice(0, -1));
-        }
-        if (str.endsWith('s') && !str.endsWith('ss') && str.length > 1) {
-          res.push(str.slice(0, -1));
-        }
+        var res = [str];
+        if (str.endsWith('ies') && str.length > 3) res.push(str.slice(0, -3) + 'y');
+        if (str.endsWith('es') && str.length > 2) { res.push(str.slice(0, -2)); res.push(str.slice(0, -1)); }
+        if (str.endsWith('s') && !str.endsWith('ss') && str.length > 1) res.push(str.slice(0, -1));
         return res;
       }
 
-      const uSings = getSingulars(uNorm);
-      const cSings = getSingulars(cNorm);
+      var CAMBRIDGE_ALIASES = [
+        ['24 april', '24th april', 'april 24', 'april 24th', '24th of april'],
+        ['1 15', '115', 'one fifteen', 'quarter past one'],
+        ['69', 'sixty nine', 'sixtynine'],
+        ['11', 'eleven', '11 am', '11 a m', '11am'],
+        ['3 30', '330', 'three thirty', 'half three', 'half past three'],
+        ['third', '3rd'],
+        ['30', 'thirty'],
+        ['239', 'two hundred and thirty nine', 'two hundred thirty nine'],
+        ['125', 'one hundred and twenty five', 'one hundred twenty five'],
+        ['2 30', '230', 'two thirty', 'half two', 'half past two'],
+        ['75', 'seventy five', 'seventyfive'],
+        ['movement', 'animal movement'],
+        ['photos', 'photographs']
+      ];
 
-      for (let u of uSings) {
-        for (let c of cSings) {
-          if (u === c && u.length > 2) return true;
+      function matchSingle(uRaw, cRaw) {
+        if (uRaw === cRaw) return true;
+        var uNorm = normalize(uRaw);
+        var cNorm = normalize(cRaw);
+        if (uNorm === cNorm) return true;
+
+        var uSpell = canonicalSpelling(uNorm);
+        var cSpell = canonicalSpelling(cNorm);
+        if (uSpell === cSpell) return true;
+
+        var uCompact = uNorm.replace(/\s+/g, '');
+        var cCompact = cNorm.replace(/\s+/g, '');
+        if (/\d/.test(cNorm) && uCompact === cCompact) return true;
+
+        for (var i = 0; i < CAMBRIDGE_ALIASES.length; i++) {
+          var group = CAMBRIDGE_ALIASES[i];
+          if ((group.indexOf(cSpell) !== -1 || group.indexOf(cCompact) !== -1) &&
+              (group.indexOf(uSpell) !== -1 || group.indexOf(uCompact) !== -1)) {
+            return true;
+          }
         }
+
+        var uSings = getSingulars(uSpell);
+        var cSings = getSingulars(cSpell);
+        for (var ui = 0; ui < uSings.length; ui++) {
+          for (var ci = 0; ci < cSings.length; ci++) {
+            if (uSings[ui] === cSings[ci] && uSings[ui].length > 2) return true;
+          }
+        }
+        return false;
       }
-      return false;
+
+      var candidates = cAns.split('/').map(function(s) { return s.trim(); }).filter(Boolean);
+      return candidates.some(function(cand) { return matchSingle(uAns, cand); });
     }
     function initTest() {
       document.getElementById('testTitle').textContent = testData.title;
@@ -835,8 +875,16 @@
           var hasPlaceholders = replaceRegex.test(bodyHtml);
 
           if (!hasPlaceholders) {
-            // Build a structured notes block dynamically using the question texts!
-            var dynamicHtml = '<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-slate-700 text-xs">';
+            // Build a structured notes block dynamically using the question texts, preserving the word-limit rubric!
+            var rubricHtml = (q.instruction || '')
+              .replace(/^(?:questions?\s+\d+(?:\s*-\s*\d+)?)/i, '')
+              .replace(/(?:\s*<br\s*\/?>\s*)*Write\s+your\s+answers?\s+in\s+boxes[^<]*\.?/ig, '')
+              .replace(/^(?:\s*<br\s*\/?>|\s)+|(?:\s*<br\s*\/?>|\s)+$/ig, '');
+            var dynamicHtml = '';
+            if (rubricHtml) {
+              dynamicHtml += '<div class="fill-rubric" style="font-size:12.5px;line-height:1.55;color:var(--ink-soft);font-weight:600;margin-bottom:10px;">' + rubricHtml + '</div>';
+            }
+            dynamicHtml += '<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-slate-700 text-xs">';
             dynamicHtml += '<ul class="list-disc pl-4 space-y-1.5">';
             q.questions.forEach(function(gq) {
               var text = gq.text;

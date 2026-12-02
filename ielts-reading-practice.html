@@ -360,41 +360,68 @@
       uAns = (uAns || '').trim().toLowerCase();
       cAns = (cAns || '').trim().toLowerCase();
       if (!uAns || !cAns) return false;
-      if (uAns === cAns) return true;
 
       function normalize(str) {
-        str = str.replace(/^(a|an|the)\s+/i, '').replace(/[^a-z0-9\s]/g, '').trim();
-        return str;
+        return str.replace(/^(a|an|the)\s+/i, '').replace(/['’]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
       }
 
-      const uNorm = normalize(uAns);
-      const cNorm = normalize(cAns);
-      if (uNorm === cNorm) return true;
+      function canonicalSpelling(str) {
+        return str
+          .replace(/isation\b/g, 'ization').replace(/ising\b/g, 'izing').replace(/ised\b/g, 'ized')
+          .replace(/iser(s)?\b/g, 'izer$1').replace(/([a-z]{3,})ise\b/g, '$1ize').replace(/([a-z]{3,})yse\b/g, '$1yze')
+          .replace(/\b(flav|harb|col|lab|hon|fav|behav|neighb|rum|hum|tum|splend|vig)our([a-z]*)\b/g, '$1or$2')
+          .replace(/\b(cent|met|lit|theat|fib)re(s)?\b/g, '$1er$2')
+          .replace(/\btravell(ed|ing|er|ers)\b/g, 'travel$1')
+          .replace(/\bcancell(ed|ing)\b/g, 'cancel$1')
+          .replace(/\bdefence\b/g, 'defense').replace(/\blicence\b/g, 'license')
+          .replace(/\bpractise\b/g, 'practice').replace(/\bprogramme\b/g, 'program');
+      }
 
       function getSingulars(str) {
         const res = [str];
-        if (str.endsWith('ies') && str.length > 3) {
-          res.push(str.slice(0, -3) + 'y');
-        }
-        if (str.endsWith('es') && str.length > 2) {
-          res.push(str.slice(0, -2));
-          res.push(str.slice(0, -1));
-        }
-        if (str.endsWith('s') && !str.endsWith('ss') && str.length > 1) {
-          res.push(str.slice(0, -1));
-        }
+        if (str.endsWith('ies') && str.length > 3) res.push(str.slice(0, -3) + 'y');
+        if (str.endsWith('es') && str.length > 2) { res.push(str.slice(0, -2)); res.push(str.slice(0, -1)); }
+        if (str.endsWith('s') && !str.endsWith('ss') && str.length > 1) res.push(str.slice(0, -1));
         return res;
       }
 
-      const uSings = getSingulars(uNorm);
-      const cSings = getSingulars(cNorm);
+      const CAMBRIDGE_ALIASES = [
+        ['consumption', 'food consumption'],
+        ['antlers', 'deer antlers'],
+        ['posts', 'timber posts'],
+        ['intestines', 'gut', 'natural gut'],
+        ['50', 'fifty']
+      ];
 
-      for (let u of uSings) {
-        for (let c of cSings) {
-          if (u === c && u.length > 2) return true;
+      function matchSingle(uRaw, cRaw) {
+        if (uRaw === cRaw) return true;
+        const uNorm = normalize(uRaw);
+        const cNorm = normalize(cRaw);
+        if (uNorm === cNorm) return true;
+
+        const uSpell = canonicalSpelling(uNorm);
+        const cSpell = canonicalSpelling(cNorm);
+        if (uSpell === cSpell) return true;
+
+        if (/\d/.test(cNorm) && uNorm.replace(/\s+/g, '') === cNorm.replace(/\s+/g, '')) return true;
+
+        for (let i = 0; i < CAMBRIDGE_ALIASES.length; i++) {
+          const group = CAMBRIDGE_ALIASES[i];
+          if (group.includes(cSpell) && group.includes(uSpell)) return true;
         }
+
+        const uSings = getSingulars(uSpell);
+        const cSings = getSingulars(cSpell);
+        for (let u of uSings) {
+          for (let c of cSings) {
+            if (u === c && u.length > 2) return true;
+          }
+        }
+        return false;
       }
-      return false;
+
+      const candidates = cAns.split('/').map(s => s.trim()).filter(Boolean);
+      return candidates.some(cand => matchSingle(uAns, cand));
     }
 
     function showComingSoon() {
@@ -775,8 +802,16 @@
           const hasPlaceholders = replaceRegex.test(bodyHtml);
 
           if (!hasPlaceholders) {
-            // Build a structured notes block dynamically using the question texts!
-            let dynamicHtml = '<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-slate-700 text-xs">';
+            // Build a structured notes block dynamically using the question texts, preserving the word-limit rubric!
+            const rubricHtml = (q.instruction || '')
+              .replace(/^(?:questions?\s+\d+(?:\s*-\s*\d+)?)/i, '')
+              .replace(/(?:\s*<br\s*\/?>\s*)*Write\s+your\s+answers?\s+in\s+boxes[^<]*\.?/ig, '')
+              .replace(/^(?:\s*<br\s*\/?>|\s)+|(?:\s*<br\s*\/?>|\s)+$/ig, '');
+            let dynamicHtml = '';
+            if (rubricHtml) {
+              dynamicHtml += `<div class="fill-rubric" style="font-size:12.5px;line-height:1.55;color:var(--ink-soft);font-weight:600;margin-bottom:10px;">${rubricHtml}</div>`;
+            }
+            dynamicHtml += '<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-slate-700 text-xs">';
             dynamicHtml += '<ul class="list-disc pl-4 space-y-1.5">';
             q.questions.forEach(gq => {
               let text = gq.text;
@@ -854,6 +889,7 @@
           else if (lowerInst.includes('form')) taskName = 'Form Completion';
           else if (lowerInst.includes('flow-chart') || lowerInst.includes('flow chart')) taskName = 'Flow-chart Completion';
           else if (lowerInst.includes('summary')) taskName = 'Summary Completion';
+          else if (lowerInst.includes('sentence')) taskName = 'Sentence Completion';
 
           let optionsHtml = '';
           const firstQWithOptions = q.questions.find(x => x.options && x.options.length > 0);

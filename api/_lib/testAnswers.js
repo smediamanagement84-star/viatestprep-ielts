@@ -238,8 +238,8 @@ const TEST_ANSWERS = {
     "explanation": "The transcript states: \"Good evening, everyone.\""
    },
    "18": {
-    "answer": "C",
-    "explanation": "The transcript states: \"Let me start by welcoming you all to this talk and thanking you for taking the time to consider joining ACE voluntary organisation.\""
+    "answer": "D",
+    "explanation": "The transcript states: \"If you enjoy working with children, we have three vacancies for what are called 'playmates'... You don't need to have children yourself, but it's good if you know something about nutrition and can give clear instructions.\""
    },
    "19": {
     "answer": "A",
@@ -398,8 +398,8 @@ const TEST_ANSWERS = {
     "explanation": "The writer notes: 'super AI might be expected to be super useful, and super profitable... but Midas failed to specify that he wanted to be able to turn the power off... This is the danger of poorly defined objectives in AI.'"
    },
    "17": {
-    "answer": "B",
-    "explanation": "The text states: 'So we need to create powerful AI machines that are ‘human-friendly’ — that have goals reliably aligned with our own values. One thing that makes this task difficult is that we are far from reliably human-friendly ourselves.'"
+    "answer": "D",
+    "explanation": "Paragraph 4 states: 'So we need to create powerful AI machines that are ‘human-friendly’... One thing that makes this task difficult is that we are far from reliably human-friendly ourselves... If superintelligent machines don't do a lot better than us, we'll be in deep trouble.'"
    },
    "18": {
     "answer": "C",
@@ -537,43 +537,43 @@ const TEST_ANSWERS = {
    },
    "11": {
     "answer": "B",
-    "explanation": "The transcript states: \"It's good to see that so many members of the public have shown up for our presentation on the new housing development planned on the outskirts of Nunston.\""
+    "explanation": "The speaker mentions choosing the site because there is 'an excellent hospital just 15 kilometres away, and a large secondary school even closer than that' (easy access to local facilities)."
    },
    "12": {
     "answer": "E",
-    "explanation": "The transcript states: \"It's good to see that so many members of the public have shown up for our presentation on the new housing development planned on the outskirts of Nunston.\""
+    "explanation": "The speaker explains: 'because of the new industrial centre in Nunston, there's a lot of demand for housing for employees in the region, as many employees are having to commute long distances at present' (convenient for workers)."
    },
    "13": {
     "answer": "B",
-    "explanation": "The transcript states: \"It's good to see that so many members of the public have shown up for our presentation on the new housing development planned on the outskirts of Nunston.\""
+    "explanation": "People liked that the design 'blended in well with the natural features of the landscape, with provision made for protecting trees and wildlife on the site' (the impact on the environment)."
    },
    "14": {
-    "answer": "E",
-    "explanation": "The transcript states: \"It's good to see that so many members of the public have shown up for our presentation on the new housing development planned on the outskirts of Nunston.\""
+    "answer": "C",
+    "explanation": "The overall feedback was that 'the design and facilities of the development make it seem a place where people of all ages can live together happily' (encouragement of good relations between residents)."
    },
    "15": {
-    "answer": "B",
-    "explanation": "The transcript states: \"It's good to see that so many members of the public have shown up for our presentation on the new housing development planned on the outskirts of Nunston.\""
+    "answer": "G",
+    "explanation": "The school is on the road going up from the South Entrance, 'at the corner of the second turning to the left', which corresponds to G on the map."
    },
    "16": {
     "answer": "C",
-    "explanation": "The transcript states: \"It's good to see that so many members of the public have shown up for our presentation on the new housing development planned on the outskirts of Nunston.\""
+    "explanation": "The sports centre is 'on the western side of the development, just below the road that branches off from London Road', which corresponds to C on the map."
    },
    "17": {
-    "answer": "G",
-    "explanation": "The transcript states: \"It's good to see that so many members of the public have shown up for our presentation on the new housing development planned on the outskirts of Nunston.\""
+    "answer": "D",
+    "explanation": "The clinic is 'just below this [the lake], to the right of a street of houses', which corresponds to D on the map."
    },
    "18": {
-    "answer": "C",
-    "explanation": "The transcript states: \"It's good to see that so many members of the public have shown up for our presentation on the new housing development planned on the outskirts of Nunston.\""
+    "answer": "B",
+    "explanation": "The community centre is 'adjoining' the row of housing for the elderly on the northeast side, which corresponds to B on the map."
    },
    "19": {
-    "answer": "D",
-    "explanation": "The transcript states: \"It's good to see that so many members of the public have shown up for our presentation on the new housing development planned on the outskirts of Nunston.\""
+    "answer": "H",
+    "explanation": "The supermarket is between the two entrances, 'just to the south of these [the three large trees near London Road]', which corresponds to H on the map."
    },
    "20": {
-    "answer": "B",
-    "explanation": "The transcript states: \"It's good to see that so many members of the public have shown up for our presentation on the new housing development planned on the outskirts of Nunston.\""
+    "answer": "A",
+    "explanation": "The road going up from the South Entrance 'curves round to the left at the top, and the playground will be in that curve, with nice views of the lake', which corresponds to A on the map."
    },
    "21": {
     "answer": "C",
@@ -800,8 +800,8 @@ const TEST_ANSWERS = {
     "explanation": "Hattie's analysis shows one of the most significant factors is the teachers' estimate of achievement (expectations)."
    },
    "36": {
-    "answer": "YES",
-    "explanation": "The text notes: 'A crucial aspect of constructivist theory is the role of the MKO — ‘more-knowledgeable other’ — in knowledge construction... having a variety of different abilities... provides valuable resources...'"
+    "answer": "NO",
+    "explanation": "The passage states: 'If we accept this model [Vygotsky's ZPD], it follows that streaming students with similar ZPDs would be an efficient and effective solution. And that forcing everyone on the same hike — regardless of aptitude — would be madness.' This directly contradicts the claim that Vygotsky's model supports mixed-ability classes."
    },
    "37": {
     "answer": "NOT GIVEN",
@@ -878,8 +878,8 @@ const TEST_ANSWERS = {
     "explanation": "The transcript states: \"PRESENTER: This evening we're delighted to welcome Dan Beagle, who's just written a book DAN: 110 on looking for and finding food in the wild.\""
    },
    "15": {
-    "answer": "B",
-    "explanation": "The transcript states: \"you need to be there first thing in the morning, as there's likely be a lot of competition — not just from people but wildlife too.\""
+    "answer": "C",
+    "explanation": "The transcript states: \"you need to be there first thing in the morning, as there's likely be a lot of competition — not just from people but wildlife too\" (get there early)."
    },
    "16": {
     "answer": "B",
@@ -1216,16 +1216,16 @@ const TEST_ANSWERS = {
     "explanation": "The transcript states: \"Good morning everyone, and welcome to the Museum of Farming Life.\""
    },
    "18": {
-    "answer": "B",
-    "explanation": "The transcript states: \"Good morning everyone, and welcome to the Museum of Farming Life.\""
+    "answer": "A",
+    "explanation": "The speaker says of Wagon Walk: \"The carts are old and fragile, so we ask you to keep your children close to you and ensure they don't climb on the carts\" (parents must supervise their children)."
    },
    "19": {
-    "answer": "D",
-    "explanation": "The transcript states: \"Good morning everyone, and welcome to the Museum of Farming Life.\""
+    "answer": "C",
+    "explanation": "The speaker says: \"In the far corner of the garden is Bees are Magic, but we're redeveloping this area so you can't visit that at the moment\" (it is closed today)."
    },
    "20": {
-    "answer": "A",
-    "explanation": "The transcript states: \"| understand it's your first visit here, so I'd like to give you some background information about the museum and then explain a little about what you can see during your visit.\""
+    "answer": "B",
+    "explanation": "The speaker says of The Pond: \"There are baby ducks that are only a few days old, as well as tiny frogs\" (there are new things to see)."
    },
    "21": {
     "answer": "B",
