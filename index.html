@@ -3835,9 +3835,10 @@
       const h = Object.assign({}, extra || {});
       try {
         const t = localStorage.getItem('viatestprep_session_token');
+        const cid = localStorage.getItem('viatestprep_consultancy_id');
         if (t) h['X-Session-Token'] = t;
         const k = localStorage.getItem('viatestprep_owner_key');
-        if (k) h['X-Owner-Key'] = k;
+        if (k && (!t || cid === '__owner__')) h['X-Owner-Key'] = k;
       } catch (e) {}
       return h;
     }
@@ -3853,6 +3854,40 @@
       // visitor owner access. The owner's device gets its key once via
       // ?ownerkey=... (verified server-side, then stored below).
       return localStorage.getItem('viatestprep_owner_key') || '';
+    }
+
+    async function readApiJson(res, fallbackMsg) {
+      const text = await res.text();
+      let data = null;
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch (e) {
+        const trimmed = (text || '').trim().toLowerCase();
+        const isHtml = trimmed.startsWith('<!doctype') || trimmed.startsWith('<html') || (res && res.url && res.url.includes('__cookie_check'));
+        const err = new Error(
+          isHtml
+            ? `API returned an HTML page (${res ? res.status : 0}) instead of JSON.`
+            : (fallbackMsg || `Unexpected server response (${res ? res.status : 'network'}).`)
+        );
+        err.status = res ? res.status : 0;
+        err.isHtmlProxy = isHtml;
+        throw err;
+      }
+      if (!res.ok || (data && data.ok === false)) {
+        const err = new Error((data && data.error) || fallbackMsg || `Request failed (${res ? res.status : 'error'}).`);
+        err.status = res ? res.status : 0;
+        throw err;
+      }
+      return data;
+    }
+
+    function isPreviewHost() {
+      const h = (window.location && window.location.hostname || '').toLowerCase();
+      return h === 'localhost' || h === '127.0.0.1' || h.endsWith('.run.app');
+    }
+
+    function shouldUseLocalStaffFallback(err) {
+      return isPreviewHost() && Boolean(err && (err.isHtmlProxy || err.status === 503));
     }
 
     // ------------------------------------------------------------------
@@ -5753,6 +5788,7 @@
       // tenant's roster for support purposes (see syncRosterFromCloud()).
       localStorage.setItem('viatestprep_consultancy_id', '__owner__');
       localStorage.removeItem('viatestprep_consultancy_expires_at');
+      storeSessionToken(null);
 
       ensureBypassStudentData();
       closeAccessModal();
@@ -11527,8 +11563,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password }),
         });
-        const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'Invalid credentials.');
+        const data = await readApiJson(res, 'Invalid credentials.');
 
         localStorage.setItem('viatestprep_unlocked', 'true');
         localStorage.setItem('viatestprep_user_role', 'consultancy');
@@ -11565,25 +11600,42 @@
       const listEl = document.getElementById('crmStaffList');
       if (!listEl) return;
       let members = [];
+      let syncError = '';
+      let previewModeNotice = '';
       const cid = localStorage.getItem('viatestprep_consultancy_id');
+      const cacheKey = 'viatestprep_staff_cache_' + (cid || 'default');
       if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__') {
         try {
-          const res = await fetch('/api/crm/staff', { headers: apiAuthHeaders() });
-          const data = await res.json();
-          if (res.ok && data.ok && Array.isArray(data.members)) {
+          const url = cid ? '/api/crm/staff?consultancyId=' + encodeURIComponent(cid) : '/api/crm/staff';
+          const res = await fetch(url, { headers: apiAuthHeaders() });
+          const data = await readApiJson(res, 'Could not load staff accounts.');
+          if (Array.isArray(data.members)) {
             members = data.members;
-            localStorage.setItem('viatestprep_staff_cache_' + cid, JSON.stringify(members));
+            localStorage.setItem(cacheKey, JSON.stringify(members));
           }
-        } catch (e) {}
+        } catch (e) {
+          try { members = JSON.parse(localStorage.getItem(cacheKey) || '[]'); } catch (err) {}
+          if (shouldUseLocalStaffFallback(e)) {
+            previewModeNotice = 'Preview mode: staff accounts here are stored in your browser. Deploy/open your live Vercel URL to sync with Supabase.';
+          } else {
+            syncError = (e && e.message) ? e.message : 'Could not reach staff API.';
+          }
+        }
       } else {
-        try { members = JSON.parse(localStorage.getItem('viatestprep_staff_cache_' + (cid || 'default')) || '[]'); } catch (e) {}
+        try { members = JSON.parse(localStorage.getItem(cacheKey) || '[]'); } catch (e) {}
       }
 
+      const noticeBanner = previewModeNotice
+        ? `<div class="bg-[#FEFCE8] border border-[#FDE047] rounded-2xl p-3 text-[11px] font-bold text-[#854D0E]">${escapeHtml(previewModeNotice)}</div>`
+        : (syncError
+          ? `<div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-xs font-bold text-rose-800">${escapeHtml(syncError)}</div>`
+          : '');
+
       if (members.length === 0) {
-        listEl.innerHTML = '<div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 text-center text-xs text-[#6B7280]">No staff accounts yet. Create one above for your counsellors, teachers, or accountants.</div>';
+        listEl.innerHTML = noticeBanner + '<div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 text-center text-xs text-[#6B7280]">No staff accounts yet. Create one above for your counsellors, teachers, or accountants.</div>';
         return;
       }
-      listEl.innerHTML = members.map(m => `
+      listEl.innerHTML = noticeBanner + members.map(m => `
         <div class="bg-white border border-[#E5E7EB] rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
@@ -11602,82 +11654,151 @@
         </div>`).join('');
     }
 
+    function saveStaffToLocalCache(cid, updater) {
+      const key = 'viatestprep_staff_cache_' + (cid || 'default');
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+      const next = updater(Array.isArray(list) ? list : []);
+      localStorage.setItem(key, JSON.stringify(next));
+      return next;
+    }
+
     async function createStaffMember(e) {
       e.preventDefault();
-      const name = document.getElementById('staffNewName')?.value.trim() || '';
-      const email = document.getElementById('staffNewEmail')?.value.trim() || '';
+      const form = document.getElementById('crmCreateStaffForm');
+      const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+      const name = (document.getElementById('staffNewName')?.value || '').trim();
+      const email = (document.getElementById('staffNewEmail')?.value || '').trim().toLowerCase();
       const role = document.getElementById('staffNewRole')?.value || 'counsellor';
       const password = document.getElementById('staffNewPassword')?.value || '';
+      if (name.length < 2) {
+        vtpToast('Please enter the staff member\'s full name (at least 2 characters).', 'warning');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        vtpToast('Please enter a valid staff email address.', 'warning');
+        return;
+      }
+      if (password.length < 6) {
+        vtpToast('Staff password must be at least 6 characters.', 'warning');
+        return;
+      }
       const cid = localStorage.getItem('viatestprep_consultancy_id');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Creating...'; }
+      let savedLocallyInPreview = false;
       try {
         if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__') {
-          const res = await fetch('/api/crm/staff', {
-            method: 'POST',
-            headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
-            body: JSON.stringify({ name, email, role, password }),
-          });
-          const data = await res.json();
-          if (!res.ok || !data.ok) throw new Error(data.error || 'Could not create staff login.');
+          try {
+            const res = await fetch('/api/crm/staff', {
+              method: 'POST',
+              headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ name, email, role, password, ...(cid ? { consultancyId: cid } : {}) }),
+            });
+            await readApiJson(res, 'Could not create staff login.');
+          } catch (apiErr) {
+            if (!shouldUseLocalStaffFallback(apiErr)) throw apiErr;
+            saveStaffToLocalCache(cid, (list) => {
+              if (list.some(m => String(m.email || '').toLowerCase() === email)) {
+                throw new Error('A staff account with that email already exists.');
+              }
+              return [...list, { id: 'staff-' + Date.now(), name, email, role, is_active: true }];
+            });
+            savedLocallyInPreview = true;
+          }
         } else {
-          const key = 'viatestprep_staff_cache_' + (cid || 'default');
-          const list = JSON.parse(localStorage.getItem(key) || '[]');
-          list.push({ id: 'staff-' + Date.now(), name, email, role, is_active: true });
-          localStorage.setItem(key, JSON.stringify(list));
+          saveStaffToLocalCache(cid, (list) => {
+            if (list.some(m => String(m.email || '').toLowerCase() === email)) {
+              throw new Error('A staff account with that email already exists.');
+            }
+            return [...list, { id: 'staff-' + Date.now(), name, email, role, is_active: true }];
+          });
         }
-        document.getElementById('crmCreateStaffForm')?.reset();
-        loadStaffMembers();
-        vtpToast(`✓ Staff account created for ${name} (${role}).`, 'success');
+        if (form) form.reset();
+        await loadStaffMembers();
+        vtpToast(
+          savedLocallyInPreview
+            ? `✓ Staff account added in preview (${name} · ${role}).`
+            : `✓ Staff account created for ${name} (${role}).`,
+          'success'
+        );
       } catch (err) {
         vtpToast('❌ ' + err.message, 'error');
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Create Staff Login'; }
       }
     }
 
     async function changeStaffMemberRole(memberId, role) {
       const cid = localStorage.getItem('viatestprep_consultancy_id');
-      if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__') {
-        await fetch('/api/crm/staff', {
-          method: 'PATCH',
-          headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
-          body: JSON.stringify({ memberId, role }),
-        }).catch(() => {});
-      } else {
-        const key = 'viatestprep_staff_cache_' + (cid || 'default');
-        const list = JSON.parse(localStorage.getItem(key) || '[]').map(m => m.id === memberId ? { ...m, role } : m);
-        localStorage.setItem(key, JSON.stringify(list));
+      try {
+        if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__') {
+          try {
+            const res = await fetch('/api/crm/staff', {
+              method: 'PATCH',
+              headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ memberId, role, ...(cid ? { consultancyId: cid } : {}) }),
+            });
+            await readApiJson(res, 'Could not update staff role.');
+          } catch (apiErr) {
+            if (!shouldUseLocalStaffFallback(apiErr)) throw apiErr;
+            saveStaffToLocalCache(cid, list => list.map(m => m.id === memberId ? { ...m, role } : m));
+          }
+        } else {
+          saveStaffToLocalCache(cid, list => list.map(m => m.id === memberId ? { ...m, role } : m));
+        }
+        vtpToast('Staff role updated.', 'success');
+      } catch (err) {
+        vtpToast('❌ ' + err.message, 'error');
+        loadStaffMembers();
       }
-      vtpToast('Staff role updated.', 'success');
     }
 
     async function toggleStaffMemberActive(memberId, nextActive) {
       const cid = localStorage.getItem('viatestprep_consultancy_id');
-      if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__') {
-        await fetch('/api/crm/staff', {
-          method: 'PATCH',
-          headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
-          body: JSON.stringify({ memberId, is_active: nextActive }),
-        }).catch(() => {});
-      } else {
-        const key = 'viatestprep_staff_cache_' + (cid || 'default');
-        const list = JSON.parse(localStorage.getItem(key) || '[]').map(m => m.id === memberId ? { ...m, is_active: nextActive } : m);
-        localStorage.setItem(key, JSON.stringify(list));
+      try {
+        if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__') {
+          try {
+            const res = await fetch('/api/crm/staff', {
+              method: 'PATCH',
+              headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ memberId, is_active: nextActive, ...(cid ? { consultancyId: cid } : {}) }),
+            });
+            await readApiJson(res, 'Could not update staff status.');
+          } catch (apiErr) {
+            if (!shouldUseLocalStaffFallback(apiErr)) throw apiErr;
+            saveStaffToLocalCache(cid, list => list.map(m => m.id === memberId ? { ...m, is_active: nextActive } : m));
+          }
+        } else {
+          saveStaffToLocalCache(cid, list => list.map(m => m.id === memberId ? { ...m, is_active: nextActive } : m));
+        }
+        await loadStaffMembers();
+      } catch (err) {
+        vtpToast('❌ ' + err.message, 'error');
       }
-      loadStaffMembers();
     }
 
     async function deleteStaffMember(memberId) {
       const cid = localStorage.getItem('viatestprep_consultancy_id');
-      if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__') {
-        await fetch('/api/crm/staff', {
-          method: 'DELETE',
-          headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
-          body: JSON.stringify({ memberId }),
-        }).catch(() => {});
-      } else {
-        const key = 'viatestprep_staff_cache_' + (cid || 'default');
-        const list = JSON.parse(localStorage.getItem(key) || '[]').filter(m => m.id !== memberId);
-        localStorage.setItem(key, JSON.stringify(list));
+      try {
+        if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__') {
+          try {
+            const res = await fetch('/api/crm/staff', {
+              method: 'DELETE',
+              headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ memberId, ...(cid ? { consultancyId: cid } : {}) }),
+            });
+            await readApiJson(res, 'Could not delete staff member.');
+          } catch (apiErr) {
+            if (!shouldUseLocalStaffFallback(apiErr)) throw apiErr;
+            saveStaffToLocalCache(cid, list => list.filter(m => m.id !== memberId));
+          }
+        } else {
+          saveStaffToLocalCache(cid, list => list.filter(m => m.id !== memberId));
+        }
+        await loadStaffMembers();
+      } catch (err) {
+        vtpToast('❌ ' + err.message, 'error');
       }
-      loadStaffMembers();
     }
 
     // ==========================================
