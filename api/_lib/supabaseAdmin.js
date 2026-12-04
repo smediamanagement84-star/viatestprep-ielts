@@ -333,6 +333,28 @@ async function getStudentByAuthUserId(userId) {
   return rows[0] || null;
 }
 
+async function getStudentByEmail(email) {
+  const clean = String(email || '').trim().toLowerCase();
+  if (!clean) return null;
+  const rows = await restRequest('students', {
+    method: 'GET',
+    query: `?email=ilike.${encodeURIComponent(clean)}&limit=1`,
+  });
+  return (rows && rows[0]) ? rows[0] : null;
+}
+
+// Links an unclaimed consultancy roster row (auth_user_id IS NULL) to a
+// verified Supabase Auth user so their mock history and grades stay unified.
+async function claimStudentAuthUser(studentId, authUserId) {
+  if (!studentId || !authUserId) return null;
+  const rows = await restRequest('students', {
+    method: 'PATCH',
+    query: `?id=eq.${encodeURIComponent(studentId)}&auth_user_id=is.null`,
+    body: { auth_user_id: authUserId },
+  });
+  return (rows && rows[0]) ? rows[0] : null;
+}
+
 // Creates a free, self-serve student row - no consultancy, no expiry (there's
 // no paid plan for individuals yet; access_expires_at stays NULL, which every
 // expiry check in this app treats as "never expires").
@@ -576,6 +598,8 @@ module.exports = {
   getStudentByAccessToken,
   getStudentById,
   getStudentByAuthUserId,
+  getStudentByEmail,
+  claimStudentAuthUser,
   insertSelfServeStudent,
   insertMockResult,
   getMockHistoryByStudentId,

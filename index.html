@@ -7015,10 +7015,10 @@
       } else {
         try {
           const res = await fetch('/api/student?action=reports&studentId=' + encodeURIComponent(activeStudentId), { headers: apiAuthHeaders() });
-          data = await res.json();
+          data = await readApiJson(res, 'Could not load your test reports right now.');
         } catch (e) {
           console.error('Could not load test reports:', e);
-          data = null;
+          data = { ok: false, error: (e && e.message) || 'Could not load your test reports right now. Please refresh and try again.' };
         }
       }
 
@@ -7031,8 +7031,9 @@
 
       const mockRows = data.results || [];
       const speakingRows = data.speaking || [];
+      const writingPracticeRows = Array.isArray(data.writingSubmissions) ? data.writingSubmissions : [];
 
-      if (mockRows.length === 0 && speakingRows.length === 0) {
+      if (mockRows.length === 0 && speakingRows.length === 0 && writingPracticeRows.length === 0) {
         table.classList.add('hidden');
         noHist.classList.remove('hidden');
         noHist.textContent = 'No exams or evaluated scores logged yet. Start a mock test or complete live grading with your coach.';
@@ -7061,7 +7062,7 @@
 
         const canReviewAnswers = Array.isArray(h.answer_review) && h.answer_review.length > 0;
         const canReviewWriting = h.module_type === 'writing' && (h.writing_task1 || h.writing_task2 || h.writing_feedback);
-        const detailId = 'history-detail-' + h.id;
+        const detailId = 'history-detail-' + String(h.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
 
         tr.innerHTML = `
           <td class="py-3 font-bold text-[#111827]">${escapeHtml(h.test_name)}</td>
@@ -7083,6 +7084,52 @@
           detailTr.innerHTML = `<td colspan="6" class="p-4">${canReviewAnswers ? buildAnswerReviewHtml(h.answer_review) : buildWritingReviewHtml(h)}</td>`;
           tbody.appendChild(detailTr);
         }
+      });
+
+      writingPracticeRows.forEach(w => {
+        const tr = document.createElement('tr');
+        tr.className = 'border-b border-[#E2E8F0] hover:bg-[#F8FAFC] transition text-xs';
+        const dateLabel = w.submittedAt ? new Date(w.submittedAt).toLocaleDateString() : '—';
+        const ev = w.evaluation || {};
+        const effectiveBand = w.teacherBandOverride != null ? w.teacherBandOverride : ev.overallBand;
+        const scoreLabel = effectiveBand != null ? `Band ${Number(effectiveBand).toFixed(1)}` : 'Submitted';
+        const detailsLabel = w.teacherBandOverride != null ? 'Tutor-reviewed' : 'Auto-graded';
+        const wpDetailId = 'wp-detail-' + String(w.id || w.promptId || '').replace(/[^a-zA-Z0-9_-]/g, '');
+        const title = w.promptText
+          ? `Task 2 #${w.promptId}: ${String(w.promptText).slice(0, 64)}${String(w.promptText).length > 64 ? '…' : ''}`
+          : `Writing Task 2 Practice #${w.promptId}`;
+
+        tr.innerHTML = `
+          <td class="py-3 font-bold text-[#111827]">${escapeHtml(title)}</td>
+          <td class="py-3 font-bold text-[#A16207]">Writing</td>
+          <td class="py-3 text-[#6B7280]">Task 2 Practice</td>
+          <td class="py-3 text-[#4B5563]">${escapeHtml(detailsLabel)}</td>
+          <td class="py-3 font-extrabold text-[#111827] font-mono tabular-nums">${escapeHtml(scoreLabel)}</td>
+          <td class="py-3 text-[#6B7280] text-[10px]">
+            ${dateLabel}
+            <button onclick="document.getElementById('${wpDetailId}').classList.toggle('hidden')" class="mt-1.5 block w-full text-left px-2.5 py-1 rounded-md text-[10px] font-bold bg-[#FEF9C3] hover:bg-[#FEF08A] text-[#854D0E] border border-[#FDE047] transition">📋 View Essay</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+
+        const scores = ev.scores || {};
+        const fbList = Array.isArray(ev.feedback) ? ev.feedback : [];
+        const detailTr = document.createElement('tr');
+        detailTr.id = wpDetailId;
+        detailTr.className = 'hidden border-b border-[#E2E8F0] bg-[#F8FAFC]';
+        detailTr.innerHTML = `<td colspan="6" class="p-4"><div class="bg-white border border-[#E2E8F0] rounded-xl p-4 space-y-3 text-xs">
+          ${w.promptText ? `<p class="font-bold text-[#0F172A]">${escapeHtml(w.promptText)}</p>` : ''}
+          ${(scores.tr != null || scores.cc != null) ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB]"><div class="text-[9px] font-bold text-[#64748B] uppercase">Task Resp.</div><div class="font-black text-sm">${Number(scores.tr || 0).toFixed(1)}</div></div>
+            <div class="p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB]"><div class="text-[9px] font-bold text-[#64748B] uppercase">Coherence</div><div class="font-black text-sm">${Number(scores.cc || 0).toFixed(1)}</div></div>
+            <div class="p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB]"><div class="text-[9px] font-bold text-[#64748B] uppercase">Lexical</div><div class="font-black text-sm">${Number(scores.lr || 0).toFixed(1)}</div></div>
+            <div class="p-2 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB]"><div class="text-[9px] font-bold text-[#64748B] uppercase">Grammar</div><div class="font-black text-sm">${Number(scores.gra || 0).toFixed(1)}</div></div>
+          </div>` : ''}
+          ${w.teacherNotes ? `<div class="p-3 rounded-lg bg-[#FEFCE8] border border-[#FDE047] text-[#713F12]"><strong class="block text-[10px] uppercase mb-1">Teacher Feedback</strong>${escapeHtml(w.teacherNotes)}</div>` : ''}
+          ${fbList.length ? `<ul class="list-disc pl-5 space-y-1 text-[11px] text-[#334155]">${fbList.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>` : ''}
+          ${w.essayText ? `<div><div class="text-[11px] font-extrabold text-[#0F172A] border-b border-[#E2E8F0] pb-1 mb-1.5">Your Submitted Essay</div><p class="text-[12px] leading-relaxed text-[#334155] whitespace-pre-wrap">${escapeHtml(w.essayText)}</p></div>` : ''}
+        </div></td>`;
+        tbody.appendChild(detailTr);
       });
 
       speakingRows.forEach(h => {

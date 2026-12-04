@@ -16,6 +16,8 @@ const { gradeWritingSubmission } = require('../_lib/writingGrader');
 const {
   getStudentByAccessToken,
   getStudentByAuthUserId,
+  getStudentByEmail,
+  claimStudentAuthUser,
   insertSelfServeStudent,
   getStudentById,
   getMockHistoryByStudentId,
@@ -126,11 +128,22 @@ async function handleRegister(req, res) {
 
   if (isAdminConfigured()) {
     const existing = await getStudentByAuthUserId(user.id);
-    row = existing || await insertSelfServeStudent({
-      name: cleanName,
-      email: user.email,
-      auth_user_id: user.id,
-    });
+    if (existing) {
+      row = existing;
+    } else {
+      const byEmail = typeof getStudentByEmail === 'function' ? await getStudentByEmail(user.email) : null;
+      if (byEmail && !byEmail.auth_user_id) {
+        row = (await claimStudentAuthUser(byEmail.id, user.id)) || byEmail;
+      } else if (byEmail && byEmail.auth_user_id === user.id) {
+        row = byEmail;
+      } else {
+        row = await insertSelfServeStudent({
+          name: cleanName,
+          email: String(user.email || '').trim().toLowerCase(),
+          auth_user_id: user.id,
+        });
+      }
+    }
   } else {
     if (typeof restRequestAsUser === 'function') {
       try {
