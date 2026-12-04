@@ -1,8 +1,8 @@
-const { restRequest } = require('./_lib/supabaseAdmin');
+const { restRequest, hasServiceRoleKey } = require('./_lib/supabaseAdmin');
 const { isOwner } = require('./_lib/ownerAuth');
+const { syncReportForNotification } = require('./_lib/reportTriage');
 
 module.exports = async function handler(req, res) {
-  // Enable CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, PATCH, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Owner-Key, X-Session-Token');
@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
 
   // Developer-only: internal system notifications.
   if (!isOwner(req.headers['x-owner-key'])) {
-    return res.status(401).json({ error: 'Owner access required.' });
+    return res.status(401).json({ ok: false, error: 'Owner access required.' });
   }
 
   try {
@@ -24,38 +24,52 @@ module.exports = async function handler(req, res) {
       if (statusFilter !== 'ALL') {
         query = `?dev_status=eq.${encodeURIComponent(statusFilter)}&order=created_at.desc&limit=50`;
       }
-      
+
       try {
         const notifications = await restRequest('system_notifications', { method: 'GET', query });
-        return res.status(200).json({ success: true, notifications });
+        return res.status(200).json({ ok: true, success: true, notifications: notifications || [] });
       } catch (dbErr) {
-        return res.status(200).json({ success: true, notifications: [] });
+        console.error('GET /api/dev-notifications Supabase query failed:', dbErr);
+        const statusCode = !hasServiceRoleKey() ? 503 : 500;
+        return res.status(statusCode).json({
+          ok: false,
+          success: false,
+          error: 'Could not load developer notifications from database.',
+        });
       }
     }
 
     // 2. PATCH: Mark Developer Notification as READ / FIXED
     if (req.method === 'PATCH') {
       const { id, devStatus } = req.body || {};
-      if (!id) return res.status(400).json({ error: 'Notification ID is required.' });
+      if (!id) return res.status(400).json({ ok: false, error: 'Notification ID is required.' });
 
+      const nextStatus = devStatus || 'READ';
       try {
         const rows = await restRequest('system_notifications', {
           method: 'PATCH',
           query: `?id=eq.${encodeURIComponent(id)}`,
           body: {
-            dev_status: devStatus || 'READ',
-            read_at: new Date().toISOString()
-          }
+            dev_status: nextStatus,
+            read_at: new Date().toISOString(),
+          },
         });
-        return res.status(200).json({ success: true, notification: rows && rows.length ? rows[0] : null });
+        await syncReportForNotification(id, nextStatus, 'owner');
+        return res.status(200).json({ ok: true, success: true, notification: rows && rows.length ? rows[0] : null });
       } catch (dbErr) {
-        return res.status(200).json({ success: true, note: 'Updated dev status' });
+        console.error('PATCH /api/dev-notifications Supabase update failed:', dbErr);
+        const statusCode = !hasServiceRoleKey() ? 503 : 500;
+        return res.status(statusCode).json({
+          ok: false,
+          success: false,
+          error: 'Could not update developer notification in database.',
+        });
       }
     }
 
-    return res.status(405).json({ error: 'Method Not Allowed' });
+    return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
   } catch (err) {
     console.error('API /api/dev-notifications error:', err);
-    return res.status(500).json({ error: err.message || 'Internal Server Error' });
+    return res.status(500).json({ ok: false, error: err.message || 'Internal Server Error' });
   }
 };

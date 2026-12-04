@@ -2684,13 +2684,16 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] tracking-tight">🚩 Student Error Reports</h2>
-                <p class="text-xs text-[#6B7280] mt-0.5">Issues flagged by students in tests, drills, and exercises. Resolve them to improve content quality.</p>
+                <p class="text-xs text-[#6B7280] mt-0.5">Issues flagged by students in tests, drills, and exercises. Auto-prioritized &amp; grouped for fast resolution.</p>
               </div>
-              <button onclick="clearResolvedReports()" class="text-xs font-bold text-[#6B7280] border border-[#E5E7EB] px-3.5 py-2 rounded-xl hover:bg-[#FEFCE8] hover:text-[#111827] transition self-start sm:self-auto min-h-[40px]">🗑 Clear Resolved</button>
+              <div class="flex flex-wrap gap-2 self-start sm:self-auto">
+                <button onclick="exportCRMReportsCsv()" class="text-xs font-bold text-[#111827] bg-white border border-[#E5E7EB] px-3.5 py-2 rounded-xl hover:bg-[#FEFCE8] transition min-h-[40px]">📥 Export Unresolved CSV</button>
+                <button onclick="clearResolvedReports()" class="text-xs font-bold text-[#6B7280] border border-[#E5E7EB] px-3.5 py-2 rounded-xl hover:bg-[#FEFCE8] hover:text-[#111827] transition min-h-[40px]">🗑 Clear Resolved</button>
+              </div>
             </div>
 
             <!-- Stats strip -->
-            <div class="grid grid-cols-3 gap-3 sm:gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
               <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 text-center">
                 <span id="crm-rpt-total" class="block text-2xl font-black text-[#111827] tabular-nums">0</span>
                 <span class="text-[10px] font-bold text-[#6B7280] uppercase">Total Reports</span>
@@ -2698,6 +2701,10 @@
               <div class="bg-white border border-rose-200 rounded-2xl p-4 text-center">
                 <span id="crm-rpt-open" class="block text-2xl font-black text-rose-600 tabular-nums">0</span>
                 <span class="text-[10px] font-bold text-[#6B7280] uppercase">Open</span>
+              </div>
+              <div class="bg-white border border-amber-200 rounded-2xl p-4 text-center">
+                <span id="crm-rpt-inprogress" class="block text-2xl font-black text-amber-600 tabular-nums">0</span>
+                <span class="text-[10px] font-bold text-[#6B7280] uppercase">In Progress</span>
               </div>
               <div class="bg-white border border-emerald-200 rounded-2xl p-4 text-center">
                 <span id="crm-rpt-resolved" class="block text-2xl font-black text-emerald-600 tabular-nums">0</span>
@@ -2727,11 +2734,38 @@
               </div>
             </div>
 
-            <!-- Filter tabs -->
-            <div class="flex gap-2 border-b border-[#E5E7EB] pb-0">
-              <button onclick="filterCRMReports('all')" id="rpt-filter-all" class="px-4 py-2 text-xs font-extrabold border-b-2 border-[#EAB308] text-[#111827] -mb-px bg-transparent">All</button>
-              <button onclick="filterCRMReports('open')" id="rpt-filter-open" class="px-4 py-2 text-xs font-bold border-b-2 border-transparent text-[#6B7280] -mb-px hover:text-[#111827] bg-transparent">Open</button>
-              <button onclick="filterCRMReports('resolved')" id="rpt-filter-resolved" class="px-4 py-2 text-xs font-bold border-b-2 border-transparent text-[#6B7280] -mb-px hover:text-[#111827] bg-transparent">Resolved</button>
+            <!-- Filter tabs & triage controls -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#E5E7EB] pb-2">
+              <div class="flex flex-wrap gap-1">
+                <button onclick="filterCRMReports('all')" id="rpt-filter-all" class="px-3.5 py-2 text-xs font-extrabold border-b-2 border-[#EAB308] text-[#111827] -mb-px bg-transparent">All</button>
+                <button onclick="filterCRMReports('open')" id="rpt-filter-open" class="px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-[#6B7280] -mb-px hover:text-[#111827] bg-transparent">Open</button>
+                <button onclick="filterCRMReports('in_progress')" id="rpt-filter-in_progress" class="px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-[#6B7280] -mb-px hover:text-[#111827] bg-transparent">In Progress</button>
+                <button onclick="filterCRMReports('resolved')" id="rpt-filter-resolved" class="px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-[#6B7280] -mb-px hover:text-[#111827] bg-transparent">Resolved</button>
+                <button onclick="filterCRMReports('dismissed')" id="rpt-filter-dismissed" class="px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-[#6B7280] -mb-px hover:text-[#111827] bg-transparent">Dismissed</button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select id="rpt-severity-filter" onchange="renderCRMErrorReports()" class="text-xs px-2.5 py-1.5 border border-[#E5E7EB] rounded-xl bg-white font-semibold text-[#374151]">
+                  <option value="all">All Severities</option>
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                  <option value="low">Low</option>
+                </select>
+                <select id="rpt-type-filter" onchange="renderCRMErrorReports()" class="text-xs px-2.5 py-1.5 border border-[#E5E7EB] rounded-xl bg-white font-semibold text-[#374151]">
+                  <option value="all">All Types</option>
+                  <option value="wrong_answer">Wrong Answer</option>
+                  <option value="broken_audio">Broken Audio</option>
+                  <option value="missing_content">Missing Content</option>
+                  <option value="unclear_question">Unclear Question</option>
+                  <option value="typo">Typo / Grammar</option>
+                  <option value="other">Other</option>
+                </select>
+                <select id="rpt-sort-order" onchange="renderCRMErrorReports()" class="text-xs px-2.5 py-1.5 border border-[#E5E7EB] rounded-xl bg-white font-semibold text-[#374151]">
+                  <option value="count">Sort: Most Reported</option>
+                  <option value="severity">Sort: Highest Severity</option>
+                  <option value="newest">Sort: Newest</option>
+                </select>
+              </div>
             </div>
 
             <!-- Reports feed -->
@@ -14043,6 +14077,88 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
       }
     }
 
+    const PENDING_REPORTS_KEY = 'viatestprep_pending_error_reports';
+
+    function getPendingErrorReports() {
+      try { return JSON.parse(localStorage.getItem(PENDING_REPORTS_KEY) || '[]'); }
+      catch (e) { return []; }
+    }
+
+    function savePendingErrorReports(queue) {
+      try { localStorage.setItem(PENDING_REPORTS_KEY, JSON.stringify(queue || [])); }
+      catch (e) {}
+    }
+
+    function mapServerReportToLocal(r) {
+      return {
+        id: r.id,
+        studentId: r.student_id,
+        studentName: r.student_name,
+        consultancyId: r.consultancy_id,
+        section: r.section,
+        label: r.label,
+        errorType: r.error_type,
+        description: r.description,
+        questionRef: r.question_ref,
+        status: r.status || 'open',
+        workflowStatus: r.workflow_status || r.status || 'open',
+        severity: r.severity || 'medium',
+        duplicateOf: r.duplicate_of || null,
+        reportCount: Number(r.report_count || 1),
+        assignedTo: r.assigned_to || '',
+        resolvedBy: r.resolved_by || '',
+        auditLog: Array.isArray(r.audit_log) ? r.audit_log : [],
+        submittedAt: r.created_at,
+        updatedAt: r.updated_at || r.created_at,
+        resolvedAt: r.resolved_at,
+        resolvedNote: r.resolution_note || ''
+      };
+    }
+
+    let _flushingPendingReports = false;
+    async function flushPendingErrorReports() {
+      if (_flushingPendingReports) return;
+      const queue = getPendingErrorReports();
+      if (!queue.length) return;
+      _flushingPendingReports = true;
+      try {
+        const remaining = [];
+        let syncedCount = 0;
+        for (const item of queue) {
+          try {
+            const res = await fetch('/api/reports', {
+              method: 'POST',
+              headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify(item.payload)
+            });
+            const data = await readApiJson(res, 'Could not sync queued error report.');
+            if (data && data.report && data.report.id) {
+              const serverReport = mapServerReportToLocal(data.report);
+              const reports = getAllErrorReports();
+              const withoutLocal = reports.filter(r => String(r.id) !== String(item.localId) && String(r.id) !== String(serverReport.id));
+              withoutLocal.unshift(serverReport);
+              saveAllErrorReports(withoutLocal);
+              syncedCount++;
+            }
+          } catch (err) {
+            if (err && err.status >= 400 && err.status < 500) {
+              // Invalid payload — drop from queue so it doesn't loop forever
+              console.warn('Dropped invalid queued error report:', err.message);
+            } else {
+              remaining.push(item);
+            }
+          }
+        }
+        savePendingErrorReports(remaining);
+        if (syncedCount > 0) {
+          checkCRMErrorAlerts();
+          if (typeof renderCRMErrorReports === 'function') renderCRMErrorReports();
+        }
+      } finally {
+        _flushingPendingReports = false;
+      }
+    }
+
     async function submitErrorReport() {
       const typeVal = document.getElementById('erm-type-value').value;
       const desc = (document.getElementById('erm-description').value || '').trim();
@@ -14056,50 +14172,71 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
       const consultancyId = localStorage.getItem('viatestprep_consultancy_id') || 'default';
       const devWebhookUrl = localStorage.getItem('viatestprep_dev_webhook') || '';
 
-      const reportPayload = {
-        id: 'rpt_' + Date.now(),
+      const localId = 'local_rpt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const apiPayload = {
         studentId,
         studentName,
         consultancyId,
         section:     _ermCurrentContext.section || 'Unknown',
         label:       _ermCurrentContext.label   || 'Unknown',
-        extraMeta:   _ermCurrentContext.extraMeta || '',
         errorType:   typeVal,
         description: desc,
         questionRef: qnum,
-        devWebhookUrl: devWebhookUrl,
-        status:      'open',
-        submittedAt: new Date().toISOString(),
-        resolvedAt:  null,
-        resolvedNote:''
+        pageUrl:     window.location.href,
+        userAgent:   navigator.userAgent,
+        appContext:  { extraMeta: _ermCurrentContext.extraMeta || '' },
+        devWebhookUrl: devWebhookUrl
       };
 
-      // Save locally immediately
-      const reports = getAllErrorReports();
-      reports.unshift(reportPayload);
-      saveAllErrorReports(reports);
+      const localFallback = {
+        id: localId,
+        ...apiPayload,
+        status: 'open',
+        workflowStatus: 'open',
+        severity: (typeVal === 'broken_audio' || typeVal === 'wrong_answer' || typeVal === 'missing_content') ? 'high' : (typeVal === 'typo' ? 'low' : 'medium'),
+        reportCount: 1,
+        auditLog: [],
+        submittedAt: new Date().toISOString(),
+        resolvedAt: null,
+        resolvedNote: ''
+      };
 
-      // POST to Backend API /api/reports (persists to Supabase via service role)
       try {
-        fetch('/api/reports', {
+        const res = await fetch('/api/reports', {
           method: 'POST',
           headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
-          body: JSON.stringify(reportPayload)
-        }).catch(err => console.log('Backend API sync pending: ', err));
-      } catch (e) {}
-
-      closeErrorReportModal();
-
-      // Trigger immediate alert check for local/admin views
-      checkCRMErrorAlerts();
-
-      // Success toast
-      vtpToast('🚩 Report submitted — teachers have been alerted to review it.', 'success');
+          body: JSON.stringify(apiPayload)
+        });
+        const data = await readApiJson(res, 'Could not submit error report.');
+        const saved = data && data.report ? mapServerReportToLocal(data.report) : localFallback;
+        const reports = getAllErrorReports().filter(r => String(r.id) !== String(saved.id));
+        reports.unshift(saved);
+        saveAllErrorReports(reports);
+        closeErrorReportModal();
+        checkCRMErrorAlerts();
+        vtpToast('🚩 Report submitted & saved — teachers have been alerted to review it.', 'success');
+      } catch (err) {
+        if (err && err.status >= 400 && err.status < 500) {
+          vtpToast(err.message || 'Please check your report details.', 'error');
+          return;
+        }
+        // Network / server failure: store locally & queue for automatic retry
+        const reports = getAllErrorReports();
+        reports.unshift(localFallback);
+        saveAllErrorReports(reports);
+        const queue = getPendingErrorReports();
+        queue.push({ localId, payload: apiPayload, queuedAt: new Date().toISOString() });
+        savePendingErrorReports(queue);
+        closeErrorReportModal();
+        checkCRMErrorAlerts();
+        vtpToast('Report saved offline — it will auto-sync to teachers as soon as connection is restored.', 'warning');
+      }
     }
 
     function filterReportsForConsultancy(reports, consultancyId) {
-      if (consultancyId === '__owner__') return reports;
-      return reports.filter(r =>
+      const visible = (reports || []).filter(r => !r.duplicateOf && r.status !== 'duplicate');
+      if (consultancyId === '__owner__') return visible;
+      return visible.filter(r =>
         r.consultancyId === consultancyId ||
         r.consultancyId === 'default' ||
         r.consultancyId === 'default_consultancy'
@@ -14110,38 +14247,27 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
       const consultancyId = localStorage.getItem('viatestprep_consultancy_id') || 'default';
       let all = filterReportsForConsultancy(getAllErrorReports(), consultancyId);
 
-      // Attempt live sync from backend API
-      try {
-        const res = await fetch(`/api/reports?consultancyId=${encodeURIComponent(consultancyId)}`, { headers: apiAuthHeaders() });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && Array.isArray(data.reports) && data.reports.length > 0) {
-            // merge API reports
-            const apiReports = data.reports.map(r => ({
-              id: r.id,
-              studentId: r.student_id,
-              studentName: r.student_name,
-              consultancyId: r.consultancy_id,
-              section: r.section,
-              label: r.label,
-              errorType: r.error_type,
-              description: r.description,
-              questionRef: r.question_ref,
-              status: r.status,
-              submittedAt: r.created_at,
-              resolvedAt: r.resolved_at,
-              resolvedNote: r.resolution_note
-            }));
-            const map = new Map();
-            all.forEach(x => map.set(x.id, x));
-            apiReports.forEach(x => map.set(x.id, x));
-            all = Array.from(map.values());
-            saveAllErrorReports(all);
+      // Attempt live sync from backend API (only for consultancy / owner sessions)
+      const hasSession = Boolean(localStorage.getItem('viatestprep_session_token') || (consultancyId === '__owner__' && localStorage.getItem('viatestprep_owner_key')));
+      if (hasSession) {
+        try {
+          const qCid = consultancyId === '__owner__' ? 'all' : consultancyId;
+          const res = await fetch(`/api/reports?consultancyId=${encodeURIComponent(qCid)}`, { headers: apiAuthHeaders() });
+          const data = await readApiJson(res, 'Could not load error reports.');
+          if (data && Array.isArray(data.reports)) {
+            const apiReports = data.reports.map(mapServerReportToLocal);
+            // Preserve any unsynced local-only reports while keeping server as source of truth
+            const pendingIds = new Set(getPendingErrorReports().map(q => String(q.localId)));
+            const unsyncedLocal = getAllErrorReports().filter(r => pendingIds.has(String(r.id)));
+            all = filterReportsForConsultancy([...unsyncedLocal, ...apiReports], consultancyId);
+            saveAllErrorReports([...unsyncedLocal, ...apiReports]);
           }
+        } catch (e) {
+          console.warn('CRM report sync warning:', e && e.message ? e.message : e);
         }
-      } catch (e) {}
+      }
 
-      const openReports = all.filter(r => r.status === 'open');
+      const openReports = all.filter(r => (r.workflowStatus || r.status) === 'open' || (r.workflowStatus || r.status) === 'triaged' || (r.workflowStatus || r.status) === 'in_progress');
       const openCount = openReports.length;
 
       // Update Top Sticky Banner & Audio Alerts
@@ -14180,29 +14306,53 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
       let all = filterReportsForConsultancy(getAllErrorReports(), consultancyId);
 
       // Update stats
-      const open = all.filter(r => r.status === 'open').length;
-      const resolved = all.filter(r => r.status === 'resolved').length;
+      const getWf = (r) => (r.workflowStatus || r.status || 'open').toLowerCase();
+      const open = all.filter(r => getWf(r) === 'open' || getWf(r) === 'triaged').length;
+      const inProgress = all.filter(r => getWf(r) === 'in_progress').length;
+      const resolved = all.filter(r => getWf(r) === 'resolved' || getWf(r) === 'dismissed').length;
       const el = (id) => document.getElementById(id);
       if (el('crm-rpt-total')) el('crm-rpt-total').textContent = all.length;
       if (el('crm-rpt-open')) el('crm-rpt-open').textContent = open;
+      if (el('crm-rpt-inprogress')) el('crm-rpt-inprogress').textContent = inProgress;
       if (el('crm-rpt-resolved')) el('crm-rpt-resolved').textContent = resolved;
 
-      // Update badge & banner
-      checkCRMErrorAlerts();
-
-      // Filter
+      // Filter by workflow tab
       let visible = all;
-      if (_crmReportFilter === 'open') visible = all.filter(r => r.status === 'open');
-      if (_crmReportFilter === 'resolved') visible = all.filter(r => r.status === 'resolved');
+      if (_crmReportFilter === 'open') visible = visible.filter(r => getWf(r) === 'open' || getWf(r) === 'triaged');
+      else if (_crmReportFilter === 'in_progress') visible = visible.filter(r => getWf(r) === 'in_progress');
+      else if (_crmReportFilter === 'resolved') visible = visible.filter(r => getWf(r) === 'resolved');
+      else if (_crmReportFilter === 'dismissed') visible = visible.filter(r => getWf(r) === 'dismissed');
+
+      // Secondary filters
+      const sevFilter = el('rpt-severity-filter') ? el('rpt-severity-filter').value : 'all';
+      const typeFilter = el('rpt-type-filter') ? el('rpt-type-filter').value : 'all';
+      const sortOrder = el('rpt-sort-order') ? el('rpt-sort-order').value : 'count';
+
+      if (sevFilter !== 'all') visible = visible.filter(r => (r.severity || 'medium') === sevFilter);
+      if (typeFilter !== 'all') visible = visible.filter(r => (r.errorType || 'other') === typeFilter);
+
+      const sevRank = { critical: 4, high: 3, medium: 2, low: 1 };
+      visible = visible.slice().sort((a, b) => {
+        if (sortOrder === 'count') {
+          const diff = Number(b.reportCount || 1) - Number(a.reportCount || 1);
+          if (diff !== 0) return diff;
+          const sDiff = (sevRank[b.severity || 'medium'] || 2) - (sevRank[a.severity || 'medium'] || 2);
+          if (sDiff !== 0) return sDiff;
+        } else if (sortOrder === 'severity') {
+          const sDiff = (sevRank[b.severity || 'medium'] || 2) - (sevRank[a.severity || 'medium'] || 2);
+          if (sDiff !== 0) return sDiff;
+        }
+        return new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0);
+      });
 
       if (visible.length === 0) {
-        const isFiltered = _crmReportFilter !== 'all' && all.length > 0;
+        const isFiltered = (_crmReportFilter !== 'all' || sevFilter !== 'all' || typeFilter !== 'all') && all.length > 0;
         feed.innerHTML = `
           <div class="bg-white border border-[#E5E7EB] rounded-2xl p-10 text-center space-y-3">
             <span class="text-3xl block">${isFiltered ? '🔍' : '✅'}</span>
             <div>
-              <h4 class="font-extrabold text-[#111827] text-sm">${isFiltered ? 'No reports in this filter' : 'No error reports yet'}</h4>
-              <p class="text-xs text-[#6B7280] mt-1 max-w-sm mx-auto">${isFiltered ? 'Switch back to All Reports to view resolved or open submissions.' : 'Students can flag question or audio issues directly from any test or drill.'}</p>
+              <h4 class="font-extrabold text-[#111827] text-sm">${isFiltered ? 'No reports match this filter' : 'No error reports yet'}</h4>
+              <p class="text-xs text-[#6B7280] mt-1 max-w-sm mx-auto">${isFiltered ? 'Reset filters to view all student submissions.' : 'Students can flag question or audio issues directly from any test or drill.'}</p>
             </div>
             ${isFiltered ? `<button type="button" onclick="filterCRMReports('all')" class="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-xl text-xs transition">Show All Reports</button>` : ''}
           </div>`;
@@ -14217,17 +14367,37 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
         missing_content: '📭 Missing Content',
         other: '📝 Other'
       };
+      const sevStyles = {
+        critical: 'bg-red-600 text-white',
+        high: 'bg-rose-100 text-rose-800 border border-rose-200',
+        medium: 'bg-amber-100 text-amber-800 border border-amber-200',
+        low: 'bg-slate-100 text-slate-700 border border-slate-200'
+      };
+      const wfBadges = {
+        open: { cls: 'bg-rose-100 text-rose-700', label: '🔴 Open' },
+        triaged: { cls: 'bg-orange-100 text-orange-700', label: '🟠 Triaged' },
+        in_progress: { cls: 'bg-amber-100 text-amber-800', label: '🛠 In Progress' },
+        resolved: { cls: 'bg-emerald-100 text-emerald-700', label: '✅ Resolved' },
+        dismissed: { cls: 'bg-gray-100 text-gray-600', label: '⚪ Dismissed' }
+      };
 
       feed.innerHTML = visible.map(r => {
-        const isOpen = r.status === 'open';
+        const wf = getWf(r);
+        const isClosed = wf === 'resolved' || wf === 'dismissed';
+        const badge = wfBadges[wf] || wfBadges.open;
+        const sev = (r.severity || 'medium').toLowerCase();
+        const count = Number(r.reportCount || 1);
         const safeId = escapeHtml(String(r.id || ''));
         const date = new Date(r.submittedAt).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+        const auditItems = Array.isArray(r.auditLog) ? r.auditLog : [];
         return `
-          <div class="bg-white border ${isOpen ? 'border-rose-200' : 'border-emerald-200'} rounded-2xl p-5 space-y-3">
+          <div class="bg-white border ${!isClosed ? (sev === 'critical' ? 'border-red-400 shadow-xs' : 'border-rose-200') : 'border-emerald-200'} rounded-2xl p-5 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${isOpen ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">${isOpen ? '🔴 Open' : '✅ Resolved'}</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${badge.cls}">${badge.label}</span>
+                  <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full ${sevStyles[sev] || sevStyles.medium}">${escapeHtml(sev)}</span>
+                  ${count > 1 ? `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-200">×${count} reports</span>` : ''}
                   <span class="text-[10px] font-bold text-[#854D0E] bg-[#FEF9C3] border border-[#FDE047] px-2 py-0.5 rounded-full">${escapeHtml(r.section || 'Unknown')}</span>
                   <span class="text-[10px] font-bold text-[#6B7280]">${escapeHtml(typeLabels[r.errorType] || r.errorType || 'Other')}</span>
                 </div>
@@ -14237,6 +14407,7 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
               <div class="text-right shrink-0">
                 <p class="text-[11px] font-bold text-[#4B5563]">${escapeHtml(r.studentName || 'Student')}</p>
                 <p class="text-[10px] text-[#6B7280] tabular-nums">${escapeHtml(date)}</p>
+                <p class="text-[9px] text-[#9CA3AF] font-mono">${safeId}</p>
               </div>
             </div>
 
@@ -14244,71 +14415,143 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
               <p class="text-xs text-[#111827] leading-relaxed">${escapeHtml(r.description || '')}</p>
             </div>
 
-            ${isOpen ? `
+            ${!isClosed ? `
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
-              <input type="text" placeholder="Resolution note (optional)..." data-note-for="${safeId}" id="rpt-note-${safeId}" class="flex-1 text-xs p-2 border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-emerald-400 bg-white">
-              <div class="flex gap-2">
+              <input type="text" placeholder="Resolution / triage note..." data-note-for="${safeId}" id="rpt-note-${safeId}" value="${escapeHtml(r.resolvedNote || '')}" class="flex-1 text-xs p-2 border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-emerald-400 bg-white">
+              <div class="flex flex-wrap gap-1.5">
+                ${wf !== 'in_progress' ? `<button type="button" data-report-id="${safeId}" onclick="updateReportWorkflow(this.dataset.reportId, 'in_progress')" class="px-3 py-2 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-xs font-bold rounded-xl transition shrink-0">🛠 In Progress</button>` : ''}
                 <button type="button" data-report-id="${safeId}" onclick="resolveReport(this.dataset.reportId)" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold rounded-xl transition shrink-0">✓ Resolve</button>
-                <button type="button" data-report-id="${safeId}" onclick="dismissReport(this.dataset.reportId)" class="px-3.5 py-2 bg-white border border-[#E5E7EB] text-[#6B7280] text-xs font-bold rounded-xl transition hover:bg-[#FEF9C3] shrink-0">Dismiss</button>
+                <button type="button" data-report-id="${safeId}" onclick="dismissReport(this.dataset.reportId)" class="px-3 py-2 bg-white border border-[#E5E7EB] text-[#6B7280] text-xs font-bold rounded-xl transition hover:bg-[#FEF9C3] shrink-0">Dismiss</button>
               </div>
             </div>` : `
-            <p class="text-[11px] text-emerald-700 font-bold">${r.resolvedNote ? '📝 ' + escapeHtml(r.resolvedNote) : '✅ Resolved'}</p>`}
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <p class="text-[11px] text-emerald-700 font-bold">${r.resolvedNote ? '📝 ' + escapeHtml(r.resolvedNote) : (wf === 'dismissed' ? '⚪ Dismissed' : '✅ Resolved')}${r.resolvedBy ? ' · by ' + escapeHtml(r.resolvedBy) : ''}</p>
+              <button type="button" data-report-id="${safeId}" onclick="updateReportWorkflow(this.dataset.reportId, 'open')" class="text-[10px] font-bold text-[#6B7280] hover:text-[#111827] underline">Reopen</button>
+            </div>`}
+
+            ${auditItems.length > 0 ? `
+            <details class="text-[10px] text-[#6B7280] pt-1 border-t border-[#F3F4F6]">
+              <summary class="cursor-pointer font-bold hover:text-[#111827]">Audit Trail (${auditItems.length})</summary>
+              <ul class="mt-1.5 space-y-1 pl-2 border-l-2 border-[#E5E7EB]">
+                ${auditItems.slice(-6).map(a => `<li><span class="font-mono text-[#9CA3AF]">${escapeHtml(a.at ? new Date(a.at).toLocaleString() : '')}</span> · <strong>${escapeHtml(a.actor || 'system')}</strong> → ${escapeHtml(a.action || '')}${a.resolutionNote ? ' (' + escapeHtml(a.resolutionNote) + ')' : ''}</li>`).join('')}
+              </ul>
+            </details>` : ''}
           </div>`;
       }).join('');
     }
 
     function filterCRMReports(filter) {
       _crmReportFilter = filter;
-      ['all','open','resolved'].forEach(f => {
+      ['all','open','in_progress','resolved','dismissed'].forEach(f => {
         const btn = document.getElementById('rpt-filter-' + f);
         if (!btn) return;
         if (f === filter) {
-          btn.className = 'px-4 py-2 text-xs font-extrabold border-b-2 border-[#EAB308] text-[#111827] -mb-px bg-transparent';
+          btn.className = 'px-3.5 py-2 text-xs font-extrabold border-b-2 border-[#EAB308] text-[#111827] -mb-px bg-transparent';
         } else {
-          btn.className = 'px-4 py-2 text-xs font-bold border-b-2 border-transparent text-[#6B7280] -mb-px hover:text-[#111827] bg-transparent';
+          btn.className = 'px-3.5 py-2 text-xs font-bold border-b-2 border-transparent text-[#6B7280] -mb-px hover:text-[#111827] bg-transparent';
         }
       });
+      if (filter === 'all') {
+        const sev = document.getElementById('rpt-severity-filter');
+        const typ = document.getElementById('rpt-type-filter');
+        if (sev) sev.value = 'all';
+        if (typ) typ.value = 'all';
+      }
       renderCRMErrorReports();
     }
 
-    async function resolveReport(id) {
+    async function updateReportWorkflow(id, nextWorkflow) {
       const noteEl = Array.from(document.querySelectorAll('[data-note-for]')).find(el => el.dataset.noteFor === String(id))
         || document.getElementById('rpt-note-' + id);
-      const note = noteEl ? noteEl.value : '';
-      const reports = getAllErrorReports();
-      const idx = reports.findIndex(r => String(r.id) === String(id));
-      if (idx >= 0) {
-        reports[idx].status = 'resolved';
-        reports[idx].resolvedAt = new Date().toISOString();
-        reports[idx].resolvedNote = note;
-        saveAllErrorReports(reports);
+      const note = noteEl ? noteEl.value.trim() : '';
 
-        // Update backend API
-        try {
-          fetch('/api/reports', {
-            method: 'PATCH',
-            headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
-            body: JSON.stringify({ reportId: id, status: 'resolved', resolutionNote: note })
-          }).catch(err => console.log('PATCH API sync pending: ', err));
-        } catch (e) {}
-
+      try {
+        const res = await fetch('/api/reports', {
+          method: 'PATCH',
+          headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            reportId: id,
+            status: nextWorkflow,
+            workflowStatus: nextWorkflow,
+            resolutionNote: note
+          })
+        });
+        const data = await readApiJson(res, 'Could not update error report.');
+        const updated = data && data.report ? mapServerReportToLocal(data.report) : null;
+        const reports = getAllErrorReports();
+        const idx = reports.findIndex(r => String(r.id) === String(id));
+        if (updated) {
+          if (idx >= 0) reports[idx] = updated;
+          else reports.unshift(updated);
+          saveAllErrorReports(reports);
+        } else if (idx >= 0) {
+          reports[idx].status = nextWorkflow;
+          reports[idx].workflowStatus = nextWorkflow;
+          reports[idx].resolvedNote = note;
+          if (nextWorkflow === 'resolved' || nextWorkflow === 'dismissed') {
+            reports[idx].resolvedAt = new Date().toISOString();
+          }
+          saveAllErrorReports(reports);
+        }
         renderCRMErrorReports();
+        checkCRMErrorAlerts();
+        if (isCRMOwnerSession()) fetchDevNotifications();
+        vtpToast(`Report marked as ${nextWorkflow.replace('_', ' ')}.`, 'success');
+      } catch (err) {
+        vtpToast(err && err.message ? err.message : 'Failed to update report.', 'error');
       }
     }
 
+    async function resolveReport(id) {
+      return updateReportWorkflow(id, 'resolved');
+    }
+
     async function dismissReport(id) {
-      if (!(await vtpConfirm({ title: 'Dismiss Error Report?', message: 'This report will be marked as resolved and removed from open alerts.', confirmText: 'Dismiss', cancelText: 'Keep Open' }))) return;
-      resolveReport(id);
+      if (!(await vtpConfirm({ title: 'Dismiss Error Report?', message: 'This report will be marked as dismissed and removed from open alerts.', confirmText: 'Dismiss', cancelText: 'Keep Open' }))) return;
+      return updateReportWorkflow(id, 'dismissed');
+    }
+
+    function exportCRMReportsCsv() {
+      const consultancyId = localStorage.getItem('viatestprep_consultancy_id') || 'default';
+      const all = filterReportsForConsultancy(getAllErrorReports(), consultancyId);
+      const unresolved = all.filter(r => {
+        const wf = (r.workflowStatus || r.status || 'open').toLowerCase();
+        return wf !== 'resolved' && wf !== 'dismissed';
+      });
+      if (!unresolved.length) {
+        vtpToast('No unresolved reports to export.', 'info');
+        return;
+      }
+      const esc = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const header = ['id', 'severity', 'workflow_status', 'report_count', 'section', 'label', 'error_type', 'question_ref', 'student_name', 'description', 'created_at'];
+      const rows = unresolved.map(r => [
+        r.id, r.severity || 'medium', r.workflowStatus || r.status || 'open', r.reportCount || 1,
+        r.section, r.label, r.errorType, r.questionRef, r.studentName, r.description, r.submittedAt
+      ].map(esc).join(','));
+      const csv = [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `viatestprep-unresolved-reports-${new Date().toISOString().slice(0,10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
     }
 
     async function clearResolvedReports() {
-      if (!(await vtpConfirm({ title: 'Clear Resolved Reports?', message: 'Remove all resolved reports? This cannot be undone.', confirmText: 'Clear All', cancelText: 'Cancel', danger: true }))) return;
-      const reports = getAllErrorReports().filter(r => r.status !== 'resolved');
+      if (!(await vtpConfirm({ title: 'Clear Resolved Reports From View?', message: 'Remove resolved/dismissed reports from local cache? Server records remain intact.', confirmText: 'Clear View', cancelText: 'Cancel', danger: true }))) return;
+      const reports = getAllErrorReports().filter(r => {
+        const wf = (r.workflowStatus || r.status || 'open').toLowerCase();
+        return wf !== 'resolved' && wf !== 'dismissed';
+      });
       saveAllErrorReports(reports);
       renderCRMErrorReports();
     }
 
     // Update badge on load for consultancy portal
+    window.addEventListener('online', () => { flushPendingErrorReports(); });
     document.addEventListener('DOMContentLoaded', () => {
       updateCRMOwnerVisibility();
       setTimeout(() => {
@@ -14319,11 +14562,15 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
         const consultancyId = localStorage.getItem('viatestprep_consultancy_id');
         if (consultancyId) {
           const all = filterReportsForConsultancy(getAllErrorReports(), consultancyId);
-          const open = all.filter(r => r.status === 'open').length;
+          const open = all.filter(r => {
+            const wf = (r.workflowStatus || r.status || 'open').toLowerCase();
+            return wf === 'open' || wf === 'triaged' || wf === 'in_progress';
+          }).length;
           const badge = document.getElementById('crm-reports-badge');
           if (badge && open > 0) { badge.textContent = open; badge.classList.remove('hidden'); }
         }
 
+        flushPendingErrorReports();
         checkCRMErrorAlerts();
         if (isCRMOwnerSession()) fetchDevNotifications();
         setInterval(checkCRMErrorAlerts, 10000);
@@ -14338,42 +14585,40 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
       if (!isCRMOwnerSession()) return;
       try {
         const res = await fetch('/api/dev-notifications?status=UNREAD', { headers: apiAuthHeaders() });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && Array.isArray(data.notifications)) {
-            const unread = data.notifications;
-            const badge = document.getElementById('dev-header-badge');
-            const countEl = document.getElementById('dev-console-count');
-            
-            if (badge) {
-              if (unread.length > 0) {
-                badge.textContent = unread.length;
-                badge.classList.remove('hidden');
-              } else {
-                badge.classList.add('hidden');
-              }
-            }
-            if (countEl) countEl.textContent = `${unread.length} Unread Dev Alerts`;
+        const data = await readApiJson(res, 'Could not load developer notifications.');
+        if (data && Array.isArray(data.notifications)) {
+          const unread = data.notifications;
+          const badge = document.getElementById('dev-header-badge');
+          const countEl = document.getElementById('dev-console-count');
 
-            const feed = document.getElementById('devConsoleFeed');
-            if (feed) {
-              if (unread.length === 0) {
-                feed.innerHTML = `<p class="text-center text-[#9CA3AF] text-xs py-10">No unread developer system notifications. All systems clean ✓</p>`;
-              } else {
-                feed.innerHTML = unread.map(n => `
-                  <div class="p-3.5 bg-[#1F2937] border border-[#374151] rounded-xl space-y-2">
-                    <div class="flex items-start justify-between gap-2">
-                      <span class="px-2 py-0.5 rounded text-[9px] font-black uppercase bg-rose-950 text-rose-300 border border-rose-800">${n.priority || 'HIGH'}</span>
-                      <span class="text-[9px] text-[#9CA3AF]">${new Date(n.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>
-                    </div>
-                    <strong class="text-[#FACC15] text-xs block">${escapeHtml(n.title)}</strong>
-                    <p class="text-[11px] text-[#E5E7EB] leading-relaxed whitespace-pre-wrap">${escapeHtml(n.message)}</p>
-                    <div class="pt-2 flex justify-end border-t border-[#374151]">
-                      <button onclick="markDevNotificationRead('${n.id}')" class="px-3 py-1 bg-emerald-950 hover:bg-emerald-900 border border-emerald-700 text-emerald-300 text-[10px] font-black rounded-lg transition shadow-xs">✓ Mark Fixed in Code</button>
-                    </div>
+          if (badge) {
+            if (unread.length > 0) {
+              badge.textContent = unread.length;
+              badge.classList.remove('hidden');
+            } else {
+              badge.classList.add('hidden');
+            }
+          }
+          if (countEl) countEl.textContent = `${unread.length} Unread Dev Alerts`;
+
+          const feed = document.getElementById('devConsoleFeed');
+          if (feed) {
+            if (unread.length === 0) {
+              feed.innerHTML = `<p class="text-center text-[#9CA3AF] text-xs py-10">No unread developer system notifications. All systems clean ✓</p>`;
+            } else {
+              feed.innerHTML = unread.map(n => `
+                <div class="p-3.5 bg-[#1F2937] border border-[#374151] rounded-xl space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="px-2 py-0.5 rounded text-[9px] font-black uppercase bg-rose-950 text-rose-300 border border-rose-800">${escapeHtml(n.priority || 'HIGH')}</span>
+                    <span class="text-[9px] text-[#9CA3AF]">${new Date(n.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</span>
                   </div>
-                `).join('');
-              }
+                  <strong class="text-[#FACC15] text-xs block">${escapeHtml(n.title)}</strong>
+                  <p class="text-[11px] text-[#E5E7EB] leading-relaxed whitespace-pre-wrap">${escapeHtml(n.message)}</p>
+                  <div class="pt-2 flex justify-end border-t border-[#374151]">
+                    <button onclick="markDevNotificationRead('${escapeHtml(n.id)}')" class="px-3 py-1 bg-emerald-950 hover:bg-emerald-900 border border-emerald-700 text-emerald-300 text-[10px] font-black rounded-lg transition shadow-xs">✓ Mark Fixed in Code</button>
+                  </div>
+                </div>
+              `).join('');
             }
           }
         }
@@ -14393,13 +14638,19 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
 
     async function markDevNotificationRead(id) {
       try {
-        await fetch('/api/dev-notifications', {
+        const res = await fetch('/api/dev-notifications', {
           method: 'PATCH',
           headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({ id, devStatus: 'READ' })
         });
+        await readApiJson(res, 'Could not mark developer notification as fixed.');
         fetchDevNotifications();
-      } catch (e) {}
+        checkCRMErrorAlerts();
+        if (typeof renderCRMErrorReports === 'function') renderCRMErrorReports();
+        vtpToast('Marked fixed in code & synced linked report.', 'success');
+      } catch (e) {
+        vtpToast(e && e.message ? e.message : 'Failed to update dev notification.', 'error');
+      }
     }
   </script>
 

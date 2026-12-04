@@ -158,6 +158,23 @@ CREATE TABLE IF NOT EXISTS error_reports (
   resolved_at TIMESTAMPTZ
 );
 
+ALTER TABLE error_reports ADD COLUMN IF NOT EXISTS severity TEXT DEFAULT 'medium';
+ALTER TABLE error_reports ADD COLUMN IF NOT EXISTS workflow_status TEXT DEFAULT 'open';
+ALTER TABLE error_reports ADD COLUMN IF NOT EXISTS duplicate_of TEXT;
+ALTER TABLE error_reports ADD COLUMN IF NOT EXISTS report_count INT DEFAULT 1;
+ALTER TABLE error_reports ADD COLUMN IF NOT EXISTS assigned_to TEXT;
+ALTER TABLE error_reports ADD COLUMN IF NOT EXISTS resolved_by TEXT;
+ALTER TABLE error_reports ADD COLUMN IF NOT EXISTS page_url TEXT;
+ALTER TABLE error_reports ADD COLUMN IF NOT EXISTS user_agent TEXT;
+ALTER TABLE error_reports ADD COLUMN IF NOT EXISTS app_context JSONB DEFAULT '{}'::jsonb;
+ALTER TABLE error_reports ADD COLUMN IF NOT EXISTS audit_log JSONB DEFAULT '[]'::jsonb;
+ALTER TABLE error_reports ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW();
+
+CREATE INDEX IF NOT EXISTS idx_error_reports_status ON error_reports(status);
+CREATE INDEX IF NOT EXISTS idx_error_reports_workflow_status ON error_reports(workflow_status);
+CREATE INDEX IF NOT EXISTS idx_error_reports_severity ON error_reports(severity);
+CREATE INDEX IF NOT EXISTS idx_error_reports_dedupe ON error_reports(section, question_ref, error_type);
+
 -- 7. SYSTEM NOTIFICATIONS TABLE (BACKEND DEV ALERTS)
 CREATE TABLE IF NOT EXISTS system_notifications (
   id TEXT PRIMARY KEY,
