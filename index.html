@@ -5541,8 +5541,10 @@
 
         await finishSession(role, session, name);
       } catch (err) {
-        console.error(err);
         const raw = (err && err.message) || '';
+        const isExpectedAuthRejection = /invalid login credentials|email not confirmed|already registered|already exists|user already|invalid email|password should be|rate limit|too many requests|email logins are disabled/i.test(raw);
+        if (isExpectedAuthRejection) console.warn('Auth rejection:', raw);
+        else console.error(err);
         if (mode === 'login' && /email not confirmed/i.test(raw)) {
           await resendConfirmation(role);
         } else if (mode === 'signup' && /already registered|already exists|user already/i.test(raw)) {
@@ -5550,7 +5552,8 @@
           setAuthStatus(role, 'This email is already registered - log in instead, or use "Forgot password?".');
         } else {
           setAuthStatus(role, '❌ ' + authFriendlyError(err));
-          if (mode === 'login') document.getElementById(p + 'resend-row').classList.remove('hidden');
+          const resendRow = document.getElementById(p + 'resend-row');
+          if (mode === 'login' && resendRow) resendRow.classList.remove('hidden');
         }
       } finally {
         btn.disabled = false;

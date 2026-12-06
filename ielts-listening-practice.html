@@ -299,6 +299,237 @@
       margin-top: 14px; padding-top: 10px; gap: 8px;
     }
 
+    /* Authentic printed Cambridge IELTS booklet styling for Table & Form Completion */
+    .fill-group-card.is-booklet {
+      border: 1px solid var(--rule-soft);
+      border-radius: 4px;
+      background: var(--paper);
+      padding: 20px 22px 16px;
+      margin-bottom: 18px;
+    }
+    .fill-group-card.is-booklet.has-flagged {
+      border-color: var(--gold);
+      background: var(--paper);
+    }
+    .booklet-rubric {
+      font-family: "Inter", Arial, sans-serif;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .booklet-rubric-range {
+      font-style: italic;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .booklet-rubric-task {
+      font-size: 13.5px;
+      font-weight: 400;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .booklet-rubric-limit {
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .booklet-rubric-limit strong {
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.01em;
+    }
+    .ielts-form-box {
+      border: 1.5px solid var(--ink);
+      border-radius: 0;
+      background: var(--paper);
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink);
+      width: 100%;
+    }
+    .ielts-form-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.35;
+      padding: 12px 16px;
+      border-bottom: 1.5px solid var(--ink);
+      color: var(--ink);
+    }
+    .ielts-form-rows {
+      padding: 10px 18px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ielts-form-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 44%) 1fr;
+      gap: 8px 18px;
+      align-items: baseline;
+      padding: 2px 0;
+    }
+    .ielts-form-label {
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .ielts-form-value {
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .ielts-form-subline {
+      display: block;
+      margin-top: 4px;
+    }
+    .ielts-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .fill-group-card.is-booklet table,
+    .ielts-booklet-table {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      border: 1.5px solid var(--ink) !important;
+      border-radius: 0 !important;
+      background: var(--paper) !important;
+      font-family: "Inter", Arial, sans-serif !important;
+      font-size: 13.5px !important;
+      line-height: 1.6 !important;
+      color: var(--ink) !important;
+      margin: 0 !important;
+    }
+    .fill-group-card.is-booklet table tr.ielts-table-title th {
+      text-align: center !important;
+      font-weight: 700 !important;
+      font-size: 14px !important;
+      padding: 8px 12px !important;
+      border: 1.5px solid var(--ink) !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+    }
+    .fill-group-card.is-booklet table thead th,
+    .ielts-booklet-table thead th {
+      text-align: center !important;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      padding: 7px 11px !important;
+      border: 1.25px solid var(--ink) !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      vertical-align: middle !important;
+    }
+    .fill-group-card.is-booklet table tbody td,
+    .ielts-booklet-table tbody td {
+      padding: 9px 12px !important;
+      border: 1px solid var(--ink) !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      vertical-align: top !important;
+      text-align: left !important;
+      font-weight: 400;
+    }
+    .fill-group-card.is-booklet .fill-group-body {
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .booklet-fill-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 0 2px;
+      vertical-align: baseline;
+    }
+    .booklet-q-num {
+      font-family: "Inter", Arial, sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .booklet-fill {
+      display: inline-block;
+      width: 124px;
+      min-width: 82px;
+      max-width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1.75px dotted var(--ink);
+      border-radius: 0;
+      padding: 0 3px 1px;
+      color: var(--ink);
+      outline: none;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+      transition: background-color 0.15s, border-bottom-color 0.15s;
+      vertical-align: baseline;
+    }
+    .booklet-fill.short {
+      width: 78px;
+      min-width: 60px;
+    }
+    .booklet-fill:focus {
+      border-bottom: 2px solid #ca8a04;
+      background: rgba(254, 249, 195, 0.55);
+    }
+    .booklet-fill::placeholder {
+      color: transparent;
+    }
+    .booklet-flag-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 11px;
+      color: #6b7280;
+    }
+    .booklet-flag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .booklet-flag-chip.flagged {
+      border-color: #ca8a04;
+      background: #fef9c3;
+      color: #854d0e;
+    }
+    .booklet-flag-chip input {
+      accent-color: var(--gold);
+      width: 11px;
+      height: 11px;
+      margin: 0;
+    }
+    @media (max-width: 600px) {
+      .fill-group-card.is-booklet { padding: 14px 12px 12px; }
+      .ielts-form-row { grid-template-columns: 1fr; gap: 1px; padding: 4px 0; }
+      .ielts-form-label { font-weight: 600; font-size: 12.5px; }
+      .ielts-form-rows { padding: 8px 12px 10px; }
+      .fill-group-card.is-booklet table,
+      .ielts-booklet-table { min-width: 460px; }
+      .booklet-fill { width: 110px; font-size: 16px !important; }
+    }
+
     /* Slate CSS Helper overrides for premium styled instructions (supports light & dark mode) */
     .bg-slate-50 { background-color: var(--page-bg) !important; opacity: 0.9; }
     .bg-slate-100 { background-color: var(--rule-soft) !important; }
@@ -928,13 +1159,166 @@
       var matchPanel = null;
       var diagramShown = false;
 
+      var LISTENING_BOOKLET_LAYOUTS = {
+        '2:6-10':
+          '<table class="ielts-booklet-table">' +
+            '<thead>' +
+              '<tr class="ielts-table-title"><th colspan="4">Job Vacancies</th></tr>' +
+              '<tr><th>Location</th><th>Job title</th><th>Responsibilities include</th><th>Pay &amp; conditions</th></tr>' +
+            '</thead>' +
+            '<tbody>' +
+              '<tr>' +
+                '<td>{{Q:6}} Street</td>' +
+                '<td>Breakfast supervisor</td>' +
+                '<td>Checking all procedures for cleaning the {{Q:7}}</td>' +
+                '<td>Starting salary £{{Q:8:short}} per hour</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td>City Road</td>' +
+                '<td>Junior chef</td>' +
+                '<td>Managing stock and sorting out all the {{Q:9}}</td>' +
+                '<td>Closed on Mondays; one {{Q:10}} off every four weeks</td>' +
+              '</tr>' +
+            '</tbody>' +
+          '</table>',
+        '3:1-4':
+          '<div class="ielts-form-box">' +
+            '<div class="ielts-form-title">Wayside Camera Club<br/>membership form</div>' +
+            '<div class="ielts-form-rows">' +
+              '<div class="ielts-form-row"><div class="ielts-form-label">Name:</div><div class="ielts-form-value">Dan Green</div></div>' +
+              '<div class="ielts-form-row"><div class="ielts-form-label">Email address:</div><div class="ielts-form-value">dan1068@market.com</div></div>' +
+              '<div class="ielts-form-row"><div class="ielts-form-label">Home address:</div><div class="ielts-form-value">52 {{Q:1}} Street, Peacetown</div></div>' +
+              '<div class="ielts-form-row"><div class="ielts-form-label">Heard about us:</div><div class="ielts-form-value">from a {{Q:2}}</div></div>' +
+              '<div class="ielts-form-row"><div class="ielts-form-label">Reasons for joining:</div><div class="ielts-form-value">to enter competitions<span class="ielts-form-subline">to {{Q:3}}</span></div></div>' +
+              '<div class="ielts-form-row"><div class="ielts-form-label">Type of membership:</div><div class="ielts-form-value">{{Q:4}} membership (£30)</div></div>' +
+            '</div>' +
+          '</div>',
+        '3:5-10':
+          '<table class="ielts-booklet-table">' +
+            '<thead>' +
+              '<tr class="ielts-table-title"><th colspan="3">Photography competitions</th></tr>' +
+              '<tr><th style="width:32%;">Title of competition</th><th style="width:30%;">Instructions</th><th>Feedback to Dan</th></tr>' +
+            '</thead>' +
+            '<tbody>' +
+              '<tr>' +
+                '<td><strong class="booklet-q-num">5</strong> &lsquo;{{INPUT:5}}&rsquo;</td>' +
+                '<td>A scene in the home</td>' +
+                '<td>The picture&rsquo;s composition was not good.</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td>&lsquo;Beautiful Sunsets&rsquo;</td>' +
+                '<td>Scene must show some {{Q:6}}</td>' +
+                '<td>The {{Q:7}} was wrong.</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td><strong class="booklet-q-num">8</strong> &lsquo;{{INPUT:8}}&rsquo;</td>' +
+                '<td>Scene must show {{Q:9}}</td>' +
+                '<td>The photograph was too {{Q:10}}.</td>' +
+              '</tr>' +
+            '</tbody>' +
+          '</table>',
+        '6:7-10':
+          '<table class="ielts-booklet-table">' +
+            '<thead>' +
+              '<tr class="ielts-table-title"><th colspan="2">A typical 45-minute guitar lesson</th></tr>' +
+              '<tr><th style="width:34%;">Activity</th><th>Notes</th></tr>' +
+            '</thead>' +
+            '<tbody>' +
+              '<tr><td>Tuning guitars</td><td>Using an app or by {{Q:7}}</td></tr>' +
+              '<tr><td>Strumming chords (using thumbs)</td><td>Keeping time while the teacher is {{Q:8}}</td></tr>' +
+              '<tr><td>Playing a song</td><td>Often listening to a {{Q:9}} of a song, playing together, then practising new chords</td></tr>' +
+              '<tr><td>Finger picking</td><td>Sometimes has to play {{Q:10}} (one at a time)</td></tr>' +
+            '</tbody>' +
+          '</table>',
+        '8:7-10':
+          '<table class="ielts-booklet-table">' +
+            '<thead>' +
+              '<tr class="ielts-table-title"><th colspan="2">Supermarket tasks</th></tr>' +
+              '<tr><th style="width:30%;">Task</th><th>Instructions</th></tr>' +
+            '</thead>' +
+            '<tbody>' +
+              '<tr><td>Pricing</td><td>Use {{Q:7}} labels on items that need a new price.</td></tr>' +
+              '<tr><td>Sushi takeaway</td><td>Re-stock with {{Q:8}} boxes.</td></tr>' +
+              '<tr><td>Fish counter</td><td>Collect {{Q:9}} for the fish from the cold-room.</td></tr>' +
+              '<tr><td>Cold-room safety</td><td>Must wear special {{Q:10}} when handling items in the cold-room.</td></tr>' +
+            '</tbody>' +
+          '</table>',
+        '9:1-10':
+          '<table class="ielts-booklet-table">' +
+            '<thead>' +
+              '<tr class="ielts-table-title"><th colspan="4">Restaurant recommendations</th></tr>' +
+              '<tr><th style="width:20%;">Name of restaurant</th><th style="width:20%;">Location</th><th style="width:30%;">Reason for recommendation</th><th style="width:30%;">Other comments</th></tr>' +
+            '</thead>' +
+            '<tbody>' +
+              '<tr>' +
+                '<td>The Junction</td>' +
+                '<td>Grayson Street, near the station</td>' +
+                '<td>Good for people who are especially keen on {{Q:1}}</td>' +
+                '<td>Quite expensive<br/>The {{Q:2}} is a good place for a drink</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td>Paloma</td>' +
+                '<td>In Bow Street next to the cinema</td>' +
+                '<td>{{Q:3}} food, good for sharing</td>' +
+                '<td>Staff are very friendly<br/>A limited selection of {{Q:4}} food on the menu</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td>The {{Q:5}}</td>' +
+                '<td>At the top of a {{Q:6}}</td>' +
+                '<td>All the {{Q:7}} are very good<br/>Only uses {{Q:8}} ingredients</td>' +
+                '<td>Set lunch costs £{{Q:9:short}} per person<br/>Portions probably of {{Q:10}} size</td>' +
+              '</tr>' +
+            '</tbody>' +
+          '</table>',
+        '11:1-10':
+          '<table class="ielts-booklet-table">' +
+            '<thead>' +
+              '<tr class="ielts-table-title"><th colspan="3">Furniture rental companies</th></tr>' +
+              '<tr><th style="width:24%;">Name of company</th><th style="width:36%;">Information about costs</th><th>Additional notes</th></tr>' +
+            '</thead>' +
+            '<tbody>' +
+              '<tr>' +
+                '<td>Peak Rentals</td>' +
+                '<td>Prices range from $105 to ${{Q:1:short}} per room per month</td>' +
+                '<td>The furniture is very {{Q:2}}<br/>Special offer: free {{Q:3}} with every living room set</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td>{{Q:4}} and Oliver</td>' +
+                '<td>12% monthly fee for {{Q:5}}</td>' +
+                '<td>Mid-range furniture</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td>Larch Furniture</td>' +
+                '<td>Offers cheapest prices for renting furniture and {{Q:6}} items</td>' +
+                '<td>Must have own {{Q:7}}</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td>{{Q:8}} Rentals</td>' +
+                '<td>See the {{Q:9}} for the most up-to-date prices</td>' +
+                '<td>{{Q:10}} are allowed within 7 days of delivery</td>' +
+              '</tr>' +
+            '</tbody>' +
+          '</table>',
+      };
+
+      function formatListeningBookletLimit(line) {
+        return String(line || '').replace(
+          /\b(NO MORE THAN (?:ONE|TWO|THREE|FOUR|\d+) WORDS?(?: AND\/OR A NUMBER)?|ONE WORD AND\/OR A NUMBER|ONE WORD ONLY|TWO WORDS ONLY|THREE WORDS ONLY|A NUMBER ONLY)\b/g,
+          '<strong>$1</strong>'
+        );
+      }
+
       displayQuestions.forEach(function(q, idx) {
         if (q.type === 'FILL_GROUP') {
           var hasFlagged = q.questions.some(function(gq) { return flaggedQuestions[gq.num]; });
+          var rawInst = q.instruction || '';
+          var lowerInst = rawInst.toLowerCase();
+          var isTableTask = /\bcomplete\s+the\s+table\b/i.test(rawInst) || /<table\b/i.test(rawInst);
+          var isFormTask = /\bcomplete\s+the\s+form\b/i.test(rawInst);
+          var isBooklet = isTableTask || isFormTask;
 
           if (section.diagram && !diagramShown) {
-            var instLower = (q.instruction || '').toLowerCase();
-            if (instLower.includes('map') || instLower.includes('plan') || instLower.includes('diagram') || instLower.includes('label the')) {
+            if (lowerInst.includes('map') || lowerInst.includes('plan') || lowerInst.includes('diagram') || lowerInst.includes('label the')) {
               var diagramDiv = document.createElement('div');
               diagramDiv.className = 'diagram-panel';
               diagramDiv.innerHTML = section.diagram;
@@ -944,57 +1328,20 @@
           }
 
           var card = document.createElement('div');
-          card.className = 'fill-group-card' + (hasFlagged ? ' has-flagged' : '');
+          card.className = 'fill-group-card' + (isBooklet ? ' is-booklet' : '') + (hasFlagged ? ' has-flagged' : '');
           card.id = 'qcard-' + q.num;
 
-          // Strip the preamble lines (Questions N-M / Complete the ... / Choose ONE WORD...)
-          // while leaving the structured HTML notes/tables completely untouched.
-          var bodyHtml = q.instruction;
-          bodyHtml = bodyHtml.replace(/^(?:questions?\s+\d+(?:\s*-\s*\d+)?)/i, '');
-          bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Complete\s+the\s+[\s\S]+?below\.?/i, '');
-          bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Write\s+[^<]+for\s+(?:each\s+)?answer\.?/i, '');
-          bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>|\s)+/i, '');
-
-          // Check if instruction actually contains structured notes/table placeholders.
-          var replaceRegex = /(?:<b>|<strong>)?[\(\[\{]?(\d+)[\)\]\}]?(?:<\/b>|<\/strong>)?\s*(?:<b>|<strong>)?[\._]{3,}(?:<\/b>|<\/strong>)?/g;
-          var hasPlaceholders = replaceRegex.test(bodyHtml);
-
-          if (!hasPlaceholders) {
-            // Build a structured notes block dynamically using the question texts, preserving the word-limit rubric!
-            var rubricHtml = (q.instruction || '')
-              .replace(/^(?:questions?\s+\d+(?:\s*-\s*\d+)?)/i, '')
-              .replace(/(?:\s*<br\s*\/?>\s*)*Write\s+your\s+answers?\s+in\s+boxes[^<]*\.?/ig, '')
-              .replace(/^(?:\s*<br\s*\/?>|\s)+|(?:\s*<br\s*\/?>|\s)+$/ig, '');
-            var dynamicHtml = '';
-            if (rubricHtml) {
-              dynamicHtml += '<div class="fill-rubric" style="font-size:12.5px;line-height:1.55;color:var(--ink-soft);font-weight:600;margin-bottom:10px;">' + rubricHtml + '</div>';
-            }
-            dynamicHtml += '<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-slate-700 text-xs">';
-            dynamicHtml += '<ul class="list-disc pl-4 space-y-1.5">';
-            q.questions.forEach(function(gq) {
-              var text = gq.text;
-              var placeholder = '<strong>[' + gq.num + ']</strong> _________';
-              if (/________+/g.test(text)) {
-                text = text.replace(/________+/g, placeholder);
-              } else {
-                text = text + ' ' + placeholder;
-              }
-              dynamicHtml += '<li>' + text + '</li>';
-            });
-            dynamicHtml += '</ul></div>';
-            bodyHtml = dynamicHtml;
-          }
-
-          // Replace each placeholder with an inline input widget and track matched numbers.
-          var matchedNums = {};
-          replaceRegex.lastIndex = 0;
-          bodyHtml = bodyHtml.replace(replaceRegex, function(match, numStr) {
-            var qNum = parseInt(numStr, 10);
-            var gq = q.questions.find(function(x) { return x.num === qNum; });
-            if (!gq) return match;
-            matchedNums[qNum] = true;
+          function renderListeningWidget(qNum, sizeHint, bareInput) {
             var val = escapeHtml(userAnswers[qNum] || '');
             var isFlagged = !!flaggedQuestions[qNum];
+            if (isBooklet) {
+              var cls = 'booklet-fill' + (sizeHint === 'short' ? ' short' : '');
+              var inp = '<input type="text" class="' + cls + '" value="' + val + '" oninput="handleInput(' + qNum + ', this.value)" aria-label="Question ' + qNum + '" autocomplete="off" spellcheck="false" />';
+              if (bareInput) {
+                return '<span id="qcard-anchor-' + qNum + '">' + inp + '</span>';
+              }
+              return '<span class="booklet-fill-wrap" id="qcard-anchor-' + qNum + '"><strong class="booklet-q-num">' + qNum + '</strong>' + inp + '</span>';
+            }
             return '<span class="inline-fill-wrap" id="qcard-anchor-' + qNum + '">' +
               '<span class="inline-q-num">' + qNum + '</span>' +
               '<input type="text" class="inline-fill" value="' + val + '" ' +
@@ -1006,7 +1353,105 @@
                 ' Review' +
               '</label>' +
             '</span>';
-          });
+          }
+
+          var layoutKey = String(testId) + ':' + q.num + '-' + q.numEnd;
+          var matchedNums = {};
+          var bodyHtml = '';
+
+          if (isBooklet && LISTENING_BOOKLET_LAYOUTS[layoutKey]) {
+            bodyHtml = LISTENING_BOOKLET_LAYOUTS[layoutKey]
+              .replace(/\{\{Q:(\d+)(?::(short))?\}\}/g, function(_, numStr, sz) {
+                var qNum = parseInt(numStr, 10);
+                matchedNums[qNum] = true;
+                return renderListeningWidget(qNum, sz, false);
+              })
+              .replace(/\{\{INPUT:(\d+)(?::(short))?\}\}/g, function(_, numStr, sz) {
+                var qNum = parseInt(numStr, 10);
+                matchedNums[qNum] = true;
+                return renderListeningWidget(qNum, sz, true);
+              });
+          } else {
+            // Strip the preamble lines (Questions N-M / Complete the ... / Choose ONE WORD...)
+            // while leaving the structured HTML notes/tables completely untouched.
+            bodyHtml = q.instruction || '';
+            bodyHtml = bodyHtml.replace(/^(?:questions?\s+\d+(?:\s*[-–]\s*\d+)?)/i, '');
+            bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Complete\s+the\s+[\s\S]+?below\.?/i, '');
+            bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Write\s+[^<]+for\s+(?:each\s+)?answer\.?/i, '');
+            bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>|\s)+/i, '');
+
+            // Check if instruction actually contains structured notes/table placeholders.
+            var replaceRegex = /(?:<b>|<strong>)?[\(\[\{]?(\d+)[\)\]\}]?(?:<\/b>|<\/strong>)?\s*(?:<b>|<strong>)?[\._]{3,}(?:<\/b>|<\/strong>)?/g;
+            var hasPlaceholders = replaceRegex.test(bodyHtml);
+
+            if (!hasPlaceholders) {
+              if (isFormTask) {
+                var formHtml = '<div class="ielts-form-box"><div class="ielts-form-rows">';
+                q.questions.forEach(function(gq) {
+                  var text = gq.text || '';
+                  var placeholder = '<strong>[' + gq.num + ']</strong> _________';
+                  text = /________+/.test(text) ? text.replace(/________+/g, placeholder) : (text + ' ' + placeholder);
+                  var colonIdx = text.indexOf(':');
+                  if (colonIdx > 0 && colonIdx < 42) {
+                    formHtml += '<div class="ielts-form-row"><div class="ielts-form-label">' + text.slice(0, colonIdx + 1).trim() + '</div><div class="ielts-form-value">' + text.slice(colonIdx + 1).trim() + '</div></div>';
+                  } else {
+                    formHtml += '<div class="ielts-form-row"><div class="ielts-form-label">Item ' + gq.num + ':</div><div class="ielts-form-value">' + text + '</div></div>';
+                  }
+                });
+                formHtml += '</div></div>';
+                bodyHtml = formHtml;
+              } else if (isTableTask) {
+                var tblHtml = '<table class="ielts-booklet-table"><thead><tr><th style="width:32%;">Topic</th><th>Details</th></tr></thead><tbody>';
+                q.questions.forEach(function(gq) {
+                  var text = gq.text || '';
+                  var placeholder = '<strong>[' + gq.num + ']</strong> _________';
+                  text = /________+/.test(text) ? text.replace(/________+/g, placeholder) : (text + ' ' + placeholder);
+                  var colonIdx = text.indexOf(':');
+                  if (colonIdx > 0 && colonIdx < 42) {
+                    tblHtml += '<tr><td>' + text.slice(0, colonIdx).trim() + '</td><td>' + text.slice(colonIdx + 1).trim() + '</td></tr>';
+                  } else {
+                    tblHtml += '<tr><td colspan="2">' + text + '</td></tr>';
+                  }
+                });
+                tblHtml += '</tbody></table>';
+                bodyHtml = tblHtml;
+              } else {
+                // Build a structured notes block dynamically using the question texts, preserving the word-limit rubric!
+                var rubricHtml = (q.instruction || '')
+                  .replace(/^(?:questions?\s+\d+(?:\s*-\s*\d+)?)/i, '')
+                  .replace(/(?:\s*<br\s*\/?>\s*)*Write\s+your\s+answers?\s+in\s+boxes[^<]*\.?/ig, '')
+                  .replace(/^(?:\s*<br\s*\/?>|\s)+|(?:\s*<br\s*\/?>|\s)+$/ig, '');
+                var dynamicHtml = '';
+                if (rubricHtml) {
+                  dynamicHtml += '<div class="fill-rubric" style="font-size:12.5px;line-height:1.55;color:var(--ink-soft);font-weight:600;margin-bottom:10px;">' + rubricHtml + '</div>';
+                }
+                dynamicHtml += '<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-slate-700 text-xs">';
+                dynamicHtml += '<ul class="list-disc pl-4 space-y-1.5">';
+                q.questions.forEach(function(gq) {
+                  var text = gq.text;
+                  var placeholder = '<strong>[' + gq.num + ']</strong> _________';
+                  if (/________+/g.test(text)) {
+                    text = text.replace(/________+/g, placeholder);
+                  } else {
+                    text = text + ' ' + placeholder;
+                  }
+                  dynamicHtml += '<li>' + text + '</li>';
+                });
+                dynamicHtml += '</ul></div>';
+                bodyHtml = dynamicHtml;
+              }
+            }
+
+            // Replace each placeholder with an inline input widget and track matched numbers.
+            replaceRegex.lastIndex = 0;
+            bodyHtml = bodyHtml.replace(replaceRegex, function(match, numStr) {
+              var qNum = parseInt(numStr, 10);
+              var gq = q.questions.find(function(x) { return x.num === qNum; });
+              if (!gq) return match;
+              matchedNums[qNum] = true;
+              return renderListeningWidget(qNum, null, false);
+            });
+          }
 
           // Ensure any FILL question missing from bodyHtml still gets a live input box.
           var missingQs = q.questions.filter(function(gq) { return !matchedNums[gq.num]; });
@@ -1014,19 +1459,7 @@
             var extraHtml = '<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-slate-700 text-xs" style="margin-top:12px;">';
             extraHtml += '<ul class="list-disc pl-4 space-y-1.5">';
             missingQs.forEach(function(gq) {
-              var val = escapeHtml(userAnswers[gq.num] || '');
-              var isFlagged = !!flaggedQuestions[gq.num];
-              var widget = '<span class="inline-fill-wrap" id="qcard-anchor-' + gq.num + '">' +
-                '<span class="inline-q-num">' + gq.num + '</span>' +
-                '<input type="text" class="inline-fill" value="' + val + '" ' +
-                  'oninput="handleInput(' + gq.num + ', this.value)" ' +
-                  'placeholder="..." />' +
-                '<label class="inline-flag-label" title="Mark for review">' +
-                  '<input type="checkbox" onchange="toggleFlag(' + gq.num + ')" ' +
-                    (isFlagged ? 'checked' : '') + ' />' +
-                  ' Review' +
-                '</label>' +
-              '</span>';
+              var widget = renderListeningWidget(gq.num, null, false);
               var text = gq.text || '';
               if (/________+/g.test(text)) {
                 text = text.replace(/________+/g, widget);
@@ -1039,14 +1472,19 @@
             bodyHtml += extraHtml;
           }
 
+          // Wrap tables in a responsive horizontal scroll container for mobile phones
+          if (isBooklet && /<table\b/i.test(bodyHtml) && bodyHtml.indexOf('ielts-table-wrap') === -1) {
+            bodyHtml = bodyHtml.replace(/(<table\b[\s\S]*?<\/table>)/gi, '<div class="ielts-table-wrap">$1</div>');
+          }
+
           // Build header row showing range (Q first – last) and correct task type
-          var rangeLabel = q.num === q.numEnd ? q.num : (q.num + ' – ' + q.numEnd);
+          var rangeLabel = q.num === q.numEnd ? String(q.num) : (q.num + '–' + q.numEnd);
           var taskName = 'Notes Completion';
-          var lowerInst = (q.instruction || '').toLowerCase();
-          if (lowerInst.includes('table')) taskName = 'Table Completion';
-          else if (lowerInst.includes('form')) taskName = 'Form Completion';
-          else if (lowerInst.includes('flow-chart') || lowerInst.includes('flow chart')) taskName = 'Flow-chart Completion';
-          else if (lowerInst.includes('summary')) taskName = 'Summary Completion';
+          if (isTableTask) taskName = 'Table Completion';
+          else if (isFormTask) taskName = 'Form Completion';
+          else if (/\bcomplete\s+the\s+flow[\s-]?chart\b/i.test(rawInst)) taskName = 'Flow-chart Completion';
+          else if (/\bcomplete\s+the\s+summary\b/i.test(rawInst)) taskName = 'Summary Completion';
+          else if (/\bcomplete\s+the\s+sentences?\b/i.test(rawInst)) taskName = 'Sentence Completion';
 
           var optionsHtml = '';
           var firstQWithOptions = q.questions.find(function(x) { return x.options && x.options.length > 0; });
@@ -1064,15 +1502,33 @@
               '</div>';
           }
 
-          card.innerHTML = 
-            '<div class="q-header" style="margin-bottom:12px;">' +
-              '<span class="q-num-badge" style="border-radius:12px;padding:2px 8px;width:auto;height:auto;min-width:24px;">' + rangeLabel + '</span>' +
-              '<span style="font-size:11px;color:#9c9385;font-weight:600;">' + taskName + '</span>' +
-            '</div>' +
-            optionsHtml +
-            '<div class="fill-group-body">' + bodyHtml + '</div>';
-
-
+          if (isBooklet) {
+            var limitMatch = (q.instruction || '').match(/(?:Write|Choose)\s+[^<]+for\s+(?:each\s+)?answer\.?/i);
+            var taskLineMatch = (q.instruction || '').match(/Complete\s+the\s+[^<]+below\.?/i);
+            var taskLine = taskLineMatch ? taskLineMatch[0].trim() : (isFormTask ? 'Complete the form below.' : 'Complete the table below.');
+            var limitLine = limitMatch ? formatListeningBookletLimit(limitMatch[0].trim()) : '';
+            var flagChips = q.questions.map(function(gq) {
+              var fl = !!flaggedQuestions[gq.num];
+              return '<label class="booklet-flag-chip' + (fl ? ' flagged' : '') + '" title="Flag question ' + gq.num + ' for review"><input type="checkbox" onchange="toggleFlag(' + gq.num + ')" ' + (fl ? 'checked' : '') + ' />Q' + gq.num + '</label>';
+            }).join('');
+            card.innerHTML =
+              '<div class="booklet-rubric">' +
+                '<div class="booklet-rubric-range">Questions ' + rangeLabel + '</div>' +
+                '<div class="booklet-rubric-task">' + taskLine + '</div>' +
+                (limitLine ? '<div class="booklet-rubric-limit">' + limitLine + '</div>' : '') +
+              '</div>' +
+              optionsHtml +
+              '<div class="fill-group-body">' + bodyHtml + '</div>' +
+              '<div class="booklet-flag-bar"><span>Review flag:</span>' + flagChips + '</div>';
+          } else {
+            card.innerHTML = 
+              '<div class="q-header" style="margin-bottom:12px;">' +
+                '<span class="q-num-badge" style="border-radius:12px;padding:2px 8px;width:auto;height:auto;min-width:24px;">' + (q.num === q.numEnd ? q.num : (q.num + ' – ' + q.numEnd)) + '</span>' +
+                '<span style="font-size:11px;color:#9c9385;font-weight:600;">' + taskName + '</span>' +
+              '</div>' +
+              optionsHtml +
+              '<div class="fill-group-body">' + bodyHtml + '</div>';
+          }
 
           container.appendChild(card);
           // Set up anchors for each sub-question so bottom nav scroll works

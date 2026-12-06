@@ -182,6 +182,233 @@
       margin-top: 14px; padding-top: 10px; gap: 8px;
     }
 
+    /* Authentic printed Cambridge IELTS booklet styling for Table & Form Completion */
+    .fill-group-card.is-booklet {
+      border: 1px solid var(--rule-soft);
+      border-radius: 4px;
+      background: var(--paper);
+      padding: 20px 22px 16px;
+      margin-bottom: 18px;
+    }
+    .fill-group-card.is-booklet.has-flagged {
+      border-color: var(--gold);
+      background: var(--paper);
+    }
+    .booklet-rubric {
+      font-family: "Inter", Arial, sans-serif;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .booklet-rubric-range {
+      font-style: italic;
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .booklet-rubric-task {
+      font-size: 13.5px;
+      font-weight: 400;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .booklet-rubric-limit {
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .booklet-rubric-limit strong {
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.01em;
+    }
+    .ielts-form-box {
+      border: 1.5px solid var(--ink);
+      border-radius: 0;
+      background: var(--paper);
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--ink);
+      width: 100%;
+    }
+    .ielts-form-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.35;
+      padding: 11px 16px;
+      border-bottom: 1.5px solid var(--ink);
+      color: var(--ink);
+    }
+    .ielts-form-rows {
+      padding: 10px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ielts-form-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 42%) 1fr;
+      gap: 8px 16px;
+      align-items: baseline;
+      padding: 2px 0;
+    }
+    .ielts-form-label {
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .ielts-form-value {
+      color: var(--ink);
+      font-weight: 400;
+    }
+    .ielts-form-subline {
+      display: block;
+      margin-top: 3px;
+    }
+    .ielts-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+    }
+    .fill-group-card.is-booklet table,
+    .ielts-booklet-table {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      border: 1.5px solid var(--ink) !important;
+      border-radius: 0 !important;
+      background: var(--paper) !important;
+      font-family: "Inter", Arial, sans-serif !important;
+      font-size: 13px !important;
+      line-height: 1.6 !important;
+      color: var(--ink) !important;
+      margin: 0 !important;
+    }
+    .fill-group-card.is-booklet table tr.ielts-table-title th {
+      text-align: center !important;
+      font-weight: 700 !important;
+      font-size: 14px !important;
+      padding: 8px 12px !important;
+      border: 1.5px solid var(--ink) !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+    }
+    .fill-group-card.is-booklet table thead th,
+    .ielts-booklet-table thead th {
+      text-align: center !important;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      padding: 7px 11px !important;
+      border: 1.25px solid var(--ink) !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      vertical-align: middle !important;
+    }
+    .fill-group-card.is-booklet table tbody td,
+    .ielts-booklet-table tbody td {
+      padding: 8px 11px !important;
+      border: 1px solid var(--ink) !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      vertical-align: top !important;
+      text-align: left !important;
+      font-weight: 400;
+    }
+    .fill-group-card.is-booklet .fill-group-body {
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .booklet-fill-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 0 2px;
+      vertical-align: baseline;
+    }
+    .booklet-q-num {
+      font-family: "Inter", Arial, sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .booklet-fill {
+      display: inline-block;
+      width: 118px;
+      min-width: 78px;
+      max-width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1.75px dotted var(--ink);
+      border-radius: 0;
+      padding: 0 3px 1px;
+      color: var(--ink);
+      outline: none;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      transition: background-color 0.15s, border-bottom-color 0.15s;
+      vertical-align: baseline;
+    }
+    .booklet-fill:focus {
+      border-bottom: 2px solid #ca8a04;
+      background: rgba(254, 249, 195, 0.55);
+    }
+    .booklet-fill::placeholder {
+      color: transparent;
+    }
+    .booklet-flag-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 11px;
+      color: #6b7280;
+    }
+    .booklet-flag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .booklet-flag-chip.flagged {
+      border-color: #ca8a04;
+      background: #fef9c3;
+      color: #854d0e;
+    }
+    .booklet-flag-chip input {
+      accent-color: var(--gold);
+      width: 11px;
+      height: 11px;
+      margin: 0;
+    }
+    @media (max-width: 600px) {
+      .fill-group-card.is-booklet { padding: 14px 12px 12px; }
+      .ielts-form-row { grid-template-columns: 1fr; gap: 1px; padding: 4px 0; }
+      .ielts-form-label { font-weight: 600; font-size: 12.5px; }
+      .ielts-form-rows { padding: 8px 12px 10px; }
+      .fill-group-card.is-booklet table,
+      .ielts-booklet-table { min-width: 440px; }
+      .booklet-fill { width: 108px; font-size: 16px !important; }
+    }
+
     .check-btn { padding: 6px 14px; background: #16a34a; color: #fff; border: none; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: "Inter", sans-serif; }
     .check-btn:hover { background: #15803d; }
     .feedback-box { margin-top: 10px; padding: 11px 13px; border-radius: 8px; font-size: 12px; font-family: "Inter", sans-serif; }
@@ -867,59 +1094,31 @@
         // with live input fields embedded in place of the ...... placeholders.
         if (q.type === 'FILL_GROUP') {
           const hasFlagged = q.questions.some(gq => flaggedQuestions[gq.num]);
+          const rawInst = q.instruction || '';
+          const isTableTask = /\bcomplete\s+the\s+table\b/i.test(rawInst) || /<table\b/i.test(rawInst);
+          const isFormTask = /\bcomplete\s+the\s+form\b/i.test(rawInst);
+          const isBooklet = isTableTask || isFormTask;
+
           const card = document.createElement('div');
-          card.className = 'fill-group-card' + (hasFlagged ? ' has-flagged' : '');
+          card.className = 'fill-group-card' + (isBooklet ? ' is-booklet' : '') + (hasFlagged ? ' has-flagged' : '');
           // anchor for scroll-to-question (use first question number)
           card.id = `qbox-${q.num}`;
 
-          // Strip the preamble lines (Questions N-M / Complete the ... / Choose ONE WORD...)
-          // while leaving the structured HTML notes/tables completely untouched.
-          let bodyHtml = q.instruction;
-          bodyHtml = bodyHtml.replace(/^(?:questions?\s+\d+(?:\s*-\s*\d+)?)/i, '');
-          bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Complete\s+the\s+[\s\S]+?below\.?/i, '');
-          bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Write\s+[^<]+for\s+(?:each\s+)?answer\.?/i, '');
-          bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>|\s)+/i, '');
+          // Helper to format authentic Cambridge italic word-limit lines
+          const formatBookletLimit = (line) => {
+            return String(line || '').replace(
+              /\b(NO MORE THAN (?:ONE|TWO|THREE|FOUR|\d+) WORDS?(?: AND\/OR A NUMBER)?|ONE WORD AND\/OR A NUMBER|ONE WORD ONLY|TWO WORDS ONLY|THREE WORDS ONLY|A NUMBER ONLY)\b/g,
+              '<strong>$1</strong>'
+            );
+          };
 
-          // Check if instruction actually contains structured notes/table placeholders.
-          const replaceRegex = /(?:<b>|<strong>)?[\(\[\{]?(\d+)[\)\]\}]?(?:<\/b>|<\/strong>)?\s*(?:<b>|<strong>)?[\._]{3,}(?:<\/b>|<\/strong>)?/g;
-          const hasPlaceholders = replaceRegex.test(bodyHtml);
-
-          if (!hasPlaceholders) {
-            // Build a structured notes block dynamically using the question texts, preserving the word-limit rubric!
-            const rubricHtml = (q.instruction || '')
-              .replace(/^(?:questions?\s+\d+(?:\s*-\s*\d+)?)/i, '')
-              .replace(/(?:\s*<br\s*\/?>\s*)*Write\s+your\s+answers?\s+in\s+boxes[^<]*\.?/ig, '')
-              .replace(/^(?:\s*<br\s*\/?>|\s)+|(?:\s*<br\s*\/?>|\s)+$/ig, '');
-            let dynamicHtml = '';
-            if (rubricHtml) {
-              dynamicHtml += `<div class="fill-rubric" style="font-size:12.5px;line-height:1.55;color:var(--ink-soft);font-weight:600;margin-bottom:10px;">${rubricHtml}</div>`;
-            }
-            dynamicHtml += '<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-slate-700 text-xs">';
-            dynamicHtml += '<ul class="list-disc pl-4 space-y-1.5">';
-            q.questions.forEach(gq => {
-              let text = gq.text;
-              const placeholder = '<strong>[' + gq.num + ']</strong> _________';
-              if (/________+/g.test(text)) {
-                text = text.replace(/________+/g, placeholder);
-              } else {
-                text = text + ' ' + placeholder;
-              }
-              dynamicHtml += `<li>${text}</li>`;
-            });
-            dynamicHtml += '</ul></div>';
-            bodyHtml = dynamicHtml;
-          }
-
-          // Replace each placeholder with an inline input widget and track matched numbers.
-          const matchedNums = new Set();
-          replaceRegex.lastIndex = 0;
-          bodyHtml = bodyHtml.replace(replaceRegex, (match, numStr) => {
-            const qNum = parseInt(numStr, 10);
-            const gq = q.questions.find(x => x.num === qNum);
-            if (!gq) return match; // leave unchanged if not in group
-            matchedNums.add(qNum);
+          // Helper for inline blank widget (authentic booklet bold number + dotted line vs standard notes style)
+          const renderInlineWidget = (qNum) => {
             const val = escapeHtml(userAnswers[qNum] || '');
             const isFlagged = !!flaggedQuestions[qNum];
+            if (isBooklet) {
+              return `<span class="booklet-fill-wrap" id="qbox-anchor-${qNum}"><strong class="booklet-q-num">${qNum}</strong><input type="text" class="booklet-fill" value="${val}" oninput="handleInput(${qNum}, this.value)" aria-label="Question ${qNum}" autocomplete="off" spellcheck="false" /></span>`;
+            }
             return `<span class="inline-fill-wrap" id="qbox-anchor-${qNum}">
               <span class="inline-q-num">${qNum}</span>
               <input type="text" class="inline-fill" value="${val}"
@@ -931,6 +1130,92 @@
                 Review
               </label>
             </span>`;
+          };
+
+          // Strip the preamble lines (Questions N-M / Complete the ... / Choose ONE WORD...)
+          // while leaving the structured HTML notes/tables completely untouched.
+          let bodyHtml = q.instruction || '';
+          bodyHtml = bodyHtml.replace(/^(?:questions?\s+\d+(?:\s*[-–]\s*\d+)?)/i, '');
+          bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Complete\s+the\s+[\s\S]+?below\.?/i, '');
+          if (isBooklet) {
+            bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*(?:Write|Choose)\s+[^<]+for\s+(?:each\s+)?answer\.?/i, '');
+            bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Write\s+your\s+answers?\s+in\s+boxes[^<]*\.?/i, '');
+          } else {
+            bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Write\s+[^<]+for\s+(?:each\s+)?answer\.?/i, '');
+          }
+          bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>|\s)+/i, '');
+
+          // Check if instruction actually contains structured notes/table placeholders.
+          const replaceRegex = /(?:<b>|<strong>)?[\(\[\{]?(\d+)[\)\]\}]?(?:<\/b>|<\/strong>)?\s*(?:<b>|<strong>)?[\._]{3,}(?:<\/b>|<\/strong>)?/g;
+          const hasPlaceholders = replaceRegex.test(bodyHtml);
+
+          if (!hasPlaceholders) {
+            if (isFormTask) {
+              let formHtml = '<div class="ielts-form-box"><div class="ielts-form-rows">';
+              q.questions.forEach(gq => {
+                let text = gq.text || '';
+                const placeholder = '<strong>[' + gq.num + ']</strong> _________';
+                text = /________+/.test(text) ? text.replace(/________+/g, placeholder) : (text + ' ' + placeholder);
+                const colonIdx = text.indexOf(':');
+                if (colonIdx > 0 && colonIdx < 42) {
+                  formHtml += `<div class="ielts-form-row"><div class="ielts-form-label">${text.slice(0, colonIdx + 1).trim()}</div><div class="ielts-form-value">${text.slice(colonIdx + 1).trim()}</div></div>`;
+                } else {
+                  formHtml += `<div class="ielts-form-row"><div class="ielts-form-label">Item ${gq.num}:</div><div class="ielts-form-value">${text}</div></div>`;
+                }
+              });
+              formHtml += '</div></div>';
+              bodyHtml = formHtml;
+            } else if (isTableTask) {
+              let tblHtml = '<table class="ielts-booklet-table"><thead><tr><th style="width:32%;">Topic</th><th>Details</th></tr></thead><tbody>';
+              q.questions.forEach(gq => {
+                let text = gq.text || '';
+                const placeholder = '<strong>[' + gq.num + ']</strong> _________';
+                text = /________+/.test(text) ? text.replace(/________+/g, placeholder) : (text + ' ' + placeholder);
+                const colonIdx = text.indexOf(':');
+                if (colonIdx > 0 && colonIdx < 42) {
+                  tblHtml += `<tr><td>${text.slice(0, colonIdx).trim()}</td><td>${text.slice(colonIdx + 1).trim()}</td></tr>`;
+                } else {
+                  tblHtml += `<tr><td colspan="2">${text}</td></tr>`;
+                }
+              });
+              tblHtml += '</tbody></table>';
+              bodyHtml = tblHtml;
+            } else {
+              // Build a structured notes block dynamically using the question texts, preserving the word-limit rubric!
+              const rubricHtml = (q.instruction || '')
+                .replace(/^(?:questions?\s+\d+(?:\s*-\s*\d+)?)/i, '')
+                .replace(/(?:\s*<br\s*\/?>\s*)*Write\s+your\s+answers?\s+in\s+boxes[^<]*\.?/ig, '')
+                .replace(/^(?:\s*<br\s*\/?>|\s)+|(?:\s*<br\s*\/?>|\s)+$/ig, '');
+              let dynamicHtml = '';
+              if (rubricHtml) {
+                dynamicHtml += `<div class="fill-rubric" style="font-size:12.5px;line-height:1.55;color:var(--ink-soft);font-weight:600;margin-bottom:10px;">${rubricHtml}</div>`;
+              }
+              dynamicHtml += '<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-slate-700 text-xs">';
+              dynamicHtml += '<ul class="list-disc pl-4 space-y-1.5">';
+              q.questions.forEach(gq => {
+                let text = gq.text;
+                const placeholder = '<strong>[' + gq.num + ']</strong> _________';
+                if (/________+/g.test(text)) {
+                  text = text.replace(/________+/g, placeholder);
+                } else {
+                  text = text + ' ' + placeholder;
+                }
+                dynamicHtml += `<li>${text}</li>`;
+              });
+              dynamicHtml += '</ul></div>';
+              bodyHtml = dynamicHtml;
+            }
+          }
+
+          // Replace each placeholder with an inline input widget and track matched numbers.
+          const matchedNums = new Set();
+          replaceRegex.lastIndex = 0;
+          bodyHtml = bodyHtml.replace(replaceRegex, (match, numStr) => {
+            const qNum = parseInt(numStr, 10);
+            const gq = q.questions.find(x => x.num === qNum);
+            if (!gq) return match; // leave unchanged if not in group
+            matchedNums.add(qNum);
+            return renderInlineWidget(qNum);
           });
 
           // Ensure any FILL question in the group missing from bodyHtml still gets a live input box.
@@ -939,19 +1224,7 @@
             let extraHtml = '<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-slate-700 text-xs" style="margin-top:12px;">';
             extraHtml += '<ul class="list-disc pl-4 space-y-1.5">';
             missingQs.forEach(gq => {
-              const val = escapeHtml(userAnswers[gq.num] || '');
-              const isFlagged = !!flaggedQuestions[gq.num];
-              const widget = `<span class="inline-fill-wrap" id="qbox-anchor-${gq.num}">
-                <span class="inline-q-num">${gq.num}</span>
-                <input type="text" class="inline-fill" value="${val}"
-                  oninput="handleInput(${gq.num}, this.value)"
-                  placeholder="..." />
-                <label class="inline-flag-label" title="Mark for review">
-                  <input type="checkbox" onchange="toggleFlag(${gq.num})"
-                    ${isFlagged ? 'checked' : ''} />
-                  Review
-                </label>
-              </span>`;
+              const widget = renderInlineWidget(gq.num);
               let text = gq.text || '';
               if (/________+/g.test(text)) {
                 text = text.replace(/________+/g, widget);
@@ -964,15 +1237,19 @@
             bodyHtml += extraHtml;
           }
 
+          // Wrap tables in a responsive horizontal scroll container for mobile phones
+          if (isBooklet && /<table\b/i.test(bodyHtml) && !bodyHtml.includes('ielts-table-wrap')) {
+            bodyHtml = bodyHtml.replace(/(<table\b[\s\S]*?<\/table>)/gi, '<div class="ielts-table-wrap">$1</div>');
+          }
+
           // Build header row showing range (Q first – last) and correct task type
-          const rangeLabel = q.num === q.numEnd ? `${q.num}` : `${q.num} – ${q.numEnd}`;
+          const rangeLabel = q.num === q.numEnd ? `${q.num}` : `${q.num}–${q.numEnd}`;
           let taskName = 'Notes Completion';
-          const lowerInst = (q.instruction || '').toLowerCase();
-          if (lowerInst.includes('table')) taskName = 'Table Completion';
-          else if (lowerInst.includes('form')) taskName = 'Form Completion';
-          else if (lowerInst.includes('flow-chart') || lowerInst.includes('flow chart')) taskName = 'Flow-chart Completion';
-          else if (lowerInst.includes('summary')) taskName = 'Summary Completion';
-          else if (lowerInst.includes('sentence')) taskName = 'Sentence Completion';
+          if (isTableTask) taskName = 'Table Completion';
+          else if (isFormTask) taskName = 'Form Completion';
+          else if (/\bcomplete\s+the\s+flow[\s-]?chart\b/i.test(rawInst)) taskName = 'Flow-chart Completion';
+          else if (/\bcomplete\s+the\s+summary\b/i.test(rawInst)) taskName = 'Summary Completion';
+          else if (/\bcomplete\s+the\s+sentences?\b/i.test(rawInst)) taskName = 'Sentence Completion';
 
           let optionsHtml = '';
           const firstQWithOptions = q.questions.find(x => x.options && x.options.length > 0);
@@ -991,14 +1268,35 @@
             `;
           }
 
-          card.innerHTML = `
-            <div class="q-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
-              <span class="q-num-badge" style="border-radius:12px;padding:2px 8px;width:auto;height:auto;min-width:24px;">${rangeLabel}</span>
-              <span style="font-size:11px;color:#9c9385;font-weight:600;">${taskName}</span>
-            </div>
-            ${optionsHtml}
-            <div class="fill-group-body">${bodyHtml}</div>
-          `;
+          if (isBooklet) {
+            const limitMatch = (q.instruction || '').match(/(?:Write|Choose)\s+[^<]+for\s+(?:each\s+)?answer\.?/i);
+            const taskLineMatch = (q.instruction || '').match(/Complete\s+the\s+[^<]+below\.?/i);
+            const taskLine = taskLineMatch ? taskLineMatch[0].trim() : (isFormTask ? 'Complete the form below.' : 'Complete the table below.');
+            const limitLine = limitMatch ? formatBookletLimit(limitMatch[0].trim()) : '';
+            const flagChips = q.questions.map(gq => {
+              const fl = !!flaggedQuestions[gq.num];
+              return `<label class="booklet-flag-chip${fl ? ' flagged' : ''}" title="Flag question ${gq.num} for review"><input type="checkbox" onchange="toggleFlag(${gq.num})" ${fl ? 'checked' : ''} />Q${gq.num}</label>`;
+            }).join('');
+            card.innerHTML = `
+              <div class="booklet-rubric">
+                <div class="booklet-rubric-range">Questions ${rangeLabel}</div>
+                <div class="booklet-rubric-task">${taskLine}</div>
+                ${limitLine ? `<div class="booklet-rubric-limit">${limitLine}</div>` : ''}
+              </div>
+              ${optionsHtml}
+              <div class="fill-group-body">${bodyHtml}</div>
+              <div class="booklet-flag-bar"><span>Review flag:</span>${flagChips}</div>
+            `;
+          } else {
+            card.innerHTML = `
+              <div class="q-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                <span class="q-num-badge" style="border-radius:12px;padding:2px 8px;width:auto;height:auto;min-width:24px;">${q.num === q.numEnd ? q.num : (q.num + ' – ' + q.numEnd)}</span>
+                <span style="font-size:11px;color:#9c9385;font-weight:600;">${taskName}</span>
+              </div>
+              ${optionsHtml}
+              <div class="fill-group-body">${bodyHtml}</div>
+            `;
+          }
 
           qContainer.appendChild(card);
           // Set up anchors for each sub-question so bottom nav scroll works
