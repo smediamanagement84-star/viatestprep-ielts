@@ -1,9 +1,23 @@
+const fs = require('fs');
+const os = require('os');
 const express = require('express');
 const path = require('path');
 const crypto = require('crypto');
 
 if (!process.env.SESSION_TOKEN_SECRET && !process.env.SUPABASE_SERVICE_ROLE_KEY) {
-  process.env.SESSION_TOKEN_SECRET = crypto.randomBytes(32).toString('hex');
+  const secretFile = path.join(os.tmpdir(), '.vtp-dev-session-secret');
+  try {
+    const existing = fs.existsSync(secretFile) ? fs.readFileSync(secretFile, 'utf8').trim() : '';
+    if (existing.length >= 64) {
+      process.env.SESSION_TOKEN_SECRET = existing;
+    } else {
+      const fresh = crypto.randomBytes(32).toString('hex');
+      fs.writeFileSync(secretFile, fresh, { mode: 0o600 });
+      process.env.SESSION_TOKEN_SECRET = fresh;
+    }
+  } catch (e) {
+    process.env.SESSION_TOKEN_SECRET = crypto.randomBytes(32).toString('hex');
+  }
 }
 
 const app = express();

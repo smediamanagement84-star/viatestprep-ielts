@@ -2,6 +2,10 @@ const { restRequest, hasServiceRoleKey } = require('./_lib/supabaseAdmin');
 const { isOwner } = require('./_lib/ownerAuth');
 const { syncReportForNotification } = require('./_lib/reportTriage');
 
+function isPreviewWithoutDb() {
+  return !hasServiceRoleKey() && !process.env.VERCEL;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, PATCH, OPTIONS');
@@ -25,6 +29,10 @@ module.exports = async function handler(req, res) {
         query = `?dev_status=eq.${encodeURIComponent(statusFilter)}&order=created_at.desc&limit=50`;
       }
 
+      if (isPreviewWithoutDb()) {
+        return res.status(200).json({ ok: true, success: true, notifications: [], previewMode: true });
+      }
+
       try {
         const notifications = await restRequest('system_notifications', { method: 'GET', query });
         return res.status(200).json({ ok: true, success: true, notifications: notifications || [] });
@@ -43,6 +51,10 @@ module.exports = async function handler(req, res) {
     if (req.method === 'PATCH') {
       const { id, devStatus } = req.body || {};
       if (!id) return res.status(400).json({ ok: false, error: 'Notification ID is required.' });
+
+      if (isPreviewWithoutDb()) {
+        return res.status(200).json({ ok: true, success: true, notification: null, previewMode: true });
+      }
 
       const nextStatus = devStatus || 'READ';
       try {

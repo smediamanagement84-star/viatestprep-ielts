@@ -98,6 +98,71 @@
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: rgba(17,24,39,.18); border-radius: 4px; }
+
+  /* ── Mobile & tablet responsive layout ── */
+  @media (max-width: 900px) {
+    html, body {
+      height: auto !important;
+      min-height: 100dvh;
+      overflow-x: clip !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    .site-header {
+      height: auto !important;
+      min-height: 56px;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px !important;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .site-header .mode-tag { display: none; }
+    .test-title { font-size: 13px; }
+    .exit-link, .submit-btn { padding: 6px 11px; font-size: 11.5px; min-height: 36px; display: inline-flex; align-items: center; }
+    .timer-pill { padding: 4px 10px; }
+    .test-container {
+      flex-direction: column;
+      overflow: visible !important;
+      height: auto !important;
+    }
+    .prompt-pane,
+    .editor-pane {
+      width: 100% !important;
+      height: auto !important;
+      border-right: none !important;
+      overflow: visible !important;
+      padding: 12px 10px !important;
+    }
+    .prompt-pane { border-bottom: 1px solid var(--rule); }
+    .prompt-sheet,
+    .editor-sheet {
+      padding: 18px 14px 22px !important;
+      border-radius: 10px;
+    }
+    .info-banner { flex-direction: column; gap: 4px; }
+    .essay-textarea {
+      min-height: 280px;
+      font-size: 16px !important;
+      padding: 14px;
+    }
+    input, select, textarea { font-size: 16px !important; }
+    #writingResultsBox .wr-criteria { grid-template-columns: 1fr; }
+    .editor-footer { flex-wrap: wrap; gap: 10px; }
+    .bottom-nav {
+      position: sticky;
+      bottom: 0;
+      height: auto;
+      min-height: 56px;
+      padding: 8px 12px max(8px, env(safe-area-inset-bottom)) !important;
+      gap: 8px;
+      flex-wrap: wrap;
+      z-index: 40;
+    }
+    .autosave-note { display: none; }
+    #error-report-modal { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  }
 </style>
 <script src="security.js"></script>
 <script src="vtp-ui.js"></script>
@@ -446,6 +511,7 @@ async function submitTest(autoSubmit = false) {
         headers: { 'Content-Type': 'application/json', 'X-Session-Token': localStorage.getItem('viatestprep_session_token') || '', 'X-Owner-Key': localStorage.getItem('viatestprep_owner_key') || '' },
         body: JSON.stringify({
           studentId: activeStudentId,
+          testId,
           testName: testData.title,
           moduleType: 'writing',
           writingTask1: essayContent[1],
@@ -463,7 +529,7 @@ async function submitTest(autoSubmit = false) {
         const res2 = await fetch('/api/writing/grade', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ writingTask1: essayContent[1], writingTask2: essayContent[2], task1Prompt, task2Prompt })
+          body: JSON.stringify({ testId, testName: testData.title, writingTask1: essayContent[1], writingTask2: essayContent[2], task1Prompt, task2Prompt })
         });
         const data2 = await res2.json();
         if (data2.ok) graded = data2.graded;
@@ -472,7 +538,7 @@ async function submitTest(autoSubmit = false) {
       const res = await fetch('/api/writing/grade', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ writingTask1: essayContent[1], writingTask2: essayContent[2], task1Prompt, task2Prompt })
+        body: JSON.stringify({ testId, testName: testData.title, writingTask1: essayContent[1], writingTask2: essayContent[2], task1Prompt, task2Prompt })
       });
       const data = await res.json();
       if (data.ok) graded = data.graded;

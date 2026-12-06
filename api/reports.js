@@ -11,6 +11,10 @@ const {
   syncNotificationForReport,
 } = require('./_lib/reportTriage');
 
+function isPreviewWithoutDb() {
+  return !hasServiceRoleKey() && !process.env.VERCEL;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
@@ -78,6 +82,44 @@ module.exports = async function handler(req, res) {
         : {};
       const actor = (caller && caller.role) ? `${caller.role}:${caller.id || 'owner'}` : 'guest';
       const nowIso = new Date().toISOString();
+
+      // In local/AI Studio preview without a service role key, skip Supabase calls
+      // and return previewMode so the UI stores reports locally without server errors.
+      // Production (Vercel) still strictly requires SUPABASE_SERVICE_ROLE_KEY.
+      if (isPreviewWithoutDb()) {
+        const previewSeverity = computeAutoSeverity(normalizedType, 1);
+        const previewId = 'rep_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+        const previewReport = {
+          id: previewId,
+          student_id: studentId || 'demo_student',
+          student_name: studentName,
+          consultancy_id: consultancyId || 'default_consultancy',
+          section,
+          label,
+          error_type: normalizedType,
+          description,
+          question_ref: questionRef,
+          status: 'open',
+          workflow_status: 'open',
+          severity: previewSeverity,
+          duplicate_of: null,
+          report_count: 1,
+          page_url: pageUrl || null,
+          user_agent: userAgent || null,
+          app_context: safeContext,
+          audit_log: [makeAuditEntry(actor, 'created', { severity: previewSeverity, previewMode: true })],
+          resolution_note: '',
+          created_at: nowIso,
+          updated_at: nowIso,
+        };
+        return res.status(200).json({
+          ok: true,
+          success: true,
+          previewMode: true,
+          report: previewReport,
+          primaryReportId: previewId,
+        });
+      }
 
       // Dedupe 1: 30-second double-click / retry idempotency check
       const thirtySecsAgo = new Date(Date.now() - 30000).toISOString();
@@ -248,6 +290,10 @@ module.exports = async function handler(req, res) {
         query = `?consultancy_id=eq.${encodeURIComponent(consultancyId)}&order=created_at.desc`;
       }
 
+      if (isPreviewWithoutDb()) {
+        return res.status(200).json({ ok: true, success: true, reports: [], previewMode: true });
+      }
+
       try {
         const reports = await restRequest('error_reports', { method: 'GET', query });
         return res.status(200).json({ ok: true, success: true, reports: reports || [] });
@@ -269,6 +315,13 @@ module.exports = async function handler(req, res) {
       const caller = getCaller(req);
       if (!caller) return res.status(401).json({ ok: false, error: 'Please log in to update reports.' });
 
+      if (isPreviewWithoutDb()) {
+        if (caller.role !== 'owner' && caller.role !== 'consultancy') {
+          return res.status(403).json({ ok: false, error: 'Not allowed.' });
+        }
+        return res.status(200).json({ ok: true, success: true, previewMode: true, report: null });
+      }
+
       let existingReport = null;
       try {
         const found = await restRequest('error_reports', {
@@ -278,7 +331,8 @@ module.exports = async function handler(req, res) {
         existingReport = found && found[0] ? found[0] : null;
       } catch (e) {
         console.error('PATCH /api/reports lookup failed:', e);
-        return res.status(500).json({ ok: false, error: 'Could not look up report in database.' });
+        const statusCode = !hasServiceRoleKey() ? 503 : 500;
+        return res.status(statusCode).json({ ok: false, error: 'Could not look up report in database.' });
       }
 
       if (caller.role !== 'owner') {

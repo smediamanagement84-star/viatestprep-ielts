@@ -266,6 +266,89 @@
     .rounded-xl { border-radius: 12px !important; }
     .shadow-lg { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03) !important; }
     .bg-white { background-color: var(--paper) !important; }
+
+    /* ── Mobile & tablet responsive layout ── */
+    @media (max-width: 900px) {
+      html, body {
+        height: auto !important;
+        min-height: 100dvh;
+        overflow-x: clip !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .site-header {
+        height: auto !important;
+        min-height: 56px;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 12px !important;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .site-header .mode-tag { display: none; }
+      .test-title { font-size: 13px; }
+      .exit-link, .submit-btn { padding: 6px 11px; font-size: 11.5px; min-height: 36px; display: inline-flex; align-items: center; }
+      .timer-pill { padding: 4px 10px; }
+      .test-container {
+        flex-direction: column;
+        overflow: visible !important;
+        height: auto !important;
+      }
+      .passage-pane,
+      .questions-pane {
+        width: 100% !important;
+        height: auto !important;
+        border-right: none !important;
+        overflow: visible !important;
+        padding: 12px 10px !important;
+      }
+      .passage-pane { border-bottom: 1px solid var(--rule); }
+      .passage-sheet,
+      .answer-sheet {
+        padding: 18px 14px 26px !important;
+        border-radius: 10px;
+      }
+      .passage-tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 8px;
+        scrollbar-width: none;
+      }
+      .passage-tabs::-webkit-scrollbar { display: none; }
+      .passage-tab { flex-shrink: 0; white-space: nowrap; min-height: 36px; }
+      .tfng-row { flex-wrap: wrap; }
+      .tfng-btn { min-height: 40px; }
+      .inline-fill { width: min(150px, 46vw); font-size: 16px !important; }
+      input[type="text"], textarea, select { font-size: 16px !important; }
+      .overflow-x-auto, table {
+        max-width: 100%;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+      }
+      .bottom-nav {
+        position: sticky;
+        bottom: 0;
+        height: auto;
+        min-height: 58px;
+        padding: 8px 10px max(8px, env(safe-area-inset-bottom)) !important;
+        gap: 8px;
+        z-index: 40;
+      }
+      .q-tray {
+        justify-content: flex-start;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        gap: 6px;
+      }
+      .q-nav-btn { width: 34px; height: 34px; font-size: 12px; }
+      .nav-arrow { padding: 8px 11px; min-height: 36px; font-size: 11.5px; }
+      #error-report-modal { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    }
   </style>
   <script src="security.js"></script>
   <script src="vtp-ui.js"></script>

@@ -25,7 +25,7 @@ module.exports = async (req, res) => {
 
   try {
     const {
-      studentId, testName, moduleType, listeningBand, readingBand, writingTask1, writingTask2,
+      studentId, testId, testName, moduleType, listeningBand, readingBand, writingTask1, writingTask2,
       task1Prompt, task2Prompt, task2Type,
       correctCount, totalQuestions, answerReview,
     } = req.body || {};
@@ -60,7 +60,7 @@ module.exports = async (req, res) => {
     // rule-based) scoring method.
     let graded = null;
     if (moduleType === 'writing') {
-      graded = gradeWritingSubmission(writingTask1, writingTask2, { task1Prompt, task2Prompt, task2Type });
+      graded = gradeWritingSubmission(writingTask1, writingTask2, { testId, testName, task1Prompt, task2Prompt, task2Type });
     }
 
     if (!adminConfigured) {
