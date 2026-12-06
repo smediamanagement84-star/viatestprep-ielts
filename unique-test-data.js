@@ -317,7 +317,7 @@ const UNIQUE_TEST_DATA = {
        "type": "YNNG",
        "text": "Some scientists dispute whether underground fungal connections between trees actually exist.",
        "location": "Passage 2",
-       "instruction": "Questions 24-25<br/>Do the following statements agree with the claims of the writer?<br/>Write<br/>YES if the statement agrees with the claims of the writer<br/>NO if the statement contradicts the claims of the writer<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Question 24<br/>Does the following statement agree with the claims of the writer?<br/>Write<br/>YES if the statement agrees with the claims of the writer<br/>NO if the statement contradicts the claims of the writer<br/>NOT GIVEN if there is no information on this",
        "options": [
         "YES",
         "NO",

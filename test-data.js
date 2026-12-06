@@ -1184,7 +1184,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 23,
        "type": "MCQ",
-       "text": "According to Michelle, what did the contemporary sources say about the Laki haze'?",
+       "text": "According to Michelle, what did the contemporary sources say about the Laki haze?",
        "instruction": "Questions 21-24<br/>Choose the correct letter, A, B or C.",
        "options": [
         "A. People thought it was similar to ordinary fog.",
@@ -4778,37 +4778,37 @@ const IELTS_TEST_DATA = {
        "num": 1,
        "type": "FILL",
        "text": "Coordinator: Gary _________.",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 2,
        "type": "FILL",
        "text": "Level: _________.",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 3,
        "type": "FILL",
        "text": "Place: the _________ .",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 4,
        "type": "FILL",
        "text": "Address: _________ Street.",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 5,
        "type": "FILL",
        "text": "Time: Thursday morning at _________ am.",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 6,
        "type": "FILL",
        "text": "Recommended website: 'The perfect _________ '.",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 7,
@@ -5714,37 +5714,37 @@ const IELTS_TEST_DATA = {
        "num": 1,
        "type": "FILL",
        "text": "Food stalls are in the area by the _________.",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 2,
        "type": "FILL",
        "text": "• cross the _________ and turn right",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 3,
        "type": "FILL",
        "text": "• best to go before _________ pm, earlier than closing time",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 4,
        "type": "FILL",
-       "text": "• called _________'s'",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "text": "• called _________'s",
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 5,
        "type": "FILL",
        "text": "• look for the large _________ outside",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 6,
        "type": "FILL",
        "text": "The minibus to the supermarket is the _________ one (number 289).",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 7,
@@ -6619,37 +6619,37 @@ const IELTS_TEST_DATA = {
        "num": 1,
        "type": "FILL",
        "text": "Name of Charlotte's manager: _________.",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 2,
        "type": "FILL",
        "text": "Use a _________ in the staffroom for personal belongings.",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 3,
        "type": "FILL",
        "text": "Give HR your _________ number.",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 4,
        "type": "FILL",
        "text": "Collect your _________ from Tiffany.",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 5,
        "type": "FILL",
        "text": "HR is located on the _________ floor.",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 6,
        "type": "FILL",
        "text": "Charlotte's contact number: _________.",
-       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD ONLY for each answer."
+       "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 7,
