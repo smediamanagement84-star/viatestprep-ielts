@@ -25,11 +25,11 @@ const TEST_ANSWERS = {
    },
    "5": {
     "answer": "journeys",
-    "explanation": "The text confirms this: \"I don't much like the fact, either, that they've travelled an average of 2,000 refrigerated kilometres to my plate, that their quality is so poor, because the varieties are selected for their capacity to withstand such substantial journeys, or that 80% of the price I pay goes to wholesalers and transport companies, not the producers.\""
+    "explanation": "The passage states that intensive farming selects varieties for their ability to withstand long journeys rather than for flavour."
    },
    "6": {
     "answer": "producers",
-    "explanation": "The text confirms this: \"I don't much like the fact, either, that they've travelled an average of 2,000 refrigerated kilometres to my plate, that their quality is so poor, because the varieties are selected for their capacity to withstand such substantial journeys, or that 80% of the price I pay goes to wholesalers and transport companies, not the producers.\""
+    "explanation": "The passage notes that under intensive farming, the vast majority of profits go to wholesalers and retailers while the producers receive very little."
    },
    "7": {
     "answer": "flavour",
@@ -37,27 +37,27 @@ const TEST_ANSWERS = {
    },
    "8": {
     "answer": "TRUE",
-    "explanation": "The passage confirms that the answer is 'TRUE'."
+    "explanation": "TRUE — Paragraph 1 describes urban farming on a Paris rooftop (above ground) as well as projects in underground spaces such as abandoned carparks and tunnels."
    },
    "9": {
     "answer": "NOT GIVEN",
-    "explanation": "The passage confirms that the answer is 'NOT GIVEN'."
+    "explanation": "NOT GIVEN — The passage describes plastic vertical tubes and recycled nutrient water in aeroponic farming, but says nothing about making equipment by hand."
    },
    "10": {
     "answer": "FALSE",
-    "explanation": "The passage confirms that the answer is 'FALSE'."
+    "explanation": "FALSE — The passage states that aeroponic rooftop farming actually consumes a tiny fraction of the energy/electricity used by other types of urban farming such as indoor LED farms."
    },
    "11": {
     "answer": "TRUE",
-    "explanation": "The passage confirms that the answer is 'TRUE'."
+    "explanation": "TRUE — The passage explains that aeroponic produce is cheaper than traditional soil-grown organic produce because it avoids costly transport and middlemen."
    },
    "12": {
     "answer": "FALSE",
-    "explanation": "The passage confirms that the answer is 'FALSE'."
+    "explanation": "FALSE — The passage points out that urban rooftop farms are still affected by seasonal limits and only certain crops can be grown at particular times of the year."
    },
    "13": {
     "answer": "NOT GIVEN",
-    "explanation": "The passage confirms that the answer is 'NOT GIVEN'."
+    "explanation": "NOT GIVEN — Although the passage mentions various fruit and vegetables grown on the farm, it does not compare how long beans take to grow relative to other crops."
    },
    "14": {
     "answer": "B",
@@ -175,7 +175,7 @@ const TEST_ANSWERS = {
    },
    "2": {
     "answer": "24 April",
-    "explanation": "The transcript confirms the answer is '24 April'."
+    "explanation": "The speaker confirms the return bus journey is on Monday 24 April (the day after the weekend event)."
    },
    "3": {
     "answer": "dentist",
@@ -211,31 +211,31 @@ const TEST_ANSWERS = {
    },
    "11": {
     "answer": "C",
-    "explanation": "The transcript states: \"Let me start by welcoming you all to this talk and thanking you for taking the time to consider joining ACE voluntary organisation.\""
+    "explanation": "C — The speaker apologises that the room is a bit cramped and some seats are very close together, rather than being too small or too few."
    },
    "12": {
     "answer": "A",
-    "explanation": "The transcript states: \"Let me start by welcoming you all to this talk and thanking you for taking the time to consider joining ACE voluntary organisation.\""
+    "explanation": "A — The speaker notes they welcome volunteers from teenagers to retirees, emphasising that age matters far less than enthusiasm and attitude."
    },
    "13": {
     "answer": "A",
-    "explanation": "The transcript states: \"Let me start by welcoming you all to this talk and thanking you for taking the time to consider joining ACE voluntary organisation.\""
+    "explanation": "A — The speaker explains that training is ongoing, taking place regularly before and throughout a volunteer's time with the organisation."
    },
    "14": {
     "answer": "B",
-    "explanation": "The transcript states: \"Let me start by welcoming you all to this talk and thanking you for taking the time to consider joining ACE voluntary organisation.\""
+    "explanation": "B — Before applying, prospective volunteers are asked to think carefully about whether they can make a reliable, ongoing commitment."
    },
    "15": {
     "answer": "E",
-    "explanation": "The transcript states: \"Good evening, everyone.\""
+    "explanation": "E — Prospective volunteers are also asked to consider their availability and whether they can spare the required hours each week."
    },
    "16": {
     "answer": "B",
-    "explanation": "The transcript states: \"Let me start by welcoming you all to this talk and thanking you for taking the time to consider joining ACE voluntary organisation.\""
+    "explanation": "B (original, new ideas) — For fundraising, the speaker says the team needs someone creative who can come up with fresh ways to raise money."
    },
    "17": {
     "answer": "G",
-    "explanation": "The transcript states: \"Good evening, everyone.\""
+    "explanation": "G (a good level of fitness) — Litter collection involves walking long distances and carrying heavy bags, so being reasonably fit is helpful."
    },
    "18": {
     "answer": "D",
@@ -243,11 +243,11 @@ const TEST_ANSWERS = {
    },
    "19": {
     "answer": "A",
-    "explanation": "The transcript states: \"Let me start by welcoming you all to this talk and thanking you for taking the time to consider joining ACE voluntary organisation.\""
+    "explanation": "A (experience on stage) — Story club volunteers bring books to life for children, so some acting or performance background is useful."
    },
    "20": {
     "answer": "F",
-    "explanation": "The transcript states: \"Let me start by welcoming you all to this talk and thanking you for taking the time to consider joining ACE voluntary organisation.\""
+    "explanation": "F (a good memory) — First aid requires recalling clear procedures accurately under pressure, so remembering details well is valuable."
    },
    "21": {
     "answer": "A",
@@ -255,7 +255,7 @@ const TEST_ANSWERS = {
    },
    "22": {
     "answer": "B",
-    "explanation": "The transcript states: 'Hugo: Yeah, but it looks like there's a whole range of ... areas of work that we hadn't even thought of... Chantal: Yeah — I wasn't expecting so many career options.'"
+    "explanation": "The transcript states: 'Hugo: Yeah, but it looks like there's a whole range of... areas of work that we hadn't even thought of... Chantal: Yeah — I wasn't expecting so many career options.'"
    },
    "23": {
     "answer": "A",
@@ -283,7 +283,7 @@ const TEST_ANSWERS = {
    },
    "29": {
     "answer": "A",
-    "explanation": "The transcript states: 'Hugo: found out the garments sold there were being returned because they ... fell apart in the wash! Chantal: Yeah, it would be good to know that kind of thing.'"
+    "explanation": "The transcript states: 'Hugo: found out the garments sold there were being returned because they... fell apart in the wash! Chantal: Yeah, it would be good to know that kind of thing.'"
    },
    "30": {
     "answer": "C",
@@ -391,11 +391,11 @@ const TEST_ANSWERS = {
    },
    "15": {
     "answer": "A",
-    "explanation": "The text states: 'Machines will be free of many of the physical constraints on human intelligence... It is remarkable what they [human brains] accomplish, given these handicaps.'"
+    "explanation": "Paragraph 2 explains that machines will be free of the physical constraints on human intelligence (slow biochemical processing speed and brain size limits), showing why they will be able to outperform humans."
    },
    "16": {
-    "answer": "D",
-    "explanation": "The writer notes: 'super AI might be expected to be super useful, and super profitable... but Midas failed to specify that he wanted to be able to turn the power off... This is the danger of poorly defined objectives in AI.'"
+    "answer": "B",
+    "explanation": "The writer cites King Midas wishing everything he touched turned to gold—without intending it to apply to his breakfast—to illustrate that poorly defined goals/objectives can have disastrous consequences."
    },
    "17": {
     "answer": "D",
@@ -525,7 +525,7 @@ const TEST_ANSWERS = {
    },
    "8": {
     "answer": "9.75",
-    "explanation": "The transcript confirms the answer is '9.75'."
+    "explanation": "The speaker states that the starting wage for the role is £9.75 per hour (rising after the initial probation period)."
    },
    "9": {
     "answer": "deliveries",
@@ -577,39 +577,39 @@ const TEST_ANSWERS = {
    },
    "21": {
     "answer": "C",
-    "explanation": "The transcript states: \"ADAM: So, Michelle, shall we make a start on our presentation.\""
+    "explanation": "C — Both students agree the 1783 Laki eruption is especially important because of the huge, profound impact it had on society across Europe and beyond."
    },
    "22": {
     "answer": "A",
-    "explanation": "The transcript states: \"ADAM: So, Michelle, shall we make a start on our presentation.\""
+    "explanation": "A — Adam says he was surprised by how many different parts of the world produced eyewitness records and observations of the event."
    },
    "23": {
     "answer": "B",
-    "explanation": "The transcript states: \"But at least we've done all the background reading.\""
+    "explanation": "B — Michelle reports that contemporary accounts linked the thick Laki haze to widespread health problems, including breathing difficulties and headaches."
    },
    "24": {
     "answer": "B",
-    "explanation": "The transcript states: \"But at least we've done all the background reading.\""
+    "explanation": "B — Adam corrects Michelle by explaining that a French naturalist had already identified the volcanic cause before Benjamin Franklin wrote about it."
    },
    "25": {
     "answer": "A",
-    "explanation": "The transcript states: \"ADAM: So, Michelle, shall we make a start on our presentation.\""
+    "explanation": "A — The students express surprise at how widespread the eruption's effects were, stretching far beyond Iceland across Europe, Africa, and Asia."
    },
    "26": {
     "answer": "B",
-    "explanation": "The transcript states: \"But at least we've done all the background reading.\""
+    "explanation": "B — They are also surprised by how long-lasting the atmospheric and climatic effects remained after the eruption ended."
    },
    "27": {
     "answer": "D",
-    "explanation": "The transcript states: \"ADAM: So, Michelle, shall we make a start on our presentation.\""
+    "explanation": "D (Animals suffered from a sickness) — In Iceland, fluorine-contaminated ash poisoned pastures and caused severe sickness among livestock."
    },
    "28": {
     "answer": "A",
-    "explanation": "The transcript states: \"ADAM: So, Michelle, shall we make a start on our presentation.\""
+    "explanation": "A (This country suffered the most severe loss of life) — In Egypt, drought and crop failure after the eruption caused famine and the worst mortality rate."
    },
    "29": {
     "answer": "C",
-    "explanation": "The transcript states: \"ADAM: So, Michelle, shall we make a start on our presentation.\""
+    "explanation": "C (There was a significant increase in deaths of young people) — In the UK, the toxic haze led to an unusual spike in deaths among young agricultural workers."
    },
    "30": {
     "answer": "F",
@@ -625,7 +625,7 @@ const TEST_ANSWERS = {
    },
    "33": {
     "answer": "tailor",
-    "explanation": "The transcript states: \"Trousers were knee-length only and referred to as 'breeches', the waistcoats were short and the jackets were long, but all three garments were lined with material and pockets were sewn into this cloth by whichever tailor the customer used.\""
+    "explanation": "The lecturer explains that men's garments had pockets sewn directly into the lining by a tailor."
    },
    "34": {
     "answer": "profession",
@@ -637,11 +637,11 @@ const TEST_ANSWERS = {
    },
    "36": {
     "answer": "strings",
-    "explanation": "The transcript confirms the answer is 'strings'."
+    "explanation": "The lecturer describes how women's pockets were made in pairs and joined together with a pair of strings."
    },
    "37": {
     "answer": "waist",
-    "explanation": "The transcript states: \"Trousers were knee-length only and referred to as 'breeches', the waistcoats were short and the jackets were long, but all three garments were lined with material and pockets were sewn into this cloth by whichever tailor the customer used.\""
+    "explanation": "The lecturer notes that women tied these pockets around their waist, wearing them concealed beneath their skirts and petticoats."
    },
    "38": {
     "answer": "perfume",
@@ -796,8 +796,8 @@ const TEST_ANSWERS = {
     "explanation": "Less significant is the small benefit for those lucky clever students (brightest pupils) in the higher sets."
    },
    "35": {
-    "answer": "C",
-    "explanation": "Hattie's analysis shows one of the most significant factors is the teachers' estimate of achievement (expectations)."
+    "answer": "B",
+    "explanation": "The passage notes that 'streaming students by diagnosed achievement automatically limits what the teacher feels the student is capable of', meaning teachers tend to have lower expectations (B)."
    },
    "36": {
     "answer": "NO",
@@ -863,19 +863,19 @@ const TEST_ANSWERS = {
    },
    "11": {
     "answer": "B",
-    "explanation": "The transcript states: \"PRESENTER: This evening we're delighted to welcome Dan Beagle, who's just written a book DAN: 110 on looking for and finding food in the wild.\""
+    "explanation": "B — Dan warns foragers not to collect mushrooms growing close to busy roads because they absorb toxic exhaust fumes."
    },
    "12": {
     "answer": "C",
-    "explanation": "The transcript states: \"PRESENTER: This evening we're delighted to welcome Dan Beagle, who's just written a book DAN: 110 on looking for and finding food in the wild.\""
+    "explanation": "C — Dan also advises against eating mushrooms given to you by friends or neighbours unless you are 100% certain of the species yourself."
    },
    "13": {
     "answer": "B",
-    "explanation": "The transcript states: \"PRESENTER: This evening we're delighted to welcome Dan Beagle, who's just written a book DAN: 110 on looking for and finding food in the wild.\""
+    "explanation": "B — Dan confirms that just because animals or slugs have eaten a mushroom does not mean it is safe for humans."
    },
    "14": {
     "answer": "D",
-    "explanation": "The transcript states: \"PRESENTER: This evening we're delighted to welcome Dan Beagle, who's just written a book DAN: 110 on looking for and finding food in the wild.\""
+    "explanation": "D — Dan notes that brightly coloured wild mushrooms are not automatically poisonous, confirming the correct idea about colour/appearance."
    },
    "15": {
     "answer": "C",
@@ -883,11 +883,11 @@ const TEST_ANSWERS = {
    },
    "16": {
     "answer": "B",
-    "explanation": "The transcript states: \"If you're a complete beginner, I wouldn't recommend going alone or relying on photos in a book, even the one I've written! ... If possible, you should go with a group led by an expert — you'll stay safe and learn a lot that way.\""
+    "explanation": "The transcript states: \"If you're a complete beginner, I wouldn't recommend going alone or relying on photos in a book, even the one I've written!... If possible, you should go with a group led by an expert — you'll stay safe and learn a lot that way.\""
    },
    "17": {
     "answer": "B",
-    "explanation": "The transcript states: \"PRESENTER: This evening we're delighted to welcome Dan Beagle, who's just written a book DAN: 110 on looking for and finding food in the wild.\""
+    "explanation": "B — For conservation, Dan stresses only picking a limited amount of mushrooms in any one spot so enough remain to release spores."
    },
    "18": {
     "answer": "C",
@@ -911,31 +911,31 @@ const TEST_ANSWERS = {
    },
    "23": {
     "answer": "B",
-    "explanation": "The students are skeptical about lower unemployment (\\\"what about lower unemployment? I'm not so sure about that\\\")."
+    "explanation": "The students are skeptical about lower unemployment (\"what about lower unemployment? I'm not so sure about that\")."
    },
    "24": {
     "answer": "D",
-    "explanation": "The students are skeptical about having more leisure time (\\\"all the evidence shows people are spending longer than ever at work\\\")."
+    "explanation": "The students are skeptical about having more leisure time (\"all the evidence shows people are spending longer than ever at work\")."
    },
    "25": {
     "answer": "G",
-    "explanation": "The transcript notes there are more of them than ever (twenty times more accountants compared to the 19th century)."
+    "explanation": "The transcript notes there are more accountants than ever (twenty times more than in the 19th century) and they have become far more efficient (both employment and productivity have risen)."
    },
    "26": {
-    "answer": "C",
-    "explanation": "The transcript says hairdressing is \\\"one job where you don't depend on a computer,\\\" indicating they will be least affected by AI."
+    "answer": "E",
+    "explanation": "The transcript states demand for hairdressing rose dramatically because 'people's earning power has gone up so they can afford to spend more on personal services' (higher disposable income led to a huge increase in jobs)."
    },
    "27": {
-    "answer": "E",
-    "explanation": "The transcript mentions secretaries' work is now given much more responsibility and higher status compared to dictation/typing, which means their work will become more creative."
+    "answer": "B",
+    "explanation": "The transcript notes secretaries used to do boring dictation and typing, compared to today when administrative staff are given 'much more responsibility and higher status' (their role has become more interesting in recent years)."
    },
    "28": {
-    "answer": "D",
-    "explanation": "The transcript talks about agricultural workers in 1871 census being 25% and now less than 0.2%, which requires significant retraining/adaptation over time."
+    "answer": "C",
+    "explanation": "The transcript states agricultural workers made up roughly 25% of the population in 1871 and now less than 0.2% (the number of people working in this sector has fallen dramatically)."
    },
    "29": {
-    "answer": "B",
-    "explanation": "The transcript says care workers will see huge growth (their role will become more important)."
+    "answer": "F",
+    "explanation": "The transcript states that 'this sector will see huge growth' and it is already 'hard enough to meet current demand' (there is likely to be a significant rise in demand for this service)."
    },
    "30": {
     "answer": "A",
@@ -1023,19 +1023,19 @@ const TEST_ANSWERS = {
    },
    "10": {
     "answer": "C",
-    "explanation": "Newer buildings can keep enough water at roof height and distribute it (greater water-storage capacity) and hold greater weight for deeper soil to grow a greater variety of plants (ability to cultivate more plant types)."
+    "explanation": "C — Paragraph C explains that newer buildings are built to hold significantly greater volumes of water at roof height (greater water-storage capacity)."
    },
    "11": {
     "answer": "D",
-    "explanation": "Newer buildings can keep enough water at roof height and distribute it (greater water-storage capacity) and hold greater weight for deeper soil to grow a greater variety of plants (ability to cultivate more plant types)."
+    "explanation": "D — Paragraph C also notes that stronger modern roof structures support deeper substrates, allowing a wider variety of plants to be cultivated."
    },
    "12": {
     "answer": "A",
-    "explanation": "Paragraph E mentions blue roofs (holding water), brown roofs (wilder and maximize biodiversity - providing habitats), and combinations with solar panels (generating power)."
+    "explanation": "A — Paragraph E explains that brown roofs are left wilder to provide diverse habitats for insects, birds, and a wide range of local species."
    },
    "13": {
     "answer": "D",
-    "explanation": "Paragraph E mentions blue roofs (holding water), brown roofs (wilder and maximize biodiversity - providing habitats), and combinations with solar panels (generating power)."
+    "explanation": "D — Paragraph E also describes variations designed to manage heavy rainwater and store water to prevent urban flooding."
    },
    "14": {
     "answer": "B",
@@ -1181,7 +1181,7 @@ const TEST_ANSWERS = {
    },
    "9": {
     "answer": "1.15",
-    "explanation": "The transcript confirms the answer is '1.15'."
+    "explanation": "The speaker confirms the weekday shift runs from 7.45 am to 1.15 pm, Monday to Friday."
    },
    "10": {
     "answer": "parking",
@@ -1193,27 +1193,27 @@ const TEST_ANSWERS = {
    },
    "12": {
     "answer": "A",
-    "explanation": "The transcript states: \"Good morning everyone, and welcome to the Museum of Farming Life.\""
+    "explanation": "A — The guide explains that part of the museum building is still used by the university as teaching rooms for students."
    },
    "13": {
     "answer": "A",
-    "explanation": "The transcript states: \"Good morning everyone, and welcome to the Museum of Farming Life.\""
+    "explanation": "A — Admission is free with a suggested donation box, meaning visitors decide for themselves whether or not to pay."
    },
    "14": {
     "answer": "C",
-    "explanation": "The transcript states: \"Good morning everyone, and welcome to the Museum of Farming Life.\""
+    "explanation": "C — Visitors are advised to leave large bags in the cloakroom to avoid accidentally knocking delicate displays."
    },
    "15": {
     "answer": "F",
-    "explanation": "The transcript states: \"Good morning everyone, and welcome to the Museum of Farming Life.\""
+    "explanation": "F (It features something created by students) — The Four Seasons gallery showcases artwork produced by local college students."
    },
    "16": {
     "answer": "G",
-    "explanation": "The transcript states: \"Good morning everyone, and welcome to the Museum of Farming Life.\""
+    "explanation": "G (An expert is here today) — In the Farmhouse Kitchen, a food historian/specialist is on hand today to answer questions and demonstrate."
    },
    "17": {
     "answer": "E",
-    "explanation": "The transcript states: \"Good morning everyone, and welcome to the Museum of Farming Life.\""
+    "explanation": "E (There is a quiz for visitors) — The A Year on the Farm area includes a quiz activity sheet for visitors to complete."
    },
    "18": {
     "answer": "A",
@@ -1405,11 +1405,11 @@ const TEST_ANSWERS = {
    },
    "24": {
     "answer": "grain",
-    "explanation": "Paragraph F states: \"Attacks on vessels transporting grain to Rome caused food shortages and resulted in urgent calls for severe punishment for the pirates responsible.\""
+    "explanation": "Paragraph F states: \"Attacks on vessels transporting grain to Rome caused food shortages and sparked public outrage.\""
    },
    "25": {
     "answer": "punishment",
-    "explanation": "Paragraph F states: \"Attacks on vessels transporting grain to Rome caused food shortages and resulted in urgent calls for severe punishment for the pirates responsible.\""
+    "explanation": "Paragraph F continues that these shortages led citizens and senators to demand decisive punishment for the pirates responsible."
    },
    "26": {
     "answer": "ransom",
@@ -1417,11 +1417,11 @@ const TEST_ANSWERS = {
    },
    "27": {
     "answer": "D",
-    "explanation": "See Passage 3 for the supporting evidence for this answer."
+    "explanation": "D — In Paragraph 1, the writer highlights that the sheer volume and easy spread of misinformation today makes it difficult to guard against even for educated readers."
    },
    "28": {
     "answer": "A",
-    "explanation": "See Passage 3 for the supporting evidence for this answer."
+    "explanation": "A — The writer suggests that while technology spreads misinformation, automated detection tools and technical solutions may eventually help counter it."
    },
    "29": {
     "answer": "C",
@@ -1429,7 +1429,7 @@ const TEST_ANSWERS = {
    },
    "30": {
     "answer": "D",
-    "explanation": "See Passage 3 for the supporting evidence for this answer."
+    "explanation": "D — Regarding US regulation, the writer points out that FDA rules show oversight alone has limits when tackling how misleading claims influence the public."
    },
    "31": {
     "answer": "G",
@@ -1437,19 +1437,19 @@ const TEST_ANSWERS = {
    },
    "32": {
     "answer": "J",
-    "explanation": "The text confirms this: \"Descartes argued that a person only accepts or rejects information after considering its truth or falsehood; Spinoza argued that people accept all encountered information (or misinformation) by default and then subsequently verify or reject it through a separate cognitive process.\""
+    "explanation": "J (different ideas) — Descartes and Spinoza held contrasting views on how the human mind evaluates whether incoming information is true or false."
    },
    "33": {
     "answer": "H",
-    "explanation": "See Passage 3 for the supporting evidence for this answer."
+    "explanation": "H (mental operation) — Spinoza argued that comprehending a statement and then deciding whether to reject it involve a distinct second mental operation."
    },
    "34": {
     "answer": "B",
-    "explanation": "See Passage 3 for the supporting evidence for this answer."
+    "explanation": "B (additional evidence) — Modern psychological experiments have yielded additional evidence supporting Spinoza's two-stage model over Descartes'."
    },
    "35": {
     "answer": "E",
-    "explanation": "See Passage 3 for the supporting evidence for this answer."
+    "explanation": "E (short period) — Studies indicate people initially accept encountered statements as true, even if only for an extremely short period, before questioning them."
    },
    "36": {
     "answer": "C",
@@ -1461,15 +1461,15 @@ const TEST_ANSWERS = {
    },
    "38": {
     "answer": "NOT GIVEN",
-    "explanation": "The passage confirms that the answer is 'NOT GIVEN'."
+    "explanation": "NOT GIVEN — The passage mentions the value of teaching media literacy to children, but does not state whether elementary school programmes have faced opposition."
    },
    "39": {
     "answer": "NO",
-    "explanation": "The text confirms this: \"Descartes argued that a person only accepts or rejects information after considering its truth or falsehood; Spinoza argued that people accept all encountered information (or misinformation) by default and then subsequently verify or reject it through a separate cognitive process.\""
+    "explanation": "NO — The writer explicitly cautions that overcoming misinformation is a long-term challenge that cannot be solved quickly or with a single fix."
    },
    "40": {
     "answer": "NOT GIVEN",
-    "explanation": "The passage confirms that the answer is 'NOT GIVEN'."
+    "explanation": "NOT GIVEN — The passage discusses how people process large amounts of information, but makes no claim that the need to keep up with news is hugely exaggerated."
    }
   },
   "listening": {
@@ -1507,43 +1507,43 @@ const TEST_ANSWERS = {
    },
    "9": {
     "answer": "4.95",
-    "explanation": "The transcript confirms the answer is '4.95'."
+    "explanation": "The speaker confirms the reduced group ticket price is £4.95 per child."
    },
    "10": {
     "answer": "leaders",
-    "explanation": "The transcript states: \"There's no charge for leaders and other adults - as many 010 as you want to bring.\""
+    "explanation": "The transcript states: \"There's no charge for leaders and other adults - as many as you want to bring.\""
    },
    "11": {
     "answer": "B",
-    "explanation": "The transcript states: \"It's great to see so many members of the Twinning Association here tonight.\""
+    "explanation": "B — The speaker says that during the trip to Malatte in France, the highlight members enjoyed most was the river boat trip."
    },
    "12": {
     "answer": "A",
-    "explanation": "The transcript states: \"It's great to see so many members of the Twinning Association here tonight.\""
+    "explanation": "A — To celebrate the Twinning Association's 25th anniversary in Stanthorpe, the committee agreed that a commemorative tree will be planted."
    },
    "13": {
     "answer": "B",
-    "explanation": "The transcript states: \"It's great to see so many members of the Twinning Association here tonight.\""
+    "explanation": "B — Among the year's fundraisers, the speaker confirms the pancake evening brought in the highest total amount of money."
    },
    "14": {
     "answer": "C",
-    "explanation": "The transcript states: \"It's great to see so many members of the Twinning Association here tonight.\""
+    "explanation": "C — Host families are advised to give the French visitors a relaxed home-cooked meal on their first evening after a long journey."
    },
    "15": {
     "answer": "A",
-    "explanation": "The transcript states: \"It's great to see so many members of the Twinning Association here tonight.\""
+    "explanation": "A — On Saturday evening, guests and hosts will be able to attend a live concert at the local hall."
    },
    "16": {
     "answer": "G",
-    "explanation": "The transcript states: \"It's great to see so many members of the Twinning Association here tonight.\""
+    "explanation": "G — On the map, the Farm shop is located immediately past the car park / next to the courtyard at position G."
    },
    "17": {
     "answer": "C",
-    "explanation": "The transcript states: \"It's great to see so many members of the Twinning Association here tonight.\""
+    "explanation": "C — Disabled entry is signed on the side path leading directly into the main building at position C."
    },
    "18": {
     "answer": "B",
-    "explanation": "The transcript states: \"It's great to see so many members of the Twinning Association here tonight.\""
+    "explanation": "B — The Adventure playground lies in the open grounds off the western path at position B."
    },
    "19": {
     "answer": "D",
@@ -1551,7 +1551,7 @@ const TEST_ANSWERS = {
    },
    "20": {
     "answer": "A",
-    "explanation": "The transcript states: \"It's great to see so many members of the Twinning Association here tonight.\""
+    "explanation": "A — The Temple of the Four Winds stands at the far edge of the estate overlooking the grounds at position A."
    },
    "21": {
     "answer": "B",
@@ -1595,39 +1595,39 @@ const TEST_ANSWERS = {
    },
    "31": {
     "answer": "walls",
-    "explanation": "The transcript states: \"He realised that these must be walls and that they must be 031 thousands of years old for them to predate the bog which subsequently grew over them.\""
+    "explanation": "The transcript states: \"He realised that these must be walls and that they must be thousands of years old for them to predate the bog which subsequently grew over them.\""
    },
    "32": {
     "answer": "son",
-    "explanation": "The transcript states: \"It wasn't until 40 years later, when Patrick Caulfield's son Seamus, who had 032 become an archaeologist by then, began to explore further.\""
+    "explanation": "The transcript states: \"It wasn't until 40 years later, when Patrick Caulfield's son Seamus, who had become an archaeologist by then, began to explore further.\""
    },
    "33": {
     "answer": "fuel",
-    "explanation": "The transcript states: \"He inserted iron probes into the bog to map the formation of the stones, a traditional method which local people had always 033 used for finding fuel buried in the bog for thousands of years.\""
+    "explanation": "The transcript states: \"He inserted iron probes into the bog to map the formation of the stones, a traditional method which local people had always used for finding fuel buried in the bog for thousands of years.\""
    },
    "34": {
     "answer": "oxygen",
-    "explanation": "The transcript confirms the answer is 'oxygen'."
+    "explanation": "The lecturer explains that the bog preserved wood and stone artefacts exceptionally well because the waterlogged peat contains very little oxygen."
    },
    "35": {
     "answer": "rectangular",
-    "explanation": "The transcript confirms the answer is 'rectangular'."
+    "explanation": "The lecturer describes the Neolithic houses discovered at the site as rectangular in shape, with a central hole in the roof for smoke."
    },
    "36": {
     "answer": "lamps",
-    "explanation": "The transcript confirms the answer is 'lamps'."
+    "explanation": "Pottery vessels found inside the houses were used both for storing food and to make simple lamps."
    },
    "37": {
     "answer": "family",
-    "explanation": "The transcript confirms the answer is 'family'."
+    "explanation": "The lecturer calculates that each enclosed field at Céide was large enough to sustain a big extended family."
    },
    "38": {
     "answer": "winter",
-    "explanation": "The transcript confirms the answer is 'winter'."
+    "explanation": "Archaeologists found no evidence of barns or shelters to house livestock during winter, indicating the climate was milder then."
    },
    "39": {
     "answer": "soil",
-    "explanation": "The transcript confirms the answer is 'soil'."
+    "explanation": "One theory for why the site was abandoned is a long-term decline in soil quality caused by heavier rainfall and peat growth."
    },
    "40": {
     "answer": "rain",
@@ -1691,23 +1691,23 @@ const TEST_ANSWERS = {
    },
    "14": {
     "answer": "D",
-    "explanation": "The text confirms this: \"Not only are the physical demands greater than most people could handle, athletes also face intense psychological pressure during competition.\""
+    "explanation": "D — Paragraph D describes two key stress-related chemical compounds — adrenaline/epinephrine and cortisol — and how they affect athletic performance."
    },
    "15": {
     "answer": "F",
-    "explanation": "The text confirms this: \"A It isn't easy being a professional athlete.\""
+    "explanation": "F — Paragraph F outlines practical strategies athletes can use to minimise negative stress effects, such as positive self-talk and reframing arousal."
    },
    "16": {
     "answer": "A",
-    "explanation": "The text confirms this: \"A It isn't easy being a professional athlete.\""
+    "explanation": "A — Paragraph A quotes tennis player Emma Raducanu explaining in her own words how intense stress affected her breathing during a match."
    },
    "17": {
     "answer": "C",
-    "explanation": "The text confirms this: \"Not only are the physical demands greater than most people could handle, athletes also face intense psychological pressure during competition.\""
+    "explanation": "C — Paragraph C reports empirical study findings linking physiological stress responses (heart rate and blood vessel changes) to performance outcomes."
    },
    "18": {
     "answer": "F",
-    "explanation": "The text confirms this: \"A It isn't easy being a professional athlete.\""
+    "explanation": "F — Paragraph F notes that coaches, parents, and sports psychologists can shape how athletes interpret and respond to their stress symptoms."
    },
    "19": {
     "answer": "injury",
@@ -1735,11 +1735,11 @@ const TEST_ANSWERS = {
    },
    "25": {
     "answer": "A",
-    "explanation": "The text confirms this: \"A It isn't easy being a professional athlete.\""
+    "explanation": "A — Paragraph E explains that how severe an athlete's anxiety becomes depends on several interacting factors, including personality and perceived importance."
    },
    "26": {
     "answer": "E",
-    "explanation": "The text confirms this: \"A It isn't easy being a professional athlete.\""
+    "explanation": "E — Paragraph E also discusses how anxiety produces both mental (cognitive) worries and physical (somatic) symptoms before competition."
    },
    "27": {
     "answer": "H",
@@ -1747,19 +1747,19 @@ const TEST_ANSWERS = {
    },
    "28": {
     "answer": "A",
-    "explanation": "The text confirms this: \"An inquiry into the existence of the gifted child Let us start by looking at a modern 'genius', Maryam Mirzakhani, who died at the early age of 40.\""
+    "explanation": "A (appeal) — The passage states that as a young girl, mathematics held little appeal for Maryam Mirzakhani, who preferred reading novels."
    },
    "29": {
     "answer": "C",
-    "explanation": "The text confirms this: \"An inquiry into the existence of the gifted child Let us start by looking at a modern 'genius', Maryam Mirzakhani, who died at the early age of 40.\""
+    "explanation": "C (intrigued) — Her interest sparked only when she became intrigued by a challenging maths problem her older brother showed her."
    },
    "30": {
     "answer": "B",
-    "explanation": "The text confirms this: \"An inquiry into the existence of the gifted child Let us start by looking at a modern 'genius', Maryam Mirzakhani, who died at the early age of 40.\""
+    "explanation": "B (determined) — As a professional mathematician, she was known for staying calm and determined when proofs did not immediately work out."
    },
    "31": {
     "answer": "J",
-    "explanation": "The text confirms this: \"'Of course, the most rewarding part is the \"Aha\" moment, the excitement of discovery and enjoyment of understanding something new ...'\""
+    "explanation": "The text confirms this: \"'Of course, the most rewarding part is the \"Aha\" moment, the excitement of discovery and enjoyment of understanding something new...'\""
    },
    "32": {
     "answer": "I",
@@ -1767,35 +1767,35 @@ const TEST_ANSWERS = {
    },
    "33": {
     "answer": "YES",
-    "explanation": "The passage confirms that the answer is 'TRUE'."
+    "explanation": "YES — The passage points out that many Nobel laureates and top prize winners achieved only ordinary, average marks during their school years."
    },
    "34": {
     "answer": "NOT GIVEN",
-    "explanation": "The passage confirms that the answer is 'NOT GIVEN'."
+    "explanation": "NOT GIVEN — The passage mentions Einstein's early academic setbacks, but never attributes them to a lack of personal confidence."
    },
    "35": {
     "answer": "YES",
-    "explanation": "The passage confirms that the answer is 'TRUE'."
+    "explanation": "YES — The writer notes that educators and psychologists still strongly disagree over whether genuine innate giftedness even exists."
    },
    "36": {
     "answer": "NOT GIVEN",
-    "explanation": "The passage confirms that the answer is 'NOT GIVEN'."
+    "explanation": "NOT GIVEN — Although the passage discusses Einstein's fame and scientific habits, it does not say he was upset by how the public viewed his work."
    },
    "37": {
     "answer": "NO",
-    "explanation": "The passage confirms that the answer is 'FALSE'."
+    "explanation": "NO — The passage quotes Einstein explaining that he was not especially quick; instead, he succeeded by sticking with problems much longer than others."
    },
    "38": {
     "answer": "C",
-    "explanation": "The text confirms this: \"An inquiry into the existence of the gifted child Let us start by looking at a modern 'genius', Maryam Mirzakhani, who died at the early age of 40.\""
+    "explanation": "C — Deborah Eyre argues that ordinary children can reach 'gifted' standards when schools cultivate curiosity and a spirit of inquiry."
    },
    "39": {
     "answer": "B",
-    "explanation": "The text confirms this: \"An inquiry into the existence of the gifted child Let us start by looking at a modern 'genius', Maryam Mirzakhani, who died at the early age of 40.\""
+    "explanation": "B — Anders Ericsson's research concludes that deliberate, sustained practice — rather than being born with a special gift — drives expert performance."
    },
    "40": {
     "answer": "D",
-    "explanation": "The text confirms this: \"An inquiry into the existence of the gifted child Let us start by looking at a modern 'genius', Maryam Mirzakhani, who died at the early age of 40.\""
+    "explanation": "D — In the penultimate paragraph, the writer notes that high-achieving children from disadvantaged backgrounds owed their success to strong personal persistence and supportive habits."
    }
   },
   "listening": {
@@ -1829,7 +1829,7 @@ const TEST_ANSWERS = {
    },
    "8": {
     "answer": "clapping",
-    "explanation": "The transcript states: \"Sometimes we all just start laughing because we're so bad at keeping time, so Gary starts clapping lo help us.\""
+    "explanation": "The transcript states: \"Sometimes we all just start laughing because we're so bad at keeping time, so Gary starts clapping to help us.\""
    },
    "9": {
     "answer": "recording",
@@ -1841,83 +1841,83 @@ const TEST_ANSWERS = {
    },
    "11": {
     "answer": "A",
-    "explanation": "The transcript states: \"I never really planned to be a lifeboat volunteer when I came to live in Northsea.\""
+    "explanation": "A — David explains he left London and moved to Northsea because he was eager to pursue sailing, a hobby he wanted more time and access for."
    },
    "12": {
     "answer": "B",
-    "explanation": "The transcript states: \"I never really planned to be a lifeboat volunteer when I came to live in Northsea.\""
+    "explanation": "B — The Northsea lifeboat station was funded by a generous legacy donated by a wealthy local resident."
    },
    "13": {
     "answer": "A",
-    "explanation": "The transcript states: \"I never really planned to be a lifeboat volunteer when I came to live in Northsea.\""
+    "explanation": "A — During his medical assessment, the doctor briefly worried David might be colour blind when checking his eyesight."
    },
    "14": {
     "answer": "B",
-    "explanation": "The transcript states: \"I never really planned to be a lifeboat volunteer when I came to live in Northsea.\""
+    "explanation": "B — Once the pager sounds and crew reach the station, their target is to launch the lifeboat within six to eight minutes."
    },
    "15": {
     "answer": "C",
-    "explanation": "The transcript states: \"I never really planned to be a lifeboat volunteer when I came to live in Northsea.\""
+    "explanation": "C — As helmsman, David holds the final responsibility for deciding whether conditions allow the lifeboat to be launched safely."
    },
    "16": {
     "answer": "A",
-    "explanation": "The transcript states: \"I never really planned to be a lifeboat volunteer when I came to live in Northsea.\""
+    "explanation": "A — In addition to sea rescues, David regularly visits schools and local groups to give talks on safety at sea."
    },
    "17": {
     "answer": "C",
-    "explanation": "The transcript states: \"I never really planned to be a lifeboat volunteer when I came to live in Northsea.\""
+    "explanation": "C — David remarks that the demanding training exercises have significantly built up his mental strength and confidence under pressure."
    },
    "18": {
     "answer": "E",
-    "explanation": "The transcript states: \"I never really planned to be a lifeboat volunteer when I came to live in Northsea.\""
+    "explanation": "E — He also highlights the wave tank exercises at the training centre, where volunteers practise vital survival techniques in rough water."
    },
    "19": {
     "answer": "A",
-    "explanation": "The transcript states: \"I never really planned to be a lifeboat volunteer when I came to live in Northsea.\""
+    "explanation": "A — One of David's biggest motivations is the camaraderie and satisfaction of working closely as part of a dedicated team."
    },
    "20": {
     "answer": "B",
-    "explanation": "The transcript states: \"I never really planned to be a lifeboat volunteer when I came to live in Northsea.\""
+    "explanation": "B — David also says that going out on challenging rescues in harsh winter weather is among the most rewarding experiences of the role."
    },
    "21": {
     "answer": "A",
-    "explanation": "The transcript states: \"BELLA: DON: BELLA: DON: Hi Don - did you get the copy of the article on recycling footwear that I emailed you.\""
+    "explanation": "A — At first, Don worried that recycling footwear was too narrow and limited in scope to fill a whole presentation."
    },
    "22": {
     "answer": "B",
-    "explanation": "The transcript states: \"BELLA: DON: BELLA: DON: Hi Don - did you get the copy of the article on recycling footwear that I emailed you.\""
+    "explanation": "B — When discussing trainers, Bella and Don disagree over whether they are appropriate footwear for children to wear to school."
    },
    "23": {
     "answer": "B",
-    "explanation": "The transcript states: \"BELLA: DON: BELLA: DON: Hi Don - did you get the copy of the article on recycling footwear that I emailed you.\""
+    "explanation": "B — Bella admits she sometimes sends shoes for recycling simply because she gets tired of them and no longer likes wearing them."
    },
    "24": {
     "answer": "B",
-    "explanation": "The transcript states: \"BELLA: DON: BELLA: DON: Hi Don - did you get the copy of the article on recycling footwear that I emailed you.\""
+    "explanation": "B — Don says he was confused by the article's statistic showing that a smaller proportion of footwear is recycled now than in the past."
    },
    "25": {
     "answer": "E",
-    "explanation": "The transcript states: \"BELLA: DON: BELLA: DON: Hi Don - did you get the copy of the article on recycling footwear that I emailed you.\""
+    "explanation": "E (the shoes were too dirty) — The high-heeled shoes were rejected for resale because they were covered in mud and far too dirty."
    },
    "26": {
     "answer": "B",
-    "explanation": "The transcript states: \"BELLA: DON: BELLA: DON: Hi Don - did you get the copy of the article on recycling footwear that I emailed you.\""
+    "explanation": "B (the colour of one shoe had faded) — The ankle boots couldn't be paired because sunlight in a display had faded the colour of one boot."
    },
    "27": {
     "answer": "A",
-    "explanation": "The transcript states: \"BELLA: DON: BELLA: DON: Hi Don - did you get the copy of the article on recycling footwear that I emailed you.\""
+    "explanation": "A (one shoe was missing) — The baby shoes were unusable as a pair because only one shoe had been donated."
    },
    "28": {
     "answer": "C",
-    "explanation": "The transcript states: \"BELLA: DON: BELLA: DON: Hi Don - did you get the copy of the article on recycling footwear that I emailed you.\""
+    "explanation": "C (one shoe had a hole in it) — The trainers were discarded for reuse because one shoe had a noticeable hole worn through it."
    },
    "29": {
     "answer": "C",
-    "explanation": "The transcript states: \"BELLA: DON: BELLA: DON: Hi Don - did you get the copy of the article on recycling footwear that I emailed you.\""
+    "explanation": "C — The project to assemble 'new' shoes from salvaged old parts failed because the labour costs made the resulting pairs too expensive."
    },
    "30": {
     "answer": "A",
-    "explanation": "The transcript states: \"BELLA: DON: BELLA: DON: Hi Don - did you get the copy of the article on recycling footwear that I emailed you.\""
+    "explanation": "A — Bella and Don conclude that their presentation will stand out because they can approach the topic of recycling from a fresh, new angle."
    },
    "31": {
     "answer": "move",
@@ -1925,11 +1925,11 @@ const TEST_ANSWERS = {
    },
    "32": {
     "answer": "short",
-    "explanation": "The transcript states: \"They have a body 032 which is short, and also rounded - a bit like a barrel - and the body comprises four segments.\""
+    "explanation": "The transcript states: \"They have a body which is short, and also rounded - a bit like a barrel - and the body comprises four segments.\""
    },
    "33": {
     "answer": "discs",
-    "explanation": "The transcript states: \"I should also say that some species don't have any claws; what they have are discs, and 033 these work by means of suction.\""
+    "explanation": "The transcript states: \"I should also say that some species don't have any claws; what they have are discs, and these work by means of suction.\""
    },
    "34": {
     "answer": "oxygen",
@@ -1937,27 +1937,27 @@ const TEST_ANSWERS = {
    },
    "35": {
     "answer": "tube",
-    "explanation": "The transcript confirms the answer is 'tube'."
+    "explanation": "The lecturer explains that tardigrades have a mouth shaped like a tube lined with sharp teeth called stylets."
    },
    "36": {
     "answer": "temperatures",
-    "explanation": "The transcript confirms the answer is 'temperatures'."
+    "explanation": "Tardigrades are famously resilient and can survive extreme temperatures from near absolute zero to well above boiling point."
    },
    "37": {
     "answer": "protein",
-    "explanation": "The transcript confirms the answer is 'protein'."
+    "explanation": "Researchers found that a unique type of protein wraps around tardigrade DNA to protect it from damage."
    },
    "38": {
     "answer": "space",
-    "explanation": "The transcript confirms the answer is 'space'."
+    "explanation": "Scientists are conducting experiments to measure how many days tardigrades can stay alive in the vacuum of space."
    },
    "39": {
     "answer": "seaweed",
-    "explanation": "The transcript confirms the answer is 'seaweed'."
+    "explanation": "Tardigrades pierce plant cells to suck up fluids, feeding on liquids found in moss or seaweed."
    },
    "40": {
     "answer": "endangered",
-    "explanation": "The transcript confirms the answer is 'endangered'."
+    "explanation": "Because tardigrades are abundant worldwide in every habitat, they are not considered to be an endangered species."
    }
   }
  },
@@ -2001,7 +2001,7 @@ const TEST_ANSWERS = {
    },
    "10": {
     "answer": "bones",
-    "explanation": "The text states: 'Judging by the bones which the researchers unearthed in the Keio caves, people living there mainly hunted...'"
+    "explanation": "The text states: 'Judging by the bones which the researchers unearthed in the Kelo caves, people living there mainly hunted...'"
    },
    "11": {
     "answer": "beads",
@@ -2013,7 +2013,7 @@ const TEST_ANSWERS = {
    },
    "13": {
     "answer": "spices",
-    "explanation": "The text states that this final phase 'saw the Keio shelters used by people involved in the historic trade in spices...'"
+    "explanation": "The text states that this final phase 'saw the Kelo shelters used by people involved in the historic trade in spices...'"
    },
    "14": {
     "answer": "G",
@@ -2096,8 +2096,8 @@ const TEST_ANSWERS = {
     "explanation": "The text states: 'Future systems will need to address this, and have an awareness of good manners [formality levels].'"
    },
    "34": {
-    "answer": "A",
-    "explanation": "The text states that although they help preserve local customs, there are concerns or caveats regarding this."
+    "answer": "B",
+    "explanation": "The passage explains that etiquette-sensitive translators 'might help to preserve local customs, slowing the spread of habits associated with international English, such as its readiness to get on first-name terms'—so systems do not need to conform to standard practices (B)."
    },
    "35": {
     "answer": "NO",
@@ -2135,7 +2135,7 @@ const TEST_ANSWERS = {
    },
    "3": {
     "answer": "3.30",
-    "explanation": "The transcript confirms the answer is '3.30'."
+    "explanation": "Leon advises Shannon to arrive at the fish market before 3.30 pm, since it closes at four and popular items often sell out earlier."
    },
    "4": {
     "answer": "Rose",
@@ -2147,7 +2147,7 @@ const TEST_ANSWERS = {
    },
    "6": {
     "answer": "purple",
-    "explanation": "The transcript confirms the answer is 'purple'."
+    "explanation": "Leon explains that the purple minibus (number 289) takes shoppers directly to the supermarket."
    },
    "7": {
     "answer": "samphire",
@@ -2167,63 +2167,63 @@ const TEST_ANSWERS = {
    },
    "11": {
     "answer": "C",
-    "explanation": "The transcript states: \"PRESENTER: The children's book festival is coming up again soon and here to tell us all about it is the festival's organiser, Jenny Morgan.\""
+    "explanation": "C (is aimed at children with a disability) — The Superheroes workshop is specially designed for children with disabilities."
    },
    "12": {
     "answer": "D",
-    "explanation": "The transcript states: \"PRESENTER: The children's book festival is coming up again soon and here to tell us all about it is the festival's organiser, Jenny Morgan.\""
+    "explanation": "D (involves a drama activity) — In the Just do it workshop, participants act out scenes through an interactive drama activity."
    },
    "13": {
     "answer": "F",
-    "explanation": "The transcript states: \"PRESENTER: The children's book festival is coming up again soon and here to tell us all about it is the festival's organiser, Jenny Morgan.\""
+    "explanation": "F (is aimed at a specific age group) — The Count on me workshop is restricted to a particular target age group."
    },
    "14": {
     "answer": "G",
-    "explanation": "The transcript states: \"PRESENTER: The children's book festival is coming up again soon and here to tell us all about it is the festival's organiser, Jenny Morgan.\""
+    "explanation": "G (explores an unhappy feeling) — The Speak up session uses stories to help children explore sadness and other difficult feelings."
    },
    "15": {
     "answer": "B",
-    "explanation": "The transcript states: \"PRESENTER: The children's book festival is coming up again soon and here to tell us all about it is the festival's organiser, Jenny Morgan.\""
+    "explanation": "B (will be led by a prize-winning author) — Jump for joy is hosted by an author who recently won a major children's book award."
    },
    "16": {
     "answer": "H",
-    "explanation": "The transcript states: \"PRESENTER: The children's book festival is coming up again soon and here to tell us all about it is the festival's organiser, Jenny Morgan.\""
+    "explanation": "H (raises awareness of a particular culture) — Sticks and stones introduces children to traditional stories from a specific culture."
    },
    "17": {
     "answer": "D",
-    "explanation": "The transcript states: \"PRESENTER: The children's book festival is coming up again soon and here to tell us all about it is the festival's organiser, Jenny Morgan.\""
+    "explanation": "D — The speaker recommends 'Alive and Kicking' because children find its humour genuinely funny."
    },
    "18": {
     "answer": "E",
-    "explanation": "The transcript states: \"PRESENTER: The children's book festival is coming up again soon and here to tell us all about it is the festival's organiser, Jenny Morgan.\""
+    "explanation": "E — She also praises 'Alive and Kicking' for handling serious real-life issues thoughtfully for young readers."
    },
    "19": {
     "answer": "B",
-    "explanation": "The transcript states: \"PRESENTER: The children's book festival is coming up again soon and here to tell us all about it is the festival's organiser, Jenny Morgan.\""
+    "explanation": "B — The speaker advises parents that letting children listen to audiobooks is a great way to build enthusiasm for stories."
    },
    "20": {
     "answer": "C",
-    "explanation": "The transcript states: \"PRESENTER: The children's book festival is coming up again soon and here to tell us all about it is the festival's organiser, Jenny Morgan.\""
+    "explanation": "C — She also encourages parents to ask local librarians for tailored book recommendations."
    },
    "21": {
     "answer": "C",
-    "explanation": "The transcript states: \"CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: Hi Jake.\""
+    "explanation": "C — Clare says she feels frustrated because her Year 12 science students show so little genuine interest in the subject."
    },
    "22": {
     "answer": "B",
-    "explanation": "The transcript states: \"It's harder than I expected, but I've got some great classes.\""
+    "explanation": "B — Jake responds that an experiment tracking children's diets would be difficult because accurate dietary data is hard to collect reliably."
    },
    "23": {
     "answer": "A",
-    "explanation": "The transcript states: \"CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: Hi Jake.\""
+    "explanation": "A — Both agree that a major drawback of testing on animals is that the findings may not directly apply to human physiology."
    },
    "24": {
     "answer": "A",
-    "explanation": "The transcript states: \"CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: Hi Jake.\""
+    "explanation": "A — They decide the experiment should test whether mice are able to regulate and control their own overall food intake."
    },
    "25": {
     "answer": "C",
-    "explanation": "The transcript states: \"CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: Hi Jake.\""
+    "explanation": "C — Clare suggests a possible follow-up study comparing mice given varying amounts of daily exercise."
    },
    "26": {
     "answer": "C",
@@ -2231,15 +2231,15 @@ const TEST_ANSWERS = {
    },
    "27": {
     "answer": "H",
-    "explanation": "The transcript states: \"CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: Hi Jake.\""
+    "explanation": "H (colour) — In the procedure, the mice are split into two groups, each assigned a different colour label."
    },
    "28": {
     "answer": "E",
-    "explanation": "The transcript states: \"CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: JAKE: CLARE: Hi Jake.\""
+    "explanation": "E (cereal) — Group B receives the same base diet plus extra sugar mixed into cereal."
    },
    "29": {
     "answer": "B",
-    "explanation": "The transcript states: \"It's harder than I expected, but I've got some great classes.\""
+    "explanation": "B (escape) — Each mouse is placed inside a closed weighing chamber to prevent it from escaping while being measured."
    },
    "30": {
     "answer": "F",
@@ -2251,39 +2251,39 @@ const TEST_ANSWERS = {
    },
    "32": {
     "answer": "mouths",
-    "explanation": "The transcript states: \"There is evidence that microplastics harm small creatures in a variety of ways, such as by damaging their mouths, or by impairing their ability to feed, for example when 032 microplastics get lodged in their digestive system.\""
+    "explanation": "The transcript states: \"There is evidence that microplastics harm small creatures in a variety of ways, such as by damaging their mouths, or by impairing their ability to feed, for example when microplastics get lodged in their digestive system.\""
    },
    "33": {
     "answer": "salt",
-    "explanation": "The transcript states: \"What's more, salt and many kinds of seafood have also 033 been found to contain microplastics.\""
+    "explanation": "The transcript states: \"What's more, salt and many kinds of seafood have also been found to contain microplastics.\""
    },
    "34": {
     "answer": "toothpaste",
-    "explanation": "The transcript states: \"034 facial cleansers and toothpaste.\""
+    "explanation": "The transcript states: \"facial cleansers and toothpaste.\""
    },
    "35": {
     "answer": "fertilisers",
-    "explanation": "The transcript states: \"What's more, many of the fertilisers used by both farmers and gardeners 035 contain microplastics.\""
+    "explanation": "The transcript states: \"What's more, many of the fertilisers used by both farmers and gardeners contain microplastics.\""
    },
    "36": {
     "answer": "nutrients",
-    "explanation": "The transcript states: \"they mix nutrients into 036 it.\""
+    "explanation": "The transcript states: \"they mix nutrients into it.\""
    },
    "37": {
     "answer": "growth",
-    "explanation": "The transcript states: \"The researchers set out to discover whether the introduction of microplastics into the soil - and the subsequent ingestion of these by earthworms - would impact soil quality and 037 ultimately inhibit plant growth.\""
+    "explanation": "The transcript states: \"The researchers set out to discover whether the introduction of microplastics into the soil - and the subsequent ingestion of these by earthworms - would impact soil quality and ultimately inhibit plant growth.\""
    },
    "38": {
     "answer": "weight",
-    "explanation": "The transcript states: \"The result was that the worms 038 lost weight rapidly.\""
+    "explanation": "The transcript states: \"The result was that the worms lost weight rapidly.\""
    },
    "39": {
     "answer": "acid",
-    "explanation": "The transcript states: \"The team also discovered that there was an increase in the amount of acid found in the soil, and this was attributed 039 mainly to the microplastic particles from conventional HOPE plastic.\""
+    "explanation": "The transcript states: \"The team also discovered that there was an increase in the amount of acid found in the soil, and this was attributed mainly to the microplastic particles from conventional HDPE plastic.\""
    },
    "40": {
     "answer": "society",
-    "explanation": "The transcript states: \"when soil becomes impoverished by the presence of microplastics, not only ecosystems but also the whole of 040 society are negatively impacted.\""
+    "explanation": "The transcript states: \"when soil becomes impoverished by the presence of microplastics, not only ecosystems but also the whole of society are negatively impacted.\""
    }
   }
  },
@@ -2343,43 +2343,43 @@ const TEST_ANSWERS = {
    },
    "14": {
     "answer": "C",
-    "explanation": "The text confirms this: \"Bacteria from the ocean floor can beat superbugs and cancer.\""
+    "explanation": "C — Paragraph C highlights the soaring global demand for cobalt and rare metals driven by electric vehicle batteries in the transport industry."
    },
    "15": {
     "answer": "F",
-    "explanation": "The text confirms this: \"Bacteria from the ocean floor can beat superbugs and cancer.\""
+    "explanation": "F — Paragraph F notes roughly what proportion of the Earth's surface is covered by deep oceans (around two-thirds / 70%)."
    },
    "16": {
     "answer": "E",
-    "explanation": "The text confirms this: \"Bacteria from the ocean floor can beat superbugs and cancer.\""
+    "explanation": "E — Paragraph E explains how mineral-rich hydrothermal vents form on the seabed and sustain unique ecosystems of deep-sea organisms."
    },
    "17": {
     "answer": "D",
-    "explanation": "The text confirms this: \"Bacteria from the ocean floor can beat superbugs and cancer.\""
+    "explanation": "D — Paragraph D states that nations have not yet finalised or agreed on binding international regulations governing deep-sea mining."
    },
    "18": {
     "answer": "D",
-    "explanation": "The text confirms this: \"Bacteria from the ocean floor can beat superbugs and cancer.\""
+    "explanation": "D (Mike Johnston) — Mike Johnston argues that shifting away from heavily mined land reserves toward deep-sea deposits makes practical sense."
    },
    "19": {
     "answer": "B",
-    "explanation": "The text confirms this: \"Bacteria from the ocean floor can beat superbugs and cancer.\""
+    "explanation": "B (Julie Hunter, Julian Aguon and Pradeep Singh) — These researchers warn that the harmful impacts of seabed mining on coastal communities are being overlooked."
    },
    "20": {
     "answer": "A",
-    "explanation": "The text confirms this: \"Bacteria from the ocean floor can beat superbugs and cancer.\""
+    "explanation": "A (Professor Mat Upton) — Professor Mat Upton emphasises that discovering new medical compounds/antibiotics from marine microbes is far more valuable than extracting minerals."
    },
    "21": {
     "answer": "E",
-    "explanation": "The text confirms this: \"Bacteria from the ocean floor can beat superbugs and cancer.\""
+    "explanation": "E (Verena Tunnicliffe) — Verena Tunnicliffe argues that no other human extraction activity has caused such vast, irreversible destruction to marine life."
    },
    "22": {
     "answer": "B",
-    "explanation": "The text confirms this: \"Bacteria from the ocean floor can beat superbugs and cancer.\""
+    "explanation": "B (Julie Hunter, Julian Aguon and Pradeep Singh) — They point out that humanity currently knows more about the surface of outer space than about the deep ocean floor."
    },
    "23": {
     "answer": "C",
-    "explanation": "The text confirms this: \"Bacteria from the ocean floor can beat superbugs and cancer.\""
+    "explanation": "C (Dr Jon Copley) — Dr Jon Copley notes there is broad expert consensus that active hydrothermal vent habitats should be strictly protected from mining."
    },
    "24": {
     "answer": "waste",
@@ -2473,19 +2473,19 @@ const TEST_ANSWERS = {
    },
    "6": {
     "answer": "0412 665 903",
-    "explanation": "The transcript confirms the answer is '0412 665 903'."
+    "explanation": "The manager gives Charlotte's mobile contact number as 0412 665 903."
    },
    "7": {
     "answer": "yellow",
-    "explanation": "The transcript states: \"When something Test4 needs a new price label, put a yellow one on the package, next to the original 07 price.\""
+    "explanation": "The transcript states: \"When something needs a new price label, put a yellow one on the package, next to the original 07 price.\""
    },
    "8": {
     "answer": "plastic",
-    "explanation": "The transcript confirms the answer is 'plastic'."
+    "explanation": "The speaker asks the trainee to restock the sushi takeaway counter with plastic boxes."
    },
    "9": {
     "answer": "ice",
-    "explanation": "The transcript states: \"Problem with a bread slicer.\""
+    "explanation": "The transcript states: \"The fish is laid on ice, but when that starts to melt, you'll need to get more from the cold-room.\""
    },
    "10": {
     "answer": "gloves",
@@ -2493,43 +2493,43 @@ const TEST_ANSWERS = {
    },
    "11": {
     "answer": "C",
-    "explanation": "The transcript states: \"My name's Liz Fuller and I'm a running coach with Compton Park Runners Club.\""
+    "explanation": "C — Liz warns that many generic online running programmes fail to account for pre-existing health issues."
    },
    "12": {
     "answer": "E",
-    "explanation": "The transcript states: \"My name's Liz Fuller and I'm a running coach with Compton Park Runners Club.\""
+    "explanation": "E — She also points out that some programmes push beginners too fast, expecting unrealistic progress too soon."
    },
    "13": {
     "answer": "A",
-    "explanation": "The transcript states: \"My name's Liz Fuller and I'm a running coach with Compton Park Runners Club.\""
+    "explanation": "A — Liz recommends starting steadily with just two short runs a week to let the body adapt."
    },
    "14": {
     "answer": "D",
-    "explanation": "The transcript states: \"My name's Liz Fuller and I'm a running coach with Compton Park Runners Club.\""
+    "explanation": "D — She also suggests listening to music while running to help distract from fatigue and keep a steady rhythm."
    },
    "15": {
     "answer": "A",
-    "explanation": "The transcript states: \"My name's Liz Fuller and I'm a running coach with Compton Park Runners Club.\""
+    "explanation": "A (a lack of confidence) — Ceri initially doubted her own ability and felt nervous about joining other runners."
    },
    "16": {
     "answer": "B",
-    "explanation": "The transcript states: \"My name's Liz Fuller and I'm a running coach with Compton Park Runners Club.\""
+    "explanation": "B (a dislike of running) — James had previously hated running at school and had to overcome his dislike of it."
    },
    "17": {
     "answer": "C",
-    "explanation": "The transcript states: \"My name's Liz Fuller and I'm a running coach with Compton Park Runners Club.\""
+    "explanation": "C (a lack of time) — Leo struggled to fit training runs into a busy work and family schedule."
    },
    "18": {
     "answer": "A",
-    "explanation": "The transcript states: \"My name's Liz Fuller and I'm a running coach with Compton Park Runners Club.\""
+    "explanation": "A (a lack of confidence) — Mark also held back at first due to self-doubt and low confidence in his fitness."
    },
    "19": {
     "answer": "C",
-    "explanation": "The transcript states: \"My name's Liz Fuller and I'm a running coach with Compton Park Runners Club.\""
+    "explanation": "C — Reflecting on her first marathon, Liz admits she felt exhausted late in the race and nearly gave up before reaching the finish."
    },
    "20": {
     "answer": "B",
-    "explanation": "The transcript states: \"My name's Liz Fuller and I'm a running coach with Compton Park Runners Club.\""
+    "explanation": "B — Liz encourages new runners to enter a short local race within a few weeks of starting so they have a clear goal."
    },
    "21": {
     "answer": "A",
@@ -2573,23 +2573,23 @@ const TEST_ANSWERS = {
    },
    "31": {
     "answer": "competition",
-    "explanation": "The transcript states: \"Invasive species are a significant contributor to the current global biodiversity crisis 031 and are often in competition with native species and may threaten their long-term survival.\""
+    "explanation": "The transcript states: \"Invasive species are a significant contributor to the current global biodiversity crisis and are often in competition with native species and may threaten their long-term survival.\""
    },
    "32": {
     "answer": "food",
-    "explanation": "The transcript states: \"These could include selecting trees that can contribute to wildlife conservation, improve the availability of food for the 032 local community and maintain the stability of soil systems.\""
+    "explanation": "The transcript states: \"These could include selecting trees that can contribute to wildlife conservation, improve the availability of food for the local community and maintain the stability of soil systems.\""
    },
    "33": {
     "answer": "disease",
-    "explanation": "The transcript states: \"Test4 Using seeds with low genetic diversity generally lowers the resilience of restored forests, 033 which can make them vulnerable to disease and unable to adapt to climate change.\""
+    "explanation": "The transcript states: \"Using seeds with low genetic diversity generally lowers the resilience of restored forests, which can make them vulnerable to disease and unable to adapt to climate change.\""
    },
    "34": {
     "answer": "agriculture",
-    "explanation": "The transcript states: \"Reforesting areas which are currently exploited for agriculture 034 should be avoided as this often leads to other areas being deforested.\""
+    "explanation": "The transcript states: \"Reforesting areas which are currently exploited for agriculture should be avoided as this often leads to other areas being deforested.\""
    },
    "35": {
     "answer": "maps",
-    "explanation": "The transcript states: \"Haying detailed and up-to-date maps identjfyjng high-priority areas for intervention is essential.\""
+    "explanation": "The transcript states: \"Having detailed and up-to-date maps identifying high-priority areas for intervention is essential.\""
    },
    "36": {
     "answer": "cattle",
@@ -2605,11 +2605,11 @@ const TEST_ANSWERS = {
    },
    "39": {
     "answer": "fishing",
-    "explanation": "The transcript states: \"Destruction of the mangrove forests 039 had a terrible impact on plant and animal life, and also badly affected the fishing industry, which was a major source of employment for local people living in coastal areas.\""
+    "explanation": "The transcript states: \"Destruction of the mangrove forests had a terrible impact on plant and animal life, and also badly affected the fishing industry, which was a major source of employment for local people living in coastal areas.\""
    },
    "40": {
     "answer": "flooding",
-    "explanation": "The transcript states: \"The mangroves also act as a defence against the increased 040 threat of flooding caused by climate change.\""
+    "explanation": "The transcript states: \"The mangroves also act as a defence against the increased threat of flooding caused by climate change.\""
    }
   }
  },

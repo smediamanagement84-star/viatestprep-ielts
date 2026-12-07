@@ -100,12 +100,17 @@ const LINKER_ALTERNATIVES = {
 };
 
 const OPINION_MARKERS = [
-  'i believe', 'in my opinion', 'i think', 'i agree', 'i disagree',
+  'i believe', 'i strongly believe', 'i firmly believe', 'i personally believe',
+  'in my opinion', 'i think', 'i personally think',
+  'i agree', 'i strongly agree', 'i firmly agree', 'i completely agree', 'i totally agree',
+  'i largely agree', 'i partly agree', 'i partially agree', 'i wholeheartedly agree', 'i fully agree',
+  'i disagree', 'i strongly disagree', 'i firmly disagree', 'i completely disagree', 'i totally disagree',
   'from my perspective', 'this essay will argue', 'this essay will discuss',
   'it is my view', 'in my view', 'i would argue', 'from my point of view',
-  'i contend', 'i strongly believe', 'in my judgment'
+  'i contend', 'i maintain', 'i firmly maintain', 'i am convinced',
+  'i hold the view', 'i support the view', 'in my judgment', 'in my judgement',
 ];
-const CONCLUSION_MARKERS = ['in conclusion', 'to conclude', 'to summarize', 'to sum up', 'overall,', 'in summary'];
+const CONCLUSION_MARKERS = ['in conclusion', 'to conclude', 'to summarize', 'to summarise', 'to sum up', 'overall,', 'in summary'];
 const OVERVIEW_MARKERS = ['overall', 'in general', 'to summarize the data', 'the most striking feature', 'it is clear that', 'it is apparent that', 'manifestly', 'clearly', 'at a glance'];
 const DATA_VOCAB = [
   'percent', '%', 'proportion', 'majority', 'minority', 'figure', 'chart', 'graph', 'table', 'diagram',
@@ -217,7 +222,12 @@ const PROMPT_STOPWORDS = new Set([
 ]);
 
 function clampBand(x) {
-  return Math.min(9.0, Math.max(1.0, Math.round(x * 2) / 2));
+  return Math.min(9.0, Math.max(1.0, Math.floor(x * 2 + 1e-9) / 2));
+}
+
+// Official IELTS Writing assigns whole-integer bands (1–9) to each of the 4 criteria.
+function clampCriterionBand(x) {
+  return Math.min(9, Math.max(1, Math.round(x)));
 }
 
 function trigramSimilarity(textA, textB) {
@@ -237,15 +247,12 @@ function trigramSimilarity(textA, textB) {
   return minSize > 0 ? overlap / minSize : 0;
 }
 
+// Official IELTS Writing rule: individual task bands and the weighted Writing
+// section band round DOWN to the nearest half or whole band (e.g. 6.25 -> 6.0,
+// 6.75 -> 6.5). Only the 4-skill overall IELTS band rounds up.
 function combineBands(bands) {
   const avg = bands.reduce((a, b) => a + b, 0) / bands.length;
-  const rem = +(avg - Math.floor(avg)).toFixed(3);
-  let combined;
-  if (rem === 0 || rem === 0.5) combined = avg;
-  else if (rem === 0.25) combined = Math.floor(avg) + 0.5;
-  else if (rem === 0.75) combined = Math.floor(avg) + 1;
-  else combined = Math.round(avg * 2) / 2;
-  return clampBand(combined);
+  return clampBand(avg);
 }
 
 const ACADEMIC_WORDS = new Set([
@@ -273,6 +280,23 @@ const ACADEMIC_WORDS = new Set([
   'technical', 'technique', 'technology', 'valid', 'validity', 'volume', 'substantial', 'inevitable', 'fundamental',
   'paramount', 'mitigate', 'exacerbate', 'advocate', 'indispensable', 'profound', 'allocation', 'phenomenon', 'imperative',
   'detrimental', 'prevalent', 'implementation', 'predominantly', 'subsequently', 'conducive', 'unprecedented', 'facilitate',
+  // Academic Task 1 data-reporting, trend, proportion, spatial & process lexis
+  'urbanisation', 'urbanization', 'urbanised', 'urbanized', 'projected', 'projections', 'projection',
+  'forecast', 'forecasts', 'anticipated', 'incorporating', 'pronounced', 'erratic', 'trajectory',
+  'stabilising', 'stabilizing', 'stabilised', 'stabilized', 'surpassed', 'surpass', 'accelerate',
+  'accelerated', 'marginally', 'substantially', 'dramatically', 'considerably', 'markedly', 'modestly',
+  'gradually', 'steadily', 'sharply', 'slightly', 'approximately', 'roughly', 'respectively',
+  'inhabitants', 'residents', 'resided', 'residing', 'timeframe', 'decades', 'fluctuating', 'fluctuated',
+  'fluctuation', 'fluctuations', 'overtook', 'outnumbered', 'exceeded', 'attaining', 'attained',
+  'surged', 'plummeted', 'declined', 'narrowing', 'preserving', 'adjacent', 'pedestrianised',
+  'pedestrianized', 'demolished', 'renovated', 'redeveloped', 'converted', 'expanded', 'relocated',
+  'extracted', 'filtered', 'compressed', 'transported', 'manufactured', 'generated', 'distributed',
+  // High-value Task 2 academic lexis
+  'prioritise', 'prioritize', 'tangible', 'welfare', 'wellbeing', 'longevity', 'eradicated',
+  'malnutrition', 'resilience', 'disruption', 'alleviate', 'utilitarian', 'shortsighted',
+  'theoretical', 'underpins', 'transformative', 'abstract', 'complementary', 'ingenuity',
+  'overarching', 'unforeseen', 'safeguarding', 'collective', 'sustainable', 'collaboration',
+  'accountability', 'complacent', 'mediocre', 'morale', 'empirical', 'innovation', 'innovations',
   'undermine', 'alleviate', 'perpetuate', 'contentious', 'viable', 'socioeconomic', 'crucial', 'beneficial', 'essential'
 ]);
 
@@ -350,13 +374,62 @@ const IELTS_GRAMMAR_PATTERNS = [
   { re: /\b(everybody|everyone|someone|somebody|nobody|anybody|anyone)\s+(are|were|have)\b/gi, label: 'singular indefinite pronoun agreement' },
   { re: /\bthere\s+(is|was)\s+(many|several|numerous|few|two|three|four|five|various)\b/gi, label: '"there is" with plural noun' },
   { re: /\bthere\s+(are|were)\s+(much|a\s+little|less)\b/gi, label: '"there are" with uncountable noun' },
-  { re: /\b(much|less)\s+(people|students|children|countries|cars|jobs|problems|things|years|individuals)\b/gi, label: '"much/less" with countable plural' },
+  { re: /\b(much|less)\s+(people|students|children|countries|cars|jobs|problems|things|years|individuals|workers|hours|books|items|advantages|disadvantages|benefits|reasons|effects)\b/gi, label: '"much/less" with countable plural → "many/fewer"' },
+  { re: /\bamount\s+of\s+(people|students|children|cars|jobs|workers|countries|users|citizens|tourists|visitors|employees|individuals)\b/gi, label: '"amount of" with countable plural → "number of"' },
+  { re: /\bthe\s+number\s+of\s+[a-z]+s\s+(are|were|have)\b/gi, label: '"the number of + plural" takes singular verb' },
+  { re: /\ba\s+number\s+of\s+[a-z]+s\s+(is|was|has)\b/gi, label: '"a number of + plural" takes plural verb' },
+  { re: /\b(each|one|neither|either)\s+of\s+the\s+[a-z]+s\s+(are|were|have)\b/gi, label: '"each/one of the + plural" takes singular verb' },
+  { re: /\b(informations|equipments|evidences|knowledges|homeworks|staffs|traffics|furnitures|luggages|sceneries|progresses)\b/gi, label: 'uncountable noun pluralized' },
+  { re: /\b(emphasise|emphasize|stress)\s+on\b/gi, label: 'redundant "on" after emphasise/stress' },
+  { re: /\bcope\s+up\s+with\b/gi, label: '"cope up with" → "cope with"' },
+  { re: /\bin\s+my\s+opinion\s*,?\s*i\s+(think|believe|feel)\b/gi, label: 'redundant "in my opinion, I think"' },
   { re: /\bcomprise\s+of\b/gi, label: '"comprise of" → "comprise" / "consist of"' },
   { re: /\bdepend\s+of\b/gi, label: '"depend of" → "depend on"' },
   { re: /\breason\s+is\s+because\b/gi, label: '"reason is because" → "reason is that"' },
   { re: /\b(return\s+back|repeat\s+again|revert\s+back)\b/gi, label: 'redundant phrasing' },
   { re: /\ba\s+(apple|orange|umbrella|hour|honest|important|increase|issue|essay|idea|effect|impact|example|advantage|economy|environment|education|opportunity|individual|urban|average)\b/gi, label: '"a" before vowel sound → "an"' },
   { re: /\ban\s+(university|european|useful|unique|united|book|car|person|student|government|country|problem|solution|chart|graph|table|number|year|major|significant)\b/gi, label: '"an" before consonant sound → "a"' },
+];
+
+const UK_US_PAIRS = [
+  ['analyse', 'analyze'], ['analysed', 'analyzed'], ['colour', 'color'], ['colours', 'colors'],
+  ['favour', 'favor'], ['behaviour', 'behavior'], ['labour', 'labor'], ['centre', 'center'],
+  ['centres', 'centers'], ['organise', 'organize'], ['organised', 'organized'], ['organisation', 'organization'],
+  ['realise', 'realize'], ['recognise', 'recognize'], ['globalisation', 'globalization'],
+  ['urbanisation', 'urbanization'], ['programme', 'program'], ['travelling', 'traveling'],
+  ['neighbour', 'neighbor'], ['neighbours', 'neighbors'], ['defence', 'defense'],
+  ['prioritise', 'prioritize'], ['emphasise', 'emphasize'], ['minimise', 'minimize'], ['maximise', 'maximize'],
+];
+
+const FRONT_LINKER_RE = /^(firstly|secondly|thirdly|finally|lastly|moreover|furthermore|in addition|additionally|besides|however|nevertheless|nonetheless|on the other hand|on the contrary|in contrast|conversely|therefore|consequently|thus|hence|as a result|for example|for instance|in conclusion|to conclude|to summarize|to summarise|to sum up|overall|all in all|in summary)\b\s*,?/i;
+
+const ANAPHORIC_REF_PHRASES = [
+  'this trend', 'this shift', 'this issue', 'this phenomenon', 'this approach', 'this figure',
+  'this pattern', 'this development', 'this problem', 'this change', 'this gap', 'this decline',
+  'this rise', 'this growth', 'this policy', 'these figures', 'these measures', 'these changes',
+  'these trends', 'these factors', 'such policies', 'such measures', 'such initiatives',
+  'such behaviour', 'such behavior', 'such changes', 'the former', 'the latter',
+  'doing so', 'in doing so', 'thereby', 'respectively', 'those figures', 'that trend',
+];
+
+const TASK1_OPINION_PHRASES = [
+  'i think', 'i believe', 'i feel', 'in my opinion', 'in my view', 'from my perspective',
+  'personally', 'i strongly agree', 'i strongly disagree', 'i agree that', 'i disagree that',
+  'governments should', 'we should', 'people should', 'authorities must', 'ought to',
+  'it is important to', 'it is crucial that we', 'this is a good thing', 'this is a bad thing',
+  'unfortunately', 'fortunately', 'thankfully', 'hopefully',
+];
+
+const TASK1_SPECULATION_PHRASES = [
+  'probably because', 'likely because', 'this may be because', 'this could be due to',
+  'this might be explained by', 'one reason for this is', 'the reason for this is',
+  'due to government policy', 'because people prefer', 'as society becomes',
+];
+
+const FAKE_STAT_PATTERNS = [
+  /\baccording\s+to\s+(a\s+)?(recent|famous|harvard|oxford|cambridge|stanford|un|who)\s+(study|survey|research|report)\s*,?\s*(\d{1,3}%|over\s+\d{1,3}%|almost\s+\d{1,3}%|around\s+\d{1,3}%)/gi,
+  /\b(70|75|80|85|90|95|99)\s*%\s+of\s+(people|students|children|adults|youngsters|citizens|the\s+population|employees|workers)\b/gi,
+  /\b(research|studies|surveys|scientists)\s+(proves?|has\s+proven|have\s+proven)\s+that\s+(most|almost\s+all|nearly\s+every)/gi,
 ];
 
 const ALLOWED_ACRONYMS = new Set(['IELTS', 'UNESCO', 'OECD', 'COVID', 'ASEAN', 'BRICS', 'UNICEF', 'WHO', 'NASA', 'GDP', 'STEM', 'USA', 'UK', 'UAE']);
@@ -560,7 +633,9 @@ function analyzeText(text, isTask1, promptText = '', promptTypeHint = '', taskRu
   const ttr = sampleForTtr.length ? new Set(sampleForTtr).size / sampleForTtr.length : 0;
   const avgWordLength = words.length ? words.reduce((a, w) => a + w.length, 0) / words.length : 0;
 
-  // Content word repetition with exact top repeated words
+  const promptWordSet = new Set(tokenizeWords(cleanText(promptText || '')));
+
+  // Content word repetition — avoid false-positiving core prompt topic nouns unless excessive
   const contentWordFreq = {};
   words.forEach(w => {
     if (!STOPWORDS.has(w) && w.length > 3) contentWordFreq[w] = (contentWordFreq[w] || 0) + 1;
@@ -569,9 +644,14 @@ function analyzeText(text, isTask1, promptText = '', promptTypeHint = '', taskRu
   const topWordFreq = sortedRepeats[0] ? sortedRepeats[0][1] : 0;
   const topWordFreqRatio = words.length ? topWordFreq / words.length : 0;
 
-  const minRepeatCount = isTask1 ? 4 : 4;
   const repeatedWords = sortedRepeats
-    .filter(([w, cnt]) => cnt >= minRepeatCount && (cnt / Math.max(words.length, 1)) >= 0.015)
+    .filter(([w, cnt]) => {
+      const ratio = cnt / Math.max(words.length, 1);
+      if (promptWordSet.has(w)) {
+        return cnt >= (isTask1 ? 7 : 8) && ratio >= (isTask1 ? 0.042 : 0.032);
+      }
+      return cnt >= 5 && ratio >= (isTask1 ? 0.025 : 0.02);
+    })
     .slice(0, 3)
     .map(([word, count]) => ({
       word,
@@ -597,6 +677,43 @@ function analyzeText(text, isTask1, promptText = '', promptTypeHint = '', taskRu
   const dataVocabHits = countPhraseOccurrences(lower, DATA_VOCAB);
   const comparisonHits = countPhraseOccurrences(lower, COMPARISON_VOCAB);
   const evidenceHits = countPhraseOccurrences(lower, EVIDENCE_MARKERS);
+  const anaphoricRefHits = countPhraseOccurrences(lower, ANAPHORIC_REF_PHRASES);
+
+  // Mechanical front-loaded sentence-initial linker ratio
+  let frontLoadedLinkerCount = 0;
+  sentences.forEach(s => {
+    const trimmed = s.trim();
+    if (FRONT_LINKER_RE.test(trimmed)) frontLoadedLinkerCount++;
+  });
+  const frontLinkerRatio = sentences.length ? frontLoadedLinkerCount / sentences.length : 0;
+
+  // Bullet / numbered list note-form detection
+  const bulletLines = (text.match(/^\s*(?:[-•*–—]|\d+[.)])\s+\S/gm) || []).length;
+  const hasBulletList = bulletLines >= 2;
+
+  // UK / US spelling consistency check
+  let ukHits = [];
+  let usHits = [];
+  UK_US_PAIRS.forEach(([uk, us]) => {
+    if (uniqueWords.has(uk)) ukHits.push(uk);
+    if (uniqueWords.has(us)) usHits.push(us);
+  });
+  const hasMixedSpelling = ukHits.length > 0 && usHits.length > 0;
+  const mixedSpellingPair = hasMixedSpelling ? `${ukHits[0]} (UK) / ${usHits[0]} (US)` : null;
+
+  // Task 1 personal opinion & external speculation (even when numbers are present)
+  const task1OpinionHits = isTask1 ? countPhraseOccurrences(lower, TASK1_OPINION_PHRASES) : { total: 0, counts: {} };
+  const task1SpeculationHits = isTask1 ? countPhraseOccurrences(lower, TASK1_SPECULATION_PHRASES) : { total: 0, counts: {} };
+
+  // Task 2 cliché invented statistics
+  const fakeStatMatches = [];
+  if (!isTask1) {
+    FAKE_STAT_PATTERNS.forEach(re => {
+      re.lastIndex = 0;
+      const m = lower.match(re);
+      if (m && m.length) fakeStatMatches.push(...m);
+    });
+  }
 
   const overuseLinker = Object.entries(linkerHits.counts).sort((a, b) => b[1] - a[1])[0];
   const linkerOveruse = Boolean(
@@ -609,7 +726,7 @@ function analyzeText(text, isTask1, promptText = '', promptTypeHint = '', taskRu
   if (paragraphs.length >= 3) {
     const bodyEnd = paragraphs.length >= 4 ? paragraphs.length - 1 : paragraphs.length;
     for (let i = 1; i < bodyEnd; i++) {
-      if (paragraphWordCounts[i] < (isTask1 ? 35 : 45)) {
+      if (paragraphWordCounts[i] < (isTask1 ? 32 : 45)) {
         shortBodyParagraphs.push({ index: i + 1, words: paragraphWordCounts[i] });
       }
     }
@@ -618,10 +735,10 @@ function analyzeText(text, isTask1, promptText = '', promptTypeHint = '', taskRu
   // Numerical references count (for Task 1)
   const numericHits = (text.match(/\b\d+(?:[\.,%]\d+)?\b/g) || []).length;
 
-  // Academic words count + exact list found
+  // Academic words count — exclude words copied straight from the prompt so LR isn't inflated
   const academicWordsFound = [];
   uniqueWords.forEach(w => {
-    if (ACADEMIC_WORDS.has(w)) academicWordsFound.push(w);
+    if (ACADEMIC_WORDS.has(w) && !promptWordSet.has(w)) academicWordsFound.push(w);
   });
   const academicCount = academicWordsFound.length;
 
@@ -634,14 +751,16 @@ function analyzeText(text, isTask1, promptText = '', promptTypeHint = '', taskRu
   });
 
   // Grammar range checks
-  const complexHits = countPhraseOccurrences(lower, ['although', 'because', 'since', 'while', 'if', 'unless', 'whereas', 'though', 'even though', 'as long as']);
-  const passiveRegex = /\b(is|are|was|were|be|been|being)\b\s+(\w+ed|done|seen|made|taken|given|shown|written|chosen|eaten|kept|lost|built|held|spent|understood|found|brought|bought|taught|caught|drawn|grown)\b/gi;
+  const complexHits = countPhraseOccurrences(lower, ['although', 'because', 'since', 'while', 'if', 'unless', 'whereas', 'though', 'even though', 'as long as', 'despite', 'in spite of', 'provided that']);
+  const passiveRegex = /\b(is|are|was|were|be|been|being)\b\s+(\w+ed|done|seen|made|taken|given|shown|written|chosen|eaten|kept|lost|built|held|spent|understood|found|brought|bought|taught|caught|drawn|grown|sold|sent|cut|put|set|run|driven|known|spoken|broken)\b/gi;
   const passiveMatches = text.match(passiveRegex) || [];
   const relativeRegex = /\b(which|who|whom|whose)\b\s+(\w+)/gi;
   const relativeMatches = text.match(relativeRegex) || [];
-  const conditionalHits = (text.match(/\b(if|unless|provided that)\b/gi) || []).length;
+  const conditionalHits = (text.match(/\b(if|unless|provided that|were\s+\w+\s+to)\b/gi) || []).length;
   const modalHits = (text.match(/\b(would|could|should|might|may|must)\b/gi) || []).length;
-  const gerundSubjectHits = (text.match(/^[A-Z]\w+ing\b\s+(is|was|has|provides|shows|helps|enables)/m) || []).length;
+  const gerundSubjectHits = (text.match(/(?:^|[.!?]\s+)[A-Z]\w+ing\b\s+(?:[a-z]+\s+){0,3}(?:is|was|has|are|were|can|may|will|provides|shows|helps|enables|leads|reduces|increases|creates)/gm) || []).length;
+  const participleClauseHits = (text.match(/,\s+(?:reaching|accounting|rising|falling|dropping|peaking|standing|leading|resulting|making|allowing|enabling|causing|suggesting|indicating|reflecting|creating|leaving|following|compared|followed|driven|coupled|accompanied)\b/gi) || []).length;
+  const advancedInversionHits = (text.match(/\b(not only\s+(?:do|does|did|is|are|was|were|can|will|has|have)|rarely\s+(?:do|does|did|have|has)|little\s+(?:do|does|did)|only\s+(?:by|when|through|after)\b[^.!?]{3,35}\b(?:can|will|do|does|did))\b/gi) || []).length;
 
   // Specific grammar & punctuation errors
   const lowercaseIHits = (text.match(/\bi\b/g) || []).length;
@@ -662,16 +781,27 @@ function analyzeText(text, isTask1, promptText = '', promptTypeHint = '', taskRu
     doubleWordHits.push(match[0]);
   }
 
-  // Comma splices before conjunctive adverbs (", however,", ", therefore,", ", moreover,", ", furthermore,")
-  const commaSpliceRegex = /[a-z0-9]\s*,\s*(however|therefore|moreover|furthermore|consequently|nevertheless)\s*,/gi;
+  // Comma splices before conjunctive adverbs — ignore valid parentheticals like "France, however, rose..."
   const commaSpliceDetails = [];
-  while ((match = commaSpliceRegex.exec(text)) !== null) {
-    commaSpliceDetails.push(match[1].toLowerCase());
-  }
+  const finiteVerbRe = /\b(is|are|was|were|be|been|has|have|had|do|does|did|can|could|will|would|should|may|might|must|rose|fell|dropped|increased|decreased|grew|peaked|declined|remained|reached|shows|showed|makes|made|takes|took|gives|gave|leads|led|causes|caused|creates|created|allows|allowed|provides|provided|believes|believe|argues|argue|thinks|think|suggests|needs|need|wants|want|uses|used|works|worked|went|came|became|\w+ed)\b/i;
+  sentences.forEach(s => {
+    const re = /,\s*(however|therefore|moreover|furthermore|consequently|nevertheless)\s*,/gi;
+    let cm;
+    while ((cm = re.exec(s)) !== null) {
+      const before = s.slice(0, cm.index).trim();
+      const beforeWords = tokenizeWords(before);
+      const after = s.slice(cm.index + cm[0].length).trim();
+      const afterWords = tokenizeWords(after);
+      // Only a comma splice if BOTH sides look like independent clauses (>= 4 words + finite verb)
+      if (beforeWords.length >= 4 && afterWords.length >= 4 && finiteVerbRe.test(before) && finiteVerbRe.test(after)) {
+        commaSpliceDetails.push(cm[1].toLowerCase());
+      }
+    }
+  });
 
-  // Overly long run-on sentences (> 38 words)
+  // Overly long run-on sentences (> 42 words)
   const longRunOnSentences = sentences
-    .filter(s => tokenizeWords(s).length > 38)
+    .filter(s => tokenizeWords(s).length > 42)
     .slice(0, 2)
     .map(s => ({
       words: tokenizeWords(s).length,
@@ -824,6 +954,16 @@ function analyzeText(text, isTask1, promptText = '', promptTypeHint = '', taskRu
     linkerTotal: linkerHits.total,
     linkerOveruse,
     overuseLinker,
+    frontLoadedLinkerCount,
+    frontLinkerRatio,
+    anaphoricRefCount: anaphoricRefHits.total,
+    hasBulletList,
+    hasMixedSpelling,
+    mixedSpellingPair,
+    task1OpinionCount: task1OpinionHits.total,
+    task1OpinionFound: Object.keys(task1OpinionHits.counts),
+    task1SpeculationCount: task1SpeculationHits.total,
+    fakeStatCount: fakeStatMatches.length,
     informalWordCount: informalHits.total,
     informalWordsFound: Object.keys(informalHits.counts),
     weakPhrasesFound: Object.keys(weakPhraseHits.counts),
@@ -847,6 +987,8 @@ function analyzeText(text, isTask1, promptText = '', promptTypeHint = '', taskRu
       conditionalCount: conditionalHits,
       modalCount: modalHits,
       gerundSubjectCount: gerundSubjectHits,
+      participleClauseCount: participleClauseHits,
+      advancedInversionCount: advancedInversionHits,
     },
     grammarErrors: {
       lowercaseI: lowercaseIHits,
@@ -904,10 +1046,10 @@ function scoreTaskAchievement(a, isTask1) {
   const isWrongGenre = a.isWrongGenreForTask1 || a.isWrongGenreForTask2;
   const penalizeRelevance = isWrongGenre || a.isSeverelyOffTopic || integ.isSpamRepetition || integ.isHeavyPromptCopy || isHeavyModelCopy;
 
-  if (wc >= minWords + 35) {
-    if (!penalizeRelevance) band += 1.0;
+  if (wc >= minWords + 45) {
+    if (!penalizeRelevance) band += isTask1 ? 0.5 : 0.75;
   } else if (wc >= minWords) {
-    if (!penalizeRelevance) band += 0.5;
+    if (!penalizeRelevance) band += isTask1 ? 0.25 : 0.5;
   } else if (wc >= lowWords) {
     band -= 0.75;
     const shortBy = minWords - wc;
@@ -926,10 +1068,10 @@ function scoreTaskAchievement(a, isTask1) {
       notes.unshift('Wrong format for Task 1: your response reads like an opinion/argumentative essay (Task 2 style) instead of an objective Academic Task 1 data report. Avoid personal opinions ("I believe", "In conclusion", "should") and report actual data/trends from the visual.');
     }
 
-    if (a.overviewMarkerCount > 0) band += 0.75;
+    if (a.overviewMarkerCount > 0) band += 0.5;
     else {
       band -= 1.0;
-      notes.push('No clear overview statement detected — an Academic Task 1 report without a clear overview cannot normally exceed Band 5.0–5.5 in Task Achievement.');
+      notes.push('No clear overview statement detected — an Academic Task 1 report without a clear overview cannot normally exceed Band 5 in Task Achievement.');
     }
 
     if (a.isNonNumericTask1 && a.factCheck) {
@@ -1098,27 +1240,85 @@ function scoreTaskAchievement(a, isTask1) {
     }
   }
 
-  let finalBand = clampBand(Math.min(band, 8.5));
-  if (isHeavyModelCopy) finalBand = Math.min(finalBand, 1.5);
-  else if (isPartialModelCopy) finalBand = Math.min(finalBand, 4.5);
-  if (integ.isSpamRepetition) finalBand = Math.min(finalBand, 2.0);
-  if (integ.isHeavyPromptCopy) finalBand = Math.min(finalBand, 2.5);
-  if (isWrongGenre) {
-    finalBand = Math.min(finalBand, a.isSeverelyOffTopic ? 2.0 : 3.0);
-  } else if (a.isSeverelyOffTopic) {
-    finalBand = Math.min(finalBand, a.promptAlignment && a.promptAlignment.coverageRatio === 0 ? 2.0 : 3.0);
-  } else if (isTask1 && !a.isNonNumericTask1 && a.numericHits === 0 && a.overviewMarkerCount === 0 && a.dataVocabCount <= 1) {
-    finalBand = Math.min(finalBand, 3.0);
-  } else if (isTask1 && a.factCheck && a.factCheck.kind === 'data' && a.factCheck.outOfRangeNumbers.length >= 2) {
-    finalBand = Math.min(finalBand, 5.0);
-  } else if (!isTask1 && a.discourse && a.discourse.multiPart && a.discourse.multiPart.missedParts.length > 0) {
-    finalBand = Math.min(finalBand, 6.0);
-  } else if (isTask1 && a.overviewMarkerCount === 0) {
-    // Official IELTS descriptor: no clear overview caps TA at 5.5
-    finalBand = Math.min(finalBand, 5.5);
+  // Strict Academic Task 1: personal opinion or external speculation penalty
+  if (isTask1 && !a.isWrongGenreForTask1) {
+    if (a.task1OpinionCount > 0) {
+      band -= a.task1OpinionCount >= 2 ? 1.25 : 0.75;
+      notes.push(`Personal opinion/value judgement detected in Task 1 (${a.task1OpinionFound.slice(0, 3).map(p => `"${p}"`).join(', ')}) — Academic Task 1 must remain strictly objective and report only visible facts.`);
+    }
+    if (a.task1SpeculationCount > 0) {
+      band -= 0.5;
+      notes.push('External speculation/reasons detected in Task 1 — do not invent causes or explanations not shown in the visual.');
+    }
   }
 
-  return { band: finalBand, notes };
+  // Strict Task 2: invented cliché statistics penalty
+  if (!isTask1 && a.fakeStatCount > 0) {
+    band -= 0.5;
+    notes.push('Avoid generic/invented statistics (e.g. "according to a Harvard study, 80% of people...") — support arguments with realistic reasoning and specific real-world examples.');
+  }
+
+  // Note-form / bullet list penalty
+  if (a.hasBulletList) {
+    band -= 1.0;
+    notes.push('Bullet points or numbered lists detected — official IELTS Writing requires full connected prose paragraphs.');
+  }
+
+  const caps = [];
+  let finalBand = clampCriterionBand(Math.min(band, 9));
+  const applyCap = (limit, reason) => {
+    if (finalBand > limit) {
+      finalBand = limit;
+      caps.push(reason);
+    }
+  };
+
+  if (isHeavyModelCopy) applyCap(1, 'TA/TR capped at 1 (heavy model copy)');
+  else if (isPartialModelCopy) applyCap(4, 'TA/TR capped at 4 (partial model copy)');
+  if (integ.isSpamRepetition) applyCap(2, 'TA/TR capped at 2 (spam repetition)');
+  if (integ.isHeavyPromptCopy) applyCap(2, 'TA/TR capped at 2 (heavy prompt copy)');
+  if (isWrongGenre) {
+    applyCap(a.isSeverelyOffTopic ? 2 : 3, 'TA/TR capped (wrong genre)');
+  } else if (a.isSeverelyOffTopic) {
+    applyCap(a.promptAlignment && a.promptAlignment.coverageRatio === 0 ? 2 : 3, 'TA/TR capped (off-topic)');
+  }
+
+  // Strict under-length caps on TA/TR
+  if (wc < (isTask1 ? 40 : 60)) applyCap(2, 'TA/TR capped at 2 (extremely short)');
+  else if (wc < (isTask1 ? 75 : 120)) applyCap(3, 'TA/TR capped at 3 (severely under length)');
+  else if (wc < (isTask1 ? 120 : 200)) applyCap(5, 'TA/TR capped at 5 (under length)');
+  else if (wc < minWords) applyCap(6, 'TA/TR capped at 6 (below minimum word count)');
+
+  if (a.hasBulletList) applyCap(5, 'TA/TR capped at 5 (note-form/bullet list)');
+
+  if (isTask1) {
+    if (!a.isNonNumericTask1 && a.numericHits === 0 && a.overviewMarkerCount === 0 && a.dataVocabCount <= 1) {
+      applyCap(3, 'TA capped at 3 (no data, overview, or trend language)');
+    }
+    if (a.overviewMarkerCount === 0) {
+      applyCap(5, 'TA capped at 5 (no clear overview)');
+    } else if (a.discourse && a.discourse.roles && a.discourse.roles.overviewDataDump) {
+      applyCap(6, 'TA capped at 6 (data dump inside overview)');
+    }
+    if (a.factCheck && a.factCheck.kind === 'data' && a.factCheck.outOfRangeNumbers.length >= 2) {
+      applyCap(5, 'TA capped at 5 (multiple out-of-range figures)');
+    }
+    if (a.task1OpinionCount >= 2) applyCap(5, 'TA capped at 5 (personal opinions in Task 1)');
+    else if (a.task1OpinionCount >= 1 || a.task1SpeculationCount >= 2) applyCap(6, 'TA capped at 6 (opinion/speculation in Task 1)');
+    if (!a.isNonNumericTask1 && a.numericHits <= 1) applyCap(5, 'TA capped at 5 (insufficient supporting figures)');
+  } else {
+    if (a.discourse && a.discourse.multiPart && a.discourse.multiPart.missedParts.length > 0) {
+      applyCap(5, 'TR capped at 5 (incomplete multi-part prompt coverage)');
+    }
+    if (a.discourse && a.discourse.stance && a.discourse.stance.hasStanceContradiction) {
+      applyCap(5, 'TR capped at 5 (contradictory position)');
+    }
+    if (a.opinionMarkerCount === 0) {
+      applyCap(6, 'TR capped at 6 (no explicit position stated)');
+    }
+  }
+
+  return { band: clampCriterionBand(finalBand), notes, caps };
 }
 
 function scoreCoherenceCohesion(a, isTask1) {
@@ -1195,8 +1395,33 @@ function scoreCoherenceCohesion(a, isTask1) {
     }
   }
 
-  if (a.integrity.isSpamRepetition) band = Math.min(band, 2.5);
-  return { band: clampBand(Math.min(band, 8.5)), notes };
+  // Anti-mechanical front-loaded linker rule (Band 6 ceiling per official IELTS descriptors)
+  const isMechanicalFrontLinkers = a.frontLoadedLinkerCount >= 5 && a.frontLinkerRatio >= 0.48;
+  if (isMechanicalFrontLinkers) {
+    band -= 0.75;
+    notes.push(`Mechanical sentence openings: ${a.frontLoadedLinkerCount} of ${a.sentenceCount} sentences (${Math.round(a.frontLinkerRatio * 100)}%) start with a formulaic linker — integrate cohesion mid-sentence for Band 7+.`);
+  }
+
+  // Reward authentic Band 7–9 mid-sentence anaphoric referencing ("this trend", "such measures", "the former")
+  if (a.anaphoricRefCount >= 3 && !a.integrity.isSpamRepetition) band += 0.75;
+  else if (a.anaphoricRefCount >= 1 && !a.integrity.isSpamRepetition) band += 0.25;
+
+  const caps = [];
+  let finalBand = clampCriterionBand(Math.min(band, 9));
+  const applyCap = (limit, reason) => {
+    if (finalBand > limit) {
+      finalBand = limit;
+      caps.push(reason);
+    }
+  };
+  if (a.integrity.isSpamRepetition) applyCap(2, 'CC capped at 2 (spam repetition)');
+  if (a.paragraphCount <= 1 && a.wordCount >= 80) applyCap(4, 'CC capped at 4 (single wall-of-text paragraph)');
+  else if (a.paragraphCount === 2 && a.wordCount >= 120) applyCap(5, 'CC capped at 5 (only 2 paragraphs)');
+  if (a.hasBulletList) applyCap(5, 'CC capped at 5 (note-form/bullet list)');
+  if (isMechanicalFrontLinkers || a.linkerOveruse) applyCap(6, 'CC capped at 6 (mechanical linker overuse)');
+  if (a.discourse && a.discourse.isDisjointed) applyCap(5, 'CC capped at 5 (disjointed sentence flow)');
+
+  return { band: clampCriterionBand(finalBand), notes, caps };
 }
 
 function scoreLexicalResource(a, isTask1) {
@@ -1313,12 +1538,34 @@ function scoreLexicalResource(a, isTask1) {
     }
   }
 
-  if (a.integrity.isSpamRepetition) band = Math.min(band, 2.5);
-  return { band: clampBand(Math.min(band, 8.5)), notes };
+  // UK / US spelling consistency check
+  if (a.hasMixedSpelling && a.mixedSpellingPair) {
+    band -= 0.25;
+    notes.push(`Mixed UK/US spelling (${a.mixedSpellingPair}) — stick consistently to either British or American spelling throughout.`);
+  }
+
+  const caps = [];
+  let finalBand = clampCriterionBand(Math.min(band, 9));
+  const applyCap = (limit, reason) => {
+    if (finalBand > limit) {
+      finalBand = limit;
+      caps.push(reason);
+    }
+  };
+  if (a.integrity.isSpamRepetition) applyCap(2, 'LR capped at 2 (spam repetition)');
+  if (a.chatSlangCount >= 1 || a.informalWordCount >= 3) applyCap(6, 'LR capped at 6 (informal register/slang)');
+  if (a.discourse && a.discourse.clicheCount >= 3) applyCap(6, 'LR capped at 6 (heavy memorized clichés)');
+  if (typoRate > 2.5) applyCap(5, 'LR capped at 5 (frequent spelling errors)');
+  else if (typoRate > 1.2 || a.detectedTypos.length >= 3) applyCap(6, 'LR capped at 6 (noticeable spelling errors)');
+  if (finalBand >= 8 && (a.academicCount < 7 || typoRate > 0.5 || a.informalWordCount > 0 || (a.discourse && a.discourse.clicheCount >= 2))) {
+    applyCap(7, 'LR capped at 7 (requires richer original academic lexis and near-zero errors for Band 8+)');
+  }
+
+  return { band: clampCriterionBand(finalBand), notes, caps };
 }
 
-function scoreGrammar(a) {
-  if (a.integrity.isGibberish) return { band: 1.0, notes: ['Unable to identify valid English sentence structures.'] };
+function scoreGrammar(a, isTask1 = false) {
+  if (a.integrity.isGibberish) return { band: 1, notes: ['Unable to identify valid English sentence structures.'], caps: [] };
   let band = 5.0;
   const notes = [];
 
@@ -1327,12 +1574,12 @@ function scoreGrammar(a) {
     notes.push(`Only ${a.sentenceCount} complete sentence${a.sentenceCount === 1 ? '' : 's'} detected — write full, properly punctuated sentences.`);
   }
 
-  if (a.avgSentenceLength >= 14 && a.avgSentenceLength <= 25) band += 0.5;
-  else if (a.avgSentenceLength >= 11 && a.avgSentenceLength <= 28) band += 0.25;
+  if (a.avgSentenceLength >= 14 && a.avgSentenceLength <= 26) band += 0.5;
+  else if (a.avgSentenceLength >= 11 && a.avgSentenceLength <= 29) band += 0.25;
   else if (a.avgSentenceLength < 9) {
     band -= 0.75;
     notes.push(`Sentences average only ${a.avgSentenceLength.toFixed(1)} words — combine choppy sentences using relative clauses ("which", "who") or subordinators ("although", "because").`);
-  } else if (a.avgSentenceLength > 30) {
+  } else if (a.avgSentenceLength > 32) {
     band -= 0.5;
     notes.push(`Sentences average ${a.avgSentenceLength.toFixed(1)} words — break long multi-clause chains into crisp 15–25 word sentences to avoid losing accuracy.`);
   }
@@ -1345,8 +1592,15 @@ function scoreGrammar(a) {
   if (a.grammarRange.complexCount >= 2) rangeScore++; else missingStructures.push('subordinating clauses ("although", "whereas", "because")');
   if (a.grammarRange.passiveCount > 0) rangeScore++; else missingStructures.push('passive voice ("is considered", "can be reduced")');
   if (a.grammarRange.relativeCount > 0) rangeScore++; else missingStructures.push('relative clauses ("which...", "who...")');
-  if (a.grammarRange.conditionalCount > 0) rangeScore++; else missingStructures.push('conditionals ("if...", "unless...")');
-  if (a.grammarRange.modalCount > 0) rangeScore++;
+  if (isTask1) {
+    // Academic Task 1 reports rarely use conditionals — evaluate participle/comparative complexity instead
+    if (a.grammarRange.participleClauseCount > 0 || a.comparisonVocabCount >= 2) rangeScore++;
+    else missingStructures.push('participle clauses (", reaching...", ", followed by...")');
+    if (a.grammarRange.modalCount > 0 || a.grammarRange.gerundSubjectCount > 0 || a.grammarRange.passiveCount >= 2) rangeScore++;
+  } else {
+    if (a.grammarRange.conditionalCount > 0) rangeScore++; else missingStructures.push('conditionals ("if...", "unless...")');
+    if (a.grammarRange.modalCount > 0) rangeScore++;
+  }
 
   if (rangeScore === 5) band += 1.25;
   else if (rangeScore === 4) band += 0.75;
@@ -1356,6 +1610,13 @@ function scoreGrammar(a) {
     band -= 0.75;
     notes.push(`Limited grammatical range (${rangeScore}/5 structure types used) — weave in ${missingStructures.slice(0, 2).join(' and ')}.`);
   }
+
+  // Reward Band 8+ grammatical sophistication (participle clauses, inversion, gerund subjects)
+  const advStructures = (a.grammarRange.participleClauseCount >= 2 ? 1 : 0) +
+    (a.grammarRange.advancedInversionCount >= 1 ? 1 : 0) +
+    (a.grammarRange.gerundSubjectCount >= 1 ? 1 : 0);
+  if (advStructures >= 2) band += 0.75;
+  else if (advStructures === 1) band += 0.25;
 
   if (a.grammarErrors.longRunOnSentences.length > 0) {
     band -= Math.min(0.75, a.grammarErrors.longRunOnSentences.length * 0.35);
@@ -1405,6 +1666,10 @@ function scoreGrammar(a) {
   if (a.grammarErrors.missingEndPunct) errorCount += 1;
 
   const errorRate = a.wordCount ? (errorCount / a.wordCount) * 100 : 0;
+  const errorFreeRatio = a.sentenceCount > 0
+    ? Math.max(0, (a.sentenceCount - Math.min(a.sentenceCount, errorCount)) / a.sentenceCount)
+    : 0;
+
   if (errorRate > 0) {
     let penalty = 0.25;
     if (errorRate > 3.5) penalty = 1.75;
@@ -1416,9 +1681,6 @@ function scoreGrammar(a) {
         ? `Grammar & mechanics issues spotted: ${specificErrorNotes.slice(0, 4).join('; ')}.`
         : 'Grammar errors detected — proofread carefully for frequent error-free sentences (required for Band 7+).'
     );
-    // Strict IELTS accuracy caps: frequent errors prevent Band 7+
-    if (errorRate >= 3.0) band = Math.min(band, 5.5);
-    else if (errorRate >= 1.5) band = Math.min(band, 6.5);
   } else if (a.sentenceCount >= 6 && a.effectiveWordCount >= 110) {
     band += 0.5;
   }
@@ -1433,8 +1695,25 @@ function scoreGrammar(a) {
     }
   }
 
-  if (a.integrity.isSpamRepetition) band = Math.min(band, 2.5);
-  return { band: clampBand(Math.min(band, 8.5)), notes };
+  const caps = [];
+  let finalBand = clampCriterionBand(Math.min(band, 9));
+  const applyCap = (limit, reason) => {
+    if (finalBand > limit) {
+      finalBand = limit;
+      caps.push(reason);
+    }
+  };
+  if (a.integrity.isSpamRepetition) applyCap(2, 'GRA capped at 2 (spam repetition)');
+  if (errorRate >= 3.0 || (a.sentenceCount >= 5 && errorFreeRatio < 0.45)) {
+    applyCap(5, 'GRA capped at 5 (frequent grammatical errors)');
+  } else if (errorRate >= 1.5 || (a.sentenceCount >= 5 && errorFreeRatio < 0.65)) {
+    applyCap(6, 'GRA capped at 6 (insufficient error-free sentences for Band 7)');
+  } else if (errorRate >= 0.7 || (a.sentenceCount >= 6 && errorFreeRatio < 0.80)) {
+    applyCap(7, 'GRA capped at 7 (minor errors prevent Band 8+ accuracy)');
+  }
+  if (rangeScore <= 2) applyCap(6, 'GRA capped at 6 (limited range of complex structures)');
+
+  return { band: clampCriterionBand(finalBand), notes, caps, errorFreeRatio: Number(errorFreeRatio.toFixed(2)) };
 }
 
 function buildStrengths(a, isTask1, criteria) {
@@ -1542,29 +1821,38 @@ function buildSuggestions(a, isTask1, criteria, notesObj, overallTaskBand) {
 }
 
 function applyTaskAchievementCaps(criteria, band, isWrongGenre, isOffTopic) {
-  const ta = criteria.taskAchievement;
-  const capped = { ...criteria };
+  const ta = clampCriterionBand(criteria.taskAchievement);
+  const capped = {
+    taskAchievement: ta,
+    coherenceCohesion: clampCriterionBand(criteria.coherenceCohesion),
+    lexicalResource: clampCriterionBand(criteria.lexicalResource),
+    grammaticalRange: clampCriterionBand(criteria.grammaticalRange),
+  };
   let cappedBand = band;
 
-  if (ta <= 2.0) {
-    capped.coherenceCohesion = Math.min(capped.coherenceCohesion, 3.0);
-    capped.lexicalResource = Math.min(capped.lexicalResource, 3.0);
-    capped.grammaticalRange = Math.min(capped.grammaticalRange, 3.0);
-    cappedBand = Math.min(cappedBand, 2.5);
-  } else if (ta <= 3.0 || isWrongGenre || isOffTopic) {
-    const capSub = ta <= 2.5 ? 4.0 : 4.5;
-    capped.coherenceCohesion = Math.min(capped.coherenceCohesion, capSub);
-    capped.lexicalResource = Math.min(capped.lexicalResource, capSub + 0.5);
-    capped.grammaticalRange = Math.min(capped.grammaticalRange, capSub + 0.5);
+  if (ta <= 2) {
+    capped.coherenceCohesion = Math.min(capped.coherenceCohesion, 3);
+    capped.lexicalResource = Math.min(capped.lexicalResource, 3);
+    capped.grammaticalRange = Math.min(capped.grammaticalRange, 3);
+    cappedBand = Math.min(combineBands([
+      capped.taskAchievement,
+      capped.coherenceCohesion,
+      capped.lexicalResource,
+      capped.grammaticalRange,
+    ]), 2.5);
+  } else if (ta <= 3 || isWrongGenre || isOffTopic) {
+    capped.coherenceCohesion = Math.min(capped.coherenceCohesion, 4);
+    capped.lexicalResource = Math.min(capped.lexicalResource, 4);
+    capped.grammaticalRange = Math.min(capped.grammaticalRange, 4);
     cappedBand = Math.min(combineBands([
       capped.taskAchievement,
       capped.coherenceCohesion,
       capped.lexicalResource,
       capped.grammaticalRange,
     ]), ta + 1.0, 3.5);
-  } else if (ta <= 4.0) {
+  } else if (ta <= 4) {
     cappedBand = Math.min(cappedBand, ta + 1.0);
-  } else if (ta <= 5.0) {
+  } else if (ta <= 5) {
     cappedBand = Math.min(cappedBand, ta + 1.5);
   }
 
@@ -1578,14 +1866,14 @@ function gradeTask(text, isTask1, promptText = '', promptTypeHint = '', taskRubr
   const taskAchievement = scoreTaskAchievement(a, isTask1);
   const coherenceCohesion = scoreCoherenceCohesion(a, isTask1);
   const lexicalResource = scoreLexicalResource(a, isTask1);
-  const grammaticalRange = scoreGrammar(a);
+  const grammaticalRange = scoreGrammar(a, isTask1);
   let band = combineBands([taskAchievement.band, coherenceCohesion.band, lexicalResource.band, grammaticalRange.band]);
 
   const rawCriteria = {
-    taskAchievement: taskAchievement.band,
-    coherenceCohesion: coherenceCohesion.band,
-    lexicalResource: lexicalResource.band,
-    grammaticalRange: grammaticalRange.band,
+    taskAchievement: clampCriterionBand(taskAchievement.band),
+    coherenceCohesion: clampCriterionBand(coherenceCohesion.band),
+    lexicalResource: clampCriterionBand(lexicalResource.band),
+    grammaticalRange: clampCriterionBand(grammaticalRange.band),
   };
 
   // Cap criteria & task band when Task Achievement fails (gibberish / spam / prompt or model copy / off-topic / wrong genre)
@@ -1598,20 +1886,20 @@ function gradeTask(text, isTask1, promptText = '', promptTypeHint = '', taskRubr
     a.isSeverelyOffTopic
   );
   const criteria = cappedResult.criteria;
-  band = Math.min(cappedResult.band, 8.5);
+  band = Math.min(cappedResult.band, 9.0);
 
   if (a.integrity.isGibberish) {
-    criteria.taskAchievement = 1.0;
-    criteria.coherenceCohesion = 1.0;
-    criteria.lexicalResource = 1.0;
-    criteria.grammaticalRange = 1.0;
+    criteria.taskAchievement = 1;
+    criteria.coherenceCohesion = 1;
+    criteria.lexicalResource = 1;
+    criteria.grammaticalRange = 1;
     band = 1.0;
   } else if (isHeavyModelCopy) {
-    criteria.taskAchievement = Math.min(criteria.taskAchievement, 1.5);
-    criteria.coherenceCohesion = Math.min(criteria.coherenceCohesion, 2.5);
-    criteria.lexicalResource = Math.min(criteria.lexicalResource, 2.5);
-    criteria.grammaticalRange = Math.min(criteria.grammaticalRange, 2.5);
-    band = Math.min(band, 2.0);
+    criteria.taskAchievement = Math.min(criteria.taskAchievement, 1);
+    criteria.coherenceCohesion = Math.min(criteria.coherenceCohesion, 2);
+    criteria.lexicalResource = Math.min(criteria.lexicalResource, 2);
+    criteria.grammaticalRange = Math.min(criteria.grammaticalRange, 2);
+    band = Math.min(band, 1.5);
   } else if (a.effectiveWordCount < (isTask1 ? 40 : 60)) {
     band = Math.min(band, 2.5);
   } else if (a.effectiveWordCount < (isTask1 ? 75 : 120)) {
@@ -1628,17 +1916,29 @@ function gradeTask(text, isTask1, promptText = '', promptTypeHint = '', taskRubr
     lexicalResource: lexicalResource.notes,
     grammaticalRange: grammaticalRange.notes,
   };
+  const capsTriggered = [
+    ...(taskAchievement.caps || []),
+    ...(coherenceCohesion.caps || []),
+    ...(lexicalResource.caps || []),
+    ...(grammaticalRange.caps || []),
+  ];
 
   return {
     band,
     wordCount: a.wordCount,
     criteria,
     notes,
+    capsTriggered,
     strengths: buildStrengths(a, isTask1, criteria),
     suggestions: buildSuggestions(a, isTask1, criteria, notes, band),
     stats: {
       paragraphWordCounts: a.paragraphWordCounts,
       avgSentenceLength: Number(a.avgSentenceLength.toFixed(1)),
+      errorFreeRatio: grammaticalRange.errorFreeRatio ?? null,
+      frontLinkerRatio: Number(a.frontLinkerRatio.toFixed(2)),
+      anaphoricRefCount: a.anaphoricRefCount,
+      hasMixedSpelling: a.hasMixedSpelling,
+      hasBulletList: a.hasBulletList,
       academicWordsFound: a.academicWordsFound.slice(0, 10),
       repeatedWords: a.repeatedWords,
       weakPhrasesFound: a.weakPhrasesFound,
@@ -1697,11 +1997,11 @@ function gradeWritingSubmission(writingTask1, writingTask2, options = {}) {
     const sim = trigramSimilarity(writingTask1, writingTask2);
     if (sim >= 0.65) {
       const msg = 'Duplicate response detected — the text submitted for Task 1 is nearly identical to your Task 2 essay. IELTS requires a separate data report for Task 1 and essay for Task 2.';
-      task1.criteria.taskAchievement = Math.min(task1.criteria.taskAchievement, 1.5);
-      task1.criteria.coherenceCohesion = Math.min(task1.criteria.coherenceCohesion, 2.5);
-      task1.criteria.lexicalResource = Math.min(task1.criteria.lexicalResource, 2.5);
-      task1.criteria.grammaticalRange = Math.min(task1.criteria.grammaticalRange, 2.5);
-      task1.band = Math.min(task1.band, 2.0);
+      task1.criteria.taskAchievement = Math.min(task1.criteria.taskAchievement, 1);
+      task1.criteria.coherenceCohesion = Math.min(task1.criteria.coherenceCohesion, 2);
+      task1.criteria.lexicalResource = Math.min(task1.criteria.lexicalResource, 2);
+      task1.criteria.grammaticalRange = Math.min(task1.criteria.grammaticalRange, 2);
+      task1.band = Math.min(task1.band, 1.5);
       task1.notes.taskAchievement.unshift(msg);
       task1.suggestions.unshift(msg);
       task1.suggestions = task1.suggestions.slice(0, 6);

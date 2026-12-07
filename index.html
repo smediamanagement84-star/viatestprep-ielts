@@ -12,6 +12,83 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FACC15'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='%23111827'%3EV%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="vtp.css" />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('viatestprep_theme');
+      var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+      document.documentElement.setAttribute('data-vtp-theme', theme);
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      document.documentElement.classList.toggle('light', theme === 'light');
+    } catch (e) {
+      document.documentElement.setAttribute('data-vtp-theme', 'dark');
+    }
+  })();
+  window.applyVtpTheme = function (theme) {
+    var next = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-vtp-theme', next);
+    document.documentElement.classList.toggle('dark', next === 'dark');
+    document.documentElement.classList.toggle('light', next === 'light');
+    try { localStorage.setItem('viatestprep_theme', next); } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#101217' : '#EEF2F7');
+    document.querySelectorAll('[data-vtp-theme-btn]').forEach(function (btn) {
+      btn.setAttribute('aria-label', next === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme');
+      btn.setAttribute('title', next === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme');
+      btn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
+    });
+  };
+  window.playVtpSwitchClick = function (turningOn) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = window.__vtpSwitchCtx || (window.__vtpSwitchCtx = new AC());
+      if (ctx.state === 'suspended') ctx.resume();
+      var now = ctx.currentTime;
+      // Short filtered noise burst + crisp resonant snap like a real wall rocker switch
+      var bufLen = Math.floor(ctx.sampleRate * 0.018);
+      var buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < bufLen; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.22));
+      }
+      var noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      var filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = turningOn ? 2200 : 1550;
+      filter.Q.value = 1.6;
+      var gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now);
+
+      var osc = ctx.createOscillator();
+      var og = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(turningOn ? 340 : 240, now);
+      osc.frequency.exponentialRampToValueAtTime(turningOn ? 140 : 95, now + 0.022);
+      og.gain.setValueAtTime(0.08, now);
+      og.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+      osc.connect(og);
+      og.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.024);
+    } catch (e) {}
+  };
+  window.toggleVtpTheme = function () {
+    var cur = document.documentElement.getAttribute('data-vtp-theme') || 'dark';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    window.playVtpSwitchClick(next === 'light');
+    window.applyVtpTheme(next);
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    window.applyVtpTheme(document.documentElement.getAttribute('data-vtp-theme') || 'dark');
+  });
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   /* ===== Brand Palette: Crisp White + Vibrant Sun Yellow + Obsidian Ink ===== */
@@ -929,39 +1006,17 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* ── Landing page mobile tweaks ── */
-    .lp-header {
+    /* ── Landing page mobile tweaks (Linear Dark Option A) ── */
+    #view-landing .lp-header {
       height: 60px !important;
       padding-left: 1rem !important;
       padding-right: 1rem !important;
       gap: 0.75rem !important;
-      background: rgba(255, 255, 255, 0.98);
-      border-bottom: 1px solid #F3F4F6;
-    }
-    .lp-header .lp-btn-dark {
-      padding: 0.5rem 1rem !important;
-      font-size: 0.75rem !important;
-      min-height: 36px !important;
+      background: rgba(8, 9, 10, 0.92) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
     }
     #view-landing > main {
-      padding: 5.25rem 1.25rem 2.75rem !important;
-      gap: 2.25rem !important;
-    }
-    #view-landing .hero-eyebrow {
-      font-size: 0.6875rem !important;
-      line-height: 1.4 !important;
-      letter-spacing: 0.11em !important;
-      margin-bottom: 0.85rem !important;
-    }
-    #view-landing h1.hero-in {
-      font-size: clamp(1.9rem, 8.4vw, 2.5rem) !important;
-      line-height: 1.12 !important;
-      margin-bottom: 1rem !important;
-    }
-    #view-landing p.hero-in {
-      font-size: 0.95rem !important;
-      line-height: 1.6 !important;
-      margin-bottom: 1.5rem !important;
+      padding: 5.5rem 1.25rem 3rem !important;
     }
     #view-landing .hero-cta-row {
       width: 100%;
@@ -969,18 +1024,13 @@
       align-items: stretch;
       gap: 0.65rem;
     }
-    #view-landing .hero-cta-row > span,
     #view-landing .hero-cta-row button,
     #view-landing .hero-cta-row a {
       width: 100%;
       justify-content: center;
       text-align: center;
-      padding-top: 0.85rem;
-      padding-bottom: 0.85rem;
     }
-    #view-landing .grid-cols-3,
-    #view-landing .md\:grid-cols-3,
-    #view-landing .grid.md\:grid-cols-3 {
+    #view-landing .lp-pricing-grid {
       grid-template-columns: 1fr !important;
     }
 
@@ -1025,6 +1075,934 @@
       font-size: 16px !important;
     }
   }
+
+  /* ═══════════════════════════════════════════════════════════════ */
+  /* OPTION A: TRUE LINEAR DARK THEME — SCOPED STRICTLY TO LANDING   */
+  /* Leaves student/consultancy portals & modals 100% untouched      */
+  /* ═══════════════════════════════════════════════════════════════ */
+  #view-landing {
+    background-color: #08090a !important;
+    color: #f7f8f8;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    z-index: 10;
+    isolation: isolate;
+  }
+  #view-landing::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 760px;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 68% 48% at 50% -6%, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 72%),
+      radial-gradient(ellipse 40% 26% at 50% 18%, rgba(250, 204, 21, 0.045) 0%, transparent 70%);
+    z-index: 0;
+  }
+  #view-landing .ln-display {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  #view-landing .ln-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  #view-landing #lp-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(250, 204, 21, 0.35), #FACC15);
+    transform: scaleX(0);
+    transform-origin: left center;
+    z-index: 60;
+    pointer-events: none;
+  }
+  #view-landing #lp-header {
+    background: rgba(8, 9, 10, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  #view-landing #lp-header.lp-header-scrolled {
+    background: rgba(8, 9, 10, 0.92);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  #view-landing .ln-btn-primary {
+    background: #FACC15;
+    color: #08090a;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid rgba(254, 240, 138, 0.5);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 8px 24px rgba(250, 204, 21, 0.18);
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  #view-landing .ln-btn-primary:hover {
+    background: #FDE047;
+    transform: translateY(-1px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 12px 28px rgba(250, 204, 21, 0.26);
+  }
+  #view-landing .ln-btn-ghost {
+    background: rgba(255, 255, 255, 0.04);
+    color: #f7f8f8;
+    font-weight: 500;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  #view-landing .ln-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+  #view-landing .ln-btn-nav {
+    background: #f7f8f8;
+    color: #08090a;
+    font-weight: 600;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+  #view-landing .ln-btn-nav:hover {
+    background: #FACC15;
+  }
+  #view-landing .ln-showcase-frame {
+    position: relative;
+    background: linear-gradient(180deg, #111317 0%, #0b0c0f 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.12) inset,
+      0 32px 80px -24px rgba(0, 0, 0, 0.85),
+      0 0 0 1px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+  }
+  #view-landing .ln-showcase-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.045), transparent 60%);
+    z-index: 1;
+  }
+  #view-landing .ln-showcase-frame::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 14%;
+    right: 14%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45) 40%, rgba(250, 204, 21, 0.55) 50%, rgba(255, 255, 255, 0.45) 60%, transparent);
+    pointer-events: none;
+    z-index: 2;
+  }
+  #view-landing .ln-tab-btn {
+    color: #8a8f98;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+  #view-landing .ln-tab-btn:hover {
+    color: #f7f8f8;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  #view-landing .ln-tab-btn.is-active {
+    color: #f7f8f8;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  }
+  #view-landing .ln-bento-grid {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  #view-landing .ln-bento-cell {
+    background: #0c0d10;
+    transition: background-color 0.2s ease;
+  }
+  #view-landing .ln-bento-cell:hover {
+    background: #101216;
+  }
+  #view-landing .ln-surface {
+    background: #0d0f12;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  #view-landing .ln-surface:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+  #view-landing .ln-pricing-featured {
+    position: relative;
+    background: linear-gradient(180deg, #13161b 0%, #0d0f12 100%);
+    border: 1px solid rgba(250, 204, 21, 0.34);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px -28px rgba(250, 204, 21, 0.18);
+  }
+  #view-landing .ln-pricing-featured::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 16%;
+    right: 16%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #FACC15, transparent);
+  }
+  #view-landing input[type="range"].ln-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    outline: none;
+    cursor: pointer;
+  }
+  #view-landing input[type="range"].ln-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #FACC15;
+    border: 2px solid #08090a;
+    box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.6), 0 4px 12px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  #view-landing input[type="range"].ln-range::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+  #view-landing input[type="range"].ln-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #FACC15;
+    border: 2px solid #08090a;
+    box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.6);
+    cursor: pointer;
+  }
+  #view-landing details.ln-faq > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  #view-landing details.ln-faq > summary::-webkit-details-marker {
+    display: none;
+  }
+  #view-landing details.ln-faq[open] .ln-faq-icon {
+    transform: rotate(45deg);
+    color: #FACC15;
+  }
+  #view-landing .ln-tfng-btn {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    color: #9ba1a6;
+    border-radius: 6px;
+    padding: 0.32rem 0.65rem;
+    font-size: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.15s ease;
+  }
+  #view-landing .ln-tfng-btn:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #f7f8f8;
+  }
+  #view-landing .ln-tfng-btn.is-correct {
+    border-color: rgba(52, 211, 153, 0.55);
+    background: rgba(16, 185, 129, 0.14);
+    color: #6ee7b7;
+  }
+  #view-landing .ln-tfng-btn.is-wrong {
+    border-color: rgba(248, 113, 113, 0.5);
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+  }
+  #view-landing .ln-hairline-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09) 20%, rgba(255, 255, 255, 0.09) 80%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #view-landing .hero-in,
+    #view-landing .reveal {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  /* ═══════════════════════════════════════════════════════════════ */
+  /* TACTILE WALL ROCKER LIGHT SWITCH (BATTI KO SWITCH)              */
+  /* Horizontal hardware-grade rocker: OFF (Dark) ↔ ON (Light)       */
+  /* ═══════════════════════════════════════════════════════════════ */
+  .vtp-theme-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 30px;
+    padding: 3px;
+    border-radius: 7px;
+    cursor: pointer;
+    flex-shrink: 0;
+    min-height: 30px !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    perspective: 180px;
+  }
+  .vtp-theme-toggle:focus-visible {
+    outline: 2px solid #FACC15;
+    outline-offset: 2px;
+  }
+  /* Outer wall plate / recessed housing */
+  html[data-vtp-theme="dark"] .vtp-theme-toggle {
+    background: linear-gradient(180deg, #1b1f29 0%, #12151c 100%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+  html[data-vtp-theme="dark"] .vtp-theme-toggle:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+  }
+  html[data-vtp-theme="light"] .vtp-theme-toggle {
+    background: linear-gradient(180deg, #E4EAF3 0%, #D5DFEC 100%);
+    border: 1px solid rgba(15, 23, 42, 0.16);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.85) inset,
+      0 1px 3px rgba(15, 23, 42, 0.1);
+  }
+  html[data-vtp-theme="light"] .vtp-theme-toggle:hover {
+    border-color: rgba(15, 23, 42, 0.28);
+  }
+  html[data-vtp-theme="light"] #view-consultancy > header .vtp-theme-toggle {
+    background: linear-gradient(180deg, #272d3a 0%, #1a1f28 100%);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+  /* Recessed well holding the rocker */
+  .vtp-rocker-well {
+    width: 100%;
+    height: 100%;
+    border-radius: 4.5px;
+    padding: 1.5px;
+    display: flex;
+    align-items: stretch;
+    background: #08090c;
+    box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.75);
+  }
+  html[data-vtp-theme="light"] .vtp-rocker-well {
+    background: #B4C0D2;
+    box-shadow: inset 0 1.5px 3px rgba(15, 23, 42, 0.28);
+  }
+  html[data-vtp-theme="light"] #view-consultancy > header .vtp-rocker-well {
+    background: #0b0d12;
+  }
+  /* The 3D tilting rocker paddle */
+  .vtp-rocker-paddle {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 3.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    transform-style: preserve-3d;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.18s ease;
+  }
+  /* Subtle center ridge of a real rocker switch */
+  .vtp-rocker-paddle::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 3px;
+    bottom: 3px;
+    width: 1px;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  /* OFF state (Dark mode) — left side pressed in, right side raised */
+  html[data-vtp-theme="dark"] .vtp-rocker-paddle {
+    background: linear-gradient(90deg, #1b1f2a 0%, #262b38 48%, #343b4c 100%);
+    transform: rotateY(-13deg);
+    box-shadow:
+      3px 0 6px rgba(0, 0, 0, 0.55),
+      inset -2px 0 1px rgba(255, 255, 255, 0.14),
+      inset 2px 0 3px rgba(0, 0, 0, 0.55);
+  }
+  html[data-vtp-theme="dark"] .vtp-rocker-paddle::after {
+    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  }
+  /* ON state (Light mode) — right side pressed in, left side raised */
+  html[data-vtp-theme="light"] .vtp-rocker-paddle {
+    background: linear-gradient(90deg, #FFFFFF 0%, #F4F7FB 52%, #E2E9F3 100%);
+    transform: rotateY(13deg);
+    box-shadow:
+      -3px 0 5px rgba(15, 23, 42, 0.18),
+      inset 2px 0 1px rgba(255, 255, 255, 0.95),
+      inset -2px 0 3px rgba(15, 23, 42, 0.14);
+  }
+  html[data-vtp-theme="light"] .vtp-rocker-paddle::after {
+    background: linear-gradient(180deg, transparent, rgba(20, 20, 19, 0.08), transparent);
+  }
+  .vtp-theme-toggle:active .vtp-rocker-paddle {
+    transform: rotateY(0deg) scale(0.97);
+  }
+  /* Printed ○ (OFF) symbol on left of paddle */
+  .vtp-rocker-off {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    border: 1.3px solid rgba(255, 255, 255, 0.42);
+    transition: border-color 0.18s ease, opacity 0.18s ease;
+  }
+  html[data-vtp-theme="light"] .vtp-rocker-off {
+    border-color: rgba(20, 20, 19, 0.25);
+  }
+  /* Glowing | (ON) indicator bar on right of paddle */
+  .vtp-rocker-on {
+    width: 2.5px;
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  html[data-vtp-theme="light"] .vtp-rocker-on {
+    background: #F59E0B;
+    box-shadow: 0 0 6px rgba(250, 204, 21, 0.95), 0 0 2px #FACC15;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════ */
+  /* REFINED SOFTER LINEAR SLATE DARK (#101217 — NOT HARSH BLACK)    */
+  /* Applied cohesively across landing, portals, drawers & modals    */
+  /* ═══════════════════════════════════════════════════════════════ */
+  html[data-vtp-theme="dark"] {
+    color-scheme: dark;
+    --vtp-bg: #101217;
+    --vtp-surface: #161922;
+    --vtp-surface-soft: rgba(250, 204, 21, 0.08);
+    --vtp-ink: #f3f4f6;
+    --vtp-ink-soft: #d1d5db;
+    --vtp-ink-muted: #94a3b8;
+    --vtp-border: rgba(255, 255, 255, 0.085);
+    --vtp-border-strong: rgba(255, 255, 255, 0.16);
+    --ink: #f3f4f6;
+    --bg-main: #101217;
+    --bg-card: #161922;
+    --border-color: rgba(255, 255, 255, 0.085);
+    --border-hover: rgba(250, 204, 21, 0.4);
+    --text-main: #f3f4f6;
+    --text-muted: #94a3b8;
+    --glass: rgba(16, 18, 23, 0.85);
+  }
+  html[data-vtp-theme="dark"] body {
+    background-color: #101217 !important;
+    color: #f3f4f6;
+  }
+  html[data-vtp-theme="dark"] .glow-blob {
+    opacity: 0.06 !important;
+  }
+
+  /* Soften landing dark background from jet-black #08090a to calm Linear Slate #101217 */
+  html[data-vtp-theme="dark"] #view-landing {
+    background-color: #101217 !important;
+  }
+  html[data-vtp-theme="dark"] #view-landing::before {
+    background:
+      radial-gradient(ellipse 74% 52% at 50% -8%, rgba(148, 163, 184, 0.14) 0%, rgba(148, 163, 184, 0.03) 48%, transparent 74%),
+      radial-gradient(ellipse 46% 30% at 50% 16%, rgba(250, 204, 21, 0.055) 0%, transparent 70%);
+  }
+  html[data-vtp-theme="dark"] #view-landing #lp-header {
+    background: rgba(16, 18, 23, 0.78);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+  html[data-vtp-theme="dark"] #view-landing #lp-header.lp-header-scrolled {
+    background: rgba(16, 18, 23, 0.94);
+    border-bottom-color: rgba(255, 255, 255, 0.13);
+  }
+  html[data-vtp-theme="dark"] #view-landing .ln-showcase-frame {
+    background: linear-gradient(180deg, #181c26 0%, #13161e 100%);
+    border-color: rgba(255, 255, 255, 0.11);
+  }
+  html[data-vtp-theme="dark"] #view-landing .ln-showcase-frame .bg-\[\#08090a\] {
+    background-color: #101217 !important;
+  }
+  html[data-vtp-theme="dark"] #view-landing .ln-bento-cell {
+    background: #141720;
+  }
+  html[data-vtp-theme="dark"] #view-landing .ln-bento-cell:hover {
+    background: #191d28;
+  }
+  html[data-vtp-theme="dark"] #view-landing .ln-surface {
+    background: #151821;
+    border-color: rgba(255, 255, 255, 0.09);
+  }
+  html[data-vtp-theme="dark"] #view-landing .ln-pricing-featured {
+    background: linear-gradient(180deg, #1b1f2b 0%, #141720 100%);
+  }
+
+  /* ── Portal Views, Modals & Drawers in Soft Linear Slate Dark ── */
+  html[data-vtp-theme="dark"] #view-student,
+  html[data-vtp-theme="dark"] #view-consultancy,
+  html[data-vtp-theme="dark"] #view-public-inquiry,
+  html[data-vtp-theme="dark"] #view-parent-report {
+    background-color: #101217 !important;
+    color: #f3f4f6 !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-\[\#FAFAFA\],
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-\[\#F9FAFB\],
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-\[\#F8FAFC\],
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-gray-50,
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-slate-50 {
+    background-color: #12151c !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-white,
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .lp-panel,
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .lp-card,
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .lp-role-card {
+    background-color: #161922 !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset !important;
+  }
+  html[data-vtp-theme="dark"] #accessModal .lp-role-card:hover {
+    background-color: #1c202c !important;
+    border-color: rgba(250, 204, 21, 0.45) !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-\[\#F3F4F6\],
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-\[\#F1F5F9\],
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-gray-100,
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-slate-100,
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-\[\#E5E7EB\] {
+    background-color: #1e222e !important;
+  }
+  /* Subtle warm yellow tint replacing bright pastel yellow blocks in dark mode */
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-\[\#FEFCE8\],
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-\[\#FEF9C3\],
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-amber-50,
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .bg-yellow-50,
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .student-active-tab,
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .active-tab {
+    background-color: rgba(250, 204, 21, 0.1) !important;
+    border-color: rgba(250, 204, 21, 0.28) !important;
+  }
+  html[data-vtp-theme="dark"] #view-student aside button:hover,
+  html[data-vtp-theme="dark"] #view-consultancy nav button:hover {
+    background-color: rgba(255, 255, 255, 0.055) !important;
+    color: #f8fafc !important;
+  }
+  /* Portal header refinement */
+  html[data-vtp-theme="dark"] #view-student > header,
+  html[data-vtp-theme="dark"] #view-consultancy > header {
+    background-color: rgba(20, 23, 32, 0.92) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+  }
+  html[data-vtp-theme="dark"] #view-student > div > aside {
+    background-color: #13161f !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* Hairline borders in dark mode */
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) :is(.border-\[\#E5E7EB\], .border-\[\#F3F4F6\], .border-\[\#D1D5DB\], .border-\[\#E2E8F0\], .border-gray-100, .border-gray-200, .border-gray-300, .border-slate-200) {
+    border-color: rgba(255, 255, 255, 0.09) !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) :is(.border-\[\#FDE047\], .border-amber-200, .border-yellow-200) {
+    border-color: rgba(250, 204, 21, 0.28) !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .divide-\[\#E5E7EB\] > :not(:first-child),
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .divide-gray-100 > :not(:first-child),
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) .divide-gray-200 > :not(:first-child) {
+    border-color: rgba(255, 255, 255, 0.075) !important;
+  }
+
+  /* Crisp text contrast in dark mode */
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) :is(.text-\[\#111827\], .text-\[\#0F172A\], .text-gray-900, .text-slate-900) {
+    color: #f3f4f6 !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) :is(.text-\[\#1F2937\], .text-\[\#374151\], .text-\[\#334155\], .text-gray-800, .text-gray-700, .text-slate-700) {
+    color: #d1d5db !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) :is(.text-\[\#4B5563\], .text-\[\#6B7280\], .text-\[\#64748B\], .text-gray-600, .text-gray-500, .text-slate-500, .lp-muted) {
+    color: #94a3b8 !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) :is(.text-\[\#854D0E\], .text-\[\#A16207\], .text-amber-700, .text-amber-800, .text-yellow-800) {
+    color: #fde047 !important;
+  }
+
+  /* Keep dark readable ink on solid yellow/gold buttons, avatars & badges! */
+  html[data-vtp-theme="dark"] :is(.bg-\[\#FACC15\], .bg-\[\#FDE047\], .bg-\[\#EAB308\], .lp-btn-primary, .lp-logo-badge),
+  html[data-vtp-theme="dark"] :is(.bg-\[\#FACC15\], .bg-\[\#FDE047\], .bg-\[\#EAB308\], .lp-btn-primary, .lp-logo-badge) * {
+    color: #0f1117 !important;
+  }
+  html[data-vtp-theme="dark"] .lp-badge-pill {
+    background-color: rgba(250, 204, 21, 0.14) !important;
+    color: #fde047 !important;
+    border: 1px solid rgba(250, 204, 21, 0.28) !important;
+  }
+  html[data-vtp-theme="dark"] .lp-icon-badge {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    color: #f3f4f6 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+  html[data-vtp-theme="dark"] .lp-icon-badge.gold {
+    background-color: rgba(250, 204, 21, 0.14) !important;
+    color: #facc15 !important;
+    border-color: rgba(250, 204, 21, 0.3) !important;
+  }
+
+  /* Soft semantic status badge surfaces in dark mode */
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #crmProfileDrawer, [id$="Modal"], [id$="-modal"]) :is(.bg-emerald-50, .bg-emerald-100, .bg-green-50, .bg-green-100) {
+    background-color: rgba(16, 185, 129, 0.14) !important;
+    border-color: rgba(52, 211, 153, 0.28) !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #crmProfileDrawer, [id$="Modal"], [id$="-modal"]) :is(.text-emerald-700, .text-emerald-800, .text-green-700, .text-green-800) {
+    color: #6ee7b7 !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #crmProfileDrawer, [id$="Modal"], [id$="-modal"]) :is(.bg-rose-50, .bg-rose-100, .bg-red-50, .bg-red-100) {
+    background-color: rgba(244, 63, 94, 0.14) !important;
+    border-color: rgba(251, 113, 133, 0.28) !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #crmProfileDrawer, [id$="Modal"], [id$="-modal"]) :is(.text-rose-700, .text-rose-800, .text-red-700, .text-red-800) {
+    color: #fda4af !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #crmProfileDrawer, [id$="Modal"], [id$="-modal"]) :is(.bg-blue-50, .bg-blue-100, .bg-sky-50, .bg-indigo-50, .bg-indigo-100) {
+    background-color: rgba(59, 130, 246, 0.14) !important;
+    border-color: rgba(96, 165, 250, 0.28) !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #crmProfileDrawer, [id$="Modal"], [id$="-modal"]) :is(.text-blue-700, .text-blue-800, .text-sky-700, .text-indigo-700, .text-indigo-800) {
+    color: #93c5fd !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #crmProfileDrawer, [id$="Modal"], [id$="-modal"]) :is(.bg-purple-50, .bg-purple-100, .bg-violet-50) {
+    background-color: rgba(139, 92, 246, 0.15) !important;
+    border-color: rgba(167, 139, 250, 0.28) !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #crmProfileDrawer, [id$="Modal"], [id$="-modal"]) :is(.text-purple-700, .text-purple-800, .text-violet-700) {
+    color: #c4b5fd !important;
+  }
+
+  /* Form controls & tables in dark mode */
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #accessModal, #crmProfileDrawer, [id$="Modal"], [id$="-modal"]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
+    background-color: #101217 !important;
+    color: #f3f4f6 !important;
+    border-color: rgba(255, 255, 255, 0.13) !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #accessModal, #crmProfileDrawer, [id$="Modal"], [id$="-modal"]) :is(input, textarea)::placeholder {
+    color: #64748b !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #crmProfileDrawer) thead tr {
+    background-color: #12151c !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #crmProfileDrawer) tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+  }
+  html[data-vtp-theme="dark"] .modal-overlay {
+    background-color: rgba(7, 9, 13, 0.72) !important;
+    backdrop-filter: blur(8px);
+  }
+  html[data-vtp-theme="dark"] .lp-btn-secondary {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #f3f4f6 !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+  }
+  html[data-vtp-theme="dark"] .lp-btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════ */
+  /* CRISP COOL-BLUE LINEAR LIGHT MODE (#EEF2F7 + PURE #FFFFFF)      */
+  /* Airy slate-blue canvas, deep navy-slate ink & soft sky depth    */
+  /* ═══════════════════════════════════════════════════════════════ */
+  html[data-vtp-theme="light"] {
+    color-scheme: light;
+    --vtp-bg: #EEF2F7;
+    --vtp-surface: #FFFFFF;
+    --vtp-ink: #0F172A;
+    --vtp-ink-soft: #334155;
+    --vtp-ink-muted: #64748B;
+    --vtp-border: rgba(15, 23, 42, 0.09);
+  }
+  html[data-vtp-theme="light"] .glow-blob {
+    opacity: 0.06 !important;
+  }
+  html[data-vtp-theme="light"] body,
+  html[data-vtp-theme="light"] #view-student,
+  html[data-vtp-theme="light"] #view-consultancy,
+  html[data-vtp-theme="light"] #view-public-inquiry,
+  html[data-vtp-theme="light"] #view-parent-report {
+    background-color: #EEF2F7 !important;
+    color: #0F172A;
+  }
+  html[data-vtp-theme="light"] #view-student > header {
+    background-color: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+  }
+  html[data-vtp-theme="light"] #view-student > div > aside {
+    background-color: #F6F9FC !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+  }
+  html[data-vtp-theme="light"] #view-landing {
+    background-color: #EEF2F7 !important;
+    color: #0F172A;
+  }
+  html[data-vtp-theme="light"] #view-landing::before {
+    height: 860px;
+    background:
+      radial-gradient(ellipse 76% 52% at 50% -10%, rgba(56, 189, 248, 0.22) 0%, rgba(59, 130, 246, 0.09) 42%, transparent 72%),
+      radial-gradient(ellipse 46% 32% at 50% 6%, rgba(255, 255, 255, 0.85) 0%, transparent 70%),
+      radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 26px 26px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 58%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 58%, transparent 100%);
+  }
+  html[data-vtp-theme="light"] #view-landing #lp-header {
+    background: rgba(238, 242, 247, 0.8) !important;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  }
+  html[data-vtp-theme="light"] #view-landing #lp-header.lp-header-scrolled {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-bottom-color: rgba(15, 23, 42, 0.11) !important;
+    box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.1);
+  }
+  html[data-vtp-theme="light"] #view-landing .text-\[\#f7f8f8\],
+  html[data-vtp-theme="light"] #view-landing .hover\:text-\[\#f7f8f8\]:hover {
+    color: #0F172A !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .text-\[\#d1d5db\] {
+    color: #1E293B !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .text-\[\#9ba1a6\],
+  html[data-vtp-theme="light"] #view-landing .text-\[\#8a8f98\] {
+    color: #475569 !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .text-\[\#62666d\] {
+    color: #64748B !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .text-\[\#FACC15\],
+  html[data-vtp-theme="light"] #view-landing .text-\[\#FACC15\]\/90 {
+    color: #0369A1 !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .text-emerald-300 {
+    color: #047857 !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .text-red-300 {
+    color: #be123c !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .text-white\/25,
+  html[data-vtp-theme="light"] #view-landing .text-white\/20 {
+    color: rgba(15, 23, 42, 0.25) !important;
+  }
+  /* Crisp deep slate-navy primary CTA on cool-blue paper */
+  html[data-vtp-theme="light"] #view-landing .ln-btn-primary {
+    background: #0F172A;
+    color: #F8FAFC;
+    border: 1px solid #0F172A;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 8px 22px -8px rgba(15, 23, 42, 0.45);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-btn-primary:hover {
+    background: #1E293B;
+    border-color: #1E293B;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 12px 26px -10px rgba(30, 41, 59, 0.55);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-btn-nav {
+    background: #0F172A;
+    color: #F8FAFC;
+    border-color: #0F172A;
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-btn-nav:hover {
+    background: #1E293B;
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-btn-ghost {
+    background: #FFFFFF;
+    color: #0F172A;
+    border-color: rgba(15, 23, 42, 0.14);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-btn-ghost:hover {
+    background: #F8FAFC;
+    border-color: rgba(14, 116, 144, 0.32);
+  }
+  /* Elevated pure-white showcase frame with soft cool-blue bezel ring */
+  html[data-vtp-theme="light"] #view-landing .ln-showcase-frame {
+    background: #FFFFFF;
+    border-color: rgba(15, 23, 42, 0.11);
+    box-shadow:
+      0 0 0 6px rgba(59, 130, 246, 0.055),
+      0 30px 72px -24px rgba(15, 23, 42, 0.2),
+      0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-showcase-frame::before {
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), rgba(56, 189, 248, 0.08), transparent 60%);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-showcase-frame::after {
+    background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.55) 40%, rgba(250, 204, 21, 0.6) 50%, rgba(14, 165, 233, 0.55) 60%, transparent);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-showcase-frame .bg-\[\#0b0c0f\]\/90 {
+    background-color: #F4F7FB !important;
+    border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-showcase-frame .bg-\[\#08090a\] {
+    background-color: #FFFFFF !important;
+    border-color: rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-showcase-frame .bg-white\/15 {
+    background-color: rgba(15, 23, 42, 0.14) !important;
+  }
+  html[data-vtp-theme="light"] #view-landing #lp-scroll-progress {
+    background: linear-gradient(90deg, #0284C7, #38BDF8);
+  }
+  /* Fix bullet list markers & inline answer blanks inside preview */
+  html[data-vtp-theme="light"] #view-landing li::marker {
+    color: rgba(15, 23, 42, 0.35) !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .bg-\[\#FACC15\]\/10 {
+    background-color: #E0F2FE !important;
+    border-color: #38BDF8 !important;
+    color: #0369A1 !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .bg-emerald-500\/10 {
+    background-color: #D1FAE5 !important;
+    border-color: #10B981 !important;
+    color: #065F46 !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .text-\[\#FACC15\]\/70 {
+    color: #0284C7 !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .text-emerald-300\/70 {
+    color: #047857 !important;
+  }
+  /* Crisp blue/emerald Writing preview SVG chart lines */
+  html[data-vtp-theme="light"] #view-landing #lp-pane-writing svg line {
+    stroke: rgba(15, 23, 42, 0.1) !important;
+  }
+  html[data-vtp-theme="light"] #view-landing #lp-pane-writing svg polyline[stroke="#FACC15"] {
+    stroke: #0284C7 !important;
+  }
+  html[data-vtp-theme="light"] #view-landing #lp-pane-writing svg circle[fill="#FACC15"] {
+    fill: #0284C7 !important;
+  }
+  html[data-vtp-theme="light"] #view-landing #lp-pane-writing svg polyline[stroke="#6ee7b7"] {
+    stroke: #059669 !important;
+  }
+  html[data-vtp-theme="light"] #view-landing #lp-pane-writing svg circle[fill="#6ee7b7"] {
+    fill: #059669 !important;
+  }
+  /* Recessed cool-slate segmented tab trays */
+  html[data-vtp-theme="light"] #view-landing .bg-white\/\[0\.03\],
+  html[data-vtp-theme="light"] #view-landing .bg-white\/\[0\.025\],
+  html[data-vtp-theme="light"] #view-landing .bg-white\/\[0\.04\] {
+    background-color: #E2E8F2 !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-tab-btn {
+    color: #475569;
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-tab-btn:hover {
+    color: #0F172A;
+    background: rgba(15, 23, 42, 0.05);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-tab-btn.is-active {
+    color: #0F172A;
+    background: #FFFFFF;
+    border-color: rgba(15, 23, 42, 0.1);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.09);
+  }
+  /* Crisp elevated bento & surface cards over #EEF2F7 canvas */
+  html[data-vtp-theme="light"] #view-landing .ln-bento-grid {
+    background: rgba(15, 23, 42, 0.09);
+    border-color: rgba(15, 23, 42, 0.1);
+    box-shadow: 0 16px 38px -22px rgba(15, 23, 42, 0.15), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-bento-cell {
+    background: #FFFFFF;
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-bento-cell:hover {
+    background: #F8FAFD;
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-surface {
+    background: #FFFFFF;
+    border-color: rgba(15, 23, 42, 0.1);
+    box-shadow: 0 4px 18px -8px rgba(15, 23, 42, 0.1), 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-surface:hover {
+    border-color: rgba(2, 132, 199, 0.28);
+  }
+  /* Clean architectural featured pricing card with subtle sky-blue top edge */
+  html[data-vtp-theme="light"] #view-landing .ln-pricing-featured {
+    background: #FFFFFF;
+    border: 1px solid rgba(2, 132, 199, 0.35);
+    box-shadow: 0 24px 52px -24px rgba(14, 116, 144, 0.22), 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-pricing-featured::before {
+    height: 2px;
+    left: 10%;
+    right: 10%;
+    background: linear-gradient(90deg, transparent, #0284C7 30%, #38BDF8 50%, #0284C7 70%, transparent);
+  }
+  html[data-vtp-theme="light"] #view-landing :is(.border-white\/\[0\.06\], .border-white\/\[0\.07\], .border-white\/\[0\.08\], .border-white\/\[0\.09\], .border-white\/\[0\.1\], .border-white\/\[0\.12\], .border-white\/\[0\.18\]) {
+    border-color: rgba(15, 23, 42, 0.09) !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .divide-white\/\[0\.08\] > :not(:first-child),
+  html[data-vtp-theme="light"] #view-landing .md\:divide-white\/\[0\.08\] > :not(:first-child) {
+    border-color: rgba(15, 23, 42, 0.09) !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-hairline-divider {
+    background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.11) 20%, rgba(15, 23, 42, 0.11) 80%, transparent);
+  }
+  html[data-vtp-theme="light"] #view-landing input[type="range"].ln-range {
+    background: rgba(15, 23, 42, 0.14);
+  }
+  html[data-vtp-theme="light"] #view-landing input[type="range"].ln-range::-webkit-slider-thumb {
+    background: #0284C7;
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 1px rgba(2, 132, 199, 0.5), 0 4px 10px rgba(15, 23, 42, 0.25);
+  }
+  html[data-vtp-theme="light"] #view-landing input[type="range"].ln-range::-moz-range-thumb {
+    background: #0284C7;
+    border-color: #FFFFFF;
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-tfng-btn {
+    background: #F4F7FB;
+    border-color: rgba(15, 23, 42, 0.14);
+    color: #1E293B;
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-tfng-btn:hover {
+    background: #FFFFFF;
+    border-color: rgba(2, 132, 199, 0.45);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-tfng-btn.is-correct {
+    background: #ECFDF5;
+    border-color: #10B981;
+    color: #065F46;
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-tfng-btn.is-wrong {
+    background: #FFF1F2;
+    border-color: #F43F5E;
+    color: #9F1239;
+  }
+  html[data-vtp-theme="light"] #view-landing mark {
+    background-color: #E0F2FE !important;
+    border-bottom-color: #0284C7 !important;
+    color: #0F172A !important;
+  }
+  html[data-vtp-theme="light"] #view-landing input[type="text"] {
+    background-color: #F4F7FB !important;
+    color: #0F172A !important;
+    border-color: rgba(15, 23, 42, 0.2) !important;
+  }
 </style>
 </head>
 <body class="relative overflow-x-clip">
@@ -1034,105 +2012,305 @@
   <div class="glow-blob w-[560px] h-[560px] bg-[#FEF08A]/45 bottom-[8%] left-[-180px]"></div>
 
   <!-- ========================================== -->
-  <!-- VIEW 1: PREMIUM GUEST LANDING PAGE         -->
+  <!-- VIEW 1: LINEAR-DARK GUEST LANDING PAGE     -->
   <!-- ========================================== -->
-  <div id="view-landing" class="view-container min-h-screen flex flex-col justify-between hidden relative overflow-x-clip bg-white">
+  <div id="view-landing" class="view-container min-h-screen flex flex-col justify-between hidden relative overflow-x-clip">
     <div id="lp-scroll-progress"></div>
 
     <!-- Header / Navbar (Strict 3-Zone Contract) -->
-    <header id="lp-header" class="lp-header fixed top-0 left-0 right-0 h-20 flex items-center justify-between gap-8 px-6 md:px-12 z-50">
+    <header id="lp-header" class="lp-header fixed top-0 left-0 right-0 h-16 flex items-center justify-between gap-8 px-6 md:px-10 z-50">
       <a href="#" class="flex items-center gap-2.5 shrink-0 whitespace-nowrap group">
-        <span class="w-9 h-9 rounded-xl lp-logo-badge flex items-center justify-center lp-serif font-extrabold text-lg">V</span>
-        <span class="lp-serif text-xl sm:text-2xl font-extrabold tracking-tight text-[#111827]">ViATestPrep</span>
+        <span class="w-7 h-7 rounded-md bg-[#FACC15] text-[#08090a] flex items-center justify-center ln-display font-extrabold text-sm tracking-tight">V</span>
+        <span class="ln-display text-[15px] font-bold tracking-tight text-[#f7f8f8]">ViATestPrep</span>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#4B5563]">
-        <a href="#features" class="hover:text-[#111827] hover:underline decoration-[#FACC15] decoration-2 underline-offset-4 transition whitespace-nowrap shrink-0">Modules</a>
-        <a href="#mock-preview" class="hover:text-[#111827] hover:underline decoration-[#FACC15] decoration-2 underline-offset-4 transition whitespace-nowrap shrink-0">Mock Exams</a>
-        <a href="#consultancies" class="hover:text-[#111827] hover:underline decoration-[#FACC15] decoration-2 underline-offset-4 transition whitespace-nowrap shrink-0">Consultancies</a>
-        <a href="#pricing" class="hover:text-[#111827] hover:underline decoration-[#FACC15] decoration-2 underline-offset-4 transition whitespace-nowrap shrink-0">Pricing</a>
+      <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-[#8a8f98]">
+        <a href="#features" class="hover:text-[#f7f8f8] transition-colors whitespace-nowrap shrink-0">Modules</a>
+        <a href="#mock-preview" class="hover:text-[#f7f8f8] transition-colors whitespace-nowrap shrink-0">Mock Exams</a>
+        <a href="#consultancies" class="hover:text-[#f7f8f8] transition-colors whitespace-nowrap shrink-0">Consultancies</a>
+        <a href="#pricing" class="hover:text-[#f7f8f8] transition-colors whitespace-nowrap shrink-0">Pricing</a>
       </nav>
-      <div class="flex items-center shrink-0">
-        <button onclick="openAccessModal()" class="lp-btn-dark px-5 sm:px-6 py-2.5 font-extrabold rounded-full text-xs sm:text-sm whitespace-nowrap shrink-0 shadow-xs">Access Platform</button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" role="switch" data-vtp-theme-btn onclick="toggleVtpTheme()" aria-label="Toggle lights" title="Flip light switch" class="vtp-theme-toggle">
+          <span class="vtp-rocker-well" aria-hidden="true">
+            <span class="vtp-rocker-paddle">
+              <span class="vtp-rocker-off"></span>
+              <span class="vtp-rocker-on"></span>
+            </span>
+          </span>
+        </button>
+        <button onclick="openAccessModal()" class="ln-btn-nav px-4 py-2 text-[13px] whitespace-nowrap shrink-0">Access Platform</button>
       </div>
     </header>
 
-    <!-- Hero Content -->
-    <main class="max-w-6xl mx-auto px-6 pt-32 lg:pt-36 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center flex-1 relative z-10 w-full">
-      <div class="lg:col-span-6 flex flex-col items-start text-left">
-        <div class="hero-in hero-eyebrow flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-[#854D0E] mb-5" style="--hero-delay:0ms">
-          <span class="w-6 h-0.5 bg-[#FACC15] rounded-full shrink-0"></span>
-          <span>IELTS Academic · General Training · PTE</span>
-        </div>
-        <h1 class="hero-in lp-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] mb-6 text-[#111827]" style="--hero-delay:100ms">
-          Master the IELTS with <span class="relative inline-block px-1"><span class="relative z-10">Real Exam-Paper</span><span class="absolute left-0 bottom-1 w-full h-3.5 bg-[#FACC15]/80 rounded-sm"></span></span> Practice
-        </h1>
-        <p class="hero-in text-[#4B5563] lp-reading text-base md:text-lg leading-relaxed mb-8 max-w-xl" style="--hero-delay:200ms">
-          16+ strategy modules, 12 official Cambridge mock exams formatted like printed test booklets, a browser speaking studio, and classroom rosters — all under one link.
+    <!-- Hero Section + Full-Width Edge-Lit Interactive Showcase -->
+    <main class="max-w-6xl mx-auto px-6 pt-28 sm:pt-36 pb-20 flex-1 relative z-10 w-full">
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="hero-in text-[13px] font-medium text-[#8a8f98] tracking-wide mb-5" style="--hero-delay:0ms">
+          IELTS Academic <span class="text-white/25 mx-1.5">·</span> General Training <span class="text-white/25 mx-1.5">·</span> PTE
         </p>
-        <div class="hero-in hero-cta-row flex flex-wrap items-center gap-3.5" style="--hero-delay:300ms">
-          <span class="lp-cta-pulse rounded-full inline-block">
-            <button onclick="openAccessModal()" class="lp-btn-primary relative px-8 py-4 font-extrabold rounded-full text-sm transition-all duration-200 transform hover:-translate-y-0.5 whitespace-nowrap shadow-[0_12px_28px_rgba(250,204,21,0.38)]">
-              Access Portal &amp; Mocks →
-            </button>
-          </span>
-          <a href="#features" class="lp-btn-secondary px-7 py-4 font-bold rounded-full text-sm transition whitespace-nowrap inline-flex items-center">
-            Explore What's Inside
+        <h1 class="hero-in ln-display text-[2.45rem] sm:text-[3.5rem] lg:text-[4.25rem] font-bold leading-[1.06] text-[#f7f8f8] mb-6" style="--hero-delay:80ms">
+          IELTS preparation built for test day.
+        </h1>
+        <p class="hero-in text-[#9ba1a6] text-base sm:text-[18px] leading-[1.6] max-w-2xl mx-auto mb-9" style="--hero-delay:150ms">
+          Full-length Cambridge 18–20 and original mock exams formatted like real test booklets, paired with a speaking studio and consultancy roster.
+        </p>
+        <div class="hero-in hero-cta-row flex flex-wrap items-center justify-center gap-3.5" style="--hero-delay:220ms">
+          <button onclick="openAccessModal()" class="ln-btn-primary px-6 py-3 text-[14px] inline-flex items-center gap-2 whitespace-nowrap">
+            <span>Access Portal &amp; Mocks</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <a href="#features" class="ln-btn-ghost px-6 py-3 text-[14px] inline-flex items-center gap-2 whitespace-nowrap">
+            Explore test bank
           </a>
         </div>
-        <div class="hero-in mt-8 pt-6 border-t border-[#E5E7EB] w-full flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[#4B5563]" style="--hero-delay:380ms">
-          <span>✓ Instant Band 0–9 Scoring</span>
-          <span class="text-[#D1D5DB]">·</span>
-          <span>✓ Works in Any Browser</span>
-          <span class="text-[#D1D5DB]">·</span>
-          <span>✓ Student &amp; Institute Ready</span>
-        </div>
+        <p class="hero-in mt-7 text-[12px] text-[#62666d] ln-mono" style="--hero-delay:280ms">
+          22 full mocks <span class="text-white/20 mx-2">·</span> 1,400 audited questions <span class="text-white/20 mx-2">·</span> Instant Band 4.0–9.0
+        </p>
       </div>
 
-      <!-- Right Column: Crisp White & Yellow Interactive Exam Desk Preview -->
-      <div class="hero-in lg:col-span-6 relative flex justify-center items-center" style="--hero-delay:180ms">
-        <div id="lp-hero-panel" class="lp-panel lp-tilt w-full max-w-md rounded-3xl overflow-hidden bg-white">
-          <div class="h-1.5 w-full bg-[#FACC15]"></div>
-          <div class="h-13 flex items-center justify-between px-6 border-b border-[#E5E7EB] bg-[#FEFCE8]">
-            <div class="flex items-center gap-2.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-[#FACC15] text-[#111827] text-[10px] font-black uppercase tracking-wider">Part 1</span>
-              <span class="text-xs font-extrabold lp-serif text-[#111827]">Listening — Cambridge 18</span>
+      <!-- Edge-Lit Interactive Exam Room Showcase -->
+      <div class="hero-in mt-14 sm:mt-16 max-w-5xl mx-auto" style="--hero-delay:320ms">
+        <div id="lp-hero-panel" class="ln-showcase-frame">
+          <!-- Window Chrome + Interactive Module Switcher -->
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-white/[0.08] bg-[#0b0c0f]/90">
+            <div class="hidden sm:flex items-center gap-1.5 w-28">
+              <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
             </div>
-            <span class="text-[11px] font-mono font-bold text-[#854D0E] tabular-nums">Q1–Q3</span>
+            <div class="flex items-center gap-1 overflow-x-auto" role="tablist" aria-label="Exam preview tabs">
+              <button type="button" role="tab" aria-selected="true" data-lp-tab="listening" onclick="switchLpPreviewTab('listening')" class="ln-tab-btn is-active">Listening</button>
+              <button type="button" role="tab" aria-selected="false" data-lp-tab="reading" onclick="switchLpPreviewTab('reading')" class="ln-tab-btn">Reading</button>
+              <button type="button" role="tab" aria-selected="false" data-lp-tab="writing" onclick="switchLpPreviewTab('writing')" class="ln-tab-btn">Writing</button>
+              <button type="button" role="tab" aria-selected="false" data-lp-tab="speaking" onclick="switchLpPreviewTab('speaking')" class="ln-tab-btn">Speaking</button>
+            </div>
+            <div class="hidden sm:flex items-center justify-end w-28 text-[11px] ln-mono text-[#62666d]">
+              <span id="lp-preview-meta">C19 · Test 1</span>
+            </div>
           </div>
-          <div class="p-6 space-y-5 text-left bg-white">
-            <p class="text-xs lp-reading text-[#4B5563] leading-relaxed italic">
-              Complete the notes below. Write <strong class="not-italic text-[#111827]">ONE WORD AND/OR A NUMBER</strong> for each answer.
-            </p>
-            <div class="space-y-3.5">
-              <div class="flex items-center gap-3">
-                <span class="w-6 h-6 rounded-full bg-[#FEF9C3] border border-[#FDE047] flex items-center justify-center text-[11px] font-extrabold text-[#854D0E] shrink-0 tabular-nums">1</span>
-                <span class="text-xs sm:text-sm lp-reading text-[#111827]">Postcode: <span class="inline-block w-28 border-b-2 border-[#FACC15] font-mono text-xs text-[#854D0E] px-1">SW14 8PL</span></span>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="w-6 h-6 rounded-full bg-[#FEF9C3] border border-[#FDE047] flex items-center justify-center text-[11px] font-extrabold text-[#854D0E] shrink-0 tabular-nums">2</span>
-                <span class="text-xs sm:text-sm lp-reading text-[#111827]">Date of visit: <span class="inline-block w-28 border-b-2 border-[#E5E7EB]">&nbsp;</span></span>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="w-6 h-6 rounded-full bg-[#FEF9C3] border border-[#FDE047] flex items-center justify-center text-[11px] font-extrabold text-[#854D0E] shrink-0 tabular-nums">3</span>
-                <span class="text-xs sm:text-sm lp-reading text-[#111827]">Reason for visit: <span class="inline-block w-28 border-b-2 border-[#E5E7EB]">&nbsp;</span></span>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-[#E5E7EB] flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3 flex-1 min-w-0">
-                <div class="w-9 h-9 rounded-full bg-[#111827] text-[#FACC15] flex items-center justify-center text-xs shrink-0 shadow-xs">▶</div>
-                <div class="flex-1 min-w-0">
-                  <div class="flex justify-between text-[11px] font-bold text-[#111827] mb-1">
-                    <span>Section 1 Audio</span>
-                    <span class="font-mono text-[#854D0E] tabular-nums">04:12</span>
+
+          <!-- TAB 1: LISTENING (Official Boxed Cambridge Form Completion) -->
+          <div id="lp-pane-listening" class="relative z-10 p-5 sm:p-8 text-left">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="text-[11px] ln-mono text-[#FACC15]">PART 1 · QUESTIONS 1–10</span>
+                  <span class="text-[11px] text-[#8a8f98]">Write <strong class="text-[#f7f8f8] font-semibold">ONE WORD AND/OR A NUMBER</strong></span>
+                </div>
+                <div class="border border-white/[0.12] rounded-lg bg-[#08090a] overflow-hidden">
+                  <div class="px-5 py-3 border-b border-white/[0.09] bg-white/[0.025] flex items-center justify-between">
+                    <span class="ln-display font-bold text-sm text-[#f7f8f8]">Hinchingbrooke Country Park</span>
+                    <span class="text-[11px] ln-mono text-[#62666d]">Notes Completion</span>
                   </div>
-                  <div class="w-full h-1.5 bg-[#F3F4F6] rounded-full overflow-hidden">
-                    <div class="w-2/3 h-full bg-[#FACC15] rounded-full"></div>
+                  <div class="p-5 space-y-3.5 text-[13px] sm:text-[14px] text-[#d1d5db]">
+                    <div>
+                      <p class="text-[12px] font-semibold text-[#f7f8f8] mb-2">The park</p>
+                      <ul class="space-y-2.5 pl-4 list-disc marker:text-white/30">
+                        <li>
+                          Area:
+                          <span class="inline-flex items-center gap-1.5 mx-1 px-2.5 py-0.5 rounded bg-[#FACC15]/10 border border-[#FACC15]/45 text-[#FACC15] ln-mono text-[12px]">
+                            <span class="text-[10px] text-[#FACC15]/70">1</span> 69
+                          </span>
+                          hectares
+                        </li>
+                        <li>
+                          Habitats: wetland, grassland and woodland
+                        </li>
+                        <li>
+                          Wetland: lakes, ponds and a
+                          <span class="inline-flex items-center gap-1.5 mx-1 px-2.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/40 text-emerald-300 ln-mono text-[12px]">
+                            <span class="text-[10px] text-emerald-300/70">2</span> stream
+                          </span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="pt-3 border-t border-white/[0.06]">
+                      <p class="text-[12px] font-semibold text-[#f7f8f8] mb-2">Subjects studied in educational visits include</p>
+                      <ul class="space-y-2.5 pl-4 list-disc marker:text-white/30">
+                        <li>
+                          science: Children look at
+                          <input type="text" value="" placeholder="type Q3 answer..." aria-label="Try typing sample answer for question 3" class="inline-block w-36 mx-1 px-2.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.18] focus:border-[#FACC15] focus:outline-none text-[#f7f8f8] placeholder-[#62666d] ln-mono text-[12px]" />
+                          about plants, etc.
+                        </li>
+                        <li class="text-[#8a8f98]">
+                          geography: includes learning to use a compass and map reading
+                        </li>
+                      </ul>
+                    </div>
                   </div>
                 </div>
               </div>
-              <div class="pl-3 border-l border-[#E5E7EB] text-right shrink-0">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">Target</span>
-                <span class="text-sm font-black text-[#111827] font-mono tabular-nums">Band 7.5</span>
+
+              <div class="lg:col-span-4 space-y-4">
+                <div class="p-4 rounded-lg border border-white/[0.08] bg-[#08090a]">
+                  <div class="flex items-center justify-between text-[11px] ln-mono text-[#8a8f98] mb-3">
+                    <span>Part 1 Audio</span>
+                    <span class="text-[#f7f8f8]">02:14 / 06:08</span>
+                  </div>
+                  <!-- Subtle crisp waveform visualization -->
+                  <div class="flex items-end gap-[3px] h-10 mb-3" aria-hidden="true">
+                    <span class="flex-1 bg-[#FACC15] rounded-xs h-[35%]"></span>
+                    <span class="flex-1 bg-[#FACC15] rounded-xs h-[65%]"></span>
+                    <span class="flex-1 bg-[#FACC15] rounded-xs h-[50%]"></span>
+                    <span class="flex-1 bg-[#FACC15] rounded-xs h-[85%]"></span>
+                    <span class="flex-1 bg-[#FACC15] rounded-xs h-[45%]"></span>
+                    <span class="flex-1 bg-[#FACC15] rounded-xs h-[72%]"></span>
+                    <span class="flex-1 bg-[#FACC15] rounded-xs h-[92%]"></span>
+                    <span class="flex-1 bg-[#FACC15] rounded-xs h-[60%]"></span>
+                    <span class="flex-1 bg-[#FACC15] rounded-xs h-[40%]"></span>
+                    <span class="flex-1 bg-white/15 rounded-xs h-[78%]"></span>
+                    <span class="flex-1 bg-white/15 rounded-xs h-[55%]"></span>
+                    <span class="flex-1 bg-white/15 rounded-xs h-[90%]"></span>
+                    <span class="flex-1 bg-white/15 rounded-xs h-[48%]"></span>
+                    <span class="flex-1 bg-white/15 rounded-xs h-[68%]"></span>
+                    <span class="flex-1 bg-white/15 rounded-xs h-[32%]"></span>
+                    <span class="flex-1 bg-white/15 rounded-xs h-[74%]"></span>
+                    <span class="flex-1 bg-white/15 rounded-xs h-[58%]"></span>
+                    <span class="flex-1 bg-white/15 rounded-xs h-[42%]"></span>
+                    <span class="flex-1 bg-white/15 rounded-xs h-[80%]"></span>
+                    <span class="flex-1 bg-white/15 rounded-xs h-[36%]"></span>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-[#62666d] ln-mono">
+                    <span>1.0× speed</span>
+                    <span>Transcript verified</span>
+                  </div>
+                </div>
+                <div class="p-4 rounded-lg border border-white/[0.08] bg-[#08090a] flex items-center justify-between">
+                  <div>
+                    <span class="block text-[11px] text-[#8a8f98]">Auto-graded sheet</span>
+                    <span class="text-[13px] font-semibold text-[#f7f8f8]">Official Cambridge layout</span>
+                  </div>
+                  <span class="ln-mono text-lg font-bold text-[#FACC15]">8.0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: READING (Interactive Split-Pane + Live TFNG) -->
+          <div id="lp-pane-reading" class="hidden relative z-10 p-5 sm:p-8 text-left">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-7 p-5 rounded-lg border border-white/[0.08] bg-[#08090a]">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] ln-mono text-[#8a8f98]">READING PASSAGE 1</span>
+                  <span class="text-[11px] ln-mono text-[#62666d]">58:42 left</span>
+                </div>
+                <h3 class="ln-display font-bold text-base text-[#f7f8f8] mb-3">Urban Farming in Paris</h3>
+                <p class="text-[13px] leading-[1.7] text-[#9ba1a6] mb-3">
+                  On top of a striking new exhibition hall in southern Paris, the world’s largest urban rooftop farm has started to bear fruit. Strawberries that are small, intensely flavoured and resplendently red sprout abundantly from large plastic tubes.
+                </p>
+                <p class="text-[13px] leading-[1.7] text-[#9ba1a6]">
+                  <mark class="bg-[#FACC15]/15 text-[#f7f8f8] px-1 py-0.5 rounded-xs border-b border-[#FACC15]/50">Aeroponic farming requires neither soil nor pesticides, and consumes only a tenth of the water used by conventional fields.</mark>
+                  Its designers aim to harvest up to 1,000 kg of produce a day during peak summer months.
+                </p>
+              </div>
+              <div class="lg:col-span-5 p-5 rounded-lg border border-white/[0.08] bg-[#08090a] flex flex-col justify-between">
+                <div>
+                  <span class="block text-[11px] ln-mono text-[#FACC15] mb-2">QUESTION 4 · TRY IT</span>
+                  <p class="text-[13px] leading-relaxed text-[#f7f8f8] mb-4">
+                    The Paris rooftop farm uses significantly less water than traditional agricultural land.
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="selectLpTfng(this, 'TRUE')" class="ln-tfng-btn">TRUE</button>
+                    <button type="button" onclick="selectLpTfng(this, 'FALSE')" class="ln-tfng-btn">FALSE</button>
+                    <button type="button" onclick="selectLpTfng(this, 'NOT GIVEN')" class="ln-tfng-btn">NOT GIVEN</button>
+                  </div>
+                  <p id="lp-tfng-feedback" class="mt-3 text-[12px] text-[#62666d] min-h-[1.25rem]">
+                    Select an answer to see instant evidence review.
+                  </p>
+                </div>
+                <div class="pt-4 mt-4 border-t border-white/[0.06] flex items-center justify-between text-[11px] ln-mono text-[#62666d]">
+                  <span>Highlight-to-locate</span>
+                  <span>66 passages audited</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: WRITING (Task 1 SVG Chart + Task 2 Editor) -->
+          <div id="lp-pane-writing" class="hidden relative z-10 p-5 sm:p-8 text-left">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-5 p-5 rounded-lg border border-white/[0.08] bg-[#08090a]">
+                <span class="block text-[11px] ln-mono text-[#8a8f98] mb-1">ACADEMIC TASK 1</span>
+                <p class="text-[13px] font-semibold text-[#f7f8f8] mb-4">Clean Electricity Share (2015–2025)</p>
+                <svg viewBox="0 0 280 120" class="w-full h-auto" role="img" aria-label="Sample line chart comparing solar and wind electricity share">
+                  <line x1="28" y1="20" x2="268" y2="20" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                  <line x1="28" y1="50" x2="268" y2="50" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                  <line x1="28" y1="80" x2="268" y2="80" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                  <line x1="28" y1="102" x2="268" y2="102" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+                  <polyline fill="none" stroke="#FACC15" stroke-width="2" points="32,88 90,74 148,56 206,38 262,22" />
+                  <polyline fill="none" stroke="#6ee7b7" stroke-width="1.75" stroke-dasharray="4 3" points="32,78 90,70 148,62 206,52 262,44" />
+                  <circle cx="262" cy="22" r="3" fill="#FACC15" />
+                  <circle cx="262" cy="44" r="3" fill="#6ee7b7" />
+                  <text x="32" y="115" fill="#62666d" font-size="8" font-family="JetBrains Mono, monospace">2015</text>
+                  <text x="138" y="115" fill="#62666d" font-size="8" font-family="JetBrains Mono, monospace">2020</text>
+                  <text x="242" y="115" fill="#62666d" font-size="8" font-family="JetBrains Mono, monospace">2025</text>
+                </svg>
+                <div class="mt-3 flex items-center gap-4 text-[11px] text-[#8a8f98] ln-mono">
+                  <span class="text-[#FACC15]">— Solar</span>
+                  <span class="text-emerald-300">-- Wind</span>
+                </div>
+              </div>
+              <div class="lg:col-span-7 p-5 rounded-lg border border-white/[0.08] bg-[#08090a] flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-[11px] ln-mono text-[#FACC15]">TASK 2 ESSAY DRAFT</span>
+                    <span class="text-[11px] ln-mono text-emerald-300">268 / 250 words</span>
+                  </div>
+                  <p class="text-[13px] leading-[1.7] text-[#d1d5db]">
+                    While remote work reduces daily commuting emissions and gives employees greater autonomy, prolonged isolation can weaken informal mentorship. On balance, hybrid arrangements preserve team cohesion without forfeiting flexibility.
+                  </p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-white/[0.06] grid grid-cols-4 gap-3 text-center">
+                  <div>
+                    <span class="block text-[10px] ln-mono text-[#62666d]">TR</span>
+                    <span class="ln-mono text-sm font-semibold text-[#f7f8f8]">7.5</span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] ln-mono text-[#62666d]">CC</span>
+                    <span class="ln-mono text-sm font-semibold text-[#f7f8f8]">7.5</span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] ln-mono text-[#62666d]">LR</span>
+                    <span class="ln-mono text-sm font-semibold text-[#f7f8f8]">8.0</span>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] ln-mono text-[#62666d]">GRA</span>
+                    <span class="ln-mono text-sm font-semibold text-[#f7f8f8]">7.0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: SPEAKING (Part 2 Cue Card + Tabular Timers) -->
+          <div id="lp-pane-speaking" class="hidden relative z-10 p-5 sm:p-8 text-left">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7 p-5 rounded-lg border border-white/[0.1] bg-[#08090a]">
+                <span class="block text-[11px] ln-mono text-[#FACC15] mb-2">PART 2 · LONG TURN CUE CARD</span>
+                <p class="text-[15px] font-semibold text-[#f7f8f8] mb-3">Describe a quiet place you like to spend time in.</p>
+                <p class="text-[12px] text-[#8a8f98] mb-2">You should say:</p>
+                <ul class="space-y-1.5 text-[13px] text-[#d1d5db] pl-4 list-disc marker:text-white/30">
+                  <li>where this place is</li>
+                  <li>how often you go there</li>
+                  <li>what you usually do while you are there</li>
+                  <li>and explain why you find this place relaxing.</li>
+                </ul>
+              </div>
+              <div class="lg:col-span-5 space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-4 rounded-lg border border-white/[0.08] bg-[#08090a]">
+                    <span class="block text-[11px] text-[#8a8f98] mb-1">Prep clock</span>
+                    <span class="ln-mono text-2xl font-bold text-[#f7f8f8]">01:00</span>
+                  </div>
+                  <div class="p-4 rounded-lg border border-[#FACC15]/30 bg-[#08090a]">
+                    <span class="block text-[11px] text-[#FACC15] mb-1">Talk clock</span>
+                    <span class="ln-mono text-2xl font-bold text-[#f7f8f8]">02:00</span>
+                  </div>
+                </div>
+                <div class="p-4 rounded-lg border border-white/[0.08] bg-[#08090a] flex items-center justify-between text-[12px] text-[#9ba1a6]">
+                  <span>Synthesized examiner beep cues</span>
+                  <span class="ln-mono text-[#f7f8f8]">WAV export</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1140,138 +2318,173 @@
       </div>
     </main>
 
-    <!-- Stats / Trust Strip -->
-    <section id="mock-preview" class="lp-section-alt py-12 px-6 relative z-10">
-      <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-        <div class="reveal" style="--reveal-delay:0ms">
-          <span class="lp-stat-num block text-3xl md:text-4xl font-extrabold lp-serif tabular-nums text-[#111827]" data-count="16" data-suffix="+">0</span>
-          <div class="w-7 h-1 bg-[#FACC15] rounded-full mx-auto my-2"></div>
-          <span class="block text-[11px] text-[#4B5563] font-bold uppercase tracking-widest">Study Modules</span>
+    <div class="ln-hairline-divider max-w-6xl mx-auto w-full"></div>
+
+    <!-- Quiet Hairline Metrics Strip -->
+    <section id="mock-preview" class="py-16 px-6 relative z-10">
+      <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-y-10 md:divide-x md:divide-white/[0.08]">
+        <div class="reveal px-4 text-center" style="--reveal-delay:0ms">
+          <span class="lp-stat-num block text-3xl sm:text-4xl font-bold ln-mono text-[#f7f8f8]" data-count="22" data-suffix="">0</span>
+          <span class="block text-[12px] text-[#8a8f98] mt-2">Full mock tests</span>
         </div>
-        <div class="reveal" style="--reveal-delay:80ms">
-          <span class="lp-stat-num block text-3xl md:text-4xl font-extrabold lp-serif tabular-nums text-[#111827]" data-count="12" data-suffix="">0</span>
-          <div class="w-7 h-1 bg-[#FACC15] rounded-full mx-auto my-2"></div>
-          <span class="block text-[11px] text-[#4B5563] font-bold uppercase tracking-widest">Cambridge Mock Tests</span>
+        <div class="reveal px-4 text-center" style="--reveal-delay:60ms">
+          <span class="lp-stat-num block text-3xl sm:text-4xl font-bold ln-mono text-[#f7f8f8]" data-count="1400" data-suffix="">0</span>
+          <span class="block text-[12px] text-[#8a8f98] mt-2">Audited questions</span>
         </div>
-        <div class="reveal" style="--reveal-delay:160ms">
-          <span class="lp-stat-num block text-3xl md:text-4xl font-extrabold lp-serif tabular-nums text-[#111827]" data-count="50" data-suffix="">0</span>
-          <div class="w-7 h-1 bg-[#FACC15] rounded-full mx-auto my-2"></div>
-          <span class="block text-[11px] text-[#4B5563] font-bold uppercase tracking-widest">Task 2 Essay Prompts</span>
+        <div class="reveal px-4 text-center" style="--reveal-delay:120ms">
+          <span class="lp-stat-num block text-3xl sm:text-4xl font-bold ln-mono text-[#f7f8f8]" data-count="52" data-suffix="">0</span>
+          <span class="block text-[12px] text-[#8a8f98] mt-2">Studio audio parts</span>
         </div>
-        <div class="reveal" style="--reveal-delay:240ms">
-          <span class="lp-stat-num block text-3xl md:text-4xl font-extrabold lp-serif tabular-nums text-[#111827]" data-count="4" data-suffix="">0</span>
-          <div class="w-7 h-1 bg-[#FACC15] rounded-full mx-auto my-2"></div>
-          <span class="block text-[11px] text-[#4B5563] font-bold uppercase tracking-widest">Skills Covered</span>
+        <div class="reveal px-4 text-center" style="--reveal-delay:180ms">
+          <span class="lp-stat-num block text-3xl sm:text-4xl font-bold ln-mono text-[#f7f8f8]" data-count="16" data-suffix="+">0</span>
+          <span class="block text-[12px] text-[#8a8f98] mt-2">Strategy modules</span>
         </div>
       </div>
     </section>
 
-    <!-- Features Section: Asymmetric Bento Grid for Students -->
-    <section id="features" class="py-24 px-6 relative z-10 bg-white">
+    <div class="ln-hairline-divider max-w-6xl mx-auto w-full"></div>
+
+    <!-- Features Section: Asymmetric 2×2 Hairline Bento Grid -->
+    <section id="features" class="py-24 sm:py-28 px-6 relative z-10">
       <div class="max-w-6xl mx-auto">
         <div class="max-w-2xl mb-14 reveal">
-          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#854D0E] mb-3">
-            <span class="w-5 h-0.5 bg-[#FACC15]"></span>
-            <span>For Students</span>
-          </div>
-          <h2 class="lp-serif text-3xl md:text-4xl font-extrabold text-[#111827]">Everything Needed to Hit Your Target Band</h2>
-          <p class="lp-muted lp-reading text-sm md:text-base mt-3">Built to mirror official exam conditions — no distractions, just focused practice and immediate band feedback.</p>
+          <p class="text-[12px] ln-mono text-[#FACC15] mb-3">For students</p>
+          <h2 class="ln-display text-3xl sm:text-4xl font-bold text-[#f7f8f8]">Everything needed to reach your target band.</h2>
+          <p class="text-[#8a8f98] text-[15px] sm:text-base mt-3 leading-relaxed">
+            Built to mirror official Cambridge test conditions — crisp booklets, accurate audio timings, and zero distractions.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <!-- Bento Card 1 (Marquee Wide) -->
-          <div class="md:col-span-7 lp-card reveal rounded-3xl p-7 sm:p-8 flex flex-col justify-between bg-white" style="--reveal-delay:0ms">
+        <div class="ln-bento-grid grid grid-cols-1 md:grid-cols-12 gap-px reveal">
+          <!-- Cell 1 (Wide) -->
+          <div class="md:col-span-7 ln-bento-cell p-7 sm:p-9 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-4 mb-5">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-[#854D0E]">01 · Exam Simulator</span>
-                <span class="text-xs font-mono font-bold text-[#111827] bg-[#FEF9C3] border border-[#FDE047] px-2.5 py-1 rounded-lg tabular-nums">12 Full Tests</span>
+              <div class="flex items-center justify-between gap-4 mb-5 text-[12px] ln-mono">
+                <span class="text-[#8a8f98]">01 · Exam simulator</span>
+                <span class="text-[#FACC15]">12 Cambridge + 10 original</span>
               </div>
-              <h3 class="lp-serif font-extrabold text-xl sm:text-2xl text-[#111827] mb-2.5">Official Cambridge Mock Booklets</h3>
-              <p class="lp-muted lp-reading text-sm leading-relaxed max-w-xl">
-                Full-length Listening, Reading, and Writing tests from Cambridge IELTS 18, 19, and 20 — formatted like the real paper booklet with strict 60-minute timers and instant answer review.
+              <h3 class="ln-display font-bold text-xl sm:text-2xl text-[#f7f8f8] mb-2.5">Official mock test booklets</h3>
+              <p class="text-[#8a8f98] text-[14px] leading-relaxed max-w-xl">
+                Full-length Listening, Reading, and Writing tests from Cambridge IELTS 18, 19, and 20 plus 10 original practice sets — boxed form layouts, strict timers, and order-independent scoring.
               </p>
             </div>
-            <div class="mt-7 pt-5 border-t border-[#E5E7EB] grid grid-cols-3 gap-4 text-left">
+            <div class="mt-8 pt-6 border-t border-white/[0.07] grid grid-cols-3 gap-4">
               <div>
-                <span class="block text-xs font-bold text-[#111827]">Listening</span>
-                <span class="text-[11px] text-[#6B7280] font-mono tabular-nums">40 Qs · 30m</span>
+                <span class="block text-[13px] font-semibold text-[#f7f8f8]">Listening</span>
+                <span class="text-[12px] text-[#62666d] ln-mono">40 Qs · 30m</span>
               </div>
               <div>
-                <span class="block text-xs font-bold text-[#111827]">Reading</span>
-                <span class="text-[11px] text-[#6B7280] font-mono tabular-nums">3 Passages · 60m</span>
+                <span class="block text-[13px] font-semibold text-[#f7f8f8]">Reading</span>
+                <span class="text-[12px] text-[#62666d] ln-mono">3 Passages · 60m</span>
               </div>
               <div>
-                <span class="block text-xs font-bold text-[#111827]">Writing</span>
-                <span class="text-[11px] text-[#6B7280] font-mono tabular-nums">Tasks 1 &amp; 2</span>
+                <span class="block text-[13px] font-semibold text-[#f7f8f8]">Writing</span>
+                <span class="text-[12px] text-[#62666d] ln-mono">Tasks 1 &amp; 2</span>
               </div>
             </div>
           </div>
 
-          <!-- Bento Card 2 (Sunlit Yellow Feature Card) -->
-          <div class="md:col-span-5 rounded-3xl p-7 sm:p-8 flex flex-col justify-between bg-[#FEFCE8] border border-[#FDE047] reveal transition hover:-translate-y-0.5 hover:shadow-lg" style="--reveal-delay:80ms">
+          <!-- Cell 2 -->
+          <div class="md:col-span-5 ln-bento-cell p-7 sm:p-9 flex flex-col justify-between">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[#854D0E] block mb-4">02 · Skill-Builder Vault</span>
-              <h3 class="lp-serif font-extrabold text-xl sm:text-2xl text-[#111827] mb-2.5">16+ Interactive Study Modules</h3>
-              <p class="text-[#4B5563] lp-reading text-sm leading-relaxed">
-                Step-by-step blueprints for Reading Detective, Writing Architecture, Paraphrasing, Grammar Accuracy, UKVI General Training, and PTE Academic.
+              <span class="block text-[12px] ln-mono text-[#8a8f98] mb-5">02 · Skill-builder vault</span>
+              <h3 class="ln-display font-bold text-xl sm:text-2xl text-[#f7f8f8] mb-2.5">16+ interactive study modules</h3>
+              <p class="text-[#8a8f98] text-[14px] leading-relaxed">
+                Step-by-step blueprints covering Reading Detective, Writing Architecture, Paraphrasing, Grammar Accuracy, UKVI General Training, and PTE Academic.
               </p>
             </div>
-            <div class="mt-7 pt-5 border-t border-[#FDE047] flex items-center justify-between text-xs font-bold text-[#111827]">
-              <span>Track target-band readiness</span>
-              <span class="font-mono bg-[#FACC15] px-2.5 py-1 rounded-lg tabular-nums">Band 7.0 – 8.5</span>
+            <div class="mt-8 pt-6 border-t border-white/[0.07] flex items-center justify-between text-[12px]">
+              <span class="text-[#8a8f98]">Target-band readiness</span>
+              <span class="ln-mono text-[#f7f8f8]">Band 7.0 – 8.5</span>
             </div>
           </div>
 
-          <!-- Bento Card 3 (Speaking Studio) -->
-          <div class="md:col-span-5 lp-card reveal rounded-3xl p-7 sm:p-8 flex flex-col justify-between bg-white" style="--reveal-delay:140ms">
+          <!-- Cell 3 -->
+          <div class="md:col-span-5 ln-bento-cell p-7 sm:p-9 flex flex-col justify-between">
             <div>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[#854D0E] block mb-4">03 · Audio Studio</span>
-              <h3 class="lp-serif font-extrabold text-xl text-[#111827] mb-2">Speaking Cue Card Recorder</h3>
-              <p class="lp-muted lp-reading text-sm leading-relaxed">
-                Practice Parts 1, 2, and 3 with built-in 1-minute prep and 2-minute talk timers, synthesized examiner beep cues, and instant WAV playback.
+              <span class="block text-[12px] ln-mono text-[#8a8f98] mb-5">03 · Audio studio</span>
+              <h3 class="ln-display font-bold text-xl text-[#f7f8f8] mb-2.5">Speaking cue card recorder</h3>
+              <p class="text-[#8a8f98] text-[14px] leading-relaxed">
+                Practice Parts 1, 2, and 3 in the browser with 1-minute prep and 2-minute talk clocks, examiner beep cues, and instant WAV playback.
               </p>
             </div>
-            <div class="mt-6 pt-5 border-t border-[#E5E7EB] flex items-center gap-4">
+            <div class="mt-8 pt-6 border-t border-white/[0.07] flex items-center gap-6">
               <div>
-                <span class="text-[10px] font-bold uppercase text-[#854D0E] block">Prep Clock</span>
-                <span class="font-mono font-extrabold text-base text-[#111827] tabular-nums">01:00</span>
+                <span class="block text-[11px] text-[#62666d]">Prep clock</span>
+                <span class="ln-mono font-semibold text-base text-[#f7f8f8]">01:00</span>
               </div>
-              <div class="h-7 w-px bg-[#E5E7EB]"></div>
+              <div class="h-7 w-px bg-white/[0.08]"></div>
               <div>
-                <span class="text-[10px] font-bold uppercase text-[#6B7280] block">Talk Clock</span>
-                <span class="font-mono font-extrabold text-base text-[#111827] tabular-nums">02:00</span>
+                <span class="block text-[11px] text-[#62666d]">Talk clock</span>
+                <span class="ln-mono font-semibold text-base text-[#FACC15]">02:00</span>
               </div>
             </div>
           </div>
 
-          <!-- Bento Card 4 (50 Task 2 Essays) -->
-          <div class="md:col-span-7 lp-card reveal rounded-3xl p-7 sm:p-8 flex flex-col justify-between bg-white" style="--reveal-delay:200ms">
+          <!-- Cell 4 (Wide) -->
+          <div class="md:col-span-7 ln-bento-cell p-7 sm:p-9 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-4 mb-4">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-[#854D0E]">04 · Writing Lab</span>
-                <span class="text-xs font-mono font-bold text-[#854D0E] tabular-nums">50 Prompts + Band 8 Models</span>
+              <div class="flex items-center justify-between gap-4 mb-5 text-[12px] ln-mono">
+                <span class="text-[#8a8f98]">04 · Writing lab</span>
+                <span class="text-[#8a8f98]">50 prompts + Band 8 models</span>
               </div>
-              <h3 class="lp-serif font-extrabold text-xl text-[#111827] mb-2">Task 2 Essay Practice &amp; 4-Pillar Grading</h3>
-              <p class="lp-muted lp-reading text-sm leading-relaxed">
-                Draft 250+ word essays across Opinion, Discussion, Advantage/Disadvantage, Problem-Solution, and Two-Part prompts with fill-in-the-blank templates and automated band scoring.
+              <h3 class="ln-display font-bold text-xl text-[#f7f8f8] mb-2.5">Task 2 essay practice &amp; 4-pillar grading</h3>
+              <p class="text-[#8a8f98] text-[14px] leading-relaxed max-w-xl">
+                Draft 250+ word essays across Opinion, Discussion, Advantage/Disadvantage, Problem-Solution, and Two-Part prompts with structured templates and criterion breakdown.
               </p>
             </div>
-            <div class="mt-6 pt-5 border-t border-[#E5E7EB] grid grid-cols-4 gap-3 text-center">
+            <div class="mt-8 pt-6 border-t border-white/[0.07] grid grid-cols-4 gap-3 text-left">
               <div>
-                <span class="block text-[10px] font-bold text-[#6B7280] uppercase">Task Resp.</span>
-                <span class="font-mono font-extrabold text-sm text-[#111827] tabular-nums">TR</span>
+                <span class="block text-[11px] text-[#62666d]">Task response</span>
+                <span class="ln-mono font-semibold text-sm text-[#f7f8f8]">TR</span>
               </div>
               <div>
-                <span class="block text-[10px] font-bold text-[#6B7280] uppercase">Coherence</span>
-                <span class="font-mono font-extrabold text-sm text-[#111827] tabular-nums">CC</span>
+                <span class="block text-[11px] text-[#62666d]">Coherence</span>
+                <span class="ln-mono font-semibold text-sm text-[#f7f8f8]">CC</span>
               </div>
               <div>
-                <span class="block text-[10px] font-bold text-[#6B7280] uppercase">Lexical</span>
-                <span class="font-mono font-extrabold text-sm text-[#111827] tabular-nums">LR</span>
+                <span class="block text-[11px] text-[#62666d]">Lexical</span>
+                <span class="ln-mono font-semibold text-sm text-[#f7f8f8]">LR</span>
               </div>
               <div>
-                <span class="block text-[10px] font-bold text-[#6B7280] uppercase">Grammar</span>
-                <span class="font-mono font-extrabold text-sm text-[#111827] tabular-nums">GRA</span>
+                <span class="block text-[11px] text-[#62666d]">Grammar</span>
+                <span class="ln-mono font-semibold text-sm text-[#f7f8f8]">GRA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive IELTS Band Score Calculator Strip -->
+        <div class="mt-10 ln-surface p-6 sm:p-8 reveal" style="--reveal-delay:100ms">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="lg:w-64 shrink-0">
+              <div class="flex items-center gap-2 mb-2">
+                <button type="button" id="lp-band-mode-listening" onclick="setLpBandMode('listening')" class="ln-tab-btn is-active text-[12px] px-2.5 py-1">Listening</button>
+                <button type="button" id="lp-band-mode-reading" onclick="setLpBandMode('reading')" class="ln-tab-btn text-[12px] px-2.5 py-1">Reading</button>
+              </div>
+              <h3 class="ln-display text-base font-bold text-[#f7f8f8]">Raw-to-band estimator</h3>
+              <p class="text-[12px] text-[#8a8f98] mt-0.5">Official IELTS Academic scale.</p>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between text-[12px] ln-mono text-[#8a8f98] mb-3">
+                <span>Correct answers</span>
+                <span class="text-[#f7f8f8]"><strong id="lp-band-raw" class="text-[#FACC15]">32</strong> / 40</span>
+              </div>
+              <input id="lp-band-slider" type="range" min="10" max="40" value="32" oninput="updateLpBandCalc(this.value)" aria-label="Correct answers out of 40" class="ln-range" />
+              <div class="flex justify-between text-[10px] ln-mono text-[#62666d] mt-2">
+                <span>10</span>
+                <span>20</span>
+                <span>30</span>
+                <span>40</span>
+              </div>
+            </div>
+
+            <div class="lg:w-44 lg:pl-6 lg:border-l lg:border-white/[0.08] flex lg:flex-col items-baseline lg:items-end justify-between shrink-0">
+              <span class="text-[11px] ln-mono text-[#8a8f98]">Estimated band</span>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="lp-band-score" class="ln-mono text-3xl sm:text-4xl font-bold text-[#f7f8f8]">7.5</span>
+                <span id="lp-band-cefr" class="ln-mono text-[12px] text-[#FACC15]">C1</span>
               </div>
             </div>
           </div>
@@ -1279,136 +2492,351 @@
       </div>
     </section>
 
-    <!-- Consultancies Section: Editorial Split -->
-    <section id="consultancies" class="lp-section-alt py-24 px-6 relative z-10">
-      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+    <div class="ln-hairline-divider max-w-6xl mx-auto w-full"></div>
+
+    <!-- Consultancies & Coaches Split -->
+    <section id="consultancies" class="py-24 sm:py-28 px-6 relative z-10">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div class="lg:col-span-5 reveal">
-          <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#854D0E] mb-3">
-            <span class="w-5 h-0.5 bg-[#FACC15]"></span>
-            <span>For Consultancies &amp; Coaches</span>
-          </div>
-          <h2 class="lp-serif text-3xl md:text-4xl font-extrabold text-[#111827] mb-4">Run Your Whole IELTS Batch From One Roster</h2>
-          <p class="lp-muted lp-reading text-sm md:text-base leading-relaxed mb-7">
-            Onboard students in seconds with zero-password login links, evaluate speaking interviews live, and keep every mock exam grade synced across your teaching team.
+          <p class="text-[12px] ln-mono text-[#FACC15] mb-3">For consultancies &amp; coaches</p>
+          <h2 class="ln-display text-3xl sm:text-4xl font-bold text-[#f7f8f8] mb-4">Run your entire IELTS batch from one roster.</h2>
+          <p class="text-[#8a8f98] text-[15px] leading-relaxed mb-8">
+            Onboard students in seconds with zero-password login links, evaluate speaking interviews live, and keep every mock grade synced across your teaching team.
           </p>
-          <button onclick="openAccessModal()" class="lp-btn-primary px-7 py-3.5 font-extrabold rounded-full text-xs sm:text-sm whitespace-nowrap shadow-sm">
-            Set Up Institute Portal →
+          <button onclick="openAccessModal()" class="ln-btn-primary px-6 py-3 text-[13px] inline-flex items-center gap-2 whitespace-nowrap">
+            <span>Set up institute portal</span>
+            <span aria-hidden="true">→</span>
           </button>
         </div>
 
-        <div class="lg:col-span-7 bg-white border border-[#E5E7EB] rounded-3xl divide-y divide-[#E5E7EB] overflow-hidden shadow-xs reveal" style="--reveal-delay:100ms">
-          <div class="p-6 sm:p-7 flex items-start gap-5">
-            <span class="w-9 h-9 rounded-xl bg-[#FEF9C3] border border-[#FDE047] text-[#854D0E] font-mono font-extrabold text-xs flex items-center justify-center shrink-0 tabular-nums">01</span>
+        <div class="lg:col-span-7 border-t border-b border-white/[0.08] divide-y divide-white/[0.08] reveal" style="--reveal-delay:80ms">
+          <div class="py-6 flex items-start gap-5">
+            <span class="ln-mono text-[12px] text-[#FACC15] pt-0.5 shrink-0">01</span>
             <div>
-              <h3 class="lp-serif font-bold text-base text-[#111827]">Institutional Student Roster &amp; CSV Sync</h3>
-              <p class="lp-muted lp-reading text-xs sm:text-sm mt-1 leading-relaxed">Manage student targets, access durations, tuition status, and bulk CSV imports/exports without messy spreadsheets.</p>
+              <h3 class="ln-display font-semibold text-[16px] text-[#f7f8f8]">Institutional student roster &amp; CSV sync</h3>
+              <p class="text-[#8a8f98] text-[14px] mt-1 leading-relaxed">Manage student targets, access durations, tuition status, and bulk CSV imports or exports without messy spreadsheets.</p>
             </div>
           </div>
-          <div class="p-6 sm:p-7 flex items-start gap-5">
-            <span class="w-9 h-9 rounded-xl bg-[#FEF9C3] border border-[#FDE047] text-[#854D0E] font-mono font-extrabold text-xs flex items-center justify-center shrink-0 tabular-nums">02</span>
+          <div class="py-6 flex items-start gap-5">
+            <span class="ln-mono text-[12px] text-[#FACC15] pt-0.5 shrink-0">02</span>
             <div>
-              <h3 class="lp-serif font-bold text-base text-[#111827]">Live 1-on-1 Speaking Interview Grader</h3>
-              <p class="lp-muted lp-reading text-xs sm:text-sm mt-1 leading-relaxed">Score Fluency, Vocabulary, Grammar, and Pronunciation during mock interviews and publish feedback directly to the student's report.</p>
+              <h3 class="ln-display font-semibold text-[16px] text-[#f7f8f8]">Live 1-on-1 speaking interview grader</h3>
+              <p class="text-[#8a8f98] text-[14px] mt-1 leading-relaxed">Score Fluency, Vocabulary, Grammar, and Pronunciation during mock interviews and publish feedback straight to the student's report.</p>
             </div>
           </div>
-          <div class="p-6 sm:p-7 flex items-start gap-5">
-            <span class="w-9 h-9 rounded-xl bg-[#FEF9C3] border border-[#FDE047] text-[#854D0E] font-mono font-extrabold text-xs flex items-center justify-center shrink-0 tabular-nums">03</span>
+          <div class="py-6 flex items-start gap-5">
+            <span class="ln-mono text-[12px] text-[#FACC15] pt-0.5 shrink-0">03</span>
             <div>
-              <h3 class="lp-serif font-bold text-base text-[#111827]">Auto-Synced Mock &amp; Writing Grades</h3>
-              <p class="lp-muted lp-reading text-xs sm:text-sm mt-1 leading-relaxed">Every Listening, Reading, and Writing submission flows straight into the student's cloud profile and your teacher review feed.</p>
+              <h3 class="ln-display font-semibold text-[16px] text-[#f7f8f8]">Auto-synced mock &amp; writing grades</h3>
+              <p class="text-[#8a8f98] text-[14px] mt-1 leading-relaxed">Every Listening, Reading, and Writing submission flows directly into the student's cloud profile and your teacher review feed.</p>
             </div>
           </div>
-          <div class="p-6 sm:p-7 flex items-start gap-5">
-            <span class="w-9 h-9 rounded-xl bg-[#FEF9C3] border border-[#FDE047] text-[#854D0E] font-mono font-extrabold text-xs flex items-center justify-center shrink-0 tabular-nums">04</span>
+          <div class="py-6 flex items-start gap-5">
+            <span class="ln-mono text-[12px] text-[#FACC15] pt-0.5 shrink-0">04</span>
             <div>
-              <h3 class="lp-serif font-bold text-base text-[#111827]">One-Click Student Login Links</h3>
-              <p class="lp-muted lp-reading text-xs sm:text-sm mt-1 leading-relaxed">Share a private student access link so learners open their study vault and mock exams immediately — no forgotten passwords.</p>
+              <h3 class="ln-display font-semibold text-[16px] text-[#f7f8f8]">One-click passwordless student login links</h3>
+              <p class="text-[#8a8f98] text-[14px] mt-1 leading-relaxed">Share a private student access link so learners open their study vault and mock exams immediately — no forgotten passwords.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pricing Preview Section -->
-    <section id="pricing" class="py-24 px-6 relative z-10 bg-white">
+    <div class="ln-hairline-divider max-w-6xl mx-auto w-full"></div>
+
+    <!-- Pricing Section (Consultancies + Individual Student Switch & Live Price Breakdown) -->
+    <section id="pricing" class="py-24 sm:py-28 px-6 relative z-10">
       <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-16 reveal">
-          <span class="text-xs font-extrabold text-[#854D0E] uppercase tracking-widest block mb-2">One Price. Every Feature. No Surprises.</span>
-          <h2 class="lp-serif text-3xl md:text-4xl font-extrabold text-[#111827]">Less than the cost of one student's tuition. Serves your whole class.</h2>
-          <p class="lp-muted lp-reading text-sm mt-3 max-w-lg mx-auto">Every plan unlocks the entire platform — 16+ modules, Cambridge mock exams, the CRM roster, and the live speaking grader. You only ever pay for classroom seats.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="lp-card reveal rounded-3xl p-7 flex flex-col" style="--reveal-delay:0ms">
-            <span class="text-xs font-bold text-[#6B7280] uppercase tracking-widest">Starter</span>
-            <div class="mt-3 flex items-baseline gap-1">
-              <span class="lp-serif text-3xl font-extrabold tabular-nums text-[#111827]">Rs. 5,000</span>
-              <span class="lp-muted text-xs">/ 30 days</span>
-            </div>
-            <span class="text-xs font-bold text-[#A16207] mt-1 tabular-nums">≈ Rs. 500 per student / month</span>
-            <span class="text-xs lp-muted mt-2">Up to 10 students</span>
-            <ul class="mt-6 space-y-2.5 text-xs text-[#374151] flex-1">
-              <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FEF9C3] text-[#854D0E] font-bold flex items-center justify-center text-[10px]">✓</span> Full 16+ module vault</li>
-              <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FEF9C3] text-[#854D0E] font-bold flex items-center justify-center text-[10px]">✓</span> Cambridge mock exams</li>
-              <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FEF9C3] text-[#854D0E] font-bold flex items-center justify-center text-[10px]">✓</span> Speaking cue recorder</li>
-            </ul>
-            <button onclick="openAccessModal()" class="lp-btn-secondary mt-7 w-full py-3 font-bold rounded-full text-xs transition">Get Started</button>
-          </div>
-          <div class="lp-pricing-popular reveal rounded-3xl p-7 flex flex-col relative" style="--reveal-delay:60ms">
-            <span class="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-black uppercase tracking-widest bg-[#FACC15] text-[#111827] px-3.5 py-1 rounded-full whitespace-nowrap shadow-xs border border-[#EAB308]">★ Best Value</span>
-            <span class="text-xs font-extrabold text-[#854D0E] uppercase tracking-widest">Growth</span>
-            <div class="mt-3 flex items-baseline gap-1">
-              <span class="lp-serif text-3xl font-extrabold tabular-nums text-[#111827]">Rs. 8,000</span>
-              <span class="lp-muted text-xs">/ 30 days</span>
-            </div>
-            <span class="text-xs font-bold text-[#A16207] mt-1 tabular-nums">≈ Rs. 320 per student / month</span>
-            <span class="text-xs text-[#374151] mt-2">Up to 25 students</span>
-            <ul class="mt-6 space-y-2.5 text-xs text-[#374151] flex-1">
-              <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FACC15] text-[#111827] font-bold flex items-center justify-center text-[10px]">✓</span> Everything in Starter</li>
-              <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FACC15] text-[#111827] font-bold flex items-center justify-center text-[10px]">✓</span> Institutional CRM &amp; Speaking Grader</li>
-              <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FACC15] text-[#111827] font-bold flex items-center justify-center text-[10px]">✓</span> Cloud sync across devices</li>
-            </ul>
-            <button onclick="openAccessModal()" class="lp-btn-primary mt-7 w-full py-3.5 font-extrabold rounded-full text-xs transition shadow-[0_10px_22px_rgba(250,204,21,0.35)]">Get Started</button>
-          </div>
-          <div class="lp-card reveal rounded-3xl p-7 flex flex-col" style="--reveal-delay:120ms">
-            <span class="text-xs font-bold text-[#6B7280] uppercase tracking-widest">Enterprise</span>
-            <div class="mt-3 flex items-baseline gap-1">
-              <span class="lp-serif text-3xl font-extrabold tabular-nums text-[#111827]">Rs. 24,000</span>
-              <span class="lp-muted text-xs">/ 30 days</span>
-            </div>
-            <span class="text-xs font-bold text-[#A16207] mt-1 tabular-nums">≈ Rs. 240 per student / month</span>
-            <span class="text-xs lp-muted mt-2">Up to 100 students</span>
-            <ul class="mt-6 space-y-2.5 text-xs text-[#374151] flex-1">
-              <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FEF9C3] text-[#854D0E] font-bold flex items-center justify-center text-[10px]">✓</span> Everything in Growth</li>
-              <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FEF9C3] text-[#854D0E] font-bold flex items-center justify-center text-[10px]">✓</span> Priority support</li>
-              <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-[#FEF9C3] text-[#854D0E] font-bold flex items-center justify-center text-[10px]">✓</span> Multi-branch rosters</li>
-            </ul>
-            <button onclick="openAccessModal()" class="lp-btn-secondary mt-7 w-full py-3 font-bold rounded-full text-xs transition">Get Started</button>
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <p class="text-[12px] ln-mono text-[#FACC15] mb-3">Pricing</p>
+          <h2 class="ln-display text-3xl sm:text-4xl font-bold text-[#f7f8f8]">One price. Every feature. Pay only for seats.</h2>
+          <p class="text-[#8a8f98] text-[15px] mt-3 leading-relaxed">
+            Every plan unlocks all 22 mock exams, 16+ modules, and the speaking studio. Click any pack to inspect the full price breakdown.
+          </p>
+
+          <!-- Audience Segmented Switch -->
+          <div class="mt-7 inline-flex items-center gap-1 p-1 rounded-lg border border-white/[0.1] bg-white/[0.03]" role="tablist" aria-label="Pricing audience">
+            <button type="button" role="tab" aria-selected="true" id="lp-price-tab-consultancy" onclick="switchLpPricingAudience('consultancy')" class="ln-tab-btn is-active px-4 py-1.5 text-[13px]">
+              For Consultancies
+            </button>
+            <button type="button" role="tab" aria-selected="false" id="lp-price-tab-student" onclick="switchLpPricingAudience('student')" class="ln-tab-btn px-4 py-1.5 text-[13px]">
+              For Students · Rs. 750
+            </button>
           </div>
         </div>
-        <p class="text-center text-xs lp-muted mt-8">Save up to 25% on 90-day and 365-day terms · 30-day money-back guarantee, no setup fees. Just a student? <button onclick="openAccessModal()" class="text-[#111827] font-bold underline decoration-[#FACC15] decoration-2 underline-offset-2">Access the free student portal</button>.</p>
+
+        <!-- CONSULTANCY PACKS -->
+        <div id="lp-pricing-consultancy" class="lp-pricing-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Starter -->
+          <div role="button" tabindex="0" data-lp-pack="starter" onclick="openLpPriceBreakdown('starter')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLpPriceBreakdown('starter')}" class="ln-surface reveal p-7 flex flex-col cursor-pointer text-left" style="--reveal-delay:0ms">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-semibold text-[#f7f8f8]">Starter</span>
+              <span class="text-[11px] ln-mono text-[#62666d]">10 seats</span>
+            </div>
+            <div class="mt-5 flex items-baseline gap-1.5">
+              <span class="ln-mono text-3xl font-bold text-[#f7f8f8]">Rs. 5,000</span>
+              <span class="text-[12px] text-[#62666d]">/ 30 days</span>
+            </div>
+            <span class="text-[12px] ln-mono text-[#8a8f98] mt-1.5">≈ Rs. 500 per student / month</span>
+            <p class="text-[12px] text-[#62666d] mt-1">Up to 10 students</p>
+            <ul class="mt-7 pt-6 border-t border-white/[0.07] space-y-3 text-[13px] text-[#9ba1a6] flex-1">
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> Full 16+ module vault</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> 22 Cambridge &amp; original mocks</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> Speaking cue recorder</li>
+            </ul>
+            <div class="mt-8 space-y-2">
+              <button type="button" onclick="event.stopPropagation(); openAccessModal()" class="ln-btn-ghost w-full py-2.5 text-[13px]">Get Started</button>
+              <span class="block text-center text-[11px] ln-mono text-[#62666d]">Click card for breakdown →</span>
+            </div>
+          </div>
+
+          <!-- Growth (Highlighted with subtle top hairline) -->
+          <div role="button" tabindex="0" data-lp-pack="growth" onclick="openLpPriceBreakdown('growth')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLpPriceBreakdown('growth')}" class="ln-pricing-featured reveal p-7 flex flex-col cursor-pointer text-left" style="--reveal-delay:60ms">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-semibold text-[#f7f8f8]">Growth</span>
+              <span class="text-[11px] ln-mono text-[#FACC15]">Best value</span>
+            </div>
+            <div class="mt-5 flex items-baseline gap-1.5">
+              <span class="ln-mono text-3xl font-bold text-[#f7f8f8]">Rs. 8,000</span>
+              <span class="text-[12px] text-[#8a8f98]">/ 30 days</span>
+            </div>
+            <span class="text-[12px] ln-mono text-[#FACC15]/90 mt-1.5">≈ Rs. 320 per student / month</span>
+            <p class="text-[12px] text-[#8a8f98] mt-1">Up to 25 students</p>
+            <ul class="mt-7 pt-6 border-t border-white/[0.09] space-y-3 text-[13px] text-[#d1d5db] flex-1">
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> Everything in Starter</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> Institutional CRM &amp; Speaking Grader</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> Cloud sync across devices</li>
+            </ul>
+            <div class="mt-8 space-y-2">
+              <button type="button" onclick="event.stopPropagation(); openAccessModal()" class="ln-btn-primary w-full py-2.5 text-[13px]">Get Started</button>
+              <span class="block text-center text-[11px] ln-mono text-[#8a8f98]">Click card for breakdown →</span>
+            </div>
+          </div>
+
+          <!-- Enterprise -->
+          <div role="button" tabindex="0" data-lp-pack="enterprise" onclick="openLpPriceBreakdown('enterprise')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLpPriceBreakdown('enterprise')}" class="ln-surface reveal p-7 flex flex-col cursor-pointer text-left" style="--reveal-delay:120ms">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-semibold text-[#f7f8f8]">Enterprise</span>
+              <span class="text-[11px] ln-mono text-[#62666d]">100 seats</span>
+            </div>
+            <div class="mt-5 flex items-baseline gap-1.5">
+              <span class="ln-mono text-3xl font-bold text-[#f7f8f8]">Rs. 24,000</span>
+              <span class="text-[12px] text-[#62666d]">/ 30 days</span>
+            </div>
+            <span class="text-[12px] ln-mono text-[#8a8f98] mt-1.5">≈ Rs. 240 per student / month</span>
+            <p class="text-[12px] text-[#62666d] mt-1">Up to 100 students</p>
+            <ul class="mt-7 pt-6 border-t border-white/[0.07] space-y-3 text-[13px] text-[#9ba1a6] flex-1">
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> Everything in Growth</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> Priority support</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> Multi-branch rosters</li>
+            </ul>
+            <div class="mt-8 space-y-2">
+              <button type="button" onclick="event.stopPropagation(); openAccessModal()" class="ln-btn-ghost w-full py-2.5 text-[13px]">Get Started</button>
+              <span class="block text-center text-[11px] ln-mono text-[#62666d]">Click card for breakdown →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INDIVIDUAL STUDENT PASS -->
+        <div id="lp-pricing-student" class="hidden max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div role="button" tabindex="0" data-lp-pack="student" onclick="openLpPriceBreakdown('student')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLpPriceBreakdown('student')}" class="md:col-span-7 ln-pricing-featured p-7 sm:p-8 flex flex-col cursor-pointer text-left">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-semibold text-[#f7f8f8]">Student Self-Study Pass</span>
+              <span class="text-[11px] ln-mono text-[#FACC15]">1 student</span>
+            </div>
+            <div class="mt-5 flex items-baseline gap-1.5">
+              <span class="ln-mono text-3xl sm:text-4xl font-bold text-[#f7f8f8]">Rs. 750</span>
+              <span class="text-[12px] text-[#8a8f98]">/ 30 days</span>
+            </div>
+            <span class="text-[12px] ln-mono text-[#FACC15]/90 mt-1.5">≈ Rs. 25 per day · Rs. 34 per mock test</span>
+            <p class="text-[12px] text-[#8a8f98] mt-1">Full individual access, no institute required</p>
+            <ul class="mt-7 pt-6 border-t border-white/[0.09] space-y-3 text-[13px] text-[#d1d5db] flex-1">
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> All 22 full mock exams (1,400 questions)</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> 52 verified studio listening audios</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> 16+ strategy modules &amp; 50 Task 2 prompts</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#FACC15] ln-mono text-xs">✓</span> Browser speaking cue recorder &amp; WAV replay</li>
+            </ul>
+            <div class="mt-8 space-y-2">
+              <button type="button" onclick="event.stopPropagation(); openAccessModal()" class="ln-btn-primary w-full py-2.5 text-[13px]">Get Student Pass</button>
+              <span class="block text-center text-[11px] ln-mono text-[#8a8f98]">Click card for breakdown →</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 ln-surface p-7 flex flex-col justify-between text-left">
+            <div>
+              <span class="text-[11px] ln-mono text-[#8a8f98]">Enrolled at an institute?</span>
+              <h3 class="ln-display text-lg font-bold text-[#f7f8f8] mt-2">Included with your class</h3>
+              <p class="text-[13px] text-[#8a8f98] mt-2 leading-relaxed">
+                If your consultancy already uses ViATestPrep, your seat is covered. Open the portal using the private login link from your teacher.
+              </p>
+            </div>
+            <div class="mt-7 pt-5 border-t border-white/[0.07]">
+              <div class="flex items-center justify-between text-[12px] ln-mono text-[#8a8f98] mb-4">
+                <span>Extra student fee</span>
+                <span class="text-[#f7f8f8] font-semibold">Rs. 0</span>
+              </div>
+              <button type="button" onclick="openAccessModal()" class="ln-btn-ghost w-full py-2.5 text-[13px]">Sign in with class link</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE INLINE PRICE BREAKDOWN PANEL -->
+        <div id="lp-price-breakdown" class="hidden mt-8 ln-surface p-6 sm:p-8 text-left">
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-white/[0.08]">
+            <div>
+              <p class="text-[11px] ln-mono text-[#FACC15]">Price breakdown</p>
+              <h3 class="ln-display text-xl font-bold text-[#f7f8f8] mt-1">
+                <span id="lp-bd-title">Growth</span>
+                <span class="text-[13px] font-normal ln-mono text-[#8a8f98] ml-2" id="lp-bd-seats">Up to 25 students</span>
+              </h3>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="inline-flex items-center gap-1 p-1 rounded-lg border border-white/[0.09] bg-white/[0.03]" role="tablist" aria-label="Billing term">
+                <button type="button" data-lp-term="30" onclick="setLpPriceTerm(30)" class="ln-tab-btn is-active text-[12px] px-2.5 py-1">30 days</button>
+                <button type="button" data-lp-term="90" onclick="setLpPriceTerm(90)" class="ln-tab-btn text-[12px] px-2.5 py-1">90d · −15%</button>
+                <button type="button" data-lp-term="365" onclick="setLpPriceTerm(365)" class="ln-tab-btn text-[12px] px-2.5 py-1">365d · −25%</button>
+              </div>
+              <button type="button" onclick="closeLpPriceBreakdown()" aria-label="Close price breakdown" class="w-8 h-8 rounded-md border border-white/[0.1] text-[#8a8f98] hover:text-[#f7f8f8] hover:border-white/[0.2] flex items-center justify-center text-sm transition-colors">✕</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
+            <!-- Left: Itemized Ledger -->
+            <div class="lg:col-span-7 space-y-3 text-[13px]">
+              <div class="flex items-center justify-between py-1.5 border-b border-white/[0.06]">
+                <span class="text-[#9ba1a6]" id="lp-bd-base-label">Base rate (Rs. 8,000 × 1 month)</span>
+                <span class="ln-mono text-[#f7f8f8]" id="lp-bd-base-val">Rs. 8,000</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-white/[0.06]">
+                <span class="text-[#9ba1a6]" id="lp-bd-disc-label">Term discount (0%)</span>
+                <span class="ln-mono text-emerald-300" id="lp-bd-disc-val">Rs. 0</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-white/[0.06]">
+                <span class="text-[#9ba1a6]">Setup, onboarding &amp; cloud sync fees</span>
+                <span class="ln-mono text-[#f7f8f8]">Rs. 0</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-white/[0.06]">
+                <span class="text-[#9ba1a6]">All 22 mock tests &amp; 16+ modules included</span>
+                <span class="ln-mono text-[#8a8f98]">Included</span>
+              </div>
+              <div class="flex items-baseline justify-between pt-3">
+                <div>
+                  <span class="block text-[14px] font-semibold text-[#f7f8f8]">Total payable</span>
+                  <span class="text-[11px] text-[#62666d]" id="lp-bd-period-note">Covers 30 days of full access</span>
+                </div>
+                <span class="ln-mono text-2xl sm:text-3xl font-bold text-[#f7f8f8]" id="lp-bd-total">Rs. 8,000</span>
+              </div>
+            </div>
+
+            <!-- Right: Unit Economics + Action -->
+            <div class="lg:col-span-5 lg:pl-7 lg:border-l lg:border-white/[0.08] flex flex-col justify-between gap-6">
+              <div class="grid grid-cols-3 lg:grid-cols-1 gap-3.5">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                  <span class="text-[11px] text-[#8a8f98]" id="lp-bd-unit-label">Per student / month</span>
+                  <span class="ln-mono text-[15px] font-semibold text-[#FACC15]" id="lp-bd-unit-val">Rs. 320</span>
+                </div>
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                  <span class="text-[11px] text-[#8a8f98]">Effective cost / day</span>
+                  <span class="ln-mono text-[15px] font-semibold text-[#f7f8f8]" id="lp-bd-day-val">Rs. 267</span>
+                </div>
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                  <span class="text-[11px] text-[#8a8f98]">Per mock exam (÷22)</span>
+                  <span class="ln-mono text-[15px] font-semibold text-[#f7f8f8]" id="lp-bd-mock-val">Rs. 15</span>
+                </div>
+              </div>
+              <div class="space-y-2.5">
+                <button type="button" onclick="openAccessModal()" class="ln-btn-primary w-full py-3 text-[13px] inline-flex items-center justify-center gap-2">
+                  <span id="lp-bd-cta">Continue with Growth</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <p class="text-[11px] text-[#62666d] text-center">30-day money-back guarantee · Upgrade seats anytime</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center text-[12px] text-[#8a8f98] mt-9">
+          Save up to 25% on 90-day and 365-day terms <span class="text-white/20 mx-1.5">·</span> 30-day money-back guarantee, no setup fees.
+          <button type="button" onclick="switchLpPricingAudience('student'); openLpPriceBreakdown('student');" class="text-[#f7f8f8] font-semibold underline decoration-[#FACC15]/70 underline-offset-4 hover:text-[#FACC15] transition-colors ml-1">View Rs. 750 student pass</button>.
+        </p>
       </div>
     </section>
 
-    <!-- Final Call-to-Action Strip -->
-    <section class="pb-16 px-6 relative z-10 bg-white">
-      <div class="max-w-5xl mx-auto bg-[#FEFCE8] border-2 border-[#FACC15] rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 reveal">
-        <div>
-          <h2 class="lp-serif text-2xl sm:text-3xl font-extrabold text-[#111827]">Ready to start practicing on real exam papers?</h2>
-          <p class="text-sm text-[#4B5563] mt-1.5">Sign in as a student for free, or open your consultancy classroom roster in minutes.</p>
+    <div class="ln-hairline-divider max-w-6xl mx-auto w-full"></div>
+
+    <!-- Clean Hairline FAQ -->
+    <section class="py-20 px-6 relative z-10">
+      <div class="max-w-3xl mx-auto">
+        <div class="mb-10 reveal">
+          <p class="text-[12px] ln-mono text-[#8a8f98] mb-2">Questions</p>
+          <h2 class="ln-display text-2xl sm:text-3xl font-bold text-[#f7f8f8]">Common details, clearly answered.</h2>
         </div>
-        <button onclick="openAccessModal()" class="lp-btn-primary px-7 py-3.5 font-extrabold rounded-full text-sm whitespace-nowrap shrink-0 shadow-[0_10px_24px_rgba(250,204,21,0.35)]">Open Portal →</button>
+        <div class="border-t border-b border-white/[0.08] divide-y divide-white/[0.08] reveal">
+          <details class="ln-faq py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-[14px] sm:text-[15px] font-medium text-[#f7f8f8]">
+              <span>Are the Cambridge 18–20 questions and audios verified?</span>
+              <span class="ln-faq-icon ln-mono text-[#62666d] text-lg transition-transform duration-150 shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-[13px] sm:text-[14px] text-[#8a8f98] leading-relaxed pr-8">
+              Yes. All 22 full mock tests (1,400 questions) and 52 audio parts are audited for exact announcer splits, zero corrupt frames, official boxed form/table layouts, and order-independent multi-select grading.
+            </p>
+          </details>
+          <details class="ln-faq py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-[14px] sm:text-[15px] font-medium text-[#f7f8f8]">
+              <span>Do students need to install an app or remember passwords?</span>
+              <span class="ln-faq-icon ln-mono text-[#62666d] text-lg transition-transform duration-150 shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-[13px] sm:text-[14px] text-[#8a8f98] leading-relaxed pr-8">
+              No. Everything runs in Chrome, Safari, or Edge on desktop and mobile. Consultancies can generate private one-click login links directly from their roster.
+            </p>
+          </details>
+          <details class="ln-faq py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-[14px] sm:text-[15px] font-medium text-[#f7f8f8]">
+              <span>What happens inside the exam room — is it dark mode too?</span>
+              <span class="ln-faq-icon ln-mono text-[#62666d] text-lg transition-transform duration-150 shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-[13px] sm:text-[14px] text-[#8a8f98] leading-relaxed pr-8">
+              Inside Listening, Reading, and Writing mocks, the interface switches to a calm, high-contrast paper layout engineered to mirror printed and computer-delivered IELTS test booklets.
+            </p>
+          </details>
+          <details class="ln-faq py-5 group">
+            <summary class="flex items-center justify-between gap-4 text-[14px] sm:text-[15px] font-medium text-[#f7f8f8]">
+              <span>Can we upgrade seats mid-month as a new batch joins?</span>
+              <span class="ln-faq-icon ln-mono text-[#62666d] text-lg transition-transform duration-150 shrink-0">+</span>
+            </summary>
+            <p class="mt-3 text-[13px] sm:text-[14px] text-[#8a8f98] leading-relaxed pr-8">
+              Yes. You can move from Starter (10 seats) to Growth (25 seats) or Enterprise (100 seats) anytime without losing student history, scores, or speaking evaluations.
+            </p>
+          </details>
+        </div>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="border-t border-[#E5E7EB] bg-white py-8 px-6 text-xs text-[#6B7280] relative z-10">
+    <!-- Minimal Closing CTA -->
+    <section class="py-20 sm:py-24 px-6 relative z-10">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <h2 class="ln-display text-3xl sm:text-4xl font-bold text-[#f7f8f8]">Practice on the exact format. Walk in calm.</h2>
+        <p class="text-[#8a8f98] text-[15px] mt-3 max-w-lg mx-auto">
+          Sign in as a student for free, or open your consultancy classroom roster in minutes.
+        </p>
+        <div class="mt-8 flex items-center justify-center gap-3.5">
+          <button onclick="openAccessModal()" class="ln-btn-primary px-7 py-3 text-[14px] inline-flex items-center gap-2 whitespace-nowrap">
+            <span>Open Portal</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Single-Row Footer -->
+    <footer class="border-t border-white/[0.08] py-8 px-6 text-[12px] text-[#62666d] relative z-10">
       <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p>© 2026 ViATestPrep. Unified IELTS &amp; PTE Preparation Hub.</p>
-        <div class="flex items-center gap-6 font-semibold">
-          <a href="#features" class="hover:text-[#111827] transition">Modules</a>
-          <a href="#consultancies" class="hover:text-[#111827] transition">Consultancies</a>
-          <a href="#pricing" class="hover:text-[#111827] transition">Pricing</a>
-          <button onclick="openAccessModal()" class="text-[#111827] font-bold hover:underline decoration-[#FACC15] decoration-2">Sign In</button>
+        <div class="flex items-center gap-7">
+          <a href="#features" class="hover:text-[#f7f8f8] transition-colors">Modules</a>
+          <a href="#consultancies" class="hover:text-[#f7f8f8] transition-colors">Consultancies</a>
+          <a href="#pricing" class="hover:text-[#f7f8f8] transition-colors">Pricing</a>
+          <button onclick="openAccessModal()" class="text-[#f7f8f8] font-medium hover:text-[#FACC15] transition-colors">Sign In</button>
         </div>
       </div>
     </footer>
@@ -1435,6 +2863,14 @@
             <span id="studentHeaderMeta" class="text-[10px] font-semibold text-[#854D0E] whitespace-nowrap">Active Student</span>
           </div>
         </div>
+        <button type="button" role="switch" data-vtp-theme-btn onclick="toggleVtpTheme()" aria-label="Toggle lights" title="Flip light switch" class="vtp-theme-toggle">
+          <span class="vtp-rocker-well" aria-hidden="true">
+            <span class="vtp-rocker-paddle">
+              <span class="vtp-rocker-off"></span>
+              <span class="vtp-rocker-on"></span>
+            </span>
+          </span>
+        </button>
         <button onclick="handleLogout()" class="text-xs font-bold text-[#374151] bg-white hover:bg-[#FEF9C3] border border-[#E5E7EB] hover:border-[#FACC15] px-3.5 py-2 rounded-xl transition whitespace-nowrap">Logout</button>
       </div>
     </header>
@@ -1922,11 +3358,27 @@
         </div>
       </div>
       <div class="flex items-center gap-2 md:hidden shrink-0">
+        <button type="button" role="switch" data-vtp-theme-btn onclick="toggleVtpTheme()" aria-label="Toggle lights" title="Flip light switch" class="vtp-theme-toggle">
+          <span class="vtp-rocker-well" aria-hidden="true">
+            <span class="vtp-rocker-paddle">
+              <span class="vtp-rocker-off"></span>
+              <span class="vtp-rocker-on"></span>
+            </span>
+          </span>
+        </button>
         <button id="crmMobileActionsBtn" type="button" onclick="toggleCRMMobileActions()" aria-label="Menu" aria-expanded="false" class="px-3 py-1.5 bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold rounded-xl text-xs transition flex items-center gap-1.5">
           <span>☰</span><span>Menu</span>
         </button>
       </div>
       <div id="crmHeaderActions" class="hidden md:flex items-center gap-2.5 flex-wrap">
+        <button type="button" role="switch" data-vtp-theme-btn onclick="toggleVtpTheme()" aria-label="Toggle lights" title="Flip light switch" class="vtp-theme-toggle hidden md:inline-flex">
+          <span class="vtp-rocker-well" aria-hidden="true">
+            <span class="vtp-rocker-paddle">
+              <span class="vtp-rocker-off"></span>
+              <span class="vtp-rocker-on"></span>
+            </span>
+          </span>
+        </button>
         <button id="crmHeaderDevBtn" onclick="closeCRMMobileActions(); toggleDevConsoleDrawer()" class="hidden px-3.5 py-2 bg-[#FACC15]/15 hover:bg-[#FACC15]/25 border border-[#FACC15]/40 text-[#FDE047] font-extrabold rounded-xl text-xs transition flex items-center gap-1.5 relative min-h-[40px]">
           <span>🔔 Dev Alerts</span>
           <span id="dev-header-badge" class="hidden px-1.5 py-0.5 rounded-full text-[9px] font-black bg-rose-600 text-white tabular-nums">0</span>
@@ -5088,7 +6540,7 @@
         const target = parseInt(el.getAttribute('data-count'), 10) || 0;
         const suffix = el.getAttribute('data-suffix') || '';
         if (prefersReducedMotion || target <= 1) {
-          el.textContent = target + suffix;
+          el.textContent = target.toLocaleString() + suffix;
           return;
         }
         const duration = 900;
@@ -5096,7 +6548,7 @@
         const tick = (now) => {
           const progress = Math.min((now - start) / duration, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.round(eased * target) + suffix;
+          el.textContent = Math.round(eased * target).toLocaleString() + suffix;
           if (progress < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
@@ -5109,7 +6561,7 @@
               statObserver.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.6 });
+        }, { threshold: 0.5 });
         statEls.forEach(el => statObserver.observe(el));
       } else {
         statEls.forEach(animateCount);
@@ -5142,19 +6594,195 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       updateScrollUi();
 
-      // --- Pointer-driven tilt on the hero exam-preview panel (desktop only) ---
+      // --- Subtle pointer spotlight on the Linear showcase frame (desktop only) ---
       const heroPanel = document.getElementById('lp-hero-panel');
       if (heroPanel && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
         heroPanel.addEventListener('mousemove', (e) => {
           const rect = heroPanel.getBoundingClientRect();
-          const px = (e.clientX - rect.left) / rect.width - 0.5;
-          const py = (e.clientY - rect.top) / rect.height - 0.5;
-          heroPanel.style.transform = `perspective(800px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 10).toFixed(2)}deg) scale(1.02)`;
-        });
-        heroPanel.addEventListener('mouseleave', () => {
-          heroPanel.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)';
+          heroPanel.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+          heroPanel.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
         });
       }
+    }
+
+    // --- Landing Page Interactive Preview & Band Score Calculator ---
+    function switchLpPreviewTab(tab) {
+      const panes = ['listening', 'reading', 'writing', 'speaking'];
+      const metaMap = {
+        listening: 'C19 · Test 1',
+        reading: 'C18 · Passage 1',
+        writing: 'Academic · T1/T2',
+        speaking: 'Part 2 · Studio'
+      };
+      panes.forEach(name => {
+        const pane = document.getElementById('lp-pane-' + name);
+        if (pane) pane.classList.toggle('hidden', name !== tab);
+      });
+      document.querySelectorAll('#view-landing [data-lp-tab]').forEach(btn => {
+        const active = btn.getAttribute('data-lp-tab') === tab;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      const meta = document.getElementById('lp-preview-meta');
+      if (meta && metaMap[tab]) meta.textContent = metaMap[tab];
+    }
+
+    function selectLpTfng(btn, choice) {
+      document.querySelectorAll('#lp-pane-reading .ln-tfng-btn').forEach(el => {
+        el.classList.remove('is-correct', 'is-wrong');
+      });
+      const fb = document.getElementById('lp-tfng-feedback');
+      if (choice === 'TRUE') {
+        btn.classList.add('is-correct');
+        if (fb) {
+          fb.textContent = 'Correct — the passage states it uses "only a tenth of the water".';
+          fb.className = 'mt-3 text-[12px] text-emerald-300 min-h-[1.25rem]';
+        }
+      } else {
+        btn.classList.add('is-wrong');
+        if (fb) {
+          fb.textContent = 'Not quite — check the highlighted sentence ("only a tenth of the water").';
+          fb.className = 'mt-3 text-[12px] text-red-300 min-h-[1.25rem]';
+        }
+      }
+    }
+
+    let lpBandCalcMode = 'listening';
+    function setLpBandMode(mode) {
+      lpBandCalcMode = mode === 'reading' ? 'reading' : 'listening';
+      const lBtn = document.getElementById('lp-band-mode-listening');
+      const rBtn = document.getElementById('lp-band-mode-reading');
+      if (lBtn) lBtn.classList.toggle('is-active', lpBandCalcMode === 'listening');
+      if (rBtn) rBtn.classList.toggle('is-active', lpBandCalcMode === 'reading');
+      const slider = document.getElementById('lp-band-slider');
+      if (slider) updateLpBandCalc(slider.value);
+    }
+
+    function updateLpBandCalc(val) {
+      const raw = Math.max(10, Math.min(40, parseInt(val, 10) || 32));
+      const listeningTable = [
+        [39, 9.0], [37, 8.5], [35, 8.0], [32, 7.5], [30, 7.0],
+        [26, 6.5], [23, 6.0], [18, 5.5], [16, 5.0], [13, 4.5], [10, 4.0]
+      ];
+      const readingTable = [
+        [39, 9.0], [37, 8.5], [35, 8.0], [33, 7.5], [30, 7.0],
+        [27, 6.5], [23, 6.0], [19, 5.5], [15, 5.0], [13, 4.5], [10, 4.0]
+      ];
+      const table = lpBandCalcMode === 'reading' ? readingTable : listeningTable;
+      let band = 4.0;
+      for (let i = 0; i < table.length; i++) {
+        if (raw >= table[i][0]) { band = table[i][1]; break; }
+      }
+      const cefr = band >= 8.5 ? 'C2' : band >= 7.0 ? 'C1' : band >= 5.5 ? 'B2' : 'B1';
+      const rawEl = document.getElementById('lp-band-raw');
+      const scoreEl = document.getElementById('lp-band-score');
+      const cefrEl = document.getElementById('lp-band-cefr');
+      if (rawEl) rawEl.textContent = String(raw);
+      if (scoreEl) scoreEl.textContent = band.toFixed(1);
+      if (cefrEl) cefrEl.textContent = cefr;
+    }
+
+    // --- Landing Pricing Audience Switch & Interactive Breakdown ---
+    const LP_PRICING_PACKS = {
+      starter: { name: 'Starter', seats: 10, seatsLabel: 'Up to 10 students', monthly: 5000, isStudent: false },
+      growth: { name: 'Growth', seats: 25, seatsLabel: 'Up to 25 students', monthly: 8000, isStudent: false },
+      enterprise: { name: 'Enterprise', seats: 100, seatsLabel: 'Up to 100 students', monthly: 24000, isStudent: false },
+      student: { name: 'Student Self-Study Pass', seats: 1, seatsLabel: '1 student · Individual', monthly: 750, isStudent: true }
+    };
+    const LP_PRICING_TERMS = {
+      30: { months: 1, days: 30, discount: 0, label: '30 days' },
+      90: { months: 3, days: 90, discount: 0.15, label: '90 days' },
+      365: { months: 12, days: 365, discount: 0.25, label: '365 days' }
+    };
+    let lpSelectedPack = null;
+    let lpSelectedTerm = 30;
+
+    function switchLpPricingAudience(mode) {
+      const isStudent = mode === 'student';
+      const cGrid = document.getElementById('lp-pricing-consultancy');
+      const sGrid = document.getElementById('lp-pricing-student');
+      const cTab = document.getElementById('lp-price-tab-consultancy');
+      const sTab = document.getElementById('lp-price-tab-student');
+      if (cGrid) cGrid.classList.toggle('hidden', isStudent);
+      if (sGrid) sGrid.classList.toggle('hidden', !isStudent);
+      if (cTab) {
+        cTab.classList.toggle('is-active', !isStudent);
+        cTab.setAttribute('aria-selected', !isStudent ? 'true' : 'false');
+      }
+      if (sTab) {
+        sTab.classList.toggle('is-active', isStudent);
+        sTab.setAttribute('aria-selected', isStudent ? 'true' : 'false');
+      }
+      if (lpSelectedPack) {
+        if (isStudent && lpSelectedPack !== 'student') {
+          openLpPriceBreakdown('student', false);
+        } else if (!isStudent && lpSelectedPack === 'student') {
+          openLpPriceBreakdown('growth', false);
+        }
+      }
+    }
+
+    function openLpPriceBreakdown(packKey, shouldScroll) {
+      if (!LP_PRICING_PACKS[packKey]) return;
+      lpSelectedPack = packKey;
+      const panel = document.getElementById('lp-price-breakdown');
+      if (panel) panel.classList.remove('hidden');
+      document.querySelectorAll('#pricing [data-lp-pack]').forEach(card => {
+        const active = card.getAttribute('data-lp-pack') === packKey;
+        card.style.outline = active ? '1.5px solid #FACC15' : '';
+        card.style.outlineOffset = active ? '2px' : '';
+      });
+      renderLpPriceBreakdown();
+      if (shouldScroll !== false && panel) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function closeLpPriceBreakdown() {
+      lpSelectedPack = null;
+      const panel = document.getElementById('lp-price-breakdown');
+      if (panel) panel.classList.add('hidden');
+      document.querySelectorAll('#pricing [data-lp-pack]').forEach(card => {
+        card.style.outline = '';
+        card.style.outlineOffset = '';
+      });
+    }
+
+    function setLpPriceTerm(days) {
+      lpSelectedTerm = LP_PRICING_TERMS[days] ? days : 30;
+      document.querySelectorAll('#lp-price-breakdown [data-lp-term]').forEach(btn => {
+        btn.classList.toggle('is-active', Number(btn.getAttribute('data-lp-term')) === lpSelectedTerm);
+      });
+      renderLpPriceBreakdown();
+    }
+
+    function renderLpPriceBreakdown() {
+      const pack = LP_PRICING_PACKS[lpSelectedPack];
+      const term = LP_PRICING_TERMS[lpSelectedTerm] || LP_PRICING_TERMS[30];
+      if (!pack) return;
+      const fmt = (n) => 'Rs. ' + Math.round(n).toLocaleString();
+      const base = pack.monthly * term.months;
+      const savings = Math.round(base * term.discount);
+      const total = base - savings;
+      const effectiveMonthly = total / term.months;
+      const perStudentMonth = effectiveMonthly / pack.seats;
+      const perDay = total / term.days;
+      const perMockPerStudent = perStudentMonth / 22;
+
+      const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      set('lp-bd-title', pack.name);
+      set('lp-bd-seats', pack.seatsLabel);
+      set('lp-bd-base-label', `Base rate (${fmt(pack.monthly)} × ${term.months} ${term.months === 1 ? 'month' : 'months'})`);
+      set('lp-bd-base-val', fmt(base));
+      set('lp-bd-disc-label', `Term discount (${Math.round(term.discount * 100)}%)`);
+      set('lp-bd-disc-val', savings > 0 ? '− ' + fmt(savings) : 'Rs. 0');
+      set('lp-bd-period-note', `Covers ${term.label} of full access · No auto-hidden fees`);
+      set('lp-bd-total', fmt(total));
+      set('lp-bd-unit-label', pack.isStudent ? 'Effective / month' : 'Per student / month');
+      set('lp-bd-unit-val', fmt(perStudentMonth));
+      set('lp-bd-day-val', fmt(perDay));
+      set('lp-bd-mock-val', fmt(Math.max(1, perMockPerStudent)));
+      set('lp-bd-cta', `Continue with ${pack.isStudent ? 'Student Pass' : pack.name}`);
     }
 
     async function handleLogout() {

@@ -430,44 +430,44 @@ const IELTS_TEST_DATA = {
       {
        "num": 2,
        "type": "FILL",
-       "text": "There will eventually be a daily harvest Of AS MUCH AS _________ in weight of fruit and vegetables.",
+       "text": "There will eventually be a daily harvest of as much as _________ in weight of fruit and vegetables.",
        "location": "Passage 1",
        "instruction": "Questions 1-3<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.<br/>Write your answers in boxes 1-3 on your answer sheet."
       },
       {
        "num": 3,
        "type": "FILL",
-       "text": "It may be possible that the farm's produce will account for as much as 10% of _________ overall.",
+       "text": "It may be possible that the farm's produce will account for as much as 10% of the city's _________ overall.",
        "location": "Passage 1",
        "instruction": "Questions 1-3<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.<br/>Write your answers in boxes 1-3 on your answer sheet."
       },
       {
        "num": 4,
        "type": "FILL",
-       "text": "Identify the missing word (4) in the comparison table: Wide range of _________ used.",
+       "text": "Intensive farming (Growth): wide range of _________ used.",
        "location": "Passage 1",
-       "instruction": "Questions 4-7<br/>Complete the table below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 4-7 on your answer sheet.<br/><table class=\"w-full text-left border-collapse border border-white/10 my-4 text-xs\"><thead><tr class=\"bg-white/5\"><th class=\"p-2 border border-white/10 font-bold\">Category</th><th class=\"p-2 border border-white/10 font-bold\">Intensive Farming</th><th class=\"p-2 border border-white/10 font-bold\">Aeroponic Urban Farming</th></tr></thead><tbody><tr><td class=\"p-2 border border-white/10 font-semibold\">Growth</td><td class=\"p-2 border border-white/10\">Wide range of <b>(4) _________</b> used</td><td class=\"p-2 border border-white/10\">No soil used; nutrients added to water, which is recycled</td></tr><tr><td class=\"p-2 border border-white/10 font-semibold\">Selection</td><td class=\"p-2 border border-white/10\">Quality not good; varieties chosen that can survive long <b>(5) _________</b></td><td class=\"p-2 border border-white/10\">Produce chosen because of its <b>(7) _________</b></td></tr><tr><td class=\"p-2 border border-white/10 font-semibold\">Sale</td><td class=\"p-2 border border-white/10\"><b>(6) _________</b> receive very little of overall income</td><td class=\"p-2 border border-white/10\"></td></tr></tbody></table>"
+       "instruction": "Questions 4-7<br/>Complete the table below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 4-7 on your answer sheet.<br/><table class=\"w-full text-left border-collapse border border-slate-300 my-4 text-xs\"><thead><tr class=\"bg-slate-100\"><th class=\"p-2 border border-slate-300 font-bold\">Category</th><th class=\"p-2 border border-slate-300 font-bold\">Intensive Farming</th><th class=\"p-2 border border-slate-300 font-bold\">Aeroponic Urban Farming</th></tr></thead><tbody><tr><td class=\"p-2 border border-slate-300 font-semibold\">Growth</td><td class=\"p-2 border border-slate-300\">Wide range of <b>(4) _________</b> used</td><td class=\"p-2 border border-slate-300\">No soil used; nutrients added to water, which is recycled</td></tr><tr><td class=\"p-2 border border-slate-300 font-semibold\">Selection</td><td class=\"p-2 border border-slate-300\">Quality not good; varieties of fruit and vegetables chosen that can survive long <b>(5) _________</b></td><td class=\"p-2 border border-slate-300\">Produce chosen because of its <b>(7) _________</b></td></tr><tr><td class=\"p-2 border border-slate-300 font-semibold\">Sale</td><td class=\"p-2 border border-slate-300\"><b>(6) _________</b> receive very little of overall income</td><td class=\"p-2 border border-slate-300\"></td></tr></tbody></table>"
       },
       {
        "num": 5,
        "type": "FILL",
-       "text": "Identify the missing word (5) in the comparison table: Varieties chosen that can survive long _________.",
+       "text": "Intensive farming (Selection): varieties of fruit and vegetables chosen that can survive long _________.",
        "location": "Passage 1",
-       "instruction": "Questions 4-7<br/>Complete the table below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 4-7 on your answer sheet.<br/><table class=\"w-full text-left border-collapse border border-white/10 my-4 text-xs\"><thead><tr class=\"bg-white/5\"><th class=\"p-2 border border-white/10 font-bold\">Category</th><th class=\"p-2 border border-white/10 font-bold\">Intensive Farming</th><th class=\"p-2 border border-white/10 font-bold\">Aeroponic Urban Farming</th></tr></thead><tbody><tr><td class=\"p-2 border border-white/10 font-semibold\">Growth</td><td class=\"p-2 border border-white/10\">Wide range of <b>(4) _________</b> used</td><td class=\"p-2 border border-white/10\">No soil used; nutrients added to water, which is recycled</td></tr><tr><td class=\"p-2 border border-white/10 font-semibold\">Selection</td><td class=\"p-2 border border-white/10\">Quality not good; varieties chosen that can survive long <b>(5) _________</b></td><td class=\"p-2 border border-white/10\">Produce chosen because of its <b>(7) _________</b></td></tr><tr><td class=\"p-2 border border-white/10 font-semibold\">Sale</td><td class=\"p-2 border border-white/10\"><b>(6) _________</b> receive very little of overall income</td><td class=\"p-2 border border-white/10\"></td></tr></tbody></table>"
+       "instruction": "Questions 4-7<br/>Complete the table below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 4-7 on your answer sheet.<br/><table class=\"w-full text-left border-collapse border border-slate-300 my-4 text-xs\"><thead><tr class=\"bg-slate-100\"><th class=\"p-2 border border-slate-300 font-bold\">Category</th><th class=\"p-2 border border-slate-300 font-bold\">Intensive Farming</th><th class=\"p-2 border border-slate-300 font-bold\">Aeroponic Urban Farming</th></tr></thead><tbody><tr><td class=\"p-2 border border-slate-300 font-semibold\">Growth</td><td class=\"p-2 border border-slate-300\">Wide range of <b>(4) _________</b> used</td><td class=\"p-2 border border-slate-300\">No soil used; nutrients added to water, which is recycled</td></tr><tr><td class=\"p-2 border border-slate-300 font-semibold\">Selection</td><td class=\"p-2 border border-slate-300\">Quality not good; varieties of fruit and vegetables chosen that can survive long <b>(5) _________</b></td><td class=\"p-2 border border-slate-300\">Produce chosen because of its <b>(7) _________</b></td></tr><tr><td class=\"p-2 border border-slate-300 font-semibold\">Sale</td><td class=\"p-2 border border-slate-300\"><b>(6) _________</b> receive very little of overall income</td><td class=\"p-2 border border-slate-300\"></td></tr></tbody></table>"
       },
       {
        "num": 6,
        "type": "FILL",
-       "text": "Identify the missing word (6) in the comparison table: _________ receive very little of overall income.",
+       "text": "Intensive farming (Sale): _________ receive very little of overall income.",
        "location": "Passage 1",
-       "instruction": "Questions 4-7<br/>Complete the table below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 4-7 on your answer sheet.<br/><table class=\"w-full text-left border-collapse border border-white/10 my-4 text-xs\"><thead><tr class=\"bg-white/5\"><th class=\"p-2 border border-white/10 font-bold\">Category</th><th class=\"p-2 border border-white/10 font-bold\">Intensive Farming</th><th class=\"p-2 border border-white/10 font-bold\">Aeroponic Urban Farming</th></tr></thead><tbody><tr><td class=\"p-2 border border-white/10 font-semibold\">Growth</td><td class=\"p-2 border border-white/10\">Wide range of <b>(4) _________</b> used</td><td class=\"p-2 border border-white/10\">No soil used; nutrients added to water, which is recycled</td></tr><tr><td class=\"p-2 border border-white/10 font-semibold\">Selection</td><td class=\"p-2 border border-white/10\">Quality not good; varieties chosen that can survive long <b>(5) _________</b></td><td class=\"p-2 border border-white/10\">Produce chosen because of its <b>(7) _________</b></td></tr><tr><td class=\"p-2 border border-white/10 font-semibold\">Sale</td><td class=\"p-2 border border-white/10\"><b>(6) _________</b> receive very little of overall income</td><td class=\"p-2 border border-white/10\"></td></tr></tbody></table>"
+       "instruction": "Questions 4-7<br/>Complete the table below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 4-7 on your answer sheet.<br/><table class=\"w-full text-left border-collapse border border-slate-300 my-4 text-xs\"><thead><tr class=\"bg-slate-100\"><th class=\"p-2 border border-slate-300 font-bold\">Category</th><th class=\"p-2 border border-slate-300 font-bold\">Intensive Farming</th><th class=\"p-2 border border-slate-300 font-bold\">Aeroponic Urban Farming</th></tr></thead><tbody><tr><td class=\"p-2 border border-slate-300 font-semibold\">Growth</td><td class=\"p-2 border border-slate-300\">Wide range of <b>(4) _________</b> used</td><td class=\"p-2 border border-slate-300\">No soil used; nutrients added to water, which is recycled</td></tr><tr><td class=\"p-2 border border-slate-300 font-semibold\">Selection</td><td class=\"p-2 border border-slate-300\">Quality not good; varieties of fruit and vegetables chosen that can survive long <b>(5) _________</b></td><td class=\"p-2 border border-slate-300\">Produce chosen because of its <b>(7) _________</b></td></tr><tr><td class=\"p-2 border border-slate-300 font-semibold\">Sale</td><td class=\"p-2 border border-slate-300\"><b>(6) _________</b> receive very little of overall income</td><td class=\"p-2 border border-slate-300\"></td></tr></tbody></table>"
       },
       {
        "num": 7,
        "type": "FILL",
-       "text": "Identify the missing word (7) in the comparison table: Produce chosen because of its _________.",
+       "text": "Aeroponic urban farming (Selection): produce chosen because of its _________.",
        "location": "Passage 1",
-       "instruction": "Questions 4-7<br/>Complete the table below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 4-7 on your answer sheet.<br/><table class=\"w-full text-left border-collapse border border-white/10 my-4 text-xs\"><thead><tr class=\"bg-white/5\"><th class=\"p-2 border border-white/10 font-bold\">Category</th><th class=\"p-2 border border-white/10 font-bold\">Intensive Farming</th><th class=\"p-2 border border-white/10 font-bold\">Aeroponic Urban Farming</th></tr></thead><tbody><tr><td class=\"p-2 border border-white/10 font-semibold\">Growth</td><td class=\"p-2 border border-white/10\">Wide range of <b>(4) _________</b> used</td><td class=\"p-2 border border-white/10\">No soil used; nutrients added to water, which is recycled</td></tr><tr><td class=\"p-2 border border-white/10 font-semibold\">Selection</td><td class=\"p-2 border border-white/10\">Quality not good; varieties chosen that can survive long <b>(5) _________</b></td><td class=\"p-2 border border-white/10\">Produce chosen because of its <b>(7) _________</b></td></tr><tr><td class=\"p-2 border border-white/10 font-semibold\">Sale</td><td class=\"p-2 border border-white/10\"><b>(6) _________</b> receive very little of overall income</td><td class=\"p-2 border border-white/10\"></td></tr></tbody></table>"
+       "instruction": "Questions 4-7<br/>Complete the table below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 4-7 on your answer sheet.<br/><table class=\"w-full text-left border-collapse border border-slate-300 my-4 text-xs\"><thead><tr class=\"bg-slate-100\"><th class=\"p-2 border border-slate-300 font-bold\">Category</th><th class=\"p-2 border border-slate-300 font-bold\">Intensive Farming</th><th class=\"p-2 border border-slate-300 font-bold\">Aeroponic Urban Farming</th></tr></thead><tbody><tr><td class=\"p-2 border border-slate-300 font-semibold\">Growth</td><td class=\"p-2 border border-slate-300\">Wide range of <b>(4) _________</b> used</td><td class=\"p-2 border border-slate-300\">No soil used; nutrients added to water, which is recycled</td></tr><tr><td class=\"p-2 border border-slate-300 font-semibold\">Selection</td><td class=\"p-2 border border-slate-300\">Quality not good; varieties of fruit and vegetables chosen that can survive long <b>(5) _________</b></td><td class=\"p-2 border border-slate-300\">Produce chosen because of its <b>(7) _________</b></td></tr><tr><td class=\"p-2 border border-slate-300 font-semibold\">Sale</td><td class=\"p-2 border border-slate-300\"><b>(6) _________</b> receive very little of overall income</td><td class=\"p-2 border border-slate-300\"></td></tr></tbody></table>"
       },
       {
        "num": 8,
@@ -1165,7 +1165,7 @@ const IELTS_TEST_DATA = {
        "text": "Why do the students think the Laki eruption of 1783 is so important?",
        "instruction": "Questions 21-24<br/>Choose the correct letter, A, B or C.",
        "options": [
-        "A. __It was the most severe eruption in modern times.",
+        "A. It was the most severe eruption in modern times.",
         "B. It led to the formal study of volcanoes.",
         "C. It had a profound effect on society."
        ]
@@ -1176,7 +1176,7 @@ const IELTS_TEST_DATA = {
        "text": "What surprised Adam about observations made at the time?",
        "instruction": "Questions 21-24<br/>Choose the correct letter, A, B or C.",
        "options": [
-        "A. _ the number of places producing them",
+        "A. the number of places producing them",
         "B. the contradictions in them",
         "C. the lack of scientific data to support them"
        ]
@@ -1206,83 +1206,83 @@ const IELTS_TEST_DATA = {
       {
        "num": 25,
        "type": "MCQ",
-       "text": "Which TWO issues following the Laki eruption does the speaker mention? (Select first issue)",
+       "text": "Which TWO issues following the Laki eruption surprised the students? (Select first issue)",
        "instruction": "Questions 25 and 26<br/>Choose TWO letters, A-E.",
        "options": [
-        "A. A shortage of food",
-        "B. A drop in temperature",
-        "C. An outbreak of disease",
-        "D. An increase in volcanic dust",
-        "E. A decline in solar radiation"
+        "A. how widespread the effects were",
+        "B. how long-lasting the effects were",
+        "C. the number of deaths it caused",
+        "D. the speed at which the volcanic ash cloud spread",
+        "E. how people ignored the warning signs"
        ]
       },
       {
        "num": 26,
        "type": "MCQ",
-       "text": "Which TWO issues following the Laki eruption does the speaker mention? (Select second issue)",
+       "text": "Which TWO issues following the Laki eruption surprised the students? (Select second issue)",
        "instruction": "Questions 25 and 26<br/>Choose TWO letters, A-E.",
        "options": [
-        "A. A shortage of food",
-        "B. A drop in temperature",
-        "C. An outbreak of disease",
-        "D. An increase in volcanic dust",
-        "E. A decline in solar radiation"
+        "A. how widespread the effects were",
+        "B. how long-lasting the effects were",
+        "C. the number of deaths it caused",
+        "D. the speed at which the volcanic ash cloud spread",
+        "E. how people ignored the warning signs"
        ]
       },
       {
        "num": 27,
        "type": "MCQ",
-       "text": "Comment about Laki impact on: Iceland",
-       "instruction": "Questions 27-30<br/>What comment does the speaker make about the Laki eruption's impact on each of the following places?",
+       "text": "Iceland",
+       "instruction": "Questions 27-30<br/>What comment do the students make about the impact of the Laki eruption on the following countries?<br/>Choose FOUR answers from the box and write the correct letter, A-F, next to Questions 27-30.",
        "options": [
         "A. This country suffered the most severe loss of life.",
-        "B. The impact here was mainly economic.",
-        "C. This country experienced the longest period of disruption.",
-        "D. Crop failures here were the most widespread.",
-        "E. This country was the first to recover fully.",
-        "F. The effects here were felt for the longest time."
+        "B. The impact on agriculture was predictable.",
+        "C. There was a significant increase in deaths of young people.",
+        "D. Animals suffered from a sickness.",
+        "E. This country saw the highest rise in food prices in the world.",
+        "F. It caused a particularly harsh winter."
        ]
       },
       {
        "num": 28,
        "type": "MCQ",
-       "text": "Comment about Laki impact on: Great Britain",
-       "instruction": "Questions 27-30<br/>What comment does the speaker make about the Laki eruption's impact on each of the following places?",
+       "text": "Egypt",
+       "instruction": "Questions 27-30<br/>What comment do the students make about the impact of the Laki eruption on the following countries?<br/>Choose FOUR answers from the box and write the correct letter, A-F, next to Questions 27-30.",
        "options": [
         "A. This country suffered the most severe loss of life.",
-        "B. The impact here was mainly economic.",
-        "C. This country experienced the longest period of disruption.",
-        "D. Crop failures here were the most widespread.",
-        "E. This country was the first to recover fully.",
-        "F. The effects here were felt for the longest time."
+        "B. The impact on agriculture was predictable.",
+        "C. There was a significant increase in deaths of young people.",
+        "D. Animals suffered from a sickness.",
+        "E. This country saw the highest rise in food prices in the world.",
+        "F. It caused a particularly harsh winter."
        ]
       },
       {
        "num": 29,
        "type": "MCQ",
-       "text": "Comment about Laki impact on: Germany",
-       "instruction": "Questions 27-30<br/>What comment does the speaker make about the Laki eruption's impact on each of the following places?",
+       "text": "UK",
+       "instruction": "Questions 27-30<br/>What comment do the students make about the impact of the Laki eruption on the following countries?<br/>Choose FOUR answers from the box and write the correct letter, A-F, next to Questions 27-30.",
        "options": [
         "A. This country suffered the most severe loss of life.",
-        "B. The impact here was mainly economic.",
-        "C. This country experienced the longest period of disruption.",
-        "D. Crop failures here were the most widespread.",
-        "E. This country was the first to recover fully.",
-        "F. The effects here were felt for the longest time."
+        "B. The impact on agriculture was predictable.",
+        "C. There was a significant increase in deaths of young people.",
+        "D. Animals suffered from a sickness.",
+        "E. This country saw the highest rise in food prices in the world.",
+        "F. It caused a particularly harsh winter."
        ]
       },
       {
        "num": 30,
        "type": "MCQ",
-       "text": "Comment about Laki impact on: North America",
-       "instruction": "Questions 27-30<br/>What comment does the speaker make about the Laki eruption's impact on each of the following places?",
+       "text": "USA",
+       "instruction": "Questions 27-30<br/>What comment do the students make about the impact of the Laki eruption on the following countries?<br/>Choose FOUR answers from the box and write the correct letter, A-F, next to Questions 27-30.",
        "options": [
         "A. This country suffered the most severe loss of life.",
-        "B. The impact here was mainly economic.",
-        "C. This country experienced the longest period of disruption.",
-        "D. Crop failures here were the most widespread.",
-        "E. This country was the first to recover fully.",
-        "F. The effects here were felt for the longest time."
+        "B. The impact on agriculture was predictable.",
+        "C. There was a significant increase in deaths of young people.",
+        "D. Animals suffered from a sickness.",
+        "E. This country saw the highest rise in food prices in the world.",
+        "F. It caused a particularly harsh winter."
        ]
       }
      ]
@@ -1379,19 +1379,19 @@ const IELTS_TEST_DATA = {
       {
        "num": 3,
        "type": "FILL",
-       "text": "theories about the transportation of the bluestones: — archaeological: builders used _________ to make sledges and rollers",
+       "text": "Archaeological theory: builders used _________ to make sledges and rollers.",
        "instruction": "Questions 1-8<br/>Complete the notes below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.<br/>Write your answers in boxes 1-8 on your answer sheet."
       },
       {
        "num": 4,
        "type": "FILL",
-       "text": "and pulled them on giant baskets hauled by _________.",
+       "text": "Archaeological theory: builders pulled them on giant baskets hauled by _________.",
        "instruction": "Questions 1-8<br/>Complete the notes below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.<br/>Write your answers in boxes 1-8 on your answer sheet."
       },
       {
        "num": 5,
        "type": "FILL",
-       "text": "— geological: they were brought from Wales by _________.",
+       "text": "Geological theory: they were brought from Wales by _________.",
        "instruction": "Questions 1-8<br/>Complete the notes below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.<br/>Write your answers in boxes 1-8 on your answer sheet."
       },
       {
@@ -1409,7 +1409,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 8,
        "type": "FILL",
-       "text": "in the 1960s, it was suggested that it worked as a kind of _________.",
+       "text": "In the 1960s, it was suggested that it worked as a kind of _________.",
        "instruction": "Questions 1-8<br/>Complete the notes below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.<br/>Write your answers in boxes 1-8 on your answer sheet."
       },
       {
@@ -1488,24 +1488,24 @@ const IELTS_TEST_DATA = {
       {
        "num": 15,
        "type": "MCQ",
-       "text": "What does the writer say about the physical constraints on human intelligence?",
+       "text": "What is the writer doing in the second paragraph?",
        "options": [
-        "A. They did not prevent humans from making significant progress.",
-        "B. They are the same as those that will affect future AI.",
-        "C. They can be overcome by making brains run at faster speeds.",
-        "D. They will be resolved by the Webb Space Telescope."
+        "A. explaining why machines will be able to outperform humans",
+        "B. describing the characteristics that humans and machines share",
+        "C. giving information about the development of machine intelligence",
+        "D. indicating which aspects of humans are the most advanced"
        ],
        "instruction": "Questions 14-19<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 14-19 on your answer sheet."
       },
       {
        "num": 16,
        "type": "MCQ",
-       "text": "In the third paragraph, what does the writer suggest about the development of 'super AI'?",
+       "text": "Why does the writer mention the story of King Midas?",
        "options": [
-        "A. It will be less profitable than narrow AI.",
-        "B. It will be a tool for designing even smarter machines.",
-        "C. Its potential benefits are generally underestimated.",
-        "D. Its consequences could be highly beneficial or disastrous."
+        "A. to compare different visions of progress",
+        "B. to illustrate that poorly defined objectives can go wrong",
+        "C. to emphasise the need for cooperation",
+        "D. to point out the financial advantages of a course of action"
        ],
        "instruction": "Questions 14-19<br/>Choose the correct letter, A, B, C or D.<br/>Write the correct letter in boxes 14-19 on your answer sheet."
       },
@@ -2062,7 +2062,7 @@ const IELTS_TEST_DATA = {
        "num": 25,
        "type": "MATCHING",
        "text": "Accountants",
-       "instruction": "Questions 25-30<br/>What comment do the students make about each of the following jobs?<br/><br/><div style=\\\"border: 1.5px solid var(--rule); padding: 12px 16px; border-radius: 8px; background: #fbfaf7; font-family: 'Inter', sans-serif; margin-bottom: 12px;\\\"><div style=\\\"font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;\\\">Comments:</div><div style=\\\"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;\\\"><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>A</b>. These jobs are likely to be at risk.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>B</b>. Their role will become more important.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>C</b>. They will be least affected by AI.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>D</b>. They will need significant retraining.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>E</b>. Their work will become more creative.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>F</b>. They will adapt but face initial challenges.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>G</b>. Their jobs may actually increase in number.</div></div></div>",
+       "instruction": "Questions 25-30<br/>What comment do the students make about each of the following jobs?<br/><br/><div style=\"border: 1.5px solid var(--rule); padding: 12px 16px; border-radius: 8px; background: #fbfaf7; font-family: 'Inter', sans-serif; margin-bottom: 12px;\"><div style=\"font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;\">Comments:</div><div style=\"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;\"><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>A</b>. These jobs are likely to be at risk.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>B</b>. Their role has become more interesting in recent years.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>C</b>. The number of people working in this sector has fallen dramatically.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>D</b>. This job will require more qualifications.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>E</b>. Higher disposable income has led to a huge increase in jobs.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>F</b>. There is likely to be a significant rise in demand for this service.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>G</b>. Both employment and productivity have risen.</div></div></div>",
        "options": [
         "A",
         "B",
@@ -2077,7 +2077,7 @@ const IELTS_TEST_DATA = {
        "num": 26,
        "type": "MATCHING",
        "text": "Hairdressers",
-       "instruction": "Questions 25-30<br/>What comment do the students make about each of the following jobs?<br/><br/><div style=\\\"border: 1.5px solid var(--rule); padding: 12px 16px; border-radius: 8px; background: #fbfaf7; font-family: 'Inter', sans-serif; margin-bottom: 12px;\\\"><div style=\\\"font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;\\\">Comments:</div><div style=\\\"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;\\\"><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>A</b>. These jobs are likely to be at risk.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>B</b>. Their role will become more important.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>C</b>. They will be least affected by AI.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>D</b>. They will need significant retraining.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>E</b>. Their work will become more creative.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>F</b>. They will adapt but face initial challenges.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>G</b>. Their jobs may actually increase in number.</div></div></div>",
+       "instruction": "Questions 25-30<br/>What comment do the students make about each of the following jobs?<br/><br/><div style=\"border: 1.5px solid var(--rule); padding: 12px 16px; border-radius: 8px; background: #fbfaf7; font-family: 'Inter', sans-serif; margin-bottom: 12px;\"><div style=\"font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;\">Comments:</div><div style=\"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;\"><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>A</b>. These jobs are likely to be at risk.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>B</b>. Their role has become more interesting in recent years.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>C</b>. The number of people working in this sector has fallen dramatically.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>D</b>. This job will require more qualifications.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>E</b>. Higher disposable income has led to a huge increase in jobs.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>F</b>. There is likely to be a significant rise in demand for this service.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>G</b>. Both employment and productivity have risen.</div></div></div>",
        "options": [
         "A",
         "B",
@@ -2092,7 +2092,7 @@ const IELTS_TEST_DATA = {
        "num": 27,
        "type": "MATCHING",
        "text": "Administrative staff",
-       "instruction": "Questions 25-30<br/>What comment do the students make about each of the following jobs?<br/><br/><div style=\\\"border: 1.5px solid var(--rule); padding: 12px 16px; border-radius: 8px; background: #fbfaf7; font-family: 'Inter', sans-serif; margin-bottom: 12px;\\\"><div style=\\\"font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;\\\">Comments:</div><div style=\\\"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;\\\"><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>A</b>. These jobs are likely to be at risk.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>B</b>. Their role will become more important.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>C</b>. They will be least affected by AI.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>D</b>. They will need significant retraining.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>E</b>. Their work will become more creative.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>F</b>. They will adapt but face initial challenges.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>G</b>. Their jobs may actually increase in number.</div></div></div>",
+       "instruction": "Questions 25-30<br/>What comment do the students make about each of the following jobs?<br/><br/><div style=\"border: 1.5px solid var(--rule); padding: 12px 16px; border-radius: 8px; background: #fbfaf7; font-family: 'Inter', sans-serif; margin-bottom: 12px;\"><div style=\"font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;\">Comments:</div><div style=\"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;\"><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>A</b>. These jobs are likely to be at risk.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>B</b>. Their role has become more interesting in recent years.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>C</b>. The number of people working in this sector has fallen dramatically.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>D</b>. This job will require more qualifications.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>E</b>. Higher disposable income has led to a huge increase in jobs.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>F</b>. There is likely to be a significant rise in demand for this service.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>G</b>. Both employment and productivity have risen.</div></div></div>",
        "options": [
         "A",
         "B",
@@ -2107,7 +2107,7 @@ const IELTS_TEST_DATA = {
        "num": 28,
        "type": "MATCHING",
        "text": "Agricultural workers",
-       "instruction": "Questions 25-30<br/>What comment do the students make about each of the following jobs?<br/><br/><div style=\\\"border: 1.5px solid var(--rule); padding: 12px 16px; border-radius: 8px; background: #fbfaf7; font-family: 'Inter', sans-serif; margin-bottom: 12px;\\\"><div style=\\\"font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;\\\">Comments:</div><div style=\\\"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;\\\"><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>A</b>. These jobs are likely to be at risk.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>B</b>. Their role will become more important.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>C</b>. They will be least affected by AI.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>D</b>. They will need significant retraining.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>E</b>. Their work will become more creative.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>F</b>. They will adapt but face initial challenges.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>G</b>. Their jobs may actually increase in number.</div></div></div>",
+       "instruction": "Questions 25-30<br/>What comment do the students make about each of the following jobs?<br/><br/><div style=\"border: 1.5px solid var(--rule); padding: 12px 16px; border-radius: 8px; background: #fbfaf7; font-family: 'Inter', sans-serif; margin-bottom: 12px;\"><div style=\"font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;\">Comments:</div><div style=\"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;\"><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>A</b>. These jobs are likely to be at risk.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>B</b>. Their role has become more interesting in recent years.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>C</b>. The number of people working in this sector has fallen dramatically.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>D</b>. This job will require more qualifications.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>E</b>. Higher disposable income has led to a huge increase in jobs.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>F</b>. There is likely to be a significant rise in demand for this service.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>G</b>. Both employment and productivity have risen.</div></div></div>",
        "options": [
         "A",
         "B",
@@ -2122,7 +2122,7 @@ const IELTS_TEST_DATA = {
        "num": 29,
        "type": "MATCHING",
        "text": "Care workers",
-       "instruction": "Questions 25-30<br/>What comment do the students make about each of the following jobs?<br/><br/><div style=\\\"border: 1.5px solid var(--rule); padding: 12px 16px; border-radius: 8px; background: #fbfaf7; font-family: 'Inter', sans-serif; margin-bottom: 12px;\\\"><div style=\\\"font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;\\\">Comments:</div><div style=\\\"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;\\\"><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>A</b>. These jobs are likely to be at risk.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>B</b>. Their role will become more important.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>C</b>. They will be least affected by AI.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>D</b>. They will need significant retraining.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>E</b>. Their work will become more creative.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>F</b>. They will adapt but face initial challenges.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>G</b>. Their jobs may actually increase in number.</div></div></div>",
+       "instruction": "Questions 25-30<br/>What comment do the students make about each of the following jobs?<br/><br/><div style=\"border: 1.5px solid var(--rule); padding: 12px 16px; border-radius: 8px; background: #fbfaf7; font-family: 'Inter', sans-serif; margin-bottom: 12px;\"><div style=\"font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;\">Comments:</div><div style=\"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;\"><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>A</b>. These jobs are likely to be at risk.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>B</b>. Their role has become more interesting in recent years.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>C</b>. The number of people working in this sector has fallen dramatically.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>D</b>. This job will require more qualifications.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>E</b>. Higher disposable income has led to a huge increase in jobs.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>F</b>. There is likely to be a significant rise in demand for this service.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>G</b>. Both employment and productivity have risen.</div></div></div>",
        "options": [
         "A",
         "B",
@@ -2137,7 +2137,7 @@ const IELTS_TEST_DATA = {
        "num": 30,
        "type": "MATCHING",
        "text": "Bank clerks",
-       "instruction": "Questions 25-30<br/>What comment do the students make about each of the following jobs?<br/><br/><div style=\\\"border: 1.5px solid var(--rule); padding: 12px 16px; border-radius: 8px; background: #fbfaf7; font-family: 'Inter', sans-serif; margin-bottom: 12px;\\\"><div style=\\\"font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;\\\">Comments:</div><div style=\\\"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;\\\"><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>A</b>. These jobs are likely to be at risk.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>B</b>. Their role will become more important.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>C</b>. They will be least affected by AI.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>D</b>. They will need significant retraining.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>E</b>. Their work will become more creative.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>F</b>. They will adapt but face initial challenges.</div><div style=\\\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\\\"><b>G</b>. Their jobs may actually increase in number.</div></div></div>",
+       "instruction": "Questions 25-30<br/>What comment do the students make about each of the following jobs?<br/><br/><div style=\"border: 1.5px solid var(--rule); padding: 12px 16px; border-radius: 8px; background: #fbfaf7; font-family: 'Inter', sans-serif; margin-bottom: 12px;\"><div style=\"font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-family: 'Inter', sans-serif;\">Comments:</div><div style=\"display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;\"><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>A</b>. These jobs are likely to be at risk.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>B</b>. Their role has become more interesting in recent years.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>C</b>. The number of people working in this sector has fallen dramatically.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>D</b>. This job will require more qualifications.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>E</b>. Higher disposable income has led to a huge increase in jobs.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>F</b>. There is likely to be a significant rise in demand for this service.</div><div style=\"font-size: 13px; color: var(--ink); padding: 5px 10px; background: var(--paper); border: 1.5px solid var(--rule-soft); border-radius: 6px; font-family: 'Lora', serif;\"><b>G</b>. Both employment and productivity have risen.</div></div></div>",
        "options": [
         "A",
         "B",
@@ -2607,8 +2607,8 @@ const IELTS_TEST_DATA = {
        "text": "According to Professor John Hattie, there is very little indication that streaming leads to _________.",
        "options": [
         "A. wrong classes",
-        "B. lower average learners",
-        "C. expectations",
+        "B. lower expectations",
+        "C. average learners",
         "D. bottom sets",
         "E. brightest pupils",
         "F. disadvantaged backgrounds",
@@ -2624,8 +2624,8 @@ const IELTS_TEST_DATA = {
        "text": "He points out that, in schools which use streaming, the most significant impact is on those students placed in the _________.",
        "options": [
         "A. wrong classes",
-        "B. lower average learners",
-        "C. expectations",
+        "B. lower expectations",
+        "C. average learners",
         "D. bottom sets",
         "E. brightest pupils",
         "F. disadvantaged backgrounds",
@@ -2641,8 +2641,8 @@ const IELTS_TEST_DATA = {
        "text": "This impact is especially strong where a large proportion of these students come from _________.",
        "options": [
         "A. wrong classes",
-        "B. lower average learners",
-        "C. expectations",
+        "B. lower expectations",
+        "C. average learners",
         "D. bottom sets",
         "E. brightest pupils",
         "F. disadvantaged backgrounds",
@@ -2658,8 +2658,8 @@ const IELTS_TEST_DATA = {
        "text": "Meanwhile, for the _________, streaming appears to offer only minimal advantage.",
        "options": [
         "A. wrong classes",
-        "B. lower average learners",
-        "C. expectations",
+        "B. lower expectations",
+        "C. average learners",
         "D. bottom sets",
         "E. brightest pupils",
         "F. disadvantaged backgrounds",
@@ -2675,8 +2675,8 @@ const IELTS_TEST_DATA = {
        "text": "A further issue is that teachers tend to have _________ of students in streamed groups.",
        "options": [
         "A. wrong classes",
-        "B. lower average learners",
-        "C. expectations",
+        "B. lower expectations",
+        "C. average learners",
         "D. bottom sets",
         "E. brightest pupils",
         "F. disadvantaged backgrounds",
@@ -4911,53 +4911,53 @@ const IELTS_TEST_DATA = {
       {
        "num": 17,
        "type": "MCQ",
-       "text": "Which TWO warnings or opinions does David express about the lifeboat project? (Select first)",
+       "text": "Which TWO things does David say about the lifeboat volunteer training? (Select first)",
        "instruction": "Questions 17 and 18<br/>Choose TWO letters, A-E.",
        "options": [
-        "A. It will appeal to both boys and girls.",
-        "B. The author is well known.",
-        "C. It has colourful illustrations.",
-        "D. It is funny.",
-        "E. It deals with an important topic."
+        "A. The residential course developed his leadership skills.",
+        "B. The training in use of ropes and knots was quite brief.",
+        "C. The training exercises have built up his mental strength.",
+        "D. The casualty care activities were particularly challenging for him.",
+        "E. The wave tank activities provided practice in survival techniques."
        ]
       },
       {
        "num": 18,
        "type": "MCQ",
-       "text": "Which TWO warnings or opinions does David express about the lifeboat project? (Select second)",
+       "text": "Which TWO things does David say about the lifeboat volunteer training? (Select second)",
        "instruction": "Questions 17 and 18<br/>Choose TWO letters, A-E.",
        "options": [
-        "A. It will appeal to both boys and girls.",
-        "B. The author is well known.",
-        "C. It has colourful illustrations.",
-        "D. It is funny.",
-        "E. It deals with an important topic."
+        "A. The residential course developed his leadership skills.",
+        "B. The training in use of ropes and knots was quite brief.",
+        "C. The training exercises have built up his mental strength.",
+        "D. The casualty care activities were particularly challenging for him.",
+        "E. The wave tank activities provided practice in survival techniques."
        ]
       },
       {
        "num": 19,
        "type": "MCQ",
-       "text": "Which TWO pieces of advice does David give about reading? (Select first tip)",
+       "text": "Which TWO things does David find most motivating about the work he does? (Select first)",
        "instruction": "Questions 19 and 20<br/>Choose TWO letters, A-E.",
        "options": [
-        "A. Encourage children to write down new vocabulary.",
-        "B. Allow children to listen to audio books.",
-        "C. Get recommendations from librarians.",
-        "D. Give children a choice about what they read.",
-        "E. Only read aloud to children until they can read independently."
+        "A. working as part of a team",
+        "B. experiences when working in winter",
+        "C. being thanked by those he has helped",
+        "D. the fact that it keeps him fit",
+        "E. the chance to develop new equipment"
        ]
       },
       {
        "num": 20,
        "type": "MCQ",
-       "text": "Which TWO pieces of advice does David give about reading? (Select second tip)",
+       "text": "Which TWO things does David find most motivating about the work he does? (Select second)",
        "instruction": "Questions 19 and 20<br/>Choose TWO letters, A-E.",
        "options": [
-        "A. Encourage children to write down new vocabulary.",
-        "B. Allow children to listen to audio books.",
-        "C. Get recommendations from librarians.",
-        "D. Give children a choice about what they read.",
-        "E. Only read aloud to children until they can read independently."
+        "A. working as part of a team",
+        "B. experiences when working in winter",
+        "C. being thanked by those he has helped",
+        "D. the fact that it keeps him fit",
+        "E. the chance to develop new equipment"
        ]
       }
      ]
@@ -5712,31 +5712,31 @@ const IELTS_TEST_DATA = {
       {
        "num": 1,
        "type": "FILL",
-       "text": "Food stalls are in the area by the _________.",
+       "text": "Kite Place — near the _________.",
        "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 2,
        "type": "FILL",
-       "text": "• cross the _________ and turn right",
+       "text": "Fish market: cross the _________ and turn right.",
        "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 3,
        "type": "FILL",
-       "text": "• best to go before _________ pm, earlier than closing time",
+       "text": "Fish market: best to go before _________ pm, earlier than closing time.",
        "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 4,
        "type": "FILL",
-       "text": "• called _________'s",
+       "text": "Organic shop: called '_________'.",
        "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 5,
        "type": "FILL",
-       "text": "• look for the large _________ outside",
+       "text": "Organic shop: look for the large _________ outside.",
        "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
@@ -6147,7 +6147,7 @@ const IELTS_TEST_DATA = {
    "passages": [
     {
      "title": "Archaeologists discover evidence of prehistoric island settlers",
-     "text": "<h1>Archaeologists discover evidence of prehistoric island settlers</h1>\n<p>In early April 2019, Dr Ceri Shipton and his colleagues from Australian National University became the first archaeologists to explore Obi, one of many tropical islands in Indonesia's Maluku Utara province. The research team's discoveries suggest that the prehistoric people who lived on Obi were adept on both land and sea, hunting in the dense rainforest, foraging on the seashore, and possibly even voyaging between islands.</p>\n<p>The excavations were part of a project to learn more about how people first dispersed from mainland Asia, through the Indonesian archipelago and into the prehistoric continent that once connected Australia and New Guinea. The team's earlier research suggested that the northernmost islands in the group, known as the Wallacean islands, including Obi, would have offered the easiest migration route. It also seemed likely that these islands were crucial 'stepping stones' on humans' island-hopping voyages through this region millennia ago. But to support this idea, they needed archaeological evidence for humans living in this remote area in the ancient past. So, they travelled to Obi to look for sites that might reveal evidence of early occupation.</p>\n<p>Just inland from the village of Keio on Obi's northern coast, Shipton and his colleagues found two caves containing prehistoric rock shelters that were suitable for excavation. With the permission and help of the local people of Keio, they dug a small test excavation in each shelter. There they found numerous artefacts, including fragments of axes, some dating to about 14,000 years ago. The earliest axes at Keio were made using clam shells. Axes made from clam shells from roughly the same time had also previously been found elsewhere in this region, including on the nearby island of Gebe to the northeast. As on Gebe, it is highly likely that Obi's axes were used in the construction of canoes, thus allowing these early peoples to maintain connections between communities on neighbouring islands.</p>\n<p>The oldest cultural layers from the Keio site provided the team with the earliest record for human occupation on Obi, dating back around 18,000 years. At this time the climate was drier and colder than today, and the island's dense rainforests would likely have been much less impenetrable than they are now. Sea levels were about 120 metres lower, meaning Obi was a much larger island, encompassing what is today the separate island of Bisa, as well as several other small islands nearby.</p>\n<p>Roughly 11,700 years ago, as the most recent ice age ended, the climate became significantly warmer and wetter, no doubt making Obi's jungle much thicker. According to the researchers, it is no coincidence that around this time the first axes crafted from stone rather than sea shells appear, likely in response to their heavy-duty use for clearing and modification of the increasingly dense rainforest. While stone takes about twice as long to grind into an axe compared to shell, the harder material keeps its sharp edge for longer.</p>\n<p>Judging by the bones which the researchers unearthed in the Keio caves, people living there mainly hunted the Rothschild's cuscus, a possum-like creature that still lives on Obi today. As the forest grew more dense, people probably used axes to clear patches of forest and make hunting easier.</p>\n<p>Shipton's team's excavation of the shelters at the Keio site unearthed a volcanic glass substance called obsidian, which must have been brought over from another island, as there is no known source on Obi. It also revealed particular types of beads, similar to those previously found on islands in southern Wallacea. These finds again support the idea that Obi islanders routinely travelled to other islands.</p>\n<p>The excavations suggest people successfully lived in the two Keio shelters for about 10,000 years. But then, about 8,000 years ago, both were abandoned. Did the residents leave Obi completely, or move elsewhere on the island? Perhaps the jungle had grown so thick that axes were no longer a match for the dense undergrowth. Perhaps people simply moved to the coast and turned to fishing rather than hunting as a means of survival.</p>\n<p>Whatever the reason for the departure, there is no evidence for use of the Keio shelters after this time, until about 1,000 years ago, when they were re-occupied by people who owned pottery as well as items made out of gold and silver. It seems likely, in view of Obi's location, that this final phase of occupation also saw the Keio shelters used by people involved in the historic trade in spices between the Maluku islands and the rest of the world.</p>",
+     "text": "<h1>Archaeologists discover evidence of prehistoric island settlers</h1>\n<p>In early April 2019, Dr Ceri Shipton and his colleagues from Australian National University became the first archaeologists to explore Obi, one of many tropical islands in Indonesia's Maluku Utara province. The research team's discoveries suggest that the prehistoric people who lived on Obi were adept on both land and sea, hunting in the dense rainforest, foraging on the seashore, and possibly even voyaging between islands.</p>\n<p>The excavations were part of a project to learn more about how people first dispersed from mainland Asia, through the Indonesian archipelago and into the prehistoric continent that once connected Australia and New Guinea. The team's earlier research suggested that the northernmost islands in the group, known as the Wallacean islands, including Obi, would have offered the easiest migration route. It also seemed likely that these islands were crucial 'stepping stones' on humans' island-hopping voyages through this region millennia ago. But to support this idea, they needed archaeological evidence for humans living in this remote area in the ancient past. So, they travelled to Obi to look for sites that might reveal evidence of early occupation.</p>\n<p>Just inland from the village of Kelo on Obi's northern coast, Shipton and his colleagues found two caves containing prehistoric rock shelters that were suitable for excavation. With the permission and help of the local people of Kelo, they dug a small test excavation in each shelter. There they found numerous artefacts, including fragments of axes, some dating to about 14,000 years ago. The earliest axes at Kelo were made using clam shells. Axes made from clam shells from roughly the same time had also previously been found elsewhere in this region, including on the nearby island of Gebe to the northeast. As on Gebe, it is highly likely that Obi's axes were used in the construction of canoes, thus allowing these early peoples to maintain connections between communities on neighbouring islands.</p>\n<p>The oldest cultural layers from the Kelo site provided the team with the earliest record for human occupation on Obi, dating back around 18,000 years. At this time the climate was drier and colder than today, and the island's dense rainforests would likely have been much less impenetrable than they are now. Sea levels were about 120 metres lower, meaning Obi was a much larger island, encompassing what is today the separate island of Bisa, as well as several other small islands nearby.</p>\n<p>Roughly 11,700 years ago, as the most recent ice age ended, the climate became significantly warmer and wetter, no doubt making Obi's jungle much thicker. According to the researchers, it is no coincidence that around this time the first axes crafted from stone rather than sea shells appear, likely in response to their heavy-duty use for clearing and modification of the increasingly dense rainforest. While stone takes about twice as long to grind into an axe compared to shell, the harder material keeps its sharp edge for longer.</p>\n<p>Judging by the bones which the researchers unearthed in the Kelo caves, people living there mainly hunted the Rothschild's cuscus, a possum-like creature that still lives on Obi today. As the forest grew more dense, people probably used axes to clear patches of forest and make hunting easier.</p>\n<p>Shipton's team's excavation of the shelters at the Kelo site unearthed a volcanic glass substance called obsidian, which must have been brought over from another island, as there is no known source on Obi. It also revealed particular types of beads, similar to those previously found on islands in southern Wallacea. These finds again support the idea that Obi islanders routinely travelled to other islands.</p>\n<p>The excavations suggest people successfully lived in the two Kelo shelters for about 10,000 years. But then, about 8,000 years ago, both were abandoned. Did the residents leave Obi completely, or move elsewhere on the island? Perhaps the jungle had grown so thick that axes were no longer a match for the dense undergrowth. Perhaps people simply moved to the coast and turned to fishing rather than hunting as a means of survival.</p>\n<p>Whatever the reason for the departure, there is no evidence for use of the Kelo shelters after this time, until about 1,000 years ago, when they were re-occupied by people who owned pottery as well as items made out of gold and silver. It seems likely, in view of Obi's location, that this final phase of occupation also saw the Kelo shelters used by people involved in the historic trade in spices between the Maluku islands and the rest of the world.</p>",
      "questions": [
       {
        "num": 1,
@@ -6163,7 +6163,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 2,
        "type": "TFNG",
-       "text": "At the Keio sites, the researchers found the first clam shell axes ever to be discovered in the region.",
+       "text": "At the Kelo sites, the researchers found the first clam shell axes ever to be discovered in the region.",
        "options": [
         "TRUE",
         "FALSE",
@@ -6218,7 +6218,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 7,
        "type": "TFNG",
-       "text": "It is thought that the Keio shelters were occupied continuously until about 1,000 years ago.",
+       "text": "It is thought that the Kelo shelters were occupied continuously until about 1,000 years ago.",
        "options": [
         "TRUE",
         "FALSE",
@@ -6229,37 +6229,37 @@ const IELTS_TEST_DATA = {
       {
        "num": 8,
        "type": "FILL",
-       "text": "Excavations of rock shelters inside _________ near the village of Keio revealed:",
+       "text": "Excavations of rock shelters inside _________ near the village of Kelo revealed:",
        "instruction": "Questions 8-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 9,
        "type": "FILL",
-       "text": "• axes made out of _________, dating from around 11,700 years ago",
+       "text": "Axes made out of _________, dating from around 11,700 years ago.",
        "instruction": "Questions 8-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 10,
        "type": "FILL",
-       "text": "• mainly hunted possum-like creatures, judging by _________ found in the caves",
+       "text": "_________ of an animal: evidence of what ancient islanders ate.",
        "instruction": "Questions 8-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 11,
        "type": "FILL",
-       "text": "• evidence of _________ which resembled ones found on other islands",
+       "text": "Evidence of travel between islands: _________ which resembled ones found on other islands.",
        "instruction": "Questions 8-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 12,
        "type": "FILL",
-       "text": "• had _________ as well as items made out of metal",
+       "text": "Had _________ as well as items made out of metal.",
        "instruction": "Questions 8-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       },
       {
        "num": 13,
        "type": "FILL",
-       "text": "probably took part in the production and sale of _________.",
+       "text": "Probably took part in the production and sale of _________.",
        "instruction": "Questions 8-13<br/>Complete the notes below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 8-13 on your answer sheet."
       }
      ]
