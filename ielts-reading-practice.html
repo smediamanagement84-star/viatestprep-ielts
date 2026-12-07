@@ -1625,6 +1625,46 @@
         });
       });
 
+      function buildScoreMap(passages) {
+        const map = {};
+        passages.forEach(p => {
+          const qs = p.questions || [];
+          let i = 0;
+          while (i < qs.length) {
+            const q = qs[i];
+            const instL = (q.instruction || '').toLowerCase();
+            const isMulti = q.type === 'MCQ' && (instL.includes('choose two') || instL.includes('choose three'));
+            if (isMulti) {
+              const grp = [q];
+              let j = i + 1;
+              while (j < qs.length && qs[j].type === 'MCQ' && (qs[j].instruction || '') === (q.instruction || '')) {
+                grp.push(qs[j]);
+                j++;
+              }
+              if (grp.length > 1) {
+                const pool = grp.map(gq => (gq.answer || '').trim());
+                const label = pool.join(', ') + ' (either order)';
+                grp.forEach(gq => {
+                  const ua = (userAnswers[gq.num] || '').trim();
+                  const hitIdx = pool.findIndex(pa => pa !== null && checkAnswerCorrect(ua, pa));
+                  if (hitIdx !== -1) { pool[hitIdx] = null; map[gq.num] = { isCorrect: true, displayCorrect: label }; }
+                  else { map[gq.num] = { isCorrect: false, displayCorrect: label }; }
+                });
+                i = j;
+                continue;
+              }
+            }
+            const raw = (userAnswers[q.num] || '').trim();
+            const ca = (q.answer || '').trim();
+            map[q.num] = { isCorrect: checkAnswerCorrect(raw, ca), displayCorrect: ca };
+            i++;
+          }
+        });
+        return map;
+      }
+      window._readingBuildScoreMap = buildScoreMap;
+
+      const scoreMap = buildScoreMap(testData.reading.passages);
       let correctCount = 0;
       let totalQs = 0;
       const answerReview = [];
@@ -1634,9 +1674,7 @@
           if (q.contentUnavailable) return;
           totalQs++;
           const rawAns = (userAnswers[q.num] || '').trim();
-          const uAns = rawAns.toLowerCase();
-          const cAns = q.answer.trim().toLowerCase();
-          const isCorrect = checkAnswerCorrect(uAns, cAns);
+          const isCorrect = !!(scoreMap[q.num] && scoreMap[q.num].isCorrect);
           if (isCorrect) correctCount++;
           answerReview.push({ num: q.num, type: q.type || null, userAnswer: rawAns || null, correctAnswer: q.answer, isCorrect });
         });
@@ -1748,6 +1786,7 @@
       }
 
       qContainer.innerHTML = '';
+      const reviewScoreMap = window._readingBuildScoreMap ? window._readingBuildScoreMap(testData.reading.passages) : {};
 
       testData.reading.passages.forEach((passage, pIdx) => {
         const pHeader = document.createElement('h2');
@@ -1771,8 +1810,9 @@
           }
 
           const uAns = (userAnswers[q.num] || '').trim();
-          const cAns = q.answer.trim();
-          const isCorrect = checkAnswerCorrect(uAns, cAns);
+          const scored = reviewScoreMap[q.num];
+          const cAns = scored ? scored.displayCorrect : q.answer.trim();
+          const isCorrect = scored ? scored.isCorrect : checkAnswerCorrect(uAns, q.answer.trim());
 
           qBox.className = `review-box ${isCorrect ? 'correct' : 'wrong'}`;
           qBox.innerHTML = `
@@ -1781,8 +1821,8 @@
             </div>
             <p style="font-size:14px;font-weight:600;font-family:'Lora',serif;">${q.text}</p>
             <div style="font-size:12px;">
-              <div>Your choice: <strong style="color:${isCorrect ? '#245e3f' : '#8a2c1f'};">${uAns || 'None'}</strong></div>
-              ${!isCorrect ? `<div>Correct answer: <strong style="color:#245e3f;">${cAns}</strong></div>` : ''}
+              <div>Your choice: <strong style="color:${isCorrect ? '#245e3f' : '#8a2c1f'};">${escapeHtml(uAns || 'None')}</strong></div>
+              ${!isCorrect ? `<div>Correct answer: <strong style="color:#245e3f;">${escapeHtml(cAns)}</strong></div>` : ''}
             </div>
             <div style="padding:10px 12px;background:#fafafa;border:1px solid var(--rule);border-radius:8px;margin-top:10px;font-size:12px;color:#4b5563;">
               <div style="font-weight:700;color:var(--ink);margin-bottom:3px;">Explanation</div>

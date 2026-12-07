@@ -1475,7 +1475,7 @@ const TEST_ANSWERS = {
   "listening": {
    "1": {
     "answer": "69",
-    "explanation": "The transcript confirms the answer is '69'."
+    "explanation": "Sally says: 'Altogether the park covers 170 acres, that's 69 hectares.'"
    },
    "2": {
     "answer": "stream",
@@ -1495,7 +1495,7 @@ const TEST_ANSWERS = {
    },
    "6": {
     "answer": "sounds",
-    "explanation": "The transcript states: \"JOHN: It sounds great.\""
+    "explanation": "Sally says the children 'experiment with natural materials to create sounds and explore rhythm and tempo.'"
    },
    "7": {
     "answer": "freedom",
