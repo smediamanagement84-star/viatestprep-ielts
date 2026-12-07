@@ -183,20 +183,48 @@
 
     .matching-row {
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 11px 16px; border-bottom: 1px solid var(--rule-soft);
+      padding: 11px 16px; border-bottom: 1px solid var(--rule-soft); flex-wrap: wrap;
     }
     .matching-row:last-child { border-bottom: none; }
     .matching-row.flagged { background: #fefce8; }
-    .matching-row-label { display: flex; align-items: baseline; gap: 12px; flex: 1; }
-    .matching-row-body { font-size: 14.5px; font-weight: 500; color: var(--ink); font-family: "Lora", serif; }
-    .letter-choice-row { display: flex; gap: 6px; flex-shrink: 0; }
+    .matching-row.answered { border-left: 3px solid #eab308; padding-left: 13px; }
+    .matching-row-label { display: flex; align-items: baseline; gap: 12px; flex: 1; min-width: 190px; }
+    .matching-row-body { font-size: 14.5px; font-weight: 500; color: var(--ink); font-family: "Lora", serif; line-height: 1.45; }
+    .matching-row-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+    .letter-choice-row { display: flex; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
     .letter-btn {
       width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--rule);
-      background: var(--paper); font-size: 12.5px; font-weight: 800; color: var(--ink-soft);
+      background: var(--paper); font-size: 12px; font-weight: 800; color: var(--ink-soft);
       cursor: pointer; font-family: "Inter", sans-serif; transition: all .15s;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0;
     }
     .letter-btn:hover { border-color: #eab308; color: #111827; background: #fefce8; }
-    .letter-btn.selected { background: #facc15; border-color: #eab308; color: #111827; }
+    .letter-btn.selected { background: #facc15; border-color: #eab308; color: #111827; box-shadow: 0 1px 3px rgba(202, 138, 4, 0.25); }
+    .matching-options-box {
+      border: 1.5px solid var(--rule); border-radius: 10px; background: #fbfaf7;
+      padding: 14px 16px; margin: 10px 0 14px;
+    }
+    .matching-options-title {
+      font-family: "Inter", sans-serif; font-size: 11px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+    .matching-options-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px;
+    }
+    .matching-opt-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 7px 11px; background: var(--paper);
+      border: 1px solid var(--rule-soft); border-radius: 6px;
+      font-family: "Lora", serif; font-size: 13.5px; line-height: 1.4; color: var(--ink);
+    }
+    .matching-opt-letter {
+      font-family: "Inter", sans-serif; font-size: 12px; font-weight: 800;
+      color: #854d0e; background: #fef9c3; border: 1px solid #fde047;
+      border-radius: 4px; min-width: 21px; height: 21px;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
 
     .mcq-options { display: flex; flex-direction: column; gap: 7px; margin-top: 11px; }
     .mcq-option {
@@ -672,7 +700,7 @@
   <!-- HEADER -->
   <header class="site-header">
     <div style="display:flex;align-items:center;gap:14px;">
-      <a href="index.html" class="exit-link">&larr; Exit</a>
+      <a href="index.html?tab=mocks" class="exit-link">&larr; Mock Tests</a>
       <div>
         <div class="book-badge" id="testSetTag">Test Set</div>
         <div class="test-title" id="testTitle">Loading test...</div>
@@ -1148,6 +1176,45 @@
             });
             i = j;
             continue;
+          }
+        }
+
+        // MATCHING_GROUP: Group consecutive MCQs that share the exact same instruction and identical options
+        // (full-text labeled A–H matching blocks, 3–4 opt shared reason blocks, or bare-letter map labels A–I)
+        if (!isChooseMulti && q.type === 'MCQ' && !q.contentUnavailable && Array.isArray(q.options) && q.options.length >= 3) {
+          var firstHasFullOpts = q.options.some(function(o) { return String(o).trim().length > 3 && /^[A-Z]\s*\./i.test(String(o).trim()); });
+          var firstIsBareLetters = q.options.length >= 5 && q.options.every(function(o) { return /^[A-Z]$/i.test(String(o).trim()); });
+          if (firstHasFullOpts || firstIsBareLetters) {
+            var optSig = JSON.stringify(q.options);
+            var mInst = q.instruction || '';
+            var mGroup = [q];
+            var mj = i + 1;
+            while (
+              mj < rawQuestions.length &&
+              rawQuestions[mj].type === 'MCQ' &&
+              !rawQuestions[mj].contentUnavailable &&
+              (rawQuestions[mj].instruction || '') === mInst &&
+              Array.isArray(rawQuestions[mj].options) &&
+              JSON.stringify(rawQuestions[mj].options) === optSig
+            ) {
+              mGroup.push(rawQuestions[mj]);
+              mj++;
+            }
+            var minGroupLen = q.options.length >= 5 ? 2 : 3;
+            if (mGroup.length >= minGroupLen) {
+              displayQuestions.push({
+                isMatchingGroup: true,
+                isBareLetters: firstIsBareLetters,
+                type: 'MATCHING_GROUP',
+                questions: mGroup,
+                instruction: mInst,
+                options: q.options,
+                num: mGroup[0].num,
+                numEnd: mGroup[mGroup.length - 1].num
+              });
+              i = mj;
+              continue;
+            }
           }
         }
         displayQuestions.push(q);
@@ -1789,6 +1856,84 @@
           matchPanel = null;
         }
 
+        if (q.type === 'MATCHING_GROUP') {
+          var parsedOpts = q.options.map(function(opt) {
+            var s = String(opt).trim();
+            var dotIdx = s.indexOf('.');
+            var letter = dotIdx !== -1 ? s.slice(0, dotIdx).trim().toUpperCase() : s;
+            var text = dotIdx !== -1 ? s.slice(dotIdx + 1).trim() : s;
+            return { letter: letter, text: text, raw: s };
+          });
+
+          // Only render a reference Options Box if options have descriptive text and instruction doesn't already embed one
+          var instAlreadyHasBox = /<(?:div|table)\b|list\s+of\s+answers/i.test(q.instruction || '');
+          if (!q.isBareLetters && !instAlreadyHasBox) {
+            var instLow = (q.instruction || '').toLowerCase();
+            var boxHeading = 'Options';
+            if (instLow.includes('opinion')) boxHeading = 'Opinions';
+            else if (instLow.includes('comment')) boxHeading = 'Comments';
+            else if (instLow.includes('reason')) boxHeading = 'Reasons';
+            else if (instLow.includes('feature') || instLow.includes('description')) boxHeading = 'Descriptions';
+            else if (instLow.includes('information')) boxHeading = 'Information';
+
+            var optBox = document.createElement('div');
+            optBox.className = 'matching-options-box';
+            optBox.innerHTML =
+              '<div class="matching-options-title">' + boxHeading + ' (' + parsedOpts[0].letter + '–' + parsedOpts[parsedOpts.length - 1].letter + ') — Choose ONE letter for each item below</div>' +
+              '<div class="matching-options-grid">' +
+                parsedOpts.map(function(o) {
+                  return '<div class="matching-opt-item"><span class="matching-opt-letter">' + escapeHtml(o.letter) + '</span><span>' + escapeHtml(o.text) + '</span></div>';
+                }).join('') +
+              '</div>';
+            container.appendChild(optBox);
+          }
+
+          var mgPanel = document.createElement('div');
+          mgPanel.className = 'form-panel';
+          q.questions.forEach(function(gq) {
+            var selectedLetter = userAnswers[gq.num] || '';
+            var mRow = document.createElement('div');
+            mRow.className = 'matching-row' + (flaggedQuestions[gq.num] ? ' flagged' : '') + (selectedLetter ? ' answered' : '');
+            mRow.id = 'qcard-' + gq.num;
+
+            var labelDiv = document.createElement('div');
+            labelDiv.className = 'matching-row-label';
+            labelDiv.innerHTML = '<span class="form-row-num">' + gq.num + '</span><span class="matching-row-body">' + gq.text + '</span>';
+            mRow.appendChild(labelDiv);
+
+            var controlsDiv = document.createElement('div');
+            controlsDiv.className = 'matching-row-controls';
+
+            var lettersDiv = document.createElement('div');
+            lettersDiv.className = 'letter-choice-row';
+            parsedOpts.forEach(function(o) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'letter-btn' + (selectedLetter === o.letter ? ' selected' : '');
+              btn.textContent = o.letter;
+              btn.title = o.raw;
+              btn.setAttribute('aria-label', 'Question ' + gq.num + ' option ' + o.raw);
+              btn.onclick = function() { selectOption(gq.num, o.letter); };
+              lettersDiv.appendChild(btn);
+            });
+            controlsDiv.appendChild(lettersDiv);
+
+            var metaDiv = document.createElement('div');
+            metaDiv.style.cssText = 'display:flex;align-items:center;gap:8px;flex-shrink:0;';
+            metaDiv.innerHTML =
+              '<button type="button" onclick="openErrorReportModal(\'Listening Question\', \'' + escapeHtml(testData.title || '') + '\', \'Q' + gq.num + '\')" style="background:none;border:none;color:#e11d48;font-size:11px;font-weight:700;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:2px;" title="Report issue with Q' + gq.num + '">🚩</button>' +
+              '<label class="q-review-label form-row-review"><input type="checkbox" onchange="toggleFlag(' + gq.num + ')" ' + (flaggedQuestions[gq.num] ? 'checked' : '') + ' /> Review</label>';
+            controlsDiv.appendChild(metaDiv);
+
+            mRow.appendChild(controlsDiv);
+            mgPanel.appendChild(mRow);
+          });
+          container.appendChild(mgPanel);
+          matchPanel = null;
+          formPanel = null;
+          return;
+        }
+
         if (q.type === 'MATCHING' && !q.contentUnavailable) {
           if (!matchPanel) {
             matchPanel = document.createElement('div');
@@ -2211,7 +2356,7 @@
       document.getElementById('modeIndicator').textContent = 'Mode: Review';
       var sb = document.getElementById('submitBtn'); if (sb) sb.remove();
       var returnBtn = document.createElement('a');
-      returnBtn.href = 'index.html';
+      returnBtn.href = 'index.html?tab=mocks';
       returnBtn.style.cssText = 'padding:7px 16px;border-radius:9px;background:#111827;color:#facc15;font-size:12px;font-weight:800;text-decoration:none;font-family:"Inter",sans-serif;';
       returnBtn.textContent = 'Return to Lobby';
       document.querySelector('.site-header').appendChild(returnBtn);

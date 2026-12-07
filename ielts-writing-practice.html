@@ -172,7 +172,7 @@
 
 <header class="site-header">
   <div style="display:flex;align-items:center;gap:14px;">
-    <a href="index.html" class="exit-link">&larr; Exit</a>
+    <a href="index.html?tab=mocks" class="exit-link">&larr; Mock Tests</a>
     <div>
       <div class="book-badge" id="testSetTag">Test Set</div>
       <div class="test-title" id="testTitle">Loading test...</div>
@@ -289,7 +289,7 @@ function showComingSoon() {
     <div style="max-width:480px;margin:80px auto;text-align:center;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:40px 34px;box-shadow:0 12px 32px rgba(17,24,39,.06);">
       <h2 style="font-family:'Fraunces',serif;font-size:22px;margin:0 0 10px;color:var(--ink);">Writing module coming soon</h2>
       <p style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin:0 0 20px;">The official Writing tasks for <strong>${testData.title}</strong> are still being added to the platform. This won't affect your Listening practice for this test.</p>
-      <a href="index.html" style="display:inline-block;padding:9px 20px;border-radius:9px;background:#facc15;color:#111827;text-decoration:none;font-size:12.5px;font-weight:800;">Return to Lobby</a>
+      <a href="index.html?tab=mocks" style="display:inline-block;padding:9px 20px;border-radius:9px;background:#facc15;color:#111827;text-decoration:none;font-size:12.5px;font-weight:800;">Back to Mock Tests</a>
     </div>
   `;
 }
@@ -554,7 +554,7 @@ async function submitTest(autoSubmit = false) {
 
   const header = document.querySelector('.site-header');
   const returnBtn = document.createElement('a');
-  returnBtn.href = "index.html";
+  returnBtn.href = "index.html?tab=mocks";
   returnBtn.style.cssText = 'padding:7px 16px;border-radius:9px;background:#111827;color:#facc15;font-size:12px;font-weight:800;text-decoration:none;';
   returnBtn.textContent = "Return to Lobby";
   header.appendChild(returnBtn);
@@ -628,9 +628,12 @@ function renderWritingResults(graded, cloudSaved, isLoggedIn) {
 
   function taskBlock(task, title) {
     if (!task) return `<div class="wr-task"><div class="wr-task-header"><span class="wr-task-title">${title}</span><span class="wr-task-band">Not submitted</span></div></div>`;
-    const criteriaHtml = Object.entries(task.criteria).map(([key, band]) =>
-      `<div><span class="name">${criterionLabel[key]}:</span> Band ${band.toFixed(1)}</div>`
-    ).join('');
+    const isT2 = /task\s*2/i.test(title);
+    const criteriaHtml = Object.entries(task.criteria).map(([key, band]) => {
+      const label = (key === 'taskAchievement' && isT2) ? 'Task Response' : criterionLabel[key];
+      const fmt = Number.isInteger(band) ? String(band) : band.toFixed(1);
+      return `<div><span class="name">${label}:</span> Band ${fmt}</div>`;
+    }).join('');
     const allNotes = Object.values(task.notes || {}).flat();
     const strengths = Array.isArray(task.strengths) ? task.strengths : [];
     const notesHtml = allNotes.length

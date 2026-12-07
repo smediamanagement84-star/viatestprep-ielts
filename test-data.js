@@ -8436,61 +8436,61 @@ const IELTS_TEST_DATA = {
       {
        "num": 1,
        "type": "FILL",
-       "text": "This can give the carer: • a _________",
+       "text": "This can give the carer: a _________.",
        "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 2,
        "type": "FILL",
-       "text": "Assessment of mother's needs: • how much _________ the caring involves",
+       "text": "Assessment of mother's needs: how much _________ the caring involves.",
        "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 3,
        "type": "FILL",
-       "text": "• helping her have a _________",
+       "text": "Helping her have a _________.",
        "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 4,
        "type": "FILL",
-       "text": "• dealing with _________",
+       "text": "Dealing with _________.",
        "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 5,
        "type": "FILL",
-       "text": "• loss of _________",
+       "text": "Loss of _________.",
        "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 6,
        "type": "FILL",
-       "text": "• _________ her",
+       "text": "_________ her.",
        "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 7,
        "type": "FILL",
-       "text": "• preventing a _________",
+       "text": "Preventing a _________.",
        "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 8,
        "type": "FILL",
-       "text": "• transport costs, e.g. cost of a _________",
+       "text": "Transport costs, e.g. cost of a _________.",
        "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 9,
        "type": "FILL",
-       "text": "• car-related costs, e.g. fuel and _________",
+       "text": "Car-related costs, e.g. fuel and _________.",
        "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 10,
        "type": "FILL",
-       "text": "• help to reduce _________",
+       "text": "Help to reduce _________.",
        "instruction": "Questions 1-10<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       }
      ],
@@ -9780,13 +9780,13 @@ const IELTS_TEST_DATA = {
       {
        "num": 33,
        "type": "FILL",
-       "text": "• _________ which are adjustable, avoiding back or neck problems",
+       "text": "_________ which are adjustable, avoiding back or neck problems.",
        "instruction": "<div style=\"font-family: 'Inter', sans-serif; color: var(--ink);\">\n  <h3 style=\"font-family: 'Lora', serif; font-size: 18px; font-weight: 700; margin-bottom: 12px; border-bottom: 2px solid var(--rule); padding-bottom: 6px;\">Inclusive design</h3>\n  <ul style=\"list-style-type: disc; padding-left: 20px; margin: 4px 0; font-size: 14px; line-height: 1.6; margin-bottom: 12px;\">\n    <li>Designing products that can be accessed by a diverse range of people without the need for any <b>(31)</b> _________</li>\n    <li>Not the same as universal design: that is design for everyone, including catering for people with <b>(32)</b> _________ problems.</li>\n  </ul>\n\n  <div style=\"margin-bottom: 16px;\">\n    <h4 style=\"font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em;\">Examples of inclusive design in the office</h4>\n    <ul style=\"list-style-type: disc; padding-left: 20px; margin: 4px 0; font-size: 14px; line-height: 1.6;\">\n      <li><b>(33)</b> _________ which are adjustable, avoiding back or neck problems</li>\n      <li><b>(34)</b> _________ in public toilets which are easier to use</li>\n      <li>For the web:\n        <ul style=\"list-style-type: circle; padding-left: 20px; margin-top: 4px;\">\n          <li>designers avoid using <b>(35)</b> _________ in interfaces</li>\n          <li>people can make commands using a mouse, keyboard or their <b>(36)</b> _________</li>\n        </ul>\n      </li>\n    </ul>\n  </div>\n\n  <div style=\"margin-bottom: 16px;\">\n    <h4 style=\"font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em;\">Loss of productivity due to poor design</h4>\n    <ul style=\"list-style-type: disc; padding-left: 20px; margin: 4px 0; font-size: 14px; line-height: 1.6;\">\n      <li>Seatbelts are especially problematic for <b>(37)</b> _________ women.</li>\n      <li>PPE jackets are often unsuitable because of the size of women's <b>(38)</b> _________.</li>\n      <li>PPE for female <b>(39)</b> _________ officers dealing with emergencies is the worst.</li>\n      <li>Comfort in offices:\n        <ul style=\"list-style-type: circle; padding-left: 20px; margin-top: 4px;\">\n          <li>The <b>(40)</b> _________ in offices is often too low for women.</li>\n        </ul>\n      </li>\n    </ul>\n  </div>\n</div>"
       },
       {
        "num": 34,
        "type": "FILL",
-       "text": "• _________ in public toilets which are easier to use",
+       "text": "_________ in public toilets which are easier to use.",
        "instruction": "<div style=\"font-family: 'Inter', sans-serif; color: var(--ink);\">\n  <h3 style=\"font-family: 'Lora', serif; font-size: 18px; font-weight: 700; margin-bottom: 12px; border-bottom: 2px solid var(--rule); padding-bottom: 6px;\">Inclusive design</h3>\n  <ul style=\"list-style-type: disc; padding-left: 20px; margin: 4px 0; font-size: 14px; line-height: 1.6; margin-bottom: 12px;\">\n    <li>Designing products that can be accessed by a diverse range of people without the need for any <b>(31)</b> _________</li>\n    <li>Not the same as universal design: that is design for everyone, including catering for people with <b>(32)</b> _________ problems.</li>\n  </ul>\n\n  <div style=\"margin-bottom: 16px;\">\n    <h4 style=\"font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em;\">Examples of inclusive design in the office</h4>\n    <ul style=\"list-style-type: disc; padding-left: 20px; margin: 4px 0; font-size: 14px; line-height: 1.6;\">\n      <li><b>(33)</b> _________ which are adjustable, avoiding back or neck problems</li>\n      <li><b>(34)</b> _________ in public toilets which are easier to use</li>\n      <li>For the web:\n        <ul style=\"list-style-type: circle; padding-left: 20px; margin-top: 4px;\">\n          <li>designers avoid using <b>(35)</b> _________ in interfaces</li>\n          <li>people can make commands using a mouse, keyboard or their <b>(36)</b> _________</li>\n        </ul>\n      </li>\n    </ul>\n  </div>\n\n  <div style=\"margin-bottom: 16px;\">\n    <h4 style=\"font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em;\">Loss of productivity due to poor design</h4>\n    <ul style=\"list-style-type: disc; padding-left: 20px; margin: 4px 0; font-size: 14px; line-height: 1.6;\">\n      <li>Seatbelts are especially problematic for <b>(37)</b> _________ women.</li>\n      <li>PPE jackets are often unsuitable because of the size of women's <b>(38)</b> _________.</li>\n      <li>PPE for female <b>(39)</b> _________ officers dealing with emergencies is the worst.</li>\n      <li>Comfort in offices:\n        <ul style=\"list-style-type: circle; padding-left: 20px; margin-top: 4px;\">\n          <li>The <b>(40)</b> _________ in offices is often too low for women.</li>\n        </ul>\n      </li>\n    </ul>\n  </div>\n</div>"
       },
       {
