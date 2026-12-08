@@ -64,56 +64,56 @@
     :root,
     html.light,
     html[data-vtp-theme="light"] {
-      --vtp-bg: #F4F6F9;
+      --vtp-bg: #FAFAFA;
       --vtp-surface: #FFFFFF;
-      --vtp-surface-subtle: #F8FAFC;
-      --vtp-ink: #0F172A;
-      --vtp-ink-soft: #475569;
-      --vtp-ink-muted: #64748B;
-      --vtp-border: #E2E8F0;
-      --vtp-accent: #2563EB;
-      --vtp-accent-hover: #1D4ED8;
-      --vtp-accent-text: #1D4ED8;
-      --vtp-accent-soft: #EFF6FF;
-      --vtp-accent-border: #BFDBFE;
+      --vtp-surface-subtle: #F4F4F5;
+      --vtp-ink: #09090B;
+      --vtp-ink-soft: #52525B;
+      --vtp-ink-muted: #71717A;
+      --vtp-border: rgba(9, 9, 11, 0.09);
+      --vtp-accent: #4F46E5;
+      --vtp-accent-hover: #4338CA;
+      --vtp-accent-text: #4338CA;
+      --vtp-accent-soft: #EEF2FF;
+      --vtp-accent-border: #C7D2FE;
       /* Map common lesson variables without breaking semantic --green / --terra */
       --paper: #FFFFFF !important;
-      --page-bg: #F4F6F9 !important;
-      --ink: #0F172A !important;
-      --soft: #475569 !important;
-      --line: #E2E8F0 !important;
-      --accent: #2563EB !important;
-      --gold: #2563EB !important;
-      --blue: #2563EB !important;
+      --page-bg: #FAFAFA !important;
+      --ink: #09090B !important;
+      --soft: #52525B !important;
+      --line: rgba(9, 9, 11, 0.09) !important;
+      --accent: #4F46E5 !important;
+      --gold: #4F46E5 !important;
+      --blue: #4F46E5 !important;
       --green: #059669;
       --terra: #E11D48;
     }
 
     /* ============================================================
-       DARK MODE — MIDNIGHT SLATE & ACADEMIC COBALT
+       DARK MODE — OBSIDIAN & RESTRAINED INDIGO
        ============================================================ */
     html.dark,
     html[data-vtp-theme="dark"] {
-      --vtp-bg: #0B0F19;
-      --vtp-surface: #111827;
-      --vtp-surface-subtle: #0E1422;
-      --vtp-ink: #F1F5F9;
-      --vtp-ink-soft: #CBD5E1;
-      --vtp-ink-muted: #94A3B8;
-      --vtp-border: rgba(148, 163, 184, 0.16);
-      --vtp-accent: #3B82F6;
-      --vtp-accent-hover: #2563EB;
-      --vtp-accent-text: #60A5FA;
-      --vtp-accent-soft: rgba(59, 130, 246, 0.14);
-      --vtp-accent-border: rgba(96, 165, 250, 0.32);
-      --paper: #111827 !important;
-      --page-bg: #0B0F19 !important;
-      --ink: #F1F5F9 !important;
-      --soft: #CBD5E1 !important;
-      --line: rgba(148, 163, 184, 0.16) !important;
-      --accent: #3B82F6 !important;
-      --gold: #3B82F6 !important;
-      --blue: #60A5FA !important;
+      --vtp-bg: #09090B;
+      --vtp-surface: #111113;
+      --vtp-surface-subtle: #0C0C0E;
+      --vtp-ink: #FAFAFA;
+      --vtp-ink-soft: #A1A1AA;
+      --vtp-ink-muted: #71717A;
+      --vtp-border: rgba(255, 255, 255, 0.09);
+      --vtp-accent: #818CF8;
+      --vtp-accent-hover: #6366F1;
+      --vtp-accent-text: #A5B4FC;
+      --vtp-accent-soft: rgba(129, 140, 248, 0.12);
+      --vtp-accent-border: rgba(129, 140, 248, 0.28);
+      --paper: #111113 !important;
+      --page-bg: #09090B !important;
+      --ink: #FAFAFA !important;
+      --soft: #A1A1AA !important;
+      --line: rgba(255, 255, 255, 0.09) !important;
+      --accent: #818CF8 !important;
+      --gold: #818CF8 !important;
+      --blue: #A5B4FC !important;
       --green: #34D399;
       --terra: #FB7185;
     }

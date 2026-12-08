@@ -784,28 +784,28 @@ const IELTS_TEST_DATA = {
        "type": "FILL",
        "text": "The committee gives advice on how the _________ of space can be achieved.",
        "location": "Passage 3",
-       "instruction": "Questions 32-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 32—35 on your answer sheet.<br/>The Inter-Agency Space Debris Coordination Committee<br/>The committee gives advice on how the 32 of space can be<br/>achieved. The committee advises that when satellites are no longer active, any<br/>unused 33 or pressurised material that could cause 34<br/>should be removed.<br/>Although operators of large satellite constellations accept that they have obligations<br/>as stewards of space, Holger Krag points out that the operators that become 35<br/>are unlikely to prioritise removing their satellites from space."
+       "instruction": "Questions 32-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/><b>The Inter-Agency Space Debris Coordination Committee</b><br/>The committee gives advice on how the 32 _________ of space can be achieved. The committee advises that when satellites are no longer active, any unused 33 _________ or pressurised material that could cause 34 _________ should be removed.<br/><br/>Although operators of large satellite constellations accept that they have obligations as stewards of space, Holger Krag points out that the operators that become 35 _________ are unlikely to prioritise removing their satellites from space."
       },
       {
        "num": 33,
        "type": "FILL",
        "text": "The committee advises that when satellites are no longer active, any unused _________",
        "location": "Passage 3",
-       "instruction": "Questions 32-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 32—35 on your answer sheet.<br/>The Inter-Agency Space Debris Coordination Committee<br/>The committee gives advice on how the 32 of space can be<br/>achieved. The committee advises that when satellites are no longer active, any<br/>unused 33 or pressurised material that could cause 34<br/>should be removed.<br/>Although operators of large satellite constellations accept that they have obligations<br/>as stewards of space, Holger Krag points out that the operators that become 35<br/>are unlikely to prioritise removing their satellites from space."
+       "instruction": "Questions 32-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/><b>The Inter-Agency Space Debris Coordination Committee</b><br/>The committee gives advice on how the 32 _________ of space can be achieved. The committee advises that when satellites are no longer active, any unused 33 _________ or pressurised material that could cause 34 _________ should be removed.<br/><br/>Although operators of large satellite constellations accept that they have obligations as stewards of space, Holger Krag points out that the operators that become 35 _________ are unlikely to prioritise removing their satellites from space."
       },
       {
        "num": 34,
        "type": "FILL",
        "text": "or pressurised material that could cause _________ should be removed.",
        "location": "Passage 3",
-       "instruction": "Questions 32-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 32—35 on your answer sheet.<br/>The Inter-Agency Space Debris Coordination Committee<br/>The committee gives advice on how the 32 of space can be<br/>achieved. The committee advises that when satellites are no longer active, any<br/>unused 33 or pressurised material that could cause 34<br/>should be removed.<br/>Although operators of large satellite constellations accept that they have obligations<br/>as stewards of space, Holger Krag points out that the operators that become 35<br/>are unlikely to prioritise removing their satellites from space."
+       "instruction": "Questions 32-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/><b>The Inter-Agency Space Debris Coordination Committee</b><br/>The committee gives advice on how the 32 _________ of space can be achieved. The committee advises that when satellites are no longer active, any unused 33 _________ or pressurised material that could cause 34 _________ should be removed.<br/><br/>Although operators of large satellite constellations accept that they have obligations as stewards of space, Holger Krag points out that the operators that become 35 _________ are unlikely to prioritise removing their satellites from space."
       },
       {
        "num": 35,
        "type": "FILL",
        "text": "Although operators of large satellite constellations accept that they have obligations as stewards of space, Holger Krag points out that the operators that become _________ are unlikely to prioritise removing their satellites from space.",
        "location": "Passage 3",
-       "instruction": "Questions 32-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 32—35 on your answer sheet.<br/>The Inter-Agency Space Debris Coordination Committee<br/>The committee gives advice on how the 32 of space can be<br/>achieved. The committee advises that when satellites are no longer active, any<br/>unused 33 or pressurised material that could cause 34<br/>should be removed.<br/>Although operators of large satellite constellations accept that they have obligations<br/>as stewards of space, Holger Krag points out that the operators that become 35<br/>are unlikely to prioritise removing their satellites from space."
+       "instruction": "Questions 32-35<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/><b>The Inter-Agency Space Debris Coordination Committee</b><br/>The committee gives advice on how the 32 _________ of space can be achieved. The committee advises that when satellites are no longer active, any unused 33 _________ or pressurised material that could cause 34 _________ should be removed.<br/><br/>Although operators of large satellite constellations accept that they have obligations as stewards of space, Holger Krag points out that the operators that become 35 _________ are unlikely to prioritise removing their satellites from space."
       },
       {
        "num": 36,
@@ -4509,21 +4509,21 @@ const IELTS_TEST_DATA = {
        "type": "FILL",
        "text": "However, attacks on vessels transporting _________ to Rome...",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 24-26 on your answer sheet.<br/>Ancient Rome and piracy<br/>Piracy was an issue ancient Rome had to deal with, but it also brought some benefits<br/>for Rome. For example, pirates supplied slaves that were important for Rome's<br/>industries. However, attacks on vessels transporting 24 ........................................... to Rome<br/>resulted in calls for 25 ........................................... for the pirates responsible. Nevertheless,<br/>piracy continued, with some pirates demanding a 26 ........................................... for the return<br/>of the Roman officials they captured."
+       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/><b>Ancient Rome and piracy</b><br/>Piracy was an issue ancient Rome had to deal with, but it also brought some benefits for Rome. For example, pirates supplied slaves that were important for Rome's industries. However, attacks on vessels transporting 24 _________ to Rome resulted in calls for 25 _________ for the pirates responsible. Nevertheless, piracy continued, with some pirates demanding a 26 _________ for the return of the Roman officials they captured."
       },
       {
        "num": 25,
        "type": "FILL",
        "text": "resulted in calls for _________ for the pirates responsible. Nevertheless,",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 24-26 on your answer sheet.<br/>Ancient Rome and piracy<br/>Piracy was an issue ancient Rome had to deal with, but it also brought some benefits<br/>for Rome. For example, pirates supplied slaves that were important for Rome's<br/>industries. However, attacks on vessels transporting 24 ........................................... to Rome<br/>resulted in calls for 25 ........................................... for the pirates responsible. Nevertheless,<br/>piracy continued, with some pirates demanding a 26 ........................................... for the return<br/>of the Roman officials they captured."
+       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/><b>Ancient Rome and piracy</b><br/>Piracy was an issue ancient Rome had to deal with, but it also brought some benefits for Rome. For example, pirates supplied slaves that were important for Rome's industries. However, attacks on vessels transporting 24 _________ to Rome resulted in calls for 25 _________ for the pirates responsible. Nevertheless, piracy continued, with some pirates demanding a 26 _________ for the return of the Roman officials they captured."
       },
       {
        "num": 26,
        "type": "FILL",
        "text": "piracy continued, with some pirates demanding a _________ for the return of the Roman officials they captured.",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 24-26 on your answer sheet.<br/>Ancient Rome and piracy<br/>Piracy was an issue ancient Rome had to deal with, but it also brought some benefits<br/>for Rome. For example, pirates supplied slaves that were important for Rome's<br/>industries. However, attacks on vessels transporting 24 ........................................... to Rome<br/>resulted in calls for 25 ........................................... for the pirates responsible. Nevertheless,<br/>piracy continued, with some pirates demanding a 26 ........................................... for the return<br/>of the Roman officials they captured."
+       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/><b>Ancient Rome and piracy</b><br/>Piracy was an issue ancient Rome had to deal with, but it also brought some benefits for Rome. For example, pirates supplied slaves that were important for Rome's industries. However, attacks on vessels transporting 24 _________ to Rome resulted in calls for 25 _________ for the pirates responsible. Nevertheless, piracy continued, with some pirates demanding a 26 _________ for the return of the Roman officials they captured."
       }
      ]
     },
@@ -5017,7 +5017,7 @@ const IELTS_TEST_DATA = {
        "num": 25,
        "type": "MCQ",
        "text": "the high-heeled shoes",
-       "instruction": "Questions 25-28.<br/>Reasons<br/>A one shoe was missing<br/>Footwear<br/>B the colour of one shoe had faded<br/>C one shoe had a hole in it<br/>D the shoes were brand new<br/>E the shoes were too dirty<br/>F the stitching on the shoes was broken",
+       "instruction": "Questions 25–28<br/>What reason was given for not reusing each of the following pairs of footwear?<br/>Choose FOUR answers from the box and select the correct letter, A–F.",
        "options": [
         "A. one shoe was missing",
         "B. the colour of one shoe had faded",
@@ -5031,7 +5031,7 @@ const IELTS_TEST_DATA = {
        "num": 26,
        "type": "MCQ",
        "text": "the ankle boots",
-       "instruction": "Questions 25-28.<br/>Reasons<br/>A one shoe was missing<br/>Footwear<br/>B the colour of one shoe had faded<br/>C one shoe had a hole in it<br/>D the shoes were brand new<br/>E the shoes were too dirty<br/>F the stitching on the shoes was broken",
+       "instruction": "Questions 25–28<br/>What reason was given for not reusing each of the following pairs of footwear?<br/>Choose FOUR answers from the box and select the correct letter, A–F.",
        "options": [
         "A. one shoe was missing",
         "B. the colour of one shoe had faded",
@@ -5045,7 +5045,7 @@ const IELTS_TEST_DATA = {
        "num": 27,
        "type": "MCQ",
        "text": "the baby shoes",
-       "instruction": "Questions 25-28.<br/>Reasons<br/>A one shoe was missing<br/>Footwear<br/>B the colour of one shoe had faded<br/>C one shoe had a hole in it<br/>D the shoes were brand new<br/>E the shoes were too dirty<br/>F the stitching on the shoes was broken",
+       "instruction": "Questions 25–28<br/>What reason was given for not reusing each of the following pairs of footwear?<br/>Choose FOUR answers from the box and select the correct letter, A–F.",
        "options": [
         "A. one shoe was missing",
         "B. the colour of one shoe had faded",
@@ -5059,7 +5059,7 @@ const IELTS_TEST_DATA = {
        "num": 28,
        "type": "MCQ",
        "text": "the trainers",
-       "instruction": "Questions 25-28.<br/>Reasons<br/>A one shoe was missing<br/>Footwear<br/>B the colour of one shoe had faded<br/>C one shoe had a hole in it<br/>D the shoes were brand new<br/>E the shoes were too dirty<br/>F the stitching on the shoes was broken",
+       "instruction": "Questions 25–28<br/>What reason was given for not reusing each of the following pairs of footwear?<br/>Choose FOUR answers from the box and select the correct letter, A–F.",
        "options": [
         "A. one shoe was missing",
         "B. the colour of one shoe had faded",
@@ -5302,7 +5302,7 @@ const IELTS_TEST_DATA = {
        "type": "MATCHING_INFO",
        "text": "reference to two chemical compounds which impact on performance",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Reading Passage 2 has six paragraphs, A-F.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-F, in boxes 14-18 on your answer sheet.<br/>NB You may use any letter more<br/>than once.",
+       "instruction": "Questions 14-18<br/>Reading Passage 2 has six paragraphs, A-F.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-F, in boxes 14-18 on your answer sheet.<br/>NB You may use any letter more than once.",
        "options": [
         "A. Paragraph A",
         "B. Paragraph B",
@@ -5317,7 +5317,7 @@ const IELTS_TEST_DATA = {
        "type": "MATCHING_INFO",
        "text": "examples of strategies for minimising the effects of stress",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Reading Passage 2 has six paragraphs, A-F.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-F, in boxes 14-18 on your answer sheet.<br/>NB You may use any letter more<br/>than once.",
+       "instruction": "Questions 14-18<br/>Reading Passage 2 has six paragraphs, A-F.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-F, in boxes 14-18 on your answer sheet.<br/>NB You may use any letter more than once.",
        "options": [
         "A. Paragraph A",
         "B. Paragraph B",
@@ -5332,7 +5332,7 @@ const IELTS_TEST_DATA = {
        "type": "MATCHING_INFO",
        "text": "how a sportsperson accounted for their own experience of stress",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Reading Passage 2 has six paragraphs, A-F.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-F, in boxes 14-18 on your answer sheet.<br/>NB You may use any letter more<br/>than once.",
+       "instruction": "Questions 14-18<br/>Reading Passage 2 has six paragraphs, A-F.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-F, in boxes 14-18 on your answer sheet.<br/>NB You may use any letter more than once.",
        "options": [
         "A. Paragraph A",
         "B. Paragraph B",
@@ -5347,7 +5347,7 @@ const IELTS_TEST_DATA = {
        "type": "MATCHING_INFO",
        "text": "study results indicating links between stress responses and performance",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Reading Passage 2 has six paragraphs, A-F.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-F, in boxes 14-18 on your answer sheet.<br/>NB You may use any letter more<br/>than once.",
+       "instruction": "Questions 14-18<br/>Reading Passage 2 has six paragraphs, A-F.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-F, in boxes 14-18 on your answer sheet.<br/>NB You may use any letter more than once.",
        "options": [
         "A. Paragraph A",
         "B. Paragraph B",
@@ -5362,7 +5362,7 @@ const IELTS_TEST_DATA = {
        "type": "MATCHING_INFO",
        "text": "mention of people who can influence how athletes perceive their stress responses",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Reading Passage 2 has six paragraphs, A-F.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-F, in boxes 14-18 on your answer sheet.<br/>NB You may use any letter more<br/>than once.",
+       "instruction": "Questions 14-18<br/>Reading Passage 2 has six paragraphs, A-F.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-F, in boxes 14-18 on your answer sheet.<br/>NB You may use any letter more than once.",
        "options": [
         "A. Paragraph A",
         "B. Paragraph B",
@@ -5433,7 +5433,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "Which TWO facts about anxiety are mentioned in Paragraph E of the text? (Select first answer)",
        "location": "Passage 2",
-       "instruction": "Questions 25 and 26<br/>Choose TWO letters, A-E.<br/>Write<br/>the correct letters in boxes 25 and 26 on your answer sheet.<br/>Which TWO facts about anxiety are mentioned in Paragraph E of the text?<br/>A the factors which determine how severe it may be<br/>B how long it takes for its effects to become apparent<br/>C which of its symptoms is most frequently encountered<br/>D the types of athletes who are most likely to suffer from it<br/>E the harm that can result if athletes experience it too often",
+       "instruction": "Questions 25 and 26<br/>Choose TWO letters, A-E.<br/>Write the correct letters in boxes 25 and 26 on your answer sheet.",
        "options": [
         "A. the factors which determine how severe it may be",
         "B. how long it takes for its effects to become apparent",
@@ -5447,7 +5447,7 @@ const IELTS_TEST_DATA = {
        "type": "MCQ",
        "text": "Which TWO facts about anxiety are mentioned in Paragraph E of the text? (Select second answer)",
        "location": "Passage 2",
-       "instruction": "Questions 25 and 26<br/>Choose TWO letters, A-E.<br/>Write<br/>the correct letters in boxes 25 and 26 on your answer sheet.<br/>Which TWO facts about anxiety are mentioned in Paragraph E of the text?<br/>A the factors which determine how severe it may be<br/>B how long it takes for its effects to become apparent<br/>C which of its symptoms is most frequently encountered<br/>D the types of athletes who are most likely to suffer from it<br/>E the harm that can result if athletes experience it too often",
+       "instruction": "Questions 25 and 26<br/>Choose TWO letters, A-E.<br/>Write the correct letters in boxes 25 and 26 on your answer sheet.",
        "options": [
         "A. the factors which determine how severe it may be",
         "B. how long it takes for its effects to become apparent",
@@ -5994,7 +5994,7 @@ const IELTS_TEST_DATA = {
        "num": 26,
        "type": "MCQ",
        "text": "Use twelve mice that are all the same _________, rather than a mixture of old and young.",
-       "instruction": "Questions 26-30<br/>Complete the notes below.<br/><br/><b>List of Answers</b><br/>A.&nbsp; size<br/>B.&nbsp; escape<br/>C.&nbsp; age<br/>D.&nbsp; water<br/>E.&nbsp; cereal<br/>F.&nbsp; calculations<br/>G.&nbsp; changes<br/>H.&nbsp; colour",
+       "instruction": "Questions 26–30<br/>Complete the notes below.<br/>Choose FIVE answers from the box and select the correct letter, A–H.",
        "options": [
         "A. size",
         "B. escape",
@@ -6010,7 +6010,7 @@ const IELTS_TEST_DATA = {
        "num": 27,
        "type": "MCQ",
        "text": "Divide the mice into two groups, each with a different _________.",
-       "instruction": "Questions 26-30<br/>Complete the notes below.<br/><br/><b>List of Answers</b><br/>A.&nbsp; size<br/>B.&nbsp; escape<br/>C.&nbsp; age<br/>D.&nbsp; water<br/>E.&nbsp; cereal<br/>F.&nbsp; calculations<br/>G.&nbsp; changes<br/>H.&nbsp; colour",
+       "instruction": "Questions 26–30<br/>Complete the notes below.<br/>Choose FIVE answers from the box and select the correct letter, A–H.",
        "options": [
         "A. size",
         "B. escape",
@@ -6026,7 +6026,7 @@ const IELTS_TEST_DATA = {
        "num": 28,
        "type": "MCQ",
        "text": "Feed group B the same, but also sugar contained in _________.",
-       "instruction": "Questions 26-30<br/>Complete the notes below.<br/><br/><b>List of Answers</b><br/>A.&nbsp; size<br/>B.&nbsp; escape<br/>C.&nbsp; age<br/>D.&nbsp; water<br/>E.&nbsp; cereal<br/>F.&nbsp; calculations<br/>G.&nbsp; changes<br/>H.&nbsp; colour",
+       "instruction": "Questions 26–30<br/>Complete the notes below.<br/>Choose FIVE answers from the box and select the correct letter, A–H.",
        "options": [
         "A. size",
         "B. escape",
@@ -6042,7 +6042,7 @@ const IELTS_TEST_DATA = {
        "num": 29,
        "type": "MCQ",
        "text": "Place them in a weighing chamber to prevent _________.",
-       "instruction": "Questions 26-30<br/>Complete the notes below.<br/><br/><b>List of Answers</b><br/>A.&nbsp; size<br/>B.&nbsp; escape<br/>C.&nbsp; age<br/>D.&nbsp; water<br/>E.&nbsp; cereal<br/>F.&nbsp; calculations<br/>G.&nbsp; changes<br/>H.&nbsp; colour",
+       "instruction": "Questions 26–30<br/>Complete the notes below.<br/>Choose FIVE answers from the box and select the correct letter, A–H.",
        "options": [
         "A. size",
         "B. escape",
@@ -6058,7 +6058,7 @@ const IELTS_TEST_DATA = {
        "num": 30,
        "type": "MCQ",
        "text": "Once weight gain has been measured, work out the average for each group along with the standard deviation, using suitable _________.",
-       "instruction": "Questions 26-30<br/>Complete the notes below.<br/><br/><b>List of Answers</b><br/>A.&nbsp; size<br/>B.&nbsp; escape<br/>C.&nbsp; age<br/>D.&nbsp; water<br/>E.&nbsp; cereal<br/>F.&nbsp; calculations<br/>G.&nbsp; changes<br/>H.&nbsp; colour",
+       "instruction": "Questions 26–30<br/>Complete the notes below.<br/>Choose FIVE answers from the box and select the correct letter, A–H.",
        "options": [
         "A. size",
         "B. escape",
@@ -6647,31 +6647,31 @@ const IELTS_TEST_DATA = {
       {
        "num": 6,
        "type": "FILL",
-       "text": "Charlotte's contact number: _________.",
+       "text": "Supervisor's mobile number: _________.",
        "instruction": "Questions 1-6<br/>Complete the notes below.<br/>Write ONE WORD AND/OR A NUMBER for each answer."
       },
       {
        "num": 7,
        "type": "FILL",
-       "text": "Use _________ labels on items that need a new price.",
+       "text": "Bakery section — Notes: Use _________ labels.",
        "instruction": "Questions 7-10<br/>Complete the table below.<br/>Write ONE WORD ONLY for each answer."
       },
       {
        "num": 8,
        "type": "FILL",
-       "text": "Re-stock the sushi takeaway with _________ boxes.",
+       "text": "Sushi takeaway counter — Task 1: Re-stock with _________ boxes if needed.",
        "instruction": "Questions 7-10<br/>Complete the table below.<br/>Write ONE WORD ONLY for each answer."
       },
       {
        "num": 9,
        "type": "FILL",
-       "text": "Collect _________ for the fish from the cold-room.",
+       "text": "Meat and fish counters — Task 2: Collect _________ for the fish from the cold-room.",
        "instruction": "Questions 7-10<br/>Complete the table below.<br/>Write ONE WORD ONLY for each answer."
       },
       {
        "num": 10,
        "type": "FILL",
-       "text": "Must wear special _________ when handling items in the cold-room.",
+       "text": "Meat and fish counters — Notes: Must wear special _________.",
        "instruction": "Questions 7-10<br/>Complete the table below.<br/>Write ONE WORD ONLY for each answer."
       }
      ]
@@ -6868,8 +6868,8 @@ const IELTS_TEST_DATA = {
       {
        "num": 26,
        "type": "MCQ",
-       "text": "Location for: Rare books (first editions)",
-       "instruction": "Questions 26-30<br/>Where are the different types of books located in the shop?",
+       "text": "Rare books (first editions)",
+       "instruction": "Questions 26–30<br/>Where are the following types of books located in the shop?<br/>Choose FIVE answers from the box and select the correct letter, A–G.",
        "options": [
         "A. near the entrance",
         "B. in the attic",
@@ -6883,8 +6883,8 @@ const IELTS_TEST_DATA = {
       {
        "num": 27,
        "type": "MCQ",
-       "text": "Location for: Children’s books",
-       "instruction": "Questions 26-30<br/>Where are the different types of books located in the shop?",
+       "text": "Children’s books",
+       "instruction": "Questions 26–30<br/>Where are the following types of books located in the shop?<br/>Choose FIVE answers from the box and select the correct letter, A–G.",
        "options": [
         "A. near the entrance",
         "B. in the attic",
@@ -6898,8 +6898,8 @@ const IELTS_TEST_DATA = {
       {
        "num": 28,
        "type": "MCQ",
-       "text": "Location for: Unwanted books",
-       "instruction": "Questions 26-30<br/>Where are the different types of books located in the shop?",
+       "text": "Unwanted books",
+       "instruction": "Questions 26–30<br/>Where are the following types of books located in the shop?<br/>Choose FIVE answers from the box and select the correct letter, A–G.",
        "options": [
         "A. near the entrance",
         "B. in the attic",
@@ -6913,8 +6913,8 @@ const IELTS_TEST_DATA = {
       {
        "num": 29,
        "type": "MCQ",
-       "text": "Location for: Requested books",
-       "instruction": "Questions 26-30<br/>Where are the different types of books located in the shop?",
+       "text": "Requested books",
+       "instruction": "Questions 26–30<br/>Where are the following types of books located in the shop?<br/>Choose FIVE answers from the box and select the correct letter, A–G.",
        "options": [
         "A. near the entrance",
         "B. in the attic",
@@ -6928,8 +6928,8 @@ const IELTS_TEST_DATA = {
       {
        "num": 30,
        "type": "MCQ",
-       "text": "Location for: Coursebooks",
-       "instruction": "Questions 26-30<br/>Where are the different types of books located in the shop?",
+       "text": "Coursebooks",
+       "instruction": "Questions 26–30<br/>Where are the following types of books located in the shop?<br/>Choose FIVE answers from the box and select the correct letter, A–G.",
        "options": [
         "A. near the entrance",
         "B. in the attic",
@@ -7282,21 +7282,21 @@ const IELTS_TEST_DATA = {
        "type": "FILL",
        "text": "They also say that these can be removed without producing much _________.",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 24-26 on your answer sheet.<br/>Mining the sea floor<br/>Reading<br/>Mining corporations believe that the mineral resources lying under the sea may<br/>be superior to those found in the earth. They also say that these can be removed<br/>without producing much 24 ........................................... .<br/>The extraction is often done by adapting the 25 ........................................... that has already<br/>been used to work on land. The method of excavation involves removing the<br/>seawater from the slurry that is brought up to ships and returning it to the seabed.<br/>However, concerned groups strongly believe that 26 ........................................... is necessary<br/>due to the possible number of unidentified consequences."
+       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/><b>Mining the sea floor</b><br/>Mining corporations believe that the mineral resources lying under the sea may be superior to those found in the earth. They also say that these can be removed without producing much 24 _________ . The extraction is often done by adapting the 25 _________ that has already been used to work on land. The method of excavation involves removing the seawater from the slurry that is brought up to ships and returning it to the seabed. However, concerned groups strongly believe that 26 _________ is necessary due to the possible number of unidentified consequences."
       },
       {
        "num": 25,
        "type": "FILL",
        "text": "The extraction is often done by adapting the _________ that has already been used to work on land.",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 24-26 on your answer sheet.<br/>Mining the sea floor<br/>Reading<br/>Mining corporations believe that the mineral resources lying under the sea may<br/>be superior to those found in the earth. They also say that these can be removed<br/>without producing much 24 ........................................... .<br/>The extraction is often done by adapting the 25 ........................................... that has already<br/>been used to work on land. The method of excavation involves removing the<br/>seawater from the slurry that is brought up to ships and returning it to the seabed.<br/>However, concerned groups strongly believe that 26 ........................................... is necessary<br/>due to the possible number of unidentified consequences."
+       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/><b>Mining the sea floor</b><br/>Mining corporations believe that the mineral resources lying under the sea may be superior to those found in the earth. They also say that these can be removed without producing much 24 _________ . The extraction is often done by adapting the 25 _________ that has already been used to work on land. The method of excavation involves removing the seawater from the slurry that is brought up to ships and returning it to the seabed. However, concerned groups strongly believe that 26 _________ is necessary due to the possible number of unidentified consequences."
       },
       {
        "num": 26,
        "type": "FILL",
        "text": "However, concerned groups strongly believe that _________ is necessary due to the possible number of unidentified consequences.",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/>Write your answers in boxes 24-26 on your answer sheet.<br/>Mining the sea floor<br/>Reading<br/>Mining corporations believe that the mineral resources lying under the sea may<br/>be superior to those found in the earth. They also say that these can be removed<br/>without producing much 24 ........................................... .<br/>The extraction is often done by adapting the 25 ........................................... that has already<br/>been used to work on land. The method of excavation involves removing the<br/>seawater from the slurry that is brought up to ships and returning it to the seabed.<br/>However, concerned groups strongly believe that 26 ........................................... is necessary<br/>due to the possible number of unidentified consequences."
+       "instruction": "Questions 24-26<br/>Complete the summary below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/><b>Mining the sea floor</b><br/>Mining corporations believe that the mineral resources lying under the sea may be superior to those found in the earth. They also say that these can be removed without producing much 24 _________ . The extraction is often done by adapting the 25 _________ that has already been used to work on land. The method of excavation involves removing the seawater from the slurry that is brought up to ships and returning it to the seabed. However, concerned groups strongly believe that 26 _________ is necessary due to the possible number of unidentified consequences."
       }
      ]
     },
@@ -7987,7 +7987,7 @@ const IELTS_TEST_DATA = {
     },
     {
      "title": "Reintroducing elms to Britain",
-     "text": "<p>Mark Rowe investigates attempts to reintroduce elms to Britain</p>\n<p><b>A</b> Around 25 million elms, accounting for 90% of all elm trees in the UK, died during the 1960s and '70s of Dutch elm disease. In the aftermath, the elm, once so dominant in the British landscape, was largely forgotten. However, there's now hope the elm may be reintroduced to the countryside of central and southern England. Any reintroduction will start from a very low base. 'The impact of the disease is difficult to picture if you hadn't seen what was there before,' says Matt Elliot of the Woodland Trust. 'You look at old photographs from the 1960s and it's only then that you realise the impact [elms had] They were significant, large trees then they were gone.'</p>\n<p><b>B</b> The disease is caused by a fungus that blocks the elms' vascular (water, nutrient and food transport) system, causing branches to wilt and die. A first epidemic, which occurred in the 1920s, gradually died down, but in the '70s a second epidemic was triggered by shipments of elm from Canada. The wood came in the form of logs destined for boat building and its intact bark was perfect for the elm bark beetles that spread the deadly fungus. This time, the beetles carried a much more virulent strain that destroyed the vast majority of British elms.</p>\n<p><b>C</b> Today, elms still exist in the southern English countryside but mostly only in low hedgerows between fields. 'We have millions of small elms in hedgerows but they get targeted by the beetle as soon as they reach a certain size,' says Karen Russell, co-author of the report 'Where we are with elm'. Once the trunk of the elm reaches 10—15 centimetres or so in diameter, it becomes a perfect size for beetles to lay eggs and for the fungus to take hold. Yet mature specimens have been identified, in counties such as Cambridgeshire, that are hundreds of years old, and have mysteriously escaped the epidemic. The key, Russell says, is to identify and study those trees that have survived and work out why they stood tall when millions of others succumbed. Nevertheless, opportunities are limited as the number of these mature survivors is relatively small. 'What are the reasons for their survival?' asks Russell. 'Avoidance, tolerance, resistance? We don't know where the balance lies between the three. I don't see how it can be entirely down to luck.'</p>\n<p><b>D</b> For centuries, elm ran a close second to oak as the hardwood tree of choice in Britain and was in many instances the most prominent tree in the landscape. Not only was elm common in European forests, it became a key component of birch, ash and hazel woodlands. The use of elm is thought to go back to the Bronze Age, when it was widely used for tools. Elm was also the preferred material for shields and early swords. In the 1 8th century, it was planted more widely and its wood was used for items such as storage crates and flooring. It was also suitable for items that experienced high levels of impact and was used to build the keel of the 19th-century sailing ship Cutty Sark as well as mining equipment.</p>\n<p><b>E</b> Given how ingrained elm is in British culture, it's unsurprising the tree has many advocates. Amongst them is Peter Bourne of the National Elm Collection in Brighton. 'I saw Dutch elm disease unfold as a small boy, ' he says. 'The elm seemed to be part of rural England, but I remember watching trees just lose their leaves and that really stayed with me. ' Today, the city of Brighton's elms total about 17,000. Local factors appear to have contributed to their survival. Strong winds from the sea make it difficult for the determined elm bark beetle to attack this coastal city's elm population. However, the situation is precarious. 'The beetles can just march in if we're not careful, as the threat is right on our doorstep, ' says Bourne.</p>\n<p><b>F</b> Any prospect of the elm returning relies heavily on trees being either resistant to, or tolerant of, the disease. This means a widespread reintroduction would involve existing or new hybrid strains derived from resistant, generally non-native elm species. A new generation of seedlings have been bred and tested to see if they can withstand the fungus by cutting a small slit on the bark and injecting a tiny amount of the pathogen. 'The effects are very quick, ' says Russell. 'You return in four to six weeks and trees that are resistant show no symptoms, whereas those that are susceptible show leaf loss and may even have died completely. '</p>\n<p><b>G</b> All of this raises questions of social acceptance, acknowledges Russell. 'If we're putting elm back into the landscape, a small element of it is not native — are we bothered about that?' For her, the environmental case for reintroducing elm is strong. 'They will host wildlife, which is a good thing.' Others are more wary. 'On the face of it, it seems like a good idea,' says Elliot. The problem, he suggests, is that, 'You're replacing a native species with a horticultural analogue*. You're effectively cloning.' There's also the risk of introducing new diseases. Rather than plant new elms, the Woodland Trust emphasises providing space to those elms that have survived independently. 'Sometimes the best thing you can do is just give nature time to recover over time, you might get resistance,' says Elliot. * horticultural analogue: a cultivated plant species that is genetically similar to an existing species</p>",
+     "text": "<p>Mark Rowe investigates attempts to reintroduce elms to Britain</p>\n<p><b>A</b> Around 25 million elms, accounting for 90% of all elm trees in the UK, died during the 1960s and '70s of Dutch elm disease. In the aftermath, the elm, once so dominant in the British landscape, was largely forgotten. However, there's now hope the elm may be reintroduced to the countryside of central and southern England. Any reintroduction will start from a very low base. 'The impact of the disease is difficult to picture if you hadn't seen what was there before,' says Matt Elliot of the Woodland Trust. 'You look at old photographs from the 1960s and it's only then that you realise the impact [elms had] They were significant, large trees then they were gone.'</p>\n<p><b>B</b> The disease is caused by a fungus that blocks the elms' vascular (water, nutrient and food transport) system, causing branches to wilt and die. A first epidemic, which occurred in the 1920s, gradually died down, but in the '70s a second epidemic was triggered by shipments of elm from Canada. The wood came in the form of logs destined for boat building and its intact bark was perfect for the elm bark beetles that spread the deadly fungus. This time, the beetles carried a much more virulent strain that destroyed the vast majority of British elms.</p>\n<p><b>C</b> Today, elms still exist in the southern English countryside but mostly only in low hedgerows between fields. 'We have millions of small elms in hedgerows but they get targeted by the beetle as soon as they reach a certain size,' says Karen Russell, co-author of the report 'Where we are with elm'. Once the trunk of the elm reaches 10—15 centimetres or so in diameter, it becomes a perfect size for beetles to lay eggs and for the fungus to take hold. Yet mature specimens have been identified, in counties such as Cambridgeshire, that are hundreds of years old, and have mysteriously escaped the epidemic. The key, Russell says, is to identify and study those trees that have survived and work out why they stood tall when millions of others succumbed. Nevertheless, opportunities are limited as the number of these mature survivors is relatively small. 'What are the reasons for their survival?' asks Russell. 'Avoidance, tolerance, resistance? We don't know where the balance lies between the three. I don't see how it can be entirely down to luck.'</p>\n<p><b>D</b> For centuries, elm ran a close second to oak as the hardwood tree of choice in Britain and was in many instances the most prominent tree in the landscape. Not only was elm common in European forests, it became a key component of birch, ash and hazel woodlands. The use of elm is thought to go back to the Bronze Age, when it was widely used for tools. Elm was also the preferred material for shields and early swords. In the 1 8th century, it was planted more widely and its wood was used for items such as storage crates and flooring. It was also suitable for items that experienced high levels of impact and was used to build the keel of the 19th-century sailing ship Cutty Sark as well as mining equipment.</p>\n<p><b>E</b> Given how ingrained elm is in British culture, it's unsurprising the tree has many advocates. Amongst them is Peter Bourne of the National Elm Collection in Brighton. 'I saw Dutch elm disease unfold as a small boy, ' he says. 'The elm seemed to be part of rural England, but I remember watching trees just lose their leaves and that really stayed with me. ' Today, the city of Brighton's elms total about 17,000. Local factors appear to have contributed to their survival. Strong winds from the sea make it difficult for the determined elm bark beetle to attack this coastal city's elm population. However, the situation is precarious. 'The beetles can just march in if we're not careful, as the threat is right on our doorstep, ' says Bourne.</p>\n<p><b>F</b> Any prospect of the elm returning relies heavily on trees being either resistant to, or tolerant of, the disease. This means a widespread reintroduction would involve existing or new hybrid strains derived from resistant, generally non-native elm species. A new generation of seedlings have been bred and tested to see if they can withstand the fungus by cutting a small slit on the bark and injecting a tiny amount of the pathogen. 'The effects are very quick, ' says Russell. 'You return in four to six weeks and trees that are resistant show no symptoms, whereas those that are susceptible show leaf loss and may even have died completely. '</p>\n<p><b>G</b> All of this raises questions of social acceptance, acknowledges Russell. 'If we're putting elm back into the landscape, a small element of it is not native — are we bothered about that?' For her, the environmental case for reintroducing elm is strong. 'They will host wildlife, which is a good thing.' Others are more wary. 'On the face of it, it seems like a good idea,' says Elliot. The problem, he suggests, is that, 'You're replacing a native species with a horticultural analogue*. You're effectively cloning.' There's also the risk of introducing new diseases. Rather than plant new elms, the Woodland Trust emphasises providing space to those elms that have survived independently. 'Sometimes the best thing you can do is just give nature time to recover over time, you might get resistance,' says Elliot.</p>\n<p>* horticultural analogue: a cultivated plant species that is genetically similar to an existing species.</p>",
      "questions": [
       {
        "num": 14,
@@ -8505,7 +8505,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 11,
        "type": "MCQ",
-       "text": "What is the role of the volunteers in: Walking around the town centre",
+       "text": "Walking around the town centre",
        "options": [
         "A. providing entertainment",
         "B. providing publicity about a council service",
@@ -8522,7 +8522,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 12,
        "type": "MCQ",
-       "text": "What is the role of the volunteers in: Helping at concerts",
+       "text": "Helping at concerts",
        "options": [
         "A. providing entertainment",
         "B. providing publicity about a council service",
@@ -8539,7 +8539,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 13,
        "type": "MCQ",
-       "text": "What is the role of the volunteers in: Getting involved with community groups",
+       "text": "Getting involved with community groups",
        "options": [
         "A. providing entertainment",
         "B. providing publicity about a council service",
@@ -8556,7 +8556,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 14,
        "type": "MCQ",
-       "text": "What is the role of the volunteers in: Helping with a festival",
+       "text": "Helping with a festival",
        "options": [
         "A. providing entertainment",
         "B. providing publicity about a council service",
@@ -8573,7 +8573,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 15,
        "type": "MCQ",
-       "text": "What is the role of the volunteers in: Participating at lunches for retired people",
+       "text": "Participating at lunches for retired people",
        "options": [
         "A. providing entertainment",
         "B. providing publicity about a council service",
@@ -8590,7 +8590,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 16,
        "type": "MCQ",
-       "text": "What is the role of the volunteers in: Helping with the website",
+       "text": "Helping with the website",
        "options": [
         "A. providing entertainment",
         "B. providing publicity about a council service",
@@ -8660,7 +8660,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 21,
        "type": "MCQ",
-       "text": "What is Colin's opinion about: Population",
+       "text": "Population",
        "options": [
         "A. The information given about this was too vague.",
         "B. This may not be relevant to their course.",
@@ -8675,7 +8675,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 22,
        "type": "MCQ",
-       "text": "What is Colin's opinion about: Health",
+       "text": "Health",
        "options": [
         "A. The information given about this was too vague.",
         "B. This may not be relevant to their course.",
@@ -8690,7 +8690,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 23,
        "type": "MCQ",
-       "text": "What is Colin's opinion about: Economies",
+       "text": "Economies",
        "options": [
         "A. The information given about this was too vague.",
         "B. This may not be relevant to their course.",
@@ -8705,7 +8705,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 24,
        "type": "MCQ",
-       "text": "What is Colin's opinion about: Culture",
+       "text": "Culture",
        "options": [
         "A. The information given about this was too vague.",
         "B. This may not be relevant to their course.",
@@ -8720,7 +8720,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 25,
        "type": "MCQ",
-       "text": "What is Colin's opinion about: Poverty",
+       "text": "Poverty",
        "options": [
         "A. The information given about this was too vague.",
         "B. This may not be relevant to their course.",
@@ -9146,7 +9146,7 @@ const IELTS_TEST_DATA = {
     },
     {
      "title": "Invasion of the Robot Umpires",
-     "text": "<p>A few years ago, Fred DeJesus from Brooklyn, New York became the first umpire in a minor league baseball game to use something called the Automated Ball-Strike System (ABS), often referred to as the 'robo-umpire'. Instead of making any judgments himself about a strike*, DeJesus had decisions fed to him through an earpiece, connected to a modified missile-tracking system. The contraption looked like a large black pizza box with one glowing green eye; it was mounted above the press stand.</p>\n<p>Major League Baseball (MLB), who had commissioned the system, wanted human umpires to announce the calls, just as they would have done in the past. When the first pitch came in, a recorded voice told DeJesus it was a strike. Previously, calling a strike was a judgment call on the part of the umpire. Even if the batter does not hit the ball, a pitch that passes through the 'strike zone' (an imaginary zone about seventeen inches wide, stretching from the batter's knees to the middle of his chest) is considered a strike. During that first game, when DeJesus announced calls, there was no heckling and no shouted disagreement. Nobody said a word.</p>\n<p>For a hundred and fifty years or so, the strike zone has been the game's animating force—countless arguments between a team's manager and the umpire have taken place over its boundaries and whether a ball had crossed through it. The rules of play have evolved in various stages. Today, everyone knows that you may scream your disagreement in an umpire's face, but you must never shout personal abuse at them or touch them. That's a no-no. When the robo-umpires came, however, the arguments stopped.</p>\n<p>During the first robo-umpire season, players complained about some strange calls. In response, MLB decided to tweak the dimensions of the zone, and the following year the consensus was that ABS is profoundly consistent. MLB says the device is near-perfect, precise to within fractions of an inch. \"It'll reduce controversy in the game, and be good for the game,\" says Rob Manfred, who is Commissioner for MLB. But the question is whether controversy is worth reducing, or whether it is the sign of a human hand.</p>\n<p>A human, at least, yells back. When I spoke with Frank Viola, a coach for a North Carolina team, he said that ABS works as designed, but that it was also unforgiving and pedantic, almost legalistic. \"Manfred is a lawyer, \" Viola noted. Some pitchers have complained that, compared with a human's, the robot's strike zone seems too precise. Viola was once a major-league player himself. When he was pitching, he explained, umpires rewarded skill. \"Throw it where you aimed, and it would be a strike, even if it was an inch or two outside. There was a dialogue between pitcher and umpire. \"</p>\n<p>The executive tasked with running the experiment for MLB is Morgan Sword, who's in charge of baseball operations. According to Sword, ABS was part of a larger project to make baseball more exciting since executives are terrified of losing younger fans, as has been the case with horse racing and boxing. He explains how they began the process by asking fans what version of baseball they found most exciting. The results showed that everyone wanted more action: more hits, more defense, more baserunning. This type of baseball essentially hasn't existed since the 1960s, when the hundred-mile-an-hour fastball, which is difficult to hit and control, entered the game. It flattened the game into strikeouts, walks, and home runs—a type of play lacking much action.</p>\n<p>Sword's team brainstormed potential fixes. Any rule that existed, they talked about changing—from changing the bats to changing the geometry of the field. But while all of these were ruled out as potential fixes, ABS was seen as a perfect vehicle for change. According to Sword, once you get the technology right, you can load any strike zone you want into the system. \"It might be a triangle, or a blob, or something shaped like Texas. Over time, as baseball evolves, ABS can allow the zone to change with it.\"</p>\n<p>\"In the past twenty years, sports have moved away from judgment calls. Soccer has Video Assistant Referees (for offside decisions, for example). Tennis has Hawk-Eye (for line calls, for example). For almost a decade, baseball has used instant replay on the base paths. This is widely liked, even if the precision can sometimes cause problems. But these applications deal with something physical: bases, lines, goals. The boundaries of action are precise, delineated like the keys of a piano. This is not the case with ABS and the strike zone. Historically, a certain discretion has been appreciated. \" I decided to email Alva Noö, a professor at Berkeley University and a baseball fan, for his opinion. \"Hardly a day goes by that I don't wake up and run through the reasons that this [robo-umpires] is such a terrible idea,\" he replied. He later told me, \"This is part of a movement to use algorithms to take the hard choices of living out of life.\" Perhaps he's right. We watch baseball to kill time, not to maximize it. Some players I have met take a dissenting stance toward the robots too, believing that accuracy is not the answer. According to Joe Russo, who plays for a New Jersey team, \"With technology, people just want everything to be perfect. That's not reality. I think perfect would be weird. Your teams are always winning, work is always just great, there's always money in your pocket, your car never breaks down. What is there to talk about?\" * strike: a strike is when the batter swings at a ball and misses or when the batter does not swing at a ball that passes through the strike zone.</p>",
+     "text": "<p>A few years ago, Fred DeJesus from Brooklyn, New York became the first umpire in a minor league baseball game to use something called the Automated Ball-Strike System (ABS), often referred to as the 'robo-umpire'. Instead of making any judgments himself about a strike*, DeJesus had decisions fed to him through an earpiece, connected to a modified missile-tracking system. The contraption looked like a large black pizza box with one glowing green eye; it was mounted above the press stand.</p>\n<p>Major League Baseball (MLB), who had commissioned the system, wanted human umpires to announce the calls, just as they would have done in the past. When the first pitch came in, a recorded voice told DeJesus it was a strike. Previously, calling a strike was a judgment call on the part of the umpire. Even if the batter does not hit the ball, a pitch that passes through the 'strike zone' (an imaginary zone about seventeen inches wide, stretching from the batter's knees to the middle of his chest) is considered a strike. During that first game, when DeJesus announced calls, there was no heckling and no shouted disagreement. Nobody said a word.</p>\n<p>For a hundred and fifty years or so, the strike zone has been the game's animating force—countless arguments between a team's manager and the umpire have taken place over its boundaries and whether a ball had crossed through it. The rules of play have evolved in various stages. Today, everyone knows that you may scream your disagreement in an umpire's face, but you must never shout personal abuse at them or touch them. That's a no-no. When the robo-umpires came, however, the arguments stopped.</p>\n<p>During the first robo-umpire season, players complained about some strange calls. In response, MLB decided to tweak the dimensions of the zone, and the following year the consensus was that ABS is profoundly consistent. MLB says the device is near-perfect, precise to within fractions of an inch. \"It'll reduce controversy in the game, and be good for the game,\" says Rob Manfred, who is Commissioner for MLB. But the question is whether controversy is worth reducing, or whether it is the sign of a human hand.</p>\n<p>A human, at least, yells back. When I spoke with Frank Viola, a coach for a North Carolina team, he said that ABS works as designed, but that it was also unforgiving and pedantic, almost legalistic. \"Manfred is a lawyer, \" Viola noted. Some pitchers have complained that, compared with a human's, the robot's strike zone seems too precise. Viola was once a major-league player himself. When he was pitching, he explained, umpires rewarded skill. \"Throw it where you aimed, and it would be a strike, even if it was an inch or two outside. There was a dialogue between pitcher and umpire. \"</p>\n<p>The executive tasked with running the experiment for MLB is Morgan Sword, who's in charge of baseball operations. According to Sword, ABS was part of a larger project to make baseball more exciting since executives are terrified of losing younger fans, as has been the case with horse racing and boxing. He explains how they began the process by asking fans what version of baseball they found most exciting. The results showed that everyone wanted more action: more hits, more defense, more baserunning. This type of baseball essentially hasn't existed since the 1960s, when the hundred-mile-an-hour fastball, which is difficult to hit and control, entered the game. It flattened the game into strikeouts, walks, and home runs—a type of play lacking much action.</p>\n<p>Sword's team brainstormed potential fixes. Any rule that existed, they talked about changing—from changing the bats to changing the geometry of the field. But while all of these were ruled out as potential fixes, ABS was seen as a perfect vehicle for change. According to Sword, once you get the technology right, you can load any strike zone you want into the system. \"It might be a triangle, or a blob, or something shaped like Texas. Over time, as baseball evolves, ABS can allow the zone to change with it.\"</p>\n<p>\"In the past twenty years, sports have moved away from judgment calls. Soccer has Video Assistant Referees (for offside decisions, for example). Tennis has Hawk-Eye (for line calls, for example). For almost a decade, baseball has used instant replay on the base paths. This is widely liked, even if the precision can sometimes cause problems. But these applications deal with something physical: bases, lines, goals. The boundaries of action are precise, delineated like the keys of a piano. This is not the case with ABS and the strike zone. Historically, a certain discretion has been appreciated. \" I decided to email Alva Noö, a professor at Berkeley University and a baseball fan, for his opinion. \"Hardly a day goes by that I don't wake up and run through the reasons that this [robo-umpires] is such a terrible idea,\" he replied. He later told me, \"This is part of a movement to use algorithms to take the hard choices of living out of life.\" Perhaps he's right. We watch baseball to kill time, not to maximize it. Some players I have met take a dissenting stance toward the robots too, believing that accuracy is not the answer. According to Joe Russo, who plays for a New Jersey team, \"With technology, people just want everything to be perfect. That's not reality. I think perfect would be weird. Your teams are always winning, work is always just great, there's always money in your pocket, your car never breaks down. What is there to talk about?\"</p>\n<p>* strike: a strike is when the batter swings at a ball and misses or when the batter does not swing at a ball that passes through the strike zone.</p>",
      "questions": [
       {
        "num": 27,
@@ -9703,7 +9703,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 27,
        "type": "MCQ",
-       "text": "What comment is made about the theatre programme for: The Beggar's Opera",
+       "text": "The Beggar's Opera",
        "options": [
         "A. Its origin is somewhat controversial.",
         "B. It is historically significant for a country.",
@@ -9717,7 +9717,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 28,
        "type": "MCQ",
-       "text": "What comment is made about the theatre programme for: Man of La Mancha",
+       "text": "Man of La Mancha",
        "options": [
         "A. Its origin is somewhat controversial.",
         "B. It is historically significant for a country.",
@@ -9731,7 +9731,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 29,
        "type": "MCQ",
-       "text": "What comment is made about the theatre programme for: The Tragedy of Jane Shore",
+       "text": "The Tragedy of Jane Shore",
        "options": [
         "A. Its origin is somewhat controversial.",
         "B. It is historically significant for a country.",
@@ -9745,7 +9745,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 30,
        "type": "MCQ",
-       "text": "What comment is made about the theatre programme for: The Sailors' Festival",
+       "text": "The Sailors' Festival",
        "options": [
         "A. Its origin is somewhat controversial.",
         "B. It is historically significant for a country.",
@@ -10120,21 +10120,21 @@ const IELTS_TEST_DATA = {
        "type": "FILL",
        "text": "Corals have a number of _________ which they use to collect their food.",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>24 Corals have a number of 24 _________ which they use to collect their food.<br/>25 Algae gain 25 _________ from being inside the coral.<br/>26 Increases in the warmth of the sea water can remove the 26 _________ from coral."
+       "instruction": "Questions 24-26<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>• Corals have a number of 24 _________ which they use to collect their food.<br/>• Algae gain 25 _________ from being inside the coral.<br/>• Increases in the warmth of the sea water can remove the 26 _________ from coral."
       },
       {
        "num": 25,
        "type": "FILL",
        "text": "Algae gain _________ from being inside the coral.",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>24 Corals have a number of 24 _________ which they use to collect their food.<br/>25 Algae gain 25 _________ from being inside the coral.<br/>26 Increases in the warmth of the sea water can remove the 26 _________ from coral."
+       "instruction": "Questions 24-26<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>• Corals have a number of 24 _________ which they use to collect their food.<br/>• Algae gain 25 _________ from being inside the coral.<br/>• Increases in the warmth of the sea water can remove the 26 _________ from coral."
       },
       {
        "num": 26,
        "type": "FILL",
        "text": "Increases in the warmth of the sea water can remove the _________ from coral.",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>24 Corals have a number of 24 _________ which they use to collect their food.<br/>25 Algae gain 25 _________ from being inside the coral.<br/>26 Increases in the warmth of the sea water can remove the 26 _________ from coral."
+       "instruction": "Questions 24-26<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>• Corals have a number of 24 _________ which they use to collect their food.<br/>• Algae gain 25 _________ from being inside the coral.<br/>• Increases in the warmth of the sea water can remove the 26 _________ from coral."
       }
      ]
     },
@@ -10526,7 +10526,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 15,
        "type": "MCQ",
-       "text": "What football history event took place in: 1870",
+       "text": "1870",
        "options": [
         "A. the introduction of pay for the players",
         "B. a change to the design of the goal",
@@ -10542,7 +10542,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 16,
        "type": "MCQ",
-       "text": "What football history event took place in: 1874",
+       "text": "1874",
        "options": [
         "A. the introduction of pay for the players",
         "B. a change to the design of the goal",
@@ -10558,7 +10558,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 17,
        "type": "MCQ",
-       "text": "What football history event took place in: 1875",
+       "text": "1875",
        "options": [
         "A. the introduction of pay for the players",
         "B. a change to the design of the goal",
@@ -10574,7 +10574,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 18,
        "type": "MCQ",
-       "text": "What football history event took place in: 1877",
+       "text": "1877",
        "options": [
         "A. the introduction of pay for the players",
         "B. a change to the design of the goal",
@@ -10590,7 +10590,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 19,
        "type": "MCQ",
-       "text": "What football history event took place in: 1878",
+       "text": "1878",
        "options": [
         "A. the introduction of pay for the players",
         "B. a change to the design of the goal",
@@ -10606,7 +10606,7 @@ const IELTS_TEST_DATA = {
       {
        "num": 20,
        "type": "MCQ",
-       "text": "What football history event took place in: 1880",
+       "text": "1880",
        "options": [
         "A. the introduction of pay for the players",
         "B. a change to the design of the goal",
@@ -11018,35 +11018,35 @@ const IELTS_TEST_DATA = {
        "type": "FILL",
        "text": "The stormwater-management programme in Miami Beach has involved the installation of efficient _________.",
        "location": "Passage 2",
-       "instruction": "Questions 18-22<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>18 The stormwater-management programme in Miami Beach has involved the installation of efficient 18 _________.<br/>19 The construction of 19 _________ was the first stage of a project to ensure the success of mangroves in Indonesia.<br/>20 As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can 20 _________.<br/>21 Rising sea levels in Bangladesh have made it necessary to introduce various 21 _________ that are suitable for areas of high salt content.<br/>22 A project in LA has increased the number of 22 _________ on the city's streets."
+       "instruction": "Questions 18-22<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>• The stormwater-management programme in Miami Beach has involved the installation of efficient 18 _________.<br/>• The construction of 19 _________ was the first stage of a project to ensure the success of mangroves in Indonesia.<br/>• As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can 20 _________.<br/>• Rising sea levels in Bangladesh have made it necessary to introduce various 21 _________ that are suitable for areas of high salt content.<br/>• A project in LA has increased the number of 22 _________ on the city's streets."
       },
       {
        "num": 19,
        "type": "FILL",
        "text": "The construction of _________ was the first stage of a project to ensure the success of mangroves in Indonesia.",
        "location": "Passage 2",
-       "instruction": "Questions 18-22<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>18 The stormwater-management programme in Miami Beach has involved the installation of efficient 18 _________.<br/>19 The construction of 19 _________ was the first stage of a project to ensure the success of mangroves in Indonesia.<br/>20 As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can 20 _________.<br/>21 Rising sea levels in Bangladesh have made it necessary to introduce various 21 _________ that are suitable for areas of high salt content.<br/>22 A project in LA has increased the number of 22 _________ on the city's streets."
+       "instruction": "Questions 18-22<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>• The stormwater-management programme in Miami Beach has involved the installation of efficient 18 _________.<br/>• The construction of 19 _________ was the first stage of a project to ensure the success of mangroves in Indonesia.<br/>• As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can 20 _________.<br/>• Rising sea levels in Bangladesh have made it necessary to introduce various 21 _________ that are suitable for areas of high salt content.<br/>• A project in LA has increased the number of 22 _________ on the city's streets."
       },
       {
        "num": 20,
        "type": "FILL",
        "text": "As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can _________.",
        "location": "Passage 2",
-       "instruction": "Questions 18-22<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>18 The stormwater-management programme in Miami Beach has involved the installation of efficient 18 _________.<br/>19 The construction of 19 _________ was the first stage of a project to ensure the success of mangroves in Indonesia.<br/>20 As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can 20 _________.<br/>21 Rising sea levels in Bangladesh have made it necessary to introduce various 21 _________ that are suitable for areas of high salt content.<br/>22 A project in LA has increased the number of 22 _________ on the city's streets."
+       "instruction": "Questions 18-22<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>• The stormwater-management programme in Miami Beach has involved the installation of efficient 18 _________.<br/>• The construction of 19 _________ was the first stage of a project to ensure the success of mangroves in Indonesia.<br/>• As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can 20 _________.<br/>• Rising sea levels in Bangladesh have made it necessary to introduce various 21 _________ that are suitable for areas of high salt content.<br/>• A project in LA has increased the number of 22 _________ on the city's streets."
       },
       {
        "num": 21,
        "type": "FILL",
        "text": "Rising sea levels in Bangladesh have made it necessary to introduce various _________ that are suitable for areas of high salt content.",
        "location": "Passage 2",
-       "instruction": "Questions 18-22<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>18 The stormwater-management programme in Miami Beach has involved the installation of efficient 18 _________.<br/>19 The construction of 19 _________ was the first stage of a project to ensure the success of mangroves in Indonesia.<br/>20 As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can 20 _________.<br/>21 Rising sea levels in Bangladesh have made it necessary to introduce various 21 _________ that are suitable for areas of high salt content.<br/>22 A project in LA has increased the number of 22 _________ on the city's streets."
+       "instruction": "Questions 18-22<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>• The stormwater-management programme in Miami Beach has involved the installation of efficient 18 _________.<br/>• The construction of 19 _________ was the first stage of a project to ensure the success of mangroves in Indonesia.<br/>• As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can 20 _________.<br/>• Rising sea levels in Bangladesh have made it necessary to introduce various 21 _________ that are suitable for areas of high salt content.<br/>• A project in LA has increased the number of 22 _________ on the city's streets."
       },
       {
        "num": 22,
        "type": "FILL",
        "text": "A project in LA has increased the number of _________ on the city's streets.",
        "location": "Passage 2",
-       "instruction": "Questions 18-22<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>18 The stormwater-management programme in Miami Beach has involved the installation of efficient 18 _________.<br/>19 The construction of 19 _________ was the first stage of a project to ensure the success of mangroves in Indonesia.<br/>20 As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can 20 _________.<br/>21 Rising sea levels in Bangladesh have made it necessary to introduce various 21 _________ that are suitable for areas of high salt content.<br/>22 A project in LA has increased the number of 22 _________ on the city's streets."
+       "instruction": "Questions 18-22<br/>Complete the sentences below.<br/>Choose ONE WORD ONLY from the passage for each answer.<br/><br/>• The stormwater-management programme in Miami Beach has involved the installation of efficient 18 _________.<br/>• The construction of 19 _________ was the first stage of a project to ensure the success of mangroves in Indonesia.<br/>• As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can 20 _________.<br/>• Rising sea levels in Bangladesh have made it necessary to introduce various 21 _________ that are suitable for areas of high salt content.<br/>• A project in LA has increased the number of 22 _________ on the city's streets."
       },
       {
        "num": 23,

@@ -8,8 +8,8 @@
 <meta property="og:title" content="ViATestPrep — IELTS &amp; PTE Preparation Portal" />
 <meta property="og:description" content="Practice real Cambridge IELTS &amp; PTE mock exams with automated band scoring, skill drills, and consultancy progress tracking." />
 <meta property="og:type" content="website" />
-<meta name="theme-color" content="#0B0F19" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='%23FFFFFF'%3EV%3C/text%3E%3C/svg%3E" />
+<meta name="theme-color" content="#09090B" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23FAFAFA'%3EV%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="vtp.css" />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>
@@ -31,7 +31,7 @@
     document.documentElement.classList.toggle('light', next === 'light');
     try { localStorage.setItem('viatestprep_theme', next); } catch (e) {}
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#0B0F19' : '#F4F6F9');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#09090B' : '#FAFAFA');
     document.querySelectorAll('[data-vtp-theme-btn]').forEach(function (btn) {
       btn.setAttribute('aria-label', next === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme');
       btn.setAttribute('title', next === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme');
@@ -2241,217 +2241,198 @@
     border-color: rgba(15, 23, 42, 0.2) !important;
   }
   /* ==========================================================================
-     UNIFIED DESIGN SYSTEM: SLATE & ACADEMIC COBALT (Light + Dark)
+     UNIFIED EXECUTIVE DESIGN SYSTEM: OBSIDIAN & PORCELAIN (Light + Dark)
      --------------------------------------------------------------------------
-     Light (Paper Slate):    Canvas #F4F6F9 | Surface #FFFFFF | Accent #2563EB
-     Dark  (Midnight Slate): Canvas #0B0F19 | Surface #111827 | Accent #3B82F6
-     Semantic states (Emerald / Amber / Rose) remain intact for status feedback.
+     Dark  (Obsidian):  Canvas #09090B | Surface #111113 | Elevated #18181B
+     Light (Porcelain): Canvas #FAFAFA | Surface #FFFFFF | Subtle   #F4F4F5
+     Primary CTA:       Monochrome Invert (Dark: #FAFAFA/#09090B, Light: #09090B/#FFF)
+     Accent (links/focus/active): Restrained Indigo (#4F46E5 light / #818CF8 dark)
+     Semantic feedback (Emerald / Amber / Rose) kept strictly for status signals.
      ========================================================================== */
   :root,
   html[data-vtp-theme="light"] {
-    --vtp-bg: #F4F6F9;
+    --vtp-bg: #FAFAFA;
     --vtp-surface: #FFFFFF;
-    --vtp-surface-subtle: #F8FAFC;
-    --vtp-ink: #0F172A;
-    --vtp-ink-soft: #475569;
-    --vtp-ink-muted: #64748B;
-    --vtp-border: rgba(15, 23, 42, 0.09);
-    --vtp-border-strong: rgba(15, 23, 42, 0.16);
-    --vtp-accent: #2563EB;
-    --vtp-accent-hover: #1D4ED8;
-    --vtp-accent-text: #1D4ED8;
-    --vtp-accent-soft: #EFF6FF;
-    --vtp-accent-border: #BFDBFE;
-    --vtp-accent-ink: #FFFFFF;
-    /* Legacy aliases mapped to Cobalt so older rules stay unified */
-    --vtp-yellow: #2563EB;
-    --vtp-yellow-hover: #1D4ED8;
-    --vtp-yellow-soft: #EFF6FF;
-    --vtp-yellow-deep: #1D4ED8;
-    --accent: #2563EB;
-    --gold: #2563EB;
+    --vtp-surface-subtle: #F4F4F5;
+    --vtp-surface-elev: #FFFFFF;
+    --vtp-ink: #09090B;
+    --vtp-ink-soft: #52525B;
+    --vtp-ink-muted: #71717A;
+    --vtp-border: rgba(9, 9, 11, 0.08);
+    --vtp-border-strong: rgba(9, 9, 11, 0.16);
+    --vtp-cta-bg: #09090B;
+    --vtp-cta-hover: #27272A;
+    --vtp-cta-ink: #FFFFFF;
+    --vtp-accent: #4F46E5;
+    --vtp-accent-hover: #4338CA;
+    --vtp-accent-text: #4338CA;
+    --vtp-accent-soft: #EEF2FF;
+    --vtp-accent-border: #C7D2FE;
+    /* Legacy token aliases */
+    --vtp-yellow: #09090B;
+    --vtp-yellow-hover: #27272A;
+    --vtp-yellow-soft: #F4F4F5;
+    --vtp-yellow-deep: #18181B;
+    --accent: #4F46E5;
+    --gold: #4F46E5;
   }
 
   html[data-vtp-theme="dark"] {
-    --vtp-bg: #0B0F19;
-    --vtp-surface: #111827;
-    --vtp-surface-subtle: #0E1422;
-    --vtp-surface-elev: #182234;
-    --vtp-ink: #F1F5F9;
-    --vtp-ink-soft: #CBD5E1;
-    --vtp-ink-muted: #94A3B8;
-    --vtp-border: rgba(148, 163, 184, 0.14);
-    --vtp-border-strong: rgba(148, 163, 184, 0.24);
-    --vtp-accent: #3B82F6;
-    --vtp-accent-hover: #2563EB;
-    --vtp-accent-text: #60A5FA;
-    --vtp-accent-soft: rgba(59, 130, 246, 0.14);
-    --vtp-accent-border: rgba(96, 165, 250, 0.30);
-    --vtp-accent-ink: #FFFFFF;
-    /* Legacy aliases mapped to Cobalt */
-    --vtp-yellow: #3B82F6;
-    --vtp-yellow-hover: #2563EB;
-    --vtp-yellow-soft: rgba(59, 130, 246, 0.14);
-    --vtp-yellow-deep: #60A5FA;
-    --accent: #3B82F6;
-    --gold: #3B82F6;
+    --vtp-bg: #09090B;
+    --vtp-surface: #111113;
+    --vtp-surface-subtle: #0C0C0E;
+    --vtp-surface-elev: #18181B;
+    --vtp-ink: #FAFAFA;
+    --vtp-ink-soft: #A1A1AA;
+    --vtp-ink-muted: #71717A;
+    --vtp-border: rgba(255, 255, 255, 0.08);
+    --vtp-border-strong: rgba(255, 255, 255, 0.16);
+    --vtp-cta-bg: #FAFAFA;
+    --vtp-cta-hover: #E4E4E7;
+    --vtp-cta-ink: #09090B;
+    --vtp-accent: #818CF8;
+    --vtp-accent-hover: #6366F1;
+    --vtp-accent-text: #A5B4FC;
+    --vtp-accent-soft: rgba(129, 140, 248, 0.10);
+    --vtp-accent-border: rgba(129, 140, 248, 0.25);
+    /* Legacy token aliases */
+    --vtp-yellow: #FAFAFA;
+    --vtp-yellow-hover: #E4E4E7;
+    --vtp-yellow-soft: rgba(255, 255, 255, 0.05);
+    --vtp-yellow-deep: #E4E4E7;
+    --accent: #818CF8;
+    --gold: #818CF8;
   }
 
   /* ---- Global Canvas & Base Typography ---- */
   html[data-vtp-theme="light"],
   html[data-vtp-theme="light"] body {
-    background-color: #F4F6F9 !important;
-    color: #0F172A !important;
+    background-color: #FAFAFA !important;
+    color: #09090B !important;
   }
   html[data-vtp-theme="dark"],
   html[data-vtp-theme="dark"] body {
-    background-color: #0B0F19 !important;
-    color: #F1F5F9 !important;
+    background-color: #09090B !important;
+    color: #FAFAFA !important;
   }
 
-  /* ---- Focus Rings (Consistent Academic Cobalt) ---- */
+  /* ---- Subtle Focus Rings (Never loud/chunky) ---- */
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--vtp-accent) !important;
+    outline: 1.5px solid var(--vtp-accent) !important;
     outline-offset: 2px !important;
   }
   input[type="checkbox"],
   input[type="radio"] {
-    accent-color: var(--vtp-accent);
+    accent-color: #4F46E5;
   }
   ::selection {
-    background: rgba(59, 130, 246, 0.28);
+    background: rgba(99, 102, 241, 0.28);
     color: inherit;
+  }
+
+  /* ---- Ambient Glow Blobs: ultra-subtle architectural sheen ---- */
+  .glow-blob {
+    opacity: 0.22 !important;
+    pointer-events: none;
   }
 
   /* ---- Unified Scroll Progress Bar ---- */
   #lp-scroll-progress {
-    background: linear-gradient(90deg, #2563EB, #60A5FA) !important;
+    background: linear-gradient(90deg, #4F46E5, #818CF8) !important;
   }
 
-  /* ---- Landing Page Surface Harmony (Eliminates pitch-black #08090a mismatch) ---- */
+  /* ---- Landing Page Surface Harmony ---- */
   html[data-vtp-theme="dark"] #view-landing {
-    background-color: #0B0F19 !important;
-    color: #F1F5F9 !important;
+    background-color: #09090B !important;
+    color: #FAFAFA !important;
   }
   html[data-vtp-theme="dark"] #view-landing #lp-header,
   html[data-vtp-theme="dark"] #view-landing .lp-header {
-    background-color: rgba(11, 15, 25, 0.84) !important;
-    border-bottom-color: rgba(148, 163, 184, 0.12) !important;
+    background-color: rgba(9, 9, 11, 0.84) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
   }
   html[data-vtp-theme="dark"] #view-landing .ln-showcase-frame,
   html[data-vtp-theme="dark"] #view-landing .ln-bento-cell,
   html[data-vtp-theme="dark"] #view-landing .ln-surface,
   html[data-vtp-theme="dark"] #view-landing .ln-pricing-featured {
-    background-color: #111827 !important;
-    border-color: rgba(148, 163, 184, 0.14) !important;
+    background-color: #111113 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
   }
   html[data-vtp-theme="dark"] #view-landing .ln-pricing-featured {
-    border-color: rgba(96, 165, 250, 0.45) !important;
-    box-shadow: 0 20px 50px -20px rgba(37, 99, 235, 0.25) !important;
-  }
-  html[data-vtp-theme="dark"] #view-landing .bg-\[\#08090a\],
-  html[data-vtp-theme="dark"] #view-landing .bg-\[\#0d0e11\],
-  html[data-vtp-theme="dark"] #view-landing .bg-\[\#0a0b0e\] {
-    background-color: #0B0F19 !important;
-  }
-  html[data-vtp-theme="dark"] #view-landing .bg-\[\#111216\],
-  html[data-vtp-theme="dark"] #view-landing .bg-\[\#14151a\],
-  html[data-vtp-theme="dark"] #view-landing .bg-\[\#16181d\] {
-    background-color: #111827 !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.7) !important;
   }
   html[data-vtp-theme="light"] #view-landing {
-    background-color: #F4F6F9 !important;
-    color: #0F172A !important;
+    background-color: #FAFAFA !important;
+    color: #09090B !important;
   }
   html[data-vtp-theme="light"] #view-landing #lp-header,
   html[data-vtp-theme="light"] #view-landing .lp-header {
-    background-color: rgba(255, 255, 255, 0.88) !important;
-    border-bottom-color: rgba(15, 23, 42, 0.09) !important;
-  }
-  html[data-vtp-theme="light"] #view-landing .ln-pricing-featured {
-    border-color: #93C5FD !important;
-    box-shadow: 0 20px 44px -20px rgba(37, 99, 235, 0.18) !important;
+    background-color: rgba(250, 250, 250, 0.88) !important;
+    border-bottom-color: rgba(9, 9, 11, 0.08) !important;
   }
 
-  /* ---- Dark Mode Portal Surfaces Unified to Midnight Slate (#0B0F19 / #111827) ---- */
+  /* ---- Portal Surfaces (Neutral Obsidian Dark / Crisp Porcelain Light) ---- */
   html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-owner, #view-auth) {
-    background-color: #0B0F19 !important;
+    background-color: #09090B !important;
   }
-  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-owner) header {
-    background-color: rgba(14, 20, 34, 0.92) !important;
-    border-bottom-color: rgba(148, 163, 184, 0.13) !important;
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-owner) > header {
+    background-color: #0C0C0E !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
   }
   html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-owner) aside {
-    background-color: #0E1422 !important;
-    border-right-color: rgba(148, 163, 184, 0.13) !important;
+    background-color: #0C0C0E !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
   }
   html[data-vtp-theme="light"] :is(#view-student, #view-consultancy, #view-owner, #view-auth) {
-    background-color: #F4F6F9 !important;
+    background-color: #FAFAFA !important;
+  }
+  html[data-vtp-theme="light"] :is(#view-student, #view-consultancy, #view-owner) > header {
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid rgba(9, 9, 11, 0.08) !important;
+    color: #09090B !important;
+    box-shadow: none !important;
+  }
+  html[data-vtp-theme="light"] #view-consultancy > header #crmHeaderName {
+    color: #09090B !important;
+  }
+  html[data-vtp-theme="light"] #view-consultancy > header #crmHeaderPlan {
+    color: #71717A !important;
+  }
+  html[data-vtp-theme="light"] #view-consultancy > header .crm-hdr-btn {
+    color: #3F3F46 !important;
+    border-color: rgba(9, 9, 11, 0.12) !important;
+    background: transparent !important;
+  }
+  html[data-vtp-theme="light"] #view-consultancy > header .crm-hdr-btn:hover {
+    background: #F4F4F5 !important;
+    color: #09090B !important;
   }
   html[data-vtp-theme="light"] :is(#view-student, #view-consultancy, #view-owner) aside {
     background-color: #FFFFFF !important;
-    border-right-color: #E2E8F0 !important;
+    border-right: 1px solid rgba(9, 9, 11, 0.08) !important;
   }
 
-  /* ---- Solid Brand Accent Buttons, Badges & Logos (Yellow -> Academic Cobalt + White Ink) ---- */
+  /* ---- Dark Mode Card & Modal Surface Unification (Pure Charcoal, No Navy Tint) ---- */
+  html[data-vtp-theme="dark"] :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) :is(.bg-white, .bg-\[\#FAFAFA\], .bg-\[\#F9FAFB\]) {
+    background-color: #111113 !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal) :is(.border-\[\#E5E7EB\], .border-\[\#D1D5DB\], .border-\[\#E2E8F0\], .border-\[\#F3F4F6\]) {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+  }
+  html[data-vtp-theme="dark"] :is(#crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal) :is(input, select, textarea, .vtp-dropdown-trigger) {
+    background-color: #0C0C0E !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #FAFAFA !important;
+  }
+
+  /* ---- Primary CTAs: Crisp Monochrome Invert (No cartoon yellow or neon blue) ---- */
   html[data-vtp-theme="light"] :is(
-    .bg-\[\#FACC15\],
-    .bg-\[\#FDE047\],
-    .bg-\[\#EAB308\],
-    .bg-yellow-400,
-    .bg-yellow-500,
-    .lp-btn-primary,
-    .lp-logo-badge
-  ) {
-    background-color: #2563EB !important;
-    border-color: #1D4ED8 !important;
-    color: #FFFFFF !important;
-  }
-  html[data-vtp-theme="light"] :is(
-    .bg-\[\#FACC15\],
-    .bg-\[\#FDE047\],
-    .bg-\[\#EAB308\],
-    .bg-yellow-400,
-    .bg-yellow-500,
-    .lp-btn-primary
-  ):hover {
-    background-color: #1D4ED8 !important;
-    border-color: #1E40AF !important;
-    color: #FFFFFF !important;
-  }
-
-  html[data-vtp-theme="dark"] :is(
-    .bg-\[\#FACC15\],
-    .bg-\[\#FDE047\],
-    .bg-\[\#EAB308\],
-    .bg-yellow-400,
-    .bg-yellow-500,
-    .lp-btn-primary,
-    .lp-logo-badge
-  ) {
-    background-color: #3B82F6 !important;
-    border-color: #2563EB !important;
-    color: #FFFFFF !important;
-  }
-  html[data-vtp-theme="dark"] :is(
-    .bg-\[\#FACC15\],
-    .bg-\[\#FDE047\],
-    .bg-\[\#EAB308\],
-    .bg-yellow-400,
-    .bg-yellow-500,
-    .lp-btn-primary
-  ):hover {
-    background-color: #2563EB !important;
-    border-color: #1D4ED8 !important;
-    color: #FFFFFF !important;
-  }
-
-  /* ID-level ink guard: ensure dark/light text overrides inside portals NEVER override white ink on solid Cobalt controls */
-  html[data-vtp-theme] :is(
     #view-landing,
     #view-auth,
     #view-student,
@@ -2470,14 +2451,39 @@
     .bg-yellow-400,
     .bg-yellow-500,
     .lp-btn-primary,
-    .lp-logo-badge
-  ),
-  html[data-vtp-theme] :is(
+    .lp-logo-badge,
+    .vtp-btn-primary
+  ) {
+    background-color: #09090B !important;
+    border-color: #09090B !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.12) !important;
+  }
+  html[data-vtp-theme="light"] :is(
+    .bg-\[\#FACC15\],
+    .bg-\[\#FDE047\],
+    .bg-\[\#EAB308\],
+    .bg-yellow-400,
+    .bg-yellow-500,
+    .lp-btn-primary,
+    .vtp-btn-primary
+  ):hover {
+    background-color: #27272A !important;
+    border-color: #27272A !important;
+    color: #FFFFFF !important;
+  }
+
+  html[data-vtp-theme="dark"] :is(
     #view-landing,
     #view-auth,
     #view-student,
     #view-consultancy,
     #view-owner,
+    #crmAddStudentModal,
+    #crm-book-date-modal,
+    #crm-manage-batches-modal,
+    #crmRecordFeeModal,
+    #crmManageTeamModal,
     body
   ) :is(
     .bg-\[\#FACC15\],
@@ -2485,13 +2491,39 @@
     .bg-\[\#EAB308\],
     .bg-yellow-400,
     .bg-yellow-500,
-    .lp-btn-primary
-  ) :is(span, svg, strong, b, i) {
+    .lp-btn-primary,
+    .lp-logo-badge,
+    .vtp-btn-primary
+  ) {
+    background-color: #FAFAFA !important;
+    border-color: #FAFAFA !important;
+    color: #09090B !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  }
+  html[data-vtp-theme="dark"] :is(
+    .bg-\[\#FACC15\],
+    .bg-\[\#FDE047\],
+    .bg-\[\#EAB308\],
+    .bg-yellow-400,
+    .bg-yellow-500,
+    .lp-btn-primary,
+    .vtp-btn-primary
+  ):hover {
+    background-color: #E4E4E7 !important;
+    border-color: #E4E4E7 !important;
+    color: #09090B !important;
+  }
+
+  /* Child text inside monochrome primary CTAs */
+  html[data-vtp-theme="light"] :is(.bg-\[\#FACC15\], .bg-\[\#FDE047\], .bg-\[\#EAB308\], .lp-btn-primary, .vtp-btn-primary) :is(span, svg, strong, b) {
     color: #FFFFFF !important;
   }
+  html[data-vtp-theme="dark"] :is(.bg-\[\#FACC15\], .bg-\[\#FDE047\], .bg-\[\#EAB308\], .lp-btn-primary, .vtp-btn-primary) :is(span, svg, strong, b) {
+    color: #09090B !important;
+  }
 
-  /* ---- Soft Brand Tint Surfaces (Yellow Tint -> Soft Cobalt Tint) ---- */
-  html[data-vtp-theme="light"] :is(
+  /* ---- Eliminate ALL Yellow / Olive / Brown Tint Leaks (High Specificity) ---- */
+  html[data-vtp-theme="light"] :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
     .bg-\[\#FEFCE8\],
     .bg-\[\#FEF9C3\],
     .bg-\[\#FEF08A\],
@@ -2501,9 +2533,9 @@
     .bg-\[\#FACC15\]\/15,
     .bg-\[\#FACC15\]\/20
   ) {
-    background-color: #EFF6FF !important;
+    background-color: #F4F4F5 !important;
   }
-  html[data-vtp-theme="dark"] :is(
+  html[data-vtp-theme="dark"] :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
     .bg-\[\#FEFCE8\],
     .bg-\[\#FEF9C3\],
     .bg-\[\#FEF08A\],
@@ -2513,11 +2545,10 @@
     .bg-\[\#FACC15\]\/15,
     .bg-\[\#FACC15\]\/20
   ) {
-    background-color: rgba(59, 130, 246, 0.14) !important;
+    background-color: rgba(255, 255, 255, 0.04) !important;
   }
 
-  /* ---- Brand Borders (Yellow -> Cobalt) ---- */
-  html[data-vtp-theme="light"] :is(
+  html[data-vtp-theme="light"] :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
     .border-\[\#FACC15\],
     .border-\[\#FDE047\],
     .border-\[\#EAB308\],
@@ -2528,9 +2559,9 @@
     .border-\[\#FACC15\]\/30,
     .border-\[\#FACC15\]\/40
   ) {
-    border-color: #BFDBFE !important;
+    border-color: rgba(9, 9, 11, 0.12) !important;
   }
-  html[data-vtp-theme="dark"] :is(
+  html[data-vtp-theme="dark"] :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
     .border-\[\#FACC15\],
     .border-\[\#FDE047\],
     .border-\[\#EAB308\],
@@ -2541,129 +2572,240 @@
     .border-\[\#FACC15\]\/30,
     .border-\[\#FACC15\]\/40
   ) {
-    border-color: rgba(96, 165, 250, 0.30) !important;
+    border-color: rgba(255, 255, 255, 0.10) !important;
   }
 
-  /* ---- Hover Brand Borders & Backgrounds ---- */
+  /* Kill ALL remaining yellow/brown text links & underlines */
+  html[data-vtp-theme="light"] :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
+    .text-\[\#854D0E\],
+    .text-\[\#A16207\],
+    .text-\[\#CA8A04\],
+    .text-\[\#713F12\],
+    .text-\[\#EAB308\],
+    .text-\[\#FACC15\],
+    .text-\[\#FDE047\],
+    .text-yellow-400,
+    .text-yellow-500,
+    .text-yellow-600,
+    .text-yellow-700,
+    .text-yellow-800,
+    .lp-accent
+  ) {
+    color: #3F3F46 !important;
+    text-decoration-color: rgba(9, 9, 11, 0.25) !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
+    .text-\[\#854D0E\],
+    .text-\[\#A16207\],
+    .text-\[\#CA8A04\],
+    .text-\[\#713F12\],
+    .text-\[\#EAB308\],
+    .text-\[\#FACC15\],
+    .text-\[\#FDE047\],
+    .text-yellow-400,
+    .text-yellow-500,
+    .text-yellow-600,
+    .text-yellow-700,
+    .text-yellow-800,
+    .lp-accent
+  ) {
+    color: #D4D4D8 !important;
+    text-decoration-color: rgba(255, 255, 255, 0.25) !important;
+  }
+  html[data-vtp-theme] .decoration-\[\#FACC15\] {
+    text-decoration-color: var(--vtp-border-strong) !important;
+  }
+
+  /* Explicitly neutralize #crm-capacity-card (beats earlier dark/light olive rules) */
+  html[data-vtp-theme="dark"] #view-consultancy #crm-capacity-card {
+    background: #111113 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none !important;
+  }
+  html[data-vtp-theme="light"] #view-consultancy #crm-capacity-card {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(9, 9, 11, 0.08) !important;
+    box-shadow: none !important;
+  }
+  html[data-vtp-theme="dark"] #view-consultancy #c-cap-bar {
+    background: #FAFAFA !important;
+  }
+  html[data-vtp-theme="light"] #view-consultancy #c-cap-bar {
+    background: #09090B !important;
+  }
+
+  /* ---- Executive Sidebar Navigation (Crisp Linear Style) ---- */
+  #view-consultancy .crm-nav-btn {
+    border-radius: 8px !important;
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    gap: 10px !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    transition: background 140ms ease, color 140ms ease !important;
+  }
+  #view-consultancy .crm-nav-btn .crm-nav-icon {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    opacity: 0.72;
+  }
+  html[data-vtp-theme="dark"] #view-consultancy .crm-nav-btn {
+    color: #A1A1AA !important;
+  }
+  html[data-vtp-theme="dark"] #view-consultancy .crm-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #FAFAFA !important;
+  }
+  html[data-vtp-theme="dark"] #view-consultancy .crm-nav-btn.active-tab {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #FAFAFA !important;
+    font-weight: 600 !important;
+    border-color: rgba(255, 255, 255, 0.06) !important;
+    box-shadow: none !important;
+  }
+  html[data-vtp-theme="dark"] #view-consultancy .crm-nav-btn.active-tab .crm-nav-icon {
+    background: transparent !important;
+    color: #FAFAFA !important;
+    opacity: 1;
+  }
+  html[data-vtp-theme="light"] #view-consultancy .crm-nav-btn {
+    color: #52525B !important;
+  }
+  html[data-vtp-theme="light"] #view-consultancy .crm-nav-btn:hover {
+    background: #F4F4F5 !important;
+    color: #09090B !important;
+  }
+  html[data-vtp-theme="light"] #view-consultancy .crm-nav-btn.active-tab {
+    background: #F4F4F5 !important;
+    color: #09090B !important;
+    font-weight: 600 !important;
+    border-color: rgba(9, 9, 11, 0.06) !important;
+    box-shadow: none !important;
+  }
+  html[data-vtp-theme="light"] #view-consultancy .crm-nav-btn.active-tab .crm-nav-icon {
+    background: transparent !important;
+    color: #09090B !important;
+    opacity: 1;
+  }
+
+  /* Student & Owner Sidebar Active Tabs */
+  html[data-vtp-theme="light"] #view-student .student-active-tab,
+  html[data-vtp-theme="light"] #view-owner .active-tab {
+    background: #F4F4F5 !important;
+    color: #09090B !important;
+    border: 1px solid rgba(9, 9, 11, 0.08) !important;
+    border-left: 2px solid #09090B !important;
+    box-shadow: none !important;
+  }
+  html[data-vtp-theme="dark"] #view-student .student-active-tab,
+  html[data-vtp-theme="dark"] #view-owner .active-tab {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #FAFAFA !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-left: 2px solid #FAFAFA !important;
+    box-shadow: none !important;
+  }
+
+  /* Executive Segmented Controls (Teaching tools & View switcher) */
+  html[data-vtp-theme="light"] .crm-tool-tab.active-tool-tab,
+  html[data-vtp-theme="light"] .crm-view-btn.active-view-btn {
+    background: #09090B !important;
+    color: #FFFFFF !important;
+    border-color: #09090B !important;
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.14) !important;
+  }
+  html[data-vtp-theme="dark"] .crm-tool-tab.active-tool-tab,
+  html[data-vtp-theme="dark"] .crm-view-btn.active-view-btn {
+    background: #27272A !important;
+    color: #FAFAFA !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  /* ---- Executive KPI Cards (Zero glow/bloat, crisp hairline borders) ---- */
+  #view-consultancy .crm-exec-kpi {
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: border-color 140ms ease, background-color 140ms ease;
+    text-align: left;
+  }
+  html[data-vtp-theme="dark"] #view-consultancy .crm-exec-kpi {
+    background: #111113;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  html[data-vtp-theme="dark"] #view-consultancy .crm-exec-kpi:hover {
+    background: #151518;
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  html[data-vtp-theme="light"] #view-consultancy .crm-exec-kpi {
+    background: #FFFFFF;
+    border: 1px solid rgba(9, 9, 11, 0.08);
+  }
+  html[data-vtp-theme="light"] #view-consultancy .crm-exec-kpi:hover {
+    border-color: rgba(9, 9, 11, 0.20);
+  }
+
+  /* Refined Inline Error Alert Bar (No screaming hot-pink banner) */
+  html[data-vtp-theme="dark"] #crm-error-alert-banner {
+    background: #140D10 !important;
+    border-bottom: 1px solid rgba(244, 63, 94, 0.25) !important;
+    color: #E4E4E7 !important;
+    box-shadow: none !important;
+  }
+  html[data-vtp-theme="light"] #crm-error-alert-banner {
+    background: #FFF1F2 !important;
+    border-bottom: 1px solid #FECDD3 !important;
+    color: #18181B !important;
+    box-shadow: none !important;
+  }
+
+  /* Discipline overly-round pill buttons inside CRM & modals */
+  :is(#view-consultancy, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal) :is(button, a, input, select).rounded-2xl,
+  :is(#view-consultancy, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal) :is(button, a, input, select).rounded-xl {
+    border-radius: 8px !important;
+  }
+
+  /* Hover states */
   html[data-vtp-theme="light"] .hover\:bg-\[\#EAB308\]:hover,
-  html[data-vtp-theme="light"] .hover\:bg-\[\#FACC15\]:hover,
-  html[data-vtp-theme="light"] .hover\:bg-\[\#FDE047\]:hover {
-    background-color: #1D4ED8 !important;
+  html[data-vtp-theme="light"] .hover\:bg-\[\#FACC15\]:hover {
+    background-color: #27272A !important;
     color: #FFFFFF !important;
   }
   html[data-vtp-theme="dark"] .hover\:bg-\[\#EAB308\]:hover,
-  html[data-vtp-theme="dark"] .hover\:bg-\[\#FACC15\]:hover,
-  html[data-vtp-theme="dark"] .hover\:bg-\[\#FDE047\]:hover {
-    background-color: #2563EB !important;
-    color: #FFFFFF !important;
-  }
-  html[data-vtp-theme="light"] .hover\:bg-\[\#FEFCE8\]:hover,
-  html[data-vtp-theme="light"] .hover\:bg-\[\#FEF9C3\]:hover {
-    background-color: #EFF6FF !important;
-  }
-  html[data-vtp-theme="dark"] .hover\:bg-\[\#FEFCE8\]:hover,
-  html[data-vtp-theme="dark"] .hover\:bg-\[\#FEF9C3\]:hover {
-    background-color: rgba(59, 130, 246, 0.16) !important;
+  html[data-vtp-theme="dark"] .hover\:bg-\[\#FACC15\]:hover {
+    background-color: #E4E4E7 !important;
+    color: #09090B !important;
   }
   html[data-vtp-theme] .hover\:border-\[\#FACC15\]:hover,
   html[data-vtp-theme] .hover\:border-\[\#EAB308\]:hover,
   html[data-vtp-theme] .hover\:border-\[\#FDE047\]:hover {
-    border-color: var(--vtp-accent) !important;
+    border-color: var(--vtp-border-strong) !important;
   }
 
-  /* ---- Brand Text Accents (Brown/Yellow -> Cobalt) ---- */
-  html[data-vtp-theme="light"] :is(
-    .text-\[\#854D0E\],
-    .text-\[\#A16207\],
-    .text-\[\#CA8A04\],
-    .text-\[\#713F12\],
-    .text-\[\#EAB308\],
-    .text-\[\#FACC15\],
-    .text-\[\#FDE047\],
-    .text-yellow-400,
-    .text-yellow-500,
-    .text-yellow-600,
-    .text-yellow-700,
-    .text-yellow-800,
-    .lp-accent
-  ) {
-    color: #1D4ED8 !important;
-  }
-  html[data-vtp-theme="dark"] :is(
-    .text-\[\#854D0E\],
-    .text-\[\#A16207\],
-    .text-\[\#CA8A04\],
-    .text-\[\#713F12\],
-    .text-\[\#EAB308\],
-    .text-\[\#FACC15\],
-    .text-\[\#FDE047\],
-    .text-yellow-400,
-    .text-yellow-500,
-    .text-yellow-600,
-    .text-yellow-700,
-    .text-yellow-800,
-    .lp-accent
-  ) {
-    color: #60A5FA !important;
-  }
-
-  /* ---- Active Sidebar & Portal Tabs Unified to Academic Cobalt ---- */
-  html[data-vtp-theme="light"] #view-consultancy .crm-nav-btn.active-tab,
-  html[data-vtp-theme="light"] #view-student .student-active-tab,
-  html[data-vtp-theme="light"] #view-owner .active-tab {
-    background: #EFF6FF !important;
-    color: #1D4ED8 !important;
-    border: 1px solid #BFDBFE !important;
-    border-left: 3px solid #2563EB !important;
-    box-shadow: none !important;
-  }
-  html[data-vtp-theme="dark"] #view-consultancy .crm-nav-btn.active-tab,
-  html[data-vtp-theme="dark"] #view-student .student-active-tab,
-  html[data-vtp-theme="dark"] #view-owner .active-tab {
-    background: rgba(59, 130, 246, 0.14) !important;
-    color: #F1F5F9 !important;
-    border: 1px solid rgba(96, 165, 250, 0.28) !important;
-    border-left: 3px solid #3B82F6 !important;
-    box-shadow: none !important;
-  }
-
-  /* Active Teaching Tools & CRM View Switcher Tabs */
-  html[data-vtp-theme="light"] .crm-tool-tab.active-tool-tab,
-  html[data-vtp-theme="light"] .crm-view-btn.active-view-btn {
-    background: #2563EB !important;
-    color: #FFFFFF !important;
-    border-color: #1D4ED8 !important;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22) !important;
-  }
-  html[data-vtp-theme="dark"] .crm-tool-tab.active-tool-tab,
-  html[data-vtp-theme="dark"] .crm-view-btn.active-view-btn {
-    background: #1D4ED8 !important;
-    color: #FFFFFF !important;
-    border-color: rgba(96, 165, 250, 0.45) !important;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28) !important;
-  }
-
-  /* Subtle Range Slider Thumb & Landing Highlights */
-  html[data-vtp-theme="light"] #view-landing input[type="range"].ln-range::-webkit-slider-thumb,
-  html[data-vtp-theme="dark"] #view-landing input[type="range"].ln-range::-webkit-slider-thumb {
-    background: var(--vtp-accent) !important;
-  }
-  html[data-vtp-theme="light"] #view-landing input[type="range"].ln-range::-moz-range-thumb,
-  html[data-vtp-theme="dark"] #view-landing input[type="range"].ln-range::-moz-range-thumb {
+  /* Range Slider & Landing Marks */
+  html[data-vtp-theme] #view-landing input[type="range"].ln-range::-webkit-slider-thumb {
     background: var(--vtp-accent) !important;
   }
   html[data-vtp-theme="light"] #view-landing mark {
-    background-color: #DBEAFE !important;
-    border-bottom-color: #2563EB !important;
-    color: #0F172A !important;
+    background-color: #EEF2FF !important;
+    border-bottom-color: #4F46E5 !important;
+    color: #09090B !important;
   }
   html[data-vtp-theme="dark"] #view-landing mark {
-    background-color: rgba(59, 130, 246, 0.24) !important;
-    border-bottom-color: #60A5FA !important;
-    color: #F1F5F9 !important;
+    background-color: rgba(129, 140, 248, 0.22) !important;
+    border-bottom-color: #818CF8 !important;
+    color: #FAFAFA !important;
   }
 
-  /* Keep QR code box crisp white in both themes so cameras can scan it */
+  /* Keep QR code box crisp white in both themes for camera scanning */
   #crmInquiryQrBox,
   #crmInquiryQrBox canvas,
   #crmInquiryQrBox img {
@@ -2674,8 +2816,8 @@
 <body class="relative overflow-x-clip">
 
   <!-- Ambient Glow Background Blobs -->
-  <div class="glow-blob w-[540px] h-[540px] bg-blue-500/15 top-[-140px] right-[-100px]"></div>
-  <div class="glow-blob w-[560px] h-[560px] bg-indigo-500/10 bottom-[8%] left-[-180px]"></div>
+  <div class="glow-blob w-[540px] h-[540px] bg-indigo-500/10 top-[-140px] right-[-100px]"></div>
+  <div class="glow-blob w-[560px] h-[560px] bg-zinc-500/10 bottom-[8%] left-[-180px]"></div>
 
   <!-- ========================================== -->
   <!-- VIEW 1: LINEAR-DARK GUEST LANDING PAGE     -->
@@ -4012,19 +4154,17 @@
   <!-- VIEW 3: CONSULTANCY CRM DASHBOARD          -->
   <!-- ========================================== -->
   <div id="view-consultancy" class="view-container min-h-screen flex flex-col hidden bg-[#FAFAFA]">
-    <header class="h-20 px-6 flex items-center justify-between shrink-0 text-white shadow-sm bg-[#111827] border-b border-[#1F2937] relative">
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FACC15] text-[#111827] flex items-center justify-center font-extrabold text-base sm:text-lg shadow-xs border border-[#EAB308] shrink-0">V</div>
-        <div class="min-w-0">
-          <h2 class="font-bold text-sm tracking-tight text-white truncate" id="crmHeaderName">Consultancy Portal</h2>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-[9px] uppercase font-black text-[#FDE047] tracking-wider" id="crmHeaderPlan">Growth Plan</span>
-            <span id="crmStaffRoleBadge" class="hidden px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-black uppercase text-white tracking-wider">Admin</span>
-          </div>
+    <header class="h-14 px-5 flex items-center justify-between shrink-0 text-white bg-[#0C0C0E] border-b border-white/10 relative">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-7 h-7 rounded-md bg-[#FACC15] text-[#09090B] flex items-center justify-center font-extrabold text-xs tracking-tight shrink-0">V</div>
+        <div class="min-w-0 flex items-center gap-2.5">
+          <h2 class="font-semibold text-sm tracking-tight text-white truncate" id="crmHeaderName">Consultancy Portal</h2>
+          <span class="hidden sm:inline-block text-[10px] font-medium text-zinc-400 px-1.5 py-0.5 rounded border border-white/10" id="crmHeaderPlan">Growth Plan</span>
+          <span id="crmStaffRoleBadge" class="hidden px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-medium text-zinc-200">Admin</span>
         </div>
       </div>
       <div class="flex items-center gap-2 md:hidden shrink-0">
-        <button type="button" role="switch" data-vtp-theme-btn onclick="toggleVtpTheme()" aria-label="Toggle lights" title="Flip light switch" class="vtp-theme-toggle">
+        <button type="button" role="switch" data-vtp-theme-btn onclick="toggleVtpTheme()" aria-label="Toggle theme" title="Switch light / dark" class="vtp-theme-toggle">
           <span class="vtp-rocker-well" aria-hidden="true">
             <span class="vtp-rocker-paddle">
               <span class="vtp-rocker-off"></span>
@@ -4032,12 +4172,12 @@
             </span>
           </span>
         </button>
-        <button id="crmMobileActionsBtn" type="button" onclick="toggleCRMMobileActions()" aria-label="Menu" aria-expanded="false" class="px-3 py-1.5 bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold rounded-xl text-xs transition flex items-center gap-1.5">
-          <span>☰</span><span>Menu</span>
+        <button id="crmMobileActionsBtn" type="button" onclick="toggleCRMMobileActions()" aria-label="Menu" aria-expanded="false" class="crm-hdr-btn px-2.5 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-medium rounded-lg text-xs transition flex items-center gap-1.5">
+          <span>Menu</span>
         </button>
       </div>
-      <div id="crmHeaderActions" class="hidden md:flex items-center gap-2.5 flex-wrap">
-        <button type="button" role="switch" data-vtp-theme-btn onclick="toggleVtpTheme()" aria-label="Toggle lights" title="Flip light switch" class="vtp-theme-toggle hidden md:inline-flex">
+      <div id="crmHeaderActions" class="hidden md:flex items-center gap-1.5">
+        <button type="button" role="switch" data-vtp-theme-btn onclick="toggleVtpTheme()" aria-label="Toggle theme" title="Switch light / dark" class="vtp-theme-toggle hidden md:inline-flex mr-1">
           <span class="vtp-rocker-well" aria-hidden="true">
             <span class="vtp-rocker-paddle">
               <span class="vtp-rocker-off"></span>
@@ -4045,51 +4185,75 @@
             </span>
           </span>
         </button>
-        <button id="crmHeaderDevBtn" onclick="closeCRMMobileActions(); toggleDevConsoleDrawer()" class="hidden px-3.5 py-2 bg-[#FACC15]/15 hover:bg-[#FACC15]/25 border border-[#FACC15]/40 text-[#FDE047] font-extrabold rounded-xl text-xs transition flex items-center gap-1.5 relative min-h-[40px]">
-          <span>🔔 Dev Alerts</span>
-          <span id="dev-header-badge" class="hidden px-1.5 py-0.5 rounded-full text-[9px] font-black bg-rose-600 text-white tabular-nums">0</span>
+        <button id="crmHeaderDevBtn" onclick="closeCRMMobileActions(); toggleDevConsoleDrawer()" class="crm-hdr-btn hidden px-2.5 h-8 bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-medium rounded-lg text-xs transition flex items-center gap-1.5 relative">
+          <span>Alerts</span>
+          <span id="dev-header-badge" class="hidden px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-rose-600 text-white tabular-nums">0</span>
         </button>
-        <button id="crmTeamBtn" type="button" onclick="closeCRMMobileActions(); openStaffModal()" class="px-3.5 py-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold rounded-xl text-xs transition flex items-center gap-1.5 min-h-[40px]">👥 Team</button>
-        <button onclick="closeCRMMobileActions(); exportCRMToCSV()" class="px-3.5 py-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold rounded-xl text-xs transition flex items-center gap-1.5 min-h-[40px]">⬇ Export CSV</button>
-        <label id="crmImportCsvLabel" class="px-3.5 py-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold rounded-xl text-xs transition cursor-pointer flex items-center gap-1.5 min-h-[40px]">
-          ⬆ Import CSV
+        <button id="crmTeamBtn" type="button" onclick="closeCRMMobileActions(); openStaffModal()" class="crm-hdr-btn px-2.5 h-8 bg-transparent hover:bg-white/[0.06] border border-white/10 text-zinc-300 hover:text-white font-medium rounded-lg text-xs transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Team</span>
+        </button>
+        <button onclick="closeCRMMobileActions(); exportCRMToCSV()" class="crm-hdr-btn px-2.5 h-8 bg-transparent hover:bg-white/[0.06] border border-white/10 text-zinc-300 hover:text-white font-medium rounded-lg text-xs transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Export</span>
+        </button>
+        <label id="crmImportCsvLabel" class="crm-hdr-btn px-2.5 h-8 bg-transparent hover:bg-white/[0.06] border border-white/10 text-zinc-300 hover:text-white font-medium rounded-lg text-xs transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Import</span>
           <input type="file" onchange="closeCRMMobileActions(); importCRMFromCSV(event)" accept=".csv" class="hidden" />
         </label>
-        <button onclick="closeCRMMobileActions(); handleLogout()" class="px-3.5 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] font-extrabold rounded-xl text-xs transition min-h-[40px]">Logout</button>
+        <span class="w-px h-4 bg-white/10 mx-1" aria-hidden="true"></span>
+        <button onclick="closeCRMMobileActions(); handleLogout()" class="crm-hdr-btn px-2.5 h-8 bg-transparent hover:bg-white/[0.06] text-zinc-400 hover:text-white font-medium rounded-lg text-xs transition flex items-center gap-1.5">
+          <span>Sign out</span>
+        </button>
       </div>
     </header>
 
     <!-- 7-Day Free Trial Top Countdown Banner -->
-    <div id="crm-trial-top-banner" class="hidden px-6 py-2.5 border-b flex flex-wrap items-center justify-between gap-3 text-xs font-bold bg-[#FEFCE8] border-[#FDE047] text-[#854D0E]">
+    <div id="crm-trial-top-banner" class="hidden px-5 py-2 border-b flex flex-wrap items-center justify-between gap-3 text-xs bg-[#F4F4F5] border-black/10 text-[#18181B]">
       <div class="flex items-center gap-2.5 flex-wrap">
-        <span id="crm-trial-badge" class="px-2 py-0.5 rounded-md bg-[#FACC15] text-[#111827] border border-[#EAB308] text-[10px] font-black uppercase tracking-wider">7-Day Free Trial</span>
-        <span id="crm-trial-countdown-text" class="font-extrabold text-[#111827]">7 days remaining — full access unlocked</span>
+        <span id="crm-trial-badge" class="px-2 py-0.5 rounded bg-black/10 text-[10px] font-semibold uppercase tracking-wider">7-Day Trial</span>
+        <span id="crm-trial-countdown-text" class="font-medium">7 days remaining — full access unlocked</span>
       </div>
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="openUpgradeFlow()" class="px-3.5 py-1.5 bg-[#111827] hover:bg-[#1F2937] text-[#FACC15] rounded-lg text-[11px] font-extrabold transition shadow-2xs whitespace-nowrap">Upgrade Plan →</button>
-      </div>
+      <button type="button" onclick="openUpgradeFlow()" class="px-3 py-1 bg-[#FACC15] rounded-md text-[11px] font-semibold transition whitespace-nowrap">Upgrade plan →</button>
     </div>
 
-    <!-- Real-Time Error Alert Sticky Bar -->
-    <div id="crm-error-alert-banner" class="hidden bg-rose-700 text-white px-6 py-2.5 shadow-md flex items-center justify-between gap-3 text-xs font-bold">
-      <div class="flex items-center gap-2">
-        <span class="text-base">🚨</span>
-        <span><strong class="uppercase text-[#FDE047]">Attention Teacher:</strong> <span id="crm-alert-text">Student error reports need your review!</span></span>
+    <!-- Subtle Real-Time Error Alert Strip -->
+    <div id="crm-error-alert-banner" class="hidden px-5 py-2 flex items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0" aria-hidden="true"></span>
+        <span class="truncate font-medium"><span class="font-semibold text-rose-400 mr-1.5">Action needed</span><span id="crm-alert-text" class="opacity-90">Student error reports need review.</span></span>
       </div>
-      <button onclick="switchCRMTab('reports')" class="px-3.5 py-1.5 bg-white text-rose-900 rounded-lg text-xs font-black hover:bg-rose-50 transition shadow-sm">
-        View &amp; Fix Now →
+      <button onclick="switchCRMTab('reports')" class="shrink-0 text-xs font-semibold text-rose-400 hover:text-rose-300 transition whitespace-nowrap">
+        Review reports →
       </button>
     </div>
 
     <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
-      <!-- CRM Sidebar (5 clean sections) -->
-      <aside class="w-full md:w-60 bg-white border-b md:border-r border-[#E5E7EB] p-3 md:p-4 flex flex-row md:flex-col gap-1.5 md:gap-1 shrink-0 overflow-x-auto" aria-label="Consultancy Navigation">
-        <span class="hidden md:block text-[10px] font-black uppercase tracking-widest text-[#9CA3AF] px-2 mb-1.5">Consultancy CRM</span>
-        <button onclick="switchCRMTab('dashboard')" id="c-tab-dashboard" class="crm-nav-btn active-tab"><span class="crm-nav-icon">📊</span><span class="crm-nav-label"><span class="hidden md:inline">Dashboard</span><span class="md:hidden">Home</span></span></button>
-        <button onclick="switchCRMTab('crm')" id="c-tab-crm" class="crm-nav-btn"><span class="crm-nav-icon">👥</span><span class="crm-nav-label">Students</span></button>
-        <button onclick="switchCRMTab('billing')" id="c-tab-billing" class="crm-nav-btn"><span class="crm-nav-icon">💳</span><span class="crm-nav-label">Fees</span></button>
-        <button onclick="switchCRMTab('tools')" id="c-tab-tools" class="crm-nav-btn"><span class="crm-nav-icon">🧰</span><span class="crm-nav-label"><span class="hidden md:inline">Teaching tools</span><span class="md:hidden">Tools</span></span></button>
-        <button onclick="switchCRMTab('reports')" id="c-tab-reports" class="crm-nav-btn"><span class="crm-nav-icon">🚩</span><span class="crm-nav-label">Reports</span> <span id="crm-reports-badge" class="hidden ml-auto text-[10px] font-black bg-rose-600 text-white px-1.5 py-0.5 rounded-full tabular-nums">0</span></button>
+      <!-- CRM Sidebar (Clean monochrome Linear-style navigation) -->
+      <aside class="w-full md:w-56 bg-white border-b md:border-r border-[#E5E7EB] p-2.5 md:p-3 flex flex-row md:flex-col gap-1 shrink-0 overflow-x-auto" aria-label="Consultancy Navigation">
+        <span class="hidden md:block text-[10px] font-semibold uppercase tracking-widest text-[#71717A] px-2.5 pt-1 pb-2">Workspace</span>
+        <button onclick="switchCRMTab('dashboard')" id="c-tab-dashboard" class="crm-nav-btn active-tab">
+          <span class="crm-nav-icon"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+          <span class="crm-nav-label"><span class="hidden md:inline">Overview</span><span class="md:hidden">Home</span></span>
+        </button>
+        <button onclick="switchCRMTab('crm')" id="c-tab-crm" class="crm-nav-btn">
+          <span class="crm-nav-icon"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="crm-nav-label">Students</span>
+        </button>
+        <button onclick="switchCRMTab('billing')" id="c-tab-billing" class="crm-nav-btn">
+          <span class="crm-nav-icon"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+          <span class="crm-nav-label">Accounting</span>
+        </button>
+        <button onclick="switchCRMTab('tools')" id="c-tab-tools" class="crm-nav-btn">
+          <span class="crm-nav-icon"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <span class="crm-nav-label"><span class="hidden md:inline">Teaching tools</span><span class="md:hidden">Tools</span></span>
+        </button>
+        <button onclick="switchCRMTab('reports')" id="c-tab-reports" class="crm-nav-btn">
+          <span class="crm-nav-icon"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>
+          <span class="crm-nav-label">Reports</span>
+          <span id="crm-reports-badge" class="hidden ml-auto text-[10px] font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/25 px-1.5 py-0.5 rounded tabular-nums">0</span>
+        </button>
       </aside>
 
       <!-- CRM Content View -->
@@ -4138,133 +4302,120 @@
           <!-- ========================================== -->
           <!-- CRM TAB 1: DASHBOARD                       -->
           <!-- ========================================== -->
-          <div id="crm-dashboard-view" class="crm-subview space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="crm-dashboard-view" class="crm-subview space-y-5 max-w-6xl">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] tracking-tight">Consultancy Dashboard</h2>
-                <p class="text-xs text-[#6B7280] mt-0.5">Daily overview of active seats, follow-ups, mock band averages, and pipeline progress.</p>
+                <h2 class="text-xl font-semibold text-[#111827] tracking-tight">Overview</h2>
+                <p class="text-xs text-[#6B7280] mt-0.5">Active roster, pending tuition, mock band averages, and pipeline health.</p>
               </div>
-              <button onclick="openCRMAddModal()" class="px-4 py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-xl text-xs transition shadow-xs self-start sm:self-auto min-h-[40px]">+ Register Student</button>
+              <button onclick="openCRMAddModal()" class="vtp-btn-primary px-3.5 h-9 bg-[#FACC15] font-semibold rounded-lg text-xs transition self-start sm:self-auto inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Register student</span>
+              </button>
             </div>
 
-            <!-- Subscription & Seat Capacity strip -->
-            <section id="crm-capacity-card" class="rounded-2xl p-3.5 px-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs bg-[#FEFCE8] border border-[#FDE047]">
-              <span class="font-extrabold text-[#854D0E] flex items-center gap-1.5">👑 <span id="c-cap-plan">Growth Plan</span></span>
-              <span class="text-[#D1D5DB]">|</span>
-              <span id="c-cap-count" class="font-bold text-[#111827] tabular-nums">0 / 25 students</span>
-              <div class="flex-1 min-w-[100px] max-w-[220px] h-2 bg-white border border-[#E5E7EB] rounded-full overflow-hidden">
-                <div id="c-cap-bar" class="h-full rounded-full transition-all duration-300" style="width:0%;background:#16A34A"></div>
+            <!-- Primary 4-Column Executive KPI Row -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" aria-label="Key Metrics">
+              <button type="button" id="c-card-active" class="crm-exec-kpi cursor-pointer w-full flex flex-col justify-between gap-2" onclick="applyCRMQuickFilter('active')" title="Filter roster to Active students">
+                <div class="flex items-center justify-between w-full">
+                  <span class="text-[11px] font-medium text-[#71717A]">Active students</span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                </div>
+                <span id="c-kpi-active" class="text-2xl font-semibold text-[#111827] tracking-tight tabular-nums whitespace-nowrap">0</span>
+                <span class="text-[11px] text-[#71717A]">View active roster →</span>
+              </button>
+
+              <button type="button" id="c-card-fees-pending" class="crm-exec-kpi cursor-pointer w-full flex flex-col justify-between gap-2" onclick="applyCRMQuickFilter('unpaid')" title="Filter roster to students with unpaid or partial fees">
+                <div class="flex items-center justify-between w-full">
+                  <span class="text-[11px] font-medium text-[#71717A]">Fees pending</span>
+                  <span class="w-2 h-2 rounded-full bg-amber-500" aria-hidden="true"></span>
+                </div>
+                <span id="c-kpi-fees-pending" class="text-2xl font-semibold text-[#111827] tracking-tight tabular-nums whitespace-nowrap">Rs. 0</span>
+                <span id="c-kpi-fees-sub" class="text-[11px] text-[#71717A] tabular-nums truncate">0 unpaid accounts</span>
+              </button>
+
+              <div class="crm-exec-kpi w-full flex flex-col justify-between gap-2">
+                <div class="flex items-center justify-between w-full">
+                  <span class="text-[11px] font-medium text-[#71717A]">Avg mock band</span>
+                  <span class="w-2 h-2 rounded-full bg-indigo-400" aria-hidden="true"></span>
+                </div>
+                <span id="c-kpi-avg" class="text-2xl font-semibold text-[#111827] tracking-tight tabular-nums whitespace-nowrap">—</span>
+                <span class="text-[11px] text-[#71717A]">Across graded mocks</span>
               </div>
-              <span id="c-cap-renewal" class="text-[11px] text-[#6B7280]">Renews in — days</span>
+
+              <button type="button" id="c-card-atrisk" class="crm-exec-kpi cursor-pointer w-full flex flex-col justify-between gap-2" onclick="applyCRMQuickFilter('at_risk')" title="Students needing immediate attention">
+                <div class="flex items-center justify-between w-full">
+                  <span class="text-[11px] font-medium text-[#71717A]">At-risk students</span>
+                  <span class="w-2 h-2 rounded-full bg-rose-500" aria-hidden="true"></span>
+                </div>
+                <span id="c-kpi-atrisk" class="text-2xl font-semibold text-rose-500 tracking-tight tabular-nums whitespace-nowrap">0</span>
+                <span class="text-[11px] text-[#71717A]">Review watchlist →</span>
+              </button>
+            </section>
+
+            <!-- Compact Hairline Secondary Metrics Bar (Replaces 5 extra floating cards) -->
+            <section class="bg-white border border-[#E5E7EB] rounded-xl grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-white/10 overflow-hidden" aria-label="Operational Counters">
+              <button type="button" onclick="applyCRMQuickFilter('all')" class="px-4 py-3 text-left hover:bg-white/[0.03] transition">
+                <span class="text-[10px] font-medium text-[#71717A] block">Total roster</span>
+                <span id="c-kpi-total" class="text-sm font-semibold text-[#111827] tabular-nums mt-0.5 block">0</span>
+              </button>
+              <button type="button" id="c-card-followups" onclick="applyCRMQuickFilter('followups')" class="px-4 py-3 text-left hover:bg-white/[0.03] transition">
+                <span class="text-[10px] font-medium text-[#71717A] block">Follow-ups due</span>
+                <span id="c-kpi-followups" class="text-sm font-semibold text-[#111827] tabular-nums mt-0.5 block">0</span>
+              </button>
+              <button type="button" id="c-card-expiring" onclick="applyCRMQuickFilter('expiring')" class="px-4 py-3 text-left hover:bg-white/[0.03] transition">
+                <span class="text-[10px] font-medium text-[#71717A] block">Expiring in 7d</span>
+                <span id="c-kpi-expiring" class="text-sm font-semibold text-amber-400 tabular-nums mt-0.5 block">0</span>
+                <span id="c-kpi-expiring-sub" class="sr-only">Portal access alerts</span>
+              </button>
+              <button type="button" id="c-card-inquiries" onclick="applyCRMQuickFilter('inquiries')" class="px-4 py-3 text-left hover:bg-white/[0.03] transition">
+                <span class="text-[10px] font-medium text-[#71717A] block">New inquiries (7d)</span>
+                <span id="c-kpi-inquiries" class="text-sm font-semibold text-[#111827] tabular-nums mt-0.5 block">0</span>
+                <span id="c-kpi-inquiries-sub" class="sr-only">This week leads</span>
+              </button>
+              <button type="button" onclick="switchCRMTab('grader')" class="px-4 py-3 text-left hover:bg-white/[0.03] transition col-span-2 sm:col-span-1">
+                <span class="text-[10px] font-medium text-[#71717A] block">Speaking graded</span>
+                <span id="c-kpi-speaking" class="text-sm font-semibold text-emerald-400 tabular-nums mt-0.5 block">0</span>
+              </button>
+            </section>
+
+            <!-- Quiet Seat Capacity Strip -->
+            <section id="crm-capacity-card" class="rounded-xl py-2.5 px-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs border border-[#E5E7EB]">
+              <span id="c-cap-plan" class="font-semibold text-[#111827]">Growth Plan</span>
+              <span id="c-cap-count" class="text-[#71717A] tabular-nums">0 / 25 seats</span>
+              <div class="flex-1 min-w-[90px] max-w-[180px] h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+                <div id="c-cap-bar" class="h-full rounded-full transition-all duration-300" style="width:0%"></div>
+              </div>
+              <span id="c-cap-renewal" class="text-[11px] text-[#71717A]">Renews in — days</span>
               <span class="flex-1"></span>
-              <button onclick="openUpgradeFlow()" id="c-cap-upgrade-btn" class="hidden px-3 py-1.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-lg text-[11px] transition whitespace-nowrap">⬆ Upgrade Plan</button>
-              <button onclick="openUpgradeFlow()" id="c-cap-manage-btn" class="px-3 py-1.5 bg-white border border-[#E5E7EB] hover:border-[#EAB308] text-[#374151] font-bold rounded-lg text-[11px] transition whitespace-nowrap">Manage Plan</button>
+              <button onclick="openUpgradeFlow()" id="c-cap-upgrade-btn" class="hidden px-2.5 py-1 bg-[#FACC15] font-semibold rounded-md text-[11px] transition whitespace-nowrap">Upgrade</button>
+              <button onclick="openUpgradeFlow()" id="c-cap-manage-btn" class="px-2.5 py-1 border border-[#E5E7EB] hover:border-zinc-500 text-[#71717A] hover:text-[#111827] font-medium rounded-md text-[11px] transition whitespace-nowrap">Manage plan</button>
             </section>
 
-            <!-- Today KPI Row (5 Clickable Action Cards) -->
-            <section class="crm-kpi-grid grid grid-cols-2 lg:grid-cols-5 gap-3.5" aria-label="Today Overview">
-              <button type="button" id="c-card-active" class="crm-kpi-card cursor-pointer text-left w-full" onclick="applyCRMQuickFilter('active')" title="Filter roster to Active students">
-                <div class="crm-kpi-icon bg-emerald-50 text-emerald-700">✓</div>
-                <div class="min-w-0">
-                  <span class="text-[10px] uppercase font-bold text-[#6B7280] tracking-wider block">Active Students</span>
-                  <span id="c-kpi-active" class="text-2xl font-extrabold text-[#111827] block leading-tight tabular-nums">0</span>
-                  <span class="text-[10px] text-[#6B7280] block truncate">Click to filter →</span>
-                </div>
-              </button>
-
-              <button type="button" id="c-card-followups" class="crm-kpi-card cursor-pointer text-left w-full" onclick="applyCRMQuickFilter('followups')" title="Students whose follow-up is due today or overdue">
-                <div class="crm-kpi-icon bg-rose-50 text-rose-700">📞</div>
-                <div class="min-w-0">
-                  <span class="text-[10px] uppercase font-bold text-[#6B7280] tracking-wider block">Follow-ups Due</span>
-                  <span id="c-kpi-followups" class="text-2xl font-extrabold text-rose-700 block leading-tight tabular-nums">0</span>
-                  <span class="text-[10px] text-[#6B7280] block truncate">Due today &amp; overdue</span>
-                </div>
-              </button>
-
-              <button type="button" id="c-card-fees-pending" class="crm-kpi-card cursor-pointer text-left w-full" onclick="applyCRMQuickFilter('unpaid')" title="Filter roster to students with unpaid or partial fees">
-                <div class="crm-kpi-icon bg-[#FEF9C3] text-[#854D0E]">💳</div>
-                <div class="min-w-0">
-                  <span class="text-[10px] uppercase font-bold text-[#6B7280] tracking-wider block">Fees Pending</span>
-                  <span id="c-kpi-fees-pending" class="text-xl sm:text-2xl font-extrabold text-[#111827] block leading-tight tabular-nums">Rs. 0</span>
-                  <span id="c-kpi-fees-sub" class="text-[10px] text-[#854D0E] font-bold block truncate tabular-nums">0 unpaid accounts</span>
-                </div>
-              </button>
-
-              <button type="button" id="c-card-expiring" class="crm-kpi-card cursor-pointer text-left w-full" onclick="applyCRMQuickFilter('expiring')" title="Students whose portal access expires within 7 days">
-                <div class="crm-kpi-icon bg-amber-50 text-amber-700">⏳</div>
-                <div class="min-w-0">
-                  <span class="text-[10px] uppercase font-bold text-[#6B7280] tracking-wider block">Expiring in 7d</span>
-                  <span id="c-kpi-expiring" class="text-2xl font-extrabold text-amber-700 block leading-tight tabular-nums">0</span>
-                  <span id="c-kpi-expiring-sub" class="text-[10px] text-[#6B7280] block truncate">Portal access alerts</span>
-                </div>
-              </button>
-
-              <button type="button" id="c-card-inquiries" class="crm-kpi-card cursor-pointer text-left w-full col-span-2 lg:col-span-1" onclick="applyCRMQuickFilter('inquiries')" title="New inquiries this week">
-                <div class="crm-kpi-icon bg-sky-50 text-sky-700">✨</div>
-                <div class="min-w-0">
-                  <span class="text-[10px] uppercase font-bold text-[#6B7280] tracking-wider block">New Inquiries (7d)</span>
-                  <span id="c-kpi-inquiries" class="text-2xl font-extrabold text-sky-700 block leading-tight tabular-nums">0</span>
-                  <span id="c-kpi-inquiries-sub" class="text-[10px] text-[#6B7280] block truncate">This week leads</span>
-                </div>
-              </button>
-            </section>
-
-            <!-- Secondary Performance Summary Strip -->
-            <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <button type="button" onclick="applyCRMQuickFilter('all')" class="bg-white border border-[#E5E7EB] hover:border-[#EAB308] rounded-xl px-4 py-3 flex items-center justify-between text-left transition">
-                <div>
-                  <span class="text-[10px] uppercase font-bold text-[#6B7280] block">Total Roster</span>
-                  <span id="c-kpi-total" class="text-lg font-extrabold text-[#111827] tabular-nums">0</span>
-                </div>
-                <span class="text-xs font-bold text-[#854D0E]">All →</span>
-              </button>
-              <div class="bg-white border border-[#E5E7EB] rounded-xl px-4 py-3 flex items-center justify-between">
-                <div>
-                  <span class="text-[10px] uppercase font-bold text-[#6B7280] block">Avg Mock Band</span>
-                  <span id="c-kpi-avg" class="text-lg font-extrabold text-[#111827] tabular-nums">—</span>
-                </div>
-                <span class="text-base" aria-hidden="true">🎯</span>
-              </div>
-              <button type="button" onclick="switchCRMTab('grader')" class="bg-white border border-[#E5E7EB] hover:border-[#EAB308] rounded-xl px-4 py-3 flex items-center justify-between text-left transition">
-                <div>
-                  <span class="text-[10px] uppercase font-bold text-[#6B7280] block">Speaking Graded</span>
-                  <span id="c-kpi-speaking" class="text-lg font-extrabold text-emerald-700 tabular-nums">0</span>
-                </div>
-                <span class="text-xs font-bold text-[#111827]">Grade →</span>
-              </button>
-              <button type="button" id="c-card-atrisk" onclick="applyCRMQuickFilter('at_risk')" class="bg-white border border-[#E5E7EB] hover:border-rose-400 rounded-xl px-4 py-3 flex items-center justify-between text-left transition">
-                <div>
-                  <span class="text-[10px] uppercase font-bold text-[#6B7280] block">At-Risk Students</span>
-                  <span id="c-kpi-atrisk" class="text-lg font-extrabold text-rose-700 tabular-nums">0</span>
-                </div>
-                <span class="text-xs font-bold text-rose-700">Review →</span>
-              </button>
-            </section>
-
-            <!-- Overview Cards: Pipeline Breakdown & Today Follow-ups -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div class="bg-white border border-[#E5E7EB] rounded-2xl p-6 space-y-4">
+            <!-- Overview Panels: Pipeline Breakdown & Today Follow-ups -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="bg-white border border-[#E5E7EB] rounded-xl p-5 space-y-4">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <h3 class="text-sm font-extrabold text-[#111827]">Student Pipeline Stages</h3>
-                    <p class="text-xs text-[#6B7280] mt-0.5">Click any stage to view matching students.</p>
+                    <h3 class="text-sm font-semibold text-[#111827]">Pipeline stages</h3>
+                    <p class="text-[11px] text-[#71717A] mt-0.5">Select a stage to filter students.</p>
                   </div>
-                  <button onclick="switchCRMTab('crm')" class="text-xs font-extrabold text-[#854D0E] hover:text-[#111827] underline decoration-[#FACC15] decoration-2 underline-offset-4">All Students →</button>
+                  <button onclick="switchCRMTab('crm')" class="text-xs font-medium text-[#71717A] hover:text-[#111827] transition">View all →</button>
                 </div>
-                <div id="crm-dash-stages" class="space-y-2.5">
+                <div id="crm-dash-stages" class="space-y-2">
                   <!-- Populated by renderCRMDashboardOverview() -->
                 </div>
               </div>
 
-              <div class="bg-white border border-[#E5E7EB] rounded-2xl p-6 space-y-4">
+              <div class="bg-white border border-[#E5E7EB] rounded-xl p-5 space-y-4">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <h3 class="text-sm font-extrabold text-[#111827]">Follow-ups Due Today &amp; Overdue</h3>
-                    <p class="text-xs text-[#6B7280] mt-0.5">Counsellor check-ins requiring immediate attention.</p>
+                    <h3 class="text-sm font-semibold text-[#111827]">Follow-ups due</h3>
+                    <p class="text-[11px] text-[#71717A] mt-0.5">Scheduled check-ins for today and overdue.</p>
                   </div>
-                  <button onclick="applyCRMQuickFilter('followups')" class="text-xs font-extrabold text-[#854D0E] hover:text-[#111827] underline decoration-[#FACC15] decoration-2 underline-offset-4">Filter Due →</button>
+                  <button onclick="applyCRMQuickFilter('followups')" class="text-xs font-medium text-[#71717A] hover:text-[#111827] transition">Filter due →</button>
                 </div>
-                <div id="crm-dash-followups" class="space-y-2.5">
+                <div id="crm-dash-followups" class="space-y-2">
                   <!-- Populated by renderCRMDashboardOverview() -->
                 </div>
               </div>
@@ -15506,13 +15657,17 @@
       if (readinessBox) {
         readinessBox.classList.remove('hidden');
         readinessBox.innerHTML = `
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div>
-              <div class="text-xs font-extrabold text-[#111827]">${escapeHtml(stud.name)} <span class="font-mono text-[10px] text-[#6B7280]">(${escapeHtml(stud.studentId || stud.id)})</span></div>
-              <div class="text-[11px] text-[#6B7280] mt-0.5">Avg Band: <strong class="text-[#111827]">${avg !== null ? avg : 'No mocks yet'}</strong> · Target: <strong class="text-[#111827]">${escapeHtml(String(stud.target || '7.0'))}</strong> · Stage: <strong class="text-[#111827]">${escapeHtml(stage)}</strong></div>
+          <div class="flex items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2 text-[#71717A] tabular-nums flex-wrap">
+              <span>Avg <strong class="text-[#111827]">${avg !== null ? avg : '—'}</strong></span>
+              <span aria-hidden="true">·</span>
+              <span>Target <strong class="text-[#111827]">${escapeHtml(String(stud.target || '7.0'))}</strong></span>
+              <span aria-hidden="true">·</span>
+              <span>${escapeHtml(stage)}</span>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase border ${bk ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : (ready ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]')}">
-              ${bk ? `✓ Booked · ${bk.provider === 'bc' ? 'BC' : 'IDP'} (${escapeHtml(bk.date)})` : (ready ? '★ Exam Ready' : 'In Prep')}
+            <span class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-medium ${bk ? 'text-emerald-500' : (ready ? 'text-indigo-400' : 'text-[#71717A]')}">
+              <span class="w-1.5 h-1.5 rounded-full ${bk ? 'bg-emerald-500' : (ready ? 'bg-indigo-400' : 'bg-zinc-500')}"></span>
+              ${bk ? `Booked · ${bk.provider === 'bc' ? 'BC' : 'IDP'} (${escapeHtml(bk.date)})` : (ready ? 'Exam ready' : 'In prep')}
             </span>
           </div>
         `;
@@ -17156,111 +17311,105 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
   <!-- ========================================== -->
   <!-- BOOK OFFICIAL IELTS DATE MODAL (IDP / BC)  -->
   <!-- ========================================== -->
-  <div id="crm-book-date-modal" class="hidden fixed inset-0 z-50 bg-[#111827]/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeBookDateModal()">
-    <div class="bg-white border border-[#E5E7EB] rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden max-h-[92vh] flex flex-col">
-      <div class="px-6 py-4 border-b border-[#E5E7EB] flex justify-between items-start gap-3 bg-[#FAFAFA] shrink-0">
+  <div id="crm-book-date-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeBookDateModal()">
+    <div class="bg-white border border-[#E5E7EB] rounded-xl shadow-2xl max-w-md w-full overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Clean Header -->
+      <div class="px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between gap-3 shrink-0">
         <div>
-          <span class="text-[10px] font-black uppercase tracking-widest text-sky-700">Official Exam Booking &amp; Tracking</span>
-          <h3 class="text-base font-extrabold text-[#111827] mt-0.5">📅 Book IELTS Test Date</h3>
-          <p class="text-xs text-[#6B7280] mt-0.5">Book via IDP or British Council and record the student's confirmed date.</p>
+          <h3 class="text-sm font-semibold text-[#111827] tracking-tight">Book IELTS exam</h3>
+          <p class="text-[11px] text-[#71717A] mt-0.5">Open an official portal or record a confirmed date.</p>
         </div>
-        <button type="button" onclick="closeBookDateModal()" class="w-8 h-8 rounded-full bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827] font-bold flex items-center justify-center">✕</button>
+        <button type="button" onclick="closeBookDateModal()" aria-label="Close" class="w-7 h-7 rounded-md text-[#71717A] hover:text-[#111827] hover:bg-black/5 dark:hover:bg-white/10 transition flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-      <div class="p-6 space-y-4 overflow-y-auto">
-        <div class="flex flex-col gap-1">
-          <label for="bookDateStudentSelect" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Student</label>
-          <select id="bookDateStudentSelect" onchange="updateBookDateShareLinks()" class="w-full px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white">
-            <option value="">— Select a student —</option>
+
+      <!-- Compact Body -->
+      <div class="p-5 space-y-5 overflow-y-auto">
+        <!-- Student Selector + Inline Readiness -->
+        <div class="space-y-2">
+          <label for="bookDateStudentSelect" class="block text-[11px] font-medium text-[#71717A]">Student</label>
+          <select id="bookDateStudentSelect" onchange="updateBookDateShareLinks()" class="w-full h-9 px-3 border border-[#D1D5DB] rounded-lg text-xs font-medium bg-white">
+            <option value="">Select a student…</option>
           </select>
+          <div id="bookDateReadinessBox" class="hidden pt-1"></div>
         </div>
 
-        <!-- Exam Readiness Snapshot -->
-        <div id="bookDateReadinessBox" class="hidden p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB]"></div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <!-- IDP IELTS Card -->
-          <div class="border border-[#E5E7EB] rounded-2xl p-4 bg-[#FAFAFA] flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">IDP Official</span>
-                <span class="text-[10px] font-bold text-[#6B7280]">Computer &amp; Paper</span>
+        <!-- 2 Sleek Provider Rows (No bloated cards, no wrapping badges) -->
+        <div class="space-y-2">
+          <span class="block text-[11px] font-medium text-[#71717A]">Official booking portals</span>
+          <div class="border border-[#E5E7EB] rounded-lg divide-y divide-black/10 dark:divide-white/10 overflow-hidden">
+            <!-- IDP Row -->
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-[#111827] truncate">IDP IELTS</div>
+                <div class="text-[11px] text-[#71717A] truncate">Nepal · Computer &amp; Paper</div>
               </div>
-              <h4 class="text-sm font-extrabold text-[#111827] mt-2">Book with IDP</h4>
-              <p class="text-[11px] text-[#6B7280] mt-1 leading-relaxed">Check live Kathmandu, Pokhara, Chitwan, Biratnagar &amp; Butwal dates.</p>
-            </div>
-            <div class="space-y-1.5">
-              <a href="https://ielts.idp.com/nepal/test-dates" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
-                Open IDP Booking ↗
-              </a>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="copyBookingLink('idp')" class="py-1.5 px-2 bg-white border border-[#E5E7EB] rounded-lg text-[11px] font-bold text-[#374151] hover:border-sky-400 transition">📋 Copy</button>
-                <a id="bookDateIdpWa" href="#" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 bg-emerald-50 border border-emerald-200 rounded-lg text-[11px] font-bold text-emerald-700 hover:bg-emerald-100 transition text-center">💬 WhatsApp</a>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="copyBookingLink('idp')" title="Copy IDP link" aria-label="Copy IDP link" class="h-7 w-7 rounded-md border border-[#E5E7EB] text-[#71717A] hover:text-[#111827] flex items-center justify-center transition">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <a id="bookDateIdpWa" href="#" target="_blank" rel="noopener noreferrer" title="Send via WhatsApp" aria-label="Send IDP link via WhatsApp" class="h-7 px-2 rounded-md border border-[#E5E7EB] text-[11px] font-medium text-emerald-500 hover:border-emerald-500/40 flex items-center justify-center transition">WA</a>
+                <a href="https://ielts.idp.com/nepal/test-dates" target="_blank" rel="noopener noreferrer" class="h-7 px-2.5 rounded-md border border-[#E5E7EB] text-[11px] font-semibold text-[#111827] hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-1 transition">Open ↗</a>
               </div>
             </div>
-          </div>
-
-          <!-- British Council Card -->
-          <div class="border border-[#E5E7EB] rounded-2xl p-4 bg-[#FAFAFA] flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-sky-50 text-sky-700 border border-sky-200">British Council</span>
-                <span class="text-[10px] font-bold text-[#6B7280]">Computer &amp; Paper</span>
+            <!-- British Council Row -->
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-[#111827] truncate">British Council</div>
+                <div class="text-[11px] text-[#71717A] truncate">Nepal · Computer &amp; Paper</div>
               </div>
-              <h4 class="text-sm font-extrabold text-[#111827] mt-2">Book with British Council</h4>
-              <p class="text-[11px] text-[#6B7280] mt-1 leading-relaxed">Check official test dates, fees, and Nepal test center locations.</p>
-            </div>
-            <div class="space-y-1.5">
-              <a href="https://www.britishcouncil.org.np/exam/ielts/dates-fees-locations" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 bg-[#111827] hover:bg-[#1F2937] text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-1.5 border border-white/15">
-                Open BC Booking ↗
-              </a>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="copyBookingLink('bc')" class="py-1.5 px-2 bg-white border border-[#E5E7EB] rounded-lg text-[11px] font-bold text-[#374151] hover:border-sky-400 transition">📋 Copy</button>
-                <a id="bookDateBcWa" href="#" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 bg-emerald-50 border border-emerald-200 rounded-lg text-[11px] font-bold text-emerald-700 hover:bg-emerald-100 transition text-center">💬 WhatsApp</a>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="copyBookingLink('bc')" title="Copy British Council link" aria-label="Copy British Council link" class="h-7 w-7 rounded-md border border-[#E5E7EB] text-[#71717A] hover:text-[#111827] flex items-center justify-center transition">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <a id="bookDateBcWa" href="#" target="_blank" rel="noopener noreferrer" title="Send via WhatsApp" aria-label="Send British Council link via WhatsApp" class="h-7 px-2 rounded-md border border-[#E5E7EB] text-[11px] font-medium text-emerald-500 hover:border-emerald-500/40 flex items-center justify-center transition">WA</a>
+                <a href="https://www.britishcouncil.org.np/exam/ielts/dates-fees-locations" target="_blank" rel="noopener noreferrer" class="h-7 px-2.5 rounded-md border border-[#E5E7EB] text-[11px] font-semibold text-[#111827] hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-1 transition">Open ↗</a>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Log Confirmed Exam Date for This Student -->
-        <form id="bookDateTrackSection" onsubmit="saveStudentExamBooking(event)" class="hidden p-4 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFA] space-y-3">
+        <!-- Flat Hairline-Separated Confirmed Date Form -->
+        <form id="bookDateTrackSection" onsubmit="saveStudentExamBooking(event)" class="hidden pt-4 border-t border-[#E5E7EB] space-y-3.5">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-black uppercase tracking-wider text-[#6B7280]">Record Booked Exam Date</span>
-            <button type="button" id="bookDateClearBtn" onclick="clearStudentExamBooking()" class="hidden text-[10px] font-bold text-rose-600 hover:underline">Clear booking</button>
+            <span class="text-xs font-semibold text-[#111827]">Record confirmed date</span>
+            <button type="button" id="bookDateClearBtn" onclick="clearStudentExamBooking()" class="hidden text-[11px] font-medium text-rose-500 hover:underline">Clear</button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div class="flex flex-col gap-1">
-              <label for="bookDateProvider" class="text-[9px] font-bold uppercase text-[#6B7280]">Provider</label>
-              <select id="bookDateProvider" class="px-2.5 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white">
-                <option value="idp">IDP IELTS</option>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="space-y-1">
+              <label for="bookDateProvider" class="block text-[10px] font-medium text-[#71717A]">Provider</label>
+              <select id="bookDateProvider" class="w-full h-9 px-2.5 border border-[#D1D5DB] rounded-lg text-xs bg-white">
+                <option value="idp">IDP</option>
                 <option value="bc">British Council</option>
               </select>
             </div>
-            <div class="flex flex-col gap-1">
-              <label for="bookDateInput" class="text-[9px] font-bold uppercase text-[#6B7280]">Exam Date *</label>
-              <input type="date" id="bookDateInput" required class="px-2.5 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white" />
+            <div class="space-y-1">
+              <label for="bookDateInput" class="block text-[10px] font-medium text-[#71717A]">Exam date</label>
+              <input type="date" id="bookDateInput" required class="w-full h-9 px-2 border border-[#D1D5DB] rounded-lg text-xs bg-white" />
             </div>
-            <div class="flex flex-col gap-1">
-              <label for="bookDateMode" class="text-[9px] font-bold uppercase text-[#6B7280]">Format</label>
-              <select id="bookDateMode" class="px-2.5 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white">
+            <div class="space-y-1">
+              <label for="bookDateMode" class="block text-[10px] font-medium text-[#71717A]">Format</label>
+              <select id="bookDateMode" class="w-full h-9 px-2.5 border border-[#D1D5DB] rounded-lg text-xs bg-white">
                 <option value="Computer-delivered">Computer</option>
-                <option value="Paper-based">Paper-based</option>
+                <option value="Paper-based">Paper</option>
               </select>
             </div>
           </div>
-          <div class="flex items-center justify-between gap-2 flex-wrap pt-0.5">
-            <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-[#4B5563] cursor-pointer">
-              <input type="checkbox" id="bookDateMarkReady" checked class="w-4 h-4 rounded cursor-pointer" />
-              <span>Move stage to <strong>Exam Ready</strong></span>
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <label class="inline-flex items-center gap-2 text-xs text-[#71717A] cursor-pointer select-none">
+              <input type="checkbox" id="bookDateMarkReady" checked class="w-3.5 h-3.5 rounded cursor-pointer" />
+              <span>Set stage to Exam Ready</span>
             </label>
-            <button type="submit" class="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] font-extrabold text-xs rounded-xl transition">Save Booking ✓</button>
+            <button type="submit" class="vtp-btn-primary h-9 px-4 bg-[#FACC15] font-semibold text-xs rounded-lg transition">Save booking</button>
           </div>
         </form>
 
-        <div class="flex items-center justify-between text-[10px] text-[#6B7280] pt-1 border-t border-[#E5E7EB]">
-          <span>Booking outside Nepal?</span>
-          <div class="flex items-center gap-3 font-bold">
-            <a href="https://ielts.idp.com/book" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline">IDP Global ↗</a>
-            <a href="https://takeielts.britishcouncil.org/take-ielts/book" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline">British Council Global ↗</a>
+        <div class="flex items-center justify-between text-[11px] text-[#71717A] pt-3 border-t border-[#E5E7EB]">
+          <span>Outside Nepal?</span>
+          <div class="flex items-center gap-3">
+            <a href="https://ielts.idp.com/book" target="_blank" rel="noopener noreferrer" class="hover:text-[#111827] transition">IDP Global ↗</a>
+            <a href="https://takeielts.britishcouncil.org/take-ielts/book" target="_blank" rel="noopener noreferrer" class="hover:text-[#111827] transition">BC Global ↗</a>
           </div>
         </div>
       </div>

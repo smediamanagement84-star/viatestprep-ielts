@@ -13,17 +13,17 @@
     * { box-sizing: border-box; }
     :root {
       --paper: #FFFFFF;
-      --page-bg: #F4F6F9;
-      --ink: #0F172A;
-      --ink-soft: #475569;
-      --rule: rgba(15, 23, 42, 0.11);
-      --rule-soft: rgba(15, 23, 42, 0.06);
-      --accent: #2563EB;
-      --accent-hover: #1D4ED8;
-      --accent-text: #1D4ED8;
-      --accent-soft: #EFF6FF;
-      --accent-border: #BFDBFE;
-      --gold: #2563EB;
+      --page-bg: #FAFAFA;
+      --ink: #09090B;
+      --ink-soft: #52525B;
+      --rule: rgba(9, 9, 11, 0.09);
+      --rule-soft: rgba(9, 9, 11, 0.05);
+      --accent: #4F46E5;
+      --accent-hover: #4338CA;
+      --accent-text: #4338CA;
+      --accent-soft: #EEF2FF;
+      --accent-border: #C7D2FE;
+      --gold: #4F46E5;
     }
     body { background: var(--page-bg); color: var(--ink); font-family: "Inter", sans-serif; margin: 0; }
 
@@ -205,13 +205,13 @@
       display: inline-flex; align-items: center; justify-content: center; padding: 0;
     }
     .letter-btn:hover { border-color: #eab308; color: #111827; background: #fefce8; }
-    .letter-btn.selected { background: #facc15; border-color: #eab308; color: #111827; box-shadow: 0 1px 3px rgba(202, 138, 4, 0.25); }
+    .letter-btn.selected { background: var(--accent); border-color: var(--accent-hover); color: #FFFFFF; box-shadow: 0 1px 3px rgba(79, 70, 229, 0.28); }
     .matching-options-box {
-      border: 1.5px solid var(--rule); border-radius: 10px; background: #fbfaf7;
+      border: 1px solid var(--rule); border-radius: 10px; background: var(--page-bg);
       padding: 14px 16px; margin: 10px 0 14px;
     }
     .matching-options-title {
-      font-family: "Inter", sans-serif; font-size: 11px; font-weight: 800;
+      font-family: "Inter", sans-serif; font-size: 11px; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft);
       margin-bottom: 10px;
     }
@@ -225,8 +225,8 @@
       font-family: "Lora", serif; font-size: 13.5px; line-height: 1.4; color: var(--ink);
     }
     .matching-opt-letter {
-      font-family: "Inter", sans-serif; font-size: 12px; font-weight: 800;
-      color: #854d0e; background: #fef9c3; border: 1px solid #fde047;
+      font-family: "Inter", sans-serif; font-size: 11.5px; font-weight: 700;
+      color: var(--accent-text); background: var(--accent-soft); border: 1px solid var(--accent-border);
       border-radius: 4px; min-width: 21px; height: 21px;
       display: inline-flex; align-items: center; justify-content: center;
       flex-shrink: 0; margin-top: 1px;
@@ -257,7 +257,13 @@
     }
     .q-tray { display: flex; align-items: center; gap: 4px; overflow-x: auto; flex: 1; padding: 4px 0; }
     .q-tray::-webkit-scrollbar { height: 3px; }
-    .q-tray::-webkit-scrollbar-thumb { background: rgba(234,179,8,.45); border-radius: 4px; }
+    .q-tray::-webkit-scrollbar-thumb { background: rgba(113,113,122,0.32); border-radius: 4px; }
+    .notice-box {
+      background: var(--page-bg) !important;
+      border: 1px solid var(--rule) !important;
+      color: var(--ink-soft) !important;
+    }
+    .notice-box strong { color: var(--ink) !important; }
     .q-nav-btn {
       width: 28px; height: 28px; border-radius: 6px; border: 1.5px solid var(--rule); background: var(--paper);
       font-size: 11px; font-weight: 700; color: var(--ink-soft); cursor: pointer; font-family: "Inter", sans-serif;
@@ -1417,14 +1423,33 @@
         '8:7-10':
           '<table class="ielts-booklet-table">' +
             '<thead>' +
-              '<tr class="ielts-table-title"><th colspan="2">Supermarket tasks</th></tr>' +
-              '<tr><th style="width:30%;">Task</th><th>Instructions</th></tr>' +
+              '<tr class="ielts-table-title"><th colspan="4">Responsibilities</th></tr>' +
+              '<tr>' +
+                '<th style="width:20%;"></th>' +
+                '<th style="width:27%;">Task 1</th>' +
+                '<th style="width:27%;">Task 2</th>' +
+                '<th style="width:26%;">Notes</th>' +
+              '</tr>' +
             '</thead>' +
             '<tbody>' +
-              '<tr><td>Pricing</td><td>Use {{Q:7}} labels on items that need a new price.</td></tr>' +
-              '<tr><td>Sushi takeaway</td><td>Re-stock with {{Q:8}} boxes.</td></tr>' +
-              '<tr><td>Fish counter</td><td>Collect {{Q:9}} for the fish from the cold-room.</td></tr>' +
-              '<tr><td>Cold-room safety</td><td>Must wear special {{Q:10}} when handling items in the cold-room.</td></tr>' +
+              '<tr>' +
+                '<td><strong>Bakery section</strong></td>' +
+                '<td>Check sell-by dates</td>' +
+                '<td>Change price labels</td>' +
+                '<td>Use {{Q:7}} labels</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td><strong>Sushi takeaway counter</strong></td>' +
+                '<td>Re-stock with {{Q:8}} boxes if needed</td>' +
+                '<td>Wipe preparation area and clean the sink</td>' +
+                '<td>Do not clean any knives</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td><strong>Meat and fish counters</strong></td>' +
+                '<td>Clean the serving area, including the weighing scales</td>' +
+                '<td>Collect {{Q:9}} for the fish from the cold-room</td>' +
+                '<td>Must wear special {{Q:10}}</td>' +
+              '</tr>' +
             '</tbody>' +
           '</table>',
         '9:1-10':
@@ -1612,22 +1637,49 @@
         '10:1-10':
           '<div class="ielts-form-box">' +
             '<div class="ielts-form-title">Help for carers</div>' +
-            '<div class="ielts-form-rows">' +
-              '<div class="ielts-form-row"><div class="ielts-form-label"><strong>Local council support</strong></div><div class="ielts-form-value">' +
-                'Local councils can arrange practical support to help those caring for elderly people at home.' +
-                '<span class="ielts-form-subline">This can give the carer: time for other responsibilities; a {{Q:1}}</span>' +
-              '</div></div>' +
-              '<div class="ielts-form-row"><div class="ielts-form-label"><strong>Assessment of mother&rsquo;s needs</strong></div><div class="ielts-form-value">' +
-                'This may include discussion of:' +
-                '<span class="ielts-form-subline">&bull; how much {{Q:2}} the caring involves</span>' +
-                '<span class="ielts-form-subline">&bull; what types of tasks are involved, e.g. help with dressing, helping her have a {{Q:3}}, shopping, helping with meals, dealing with {{Q:4}}</span>' +
-                '<span class="ielts-form-subline">&bull; any aspects of caring that are especially difficult, e.g. loss of {{Q:5}}, {{Q:6}} her, preventing a {{Q:7}}</span>' +
-              '</div></div>' +
-              '<div class="ielts-form-row"><div class="ielts-form-label"><strong>Types of support</strong></div><div class="ielts-form-value">' +
-                '&bull; transport costs, e.g. cost of a {{Q:8}}' +
-                '<span class="ielts-form-subline">&bull; car-related costs, e.g. fuel and {{Q:9}}</span>' +
-                '<span class="ielts-form-subline">&bull; help to reduce {{Q:10}}</span>' +
-              '</div></div>' +
+            '<div style="padding:18px 24px 20px; display:flex; flex-direction:column; gap:18px; font-size:14px; line-height:1.9; color:var(--ink);">' +
+              '<div>' +
+                '<div style="font-weight:700; font-size:13.5px; margin-bottom:6px; color:var(--ink);">Local council support</div>' +
+                '<ul style="margin:0; padding-left:20px; list-style:disc; display:flex; flex-direction:column; gap:4px;">' +
+                  '<li>Local councils can arrange practical support to help those caring for elderly people at home.</li>' +
+                  '<li>This can give the carer:' +
+                    '<ul style="margin:4px 0 0; padding-left:20px; list-style:circle;">' +
+                      '<li>time for other responsibilities</li>' +
+                      '<li>a {{Q:1}}</li>' +
+                    '</ul>' +
+                  '</li>' +
+                '</ul>' +
+              '</div>' +
+              '<div style="border-top:1px solid var(--rule-soft); padding-top:14px;">' +
+                '<div style="font-weight:700; font-size:13.5px; margin-bottom:6px; color:var(--ink);">Assessment of mother&rsquo;s needs</div>' +
+                '<div style="margin-bottom:4px; color:var(--ink-soft); font-size:13.5px;">This may include discussion of:</div>' +
+                '<ul style="margin:0; padding-left:20px; list-style:disc; display:flex; flex-direction:column; gap:6px;">' +
+                  '<li>how much {{Q:2}} the caring involves</li>' +
+                  '<li>what types of tasks are involved, e.g.:' +
+                    '<ul style="margin:4px 0 0; padding-left:20px; list-style:circle; display:flex; flex-direction:column; gap:3px;">' +
+                      '<li>help with dressing</li>' +
+                      '<li>helping her have a {{Q:3}}</li>' +
+                      '<li>shopping and helping with meals</li>' +
+                      '<li>dealing with {{Q:4}}</li>' +
+                    '</ul>' +
+                  '</li>' +
+                  '<li>any aspects of caring that are especially difficult, e.g.:' +
+                    '<ul style="margin:4px 0 0; padding-left:20px; list-style:circle; display:flex; flex-direction:column; gap:3px;">' +
+                      '<li>loss of {{Q:5}}</li>' +
+                      '<li>{{Q:6}} her</li>' +
+                      '<li>preventing a {{Q:7}}</li>' +
+                    '</ul>' +
+                  '</li>' +
+                '</ul>' +
+              '</div>' +
+              '<div style="border-top:1px solid var(--rule-soft); padding-top:14px;">' +
+                '<div style="font-weight:700; font-size:13.5px; margin-bottom:6px; color:var(--ink);">Types of support</div>' +
+                '<ul style="margin:0; padding-left:20px; list-style:disc; display:flex; flex-direction:column; gap:4px;">' +
+                  '<li>transport costs, e.g. cost of a {{Q:8}}</li>' +
+                  '<li>car-related costs, e.g. fuel and {{Q:9}}</li>' +
+                  '<li>help to reduce {{Q:10}}</li>' +
+                '</ul>' +
+              '</div>' +
             '</div>' +
           '</div>',
         '12:1-10':

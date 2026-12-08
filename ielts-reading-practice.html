@@ -13,17 +13,17 @@
     * { box-sizing: border-box; }
     :root {
       --paper: #FFFFFF;
-      --page-bg: #F4F6F9;
-      --ink: #0F172A;
-      --ink-soft: #475569;
-      --rule: rgba(15, 23, 42, 0.11);
-      --rule-soft: rgba(15, 23, 42, 0.06);
-      --accent: #2563EB;
-      --accent-hover: #1D4ED8;
-      --accent-text: #1D4ED8;
-      --accent-soft: #EFF6FF;
-      --accent-border: #BFDBFE;
-      --gold: #2563EB;
+      --page-bg: #FAFAFA;
+      --ink: #09090B;
+      --ink-soft: #52525B;
+      --rule: rgba(9, 9, 11, 0.09);
+      --rule-soft: rgba(9, 9, 11, 0.05);
+      --accent: #4F46E5;
+      --accent-hover: #4338CA;
+      --accent-text: #4338CA;
+      --accent-soft: #EEF2FF;
+      --accent-border: #C7D2FE;
+      --gold: #4F46E5;
     }
     body { background: var(--page-bg); color: var(--ink); font-family: "Inter", sans-serif; margin: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
 
@@ -107,22 +107,161 @@
       background: var(--page-bg); padding: 28px 30px;
     }
     .passage-sheet {
-      max-width: 620px; margin: 0 auto; background: var(--paper); border: 1px solid var(--rule);
+      max-width: 680px; margin: 0 auto; background: var(--paper); border: 1px solid var(--rule);
       border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.04), 0 12px 32px rgba(17,24,39,.05);
-      padding: 32px 36px 40px;
+      padding: 28px 42px 48px;
     }
-    .passage-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--rule); padding-bottom: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+    .passage-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--rule); padding-bottom: 12px; margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .passage-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .passage-tab {
       padding: 6px 13px; border-radius: 7px; font-size: 11.5px; font-weight: 700;
       cursor: pointer; border: 1px solid var(--rule); color: var(--ink-soft); background: var(--paper); transition: all .18s;
     }
     .passage-tab:hover { background: var(--rule-soft); }
     .passage-tab.active { background: #111827; color: #facc15; border-color: #111827; }
+    .cb-font-controls {
+      display: inline-flex; align-items: center; gap: 2px;
+      border: 1px solid var(--rule); border-radius: 7px; padding: 2px; background: var(--page-bg);
+      flex-shrink: 0;
+    }
+    .cb-font-btn {
+      min-width: 26px; height: 24px; padding: 0 6px; border: none; border-radius: 5px;
+      background: transparent; color: var(--ink-soft); font-family: "Inter", sans-serif;
+      font-size: 11px; font-weight: 700; cursor: pointer; transition: all .15s;
+    }
+    .cb-font-btn:hover { background: var(--rule-soft); color: var(--ink); }
+    .cb-font-btn.active { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 
-    #passageContent { font-family: "Lora", serif; font-size: 14.5px; line-height: 1.9; color: var(--ink-soft); }
-    #passageContent h1 { font-family: "Fraunces", serif; font-size: 21px; font-weight: 800; color: var(--ink); margin: 0 0 16px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
-    #passageContent p { margin: 0 0 14px; }
-    #passageContent strong { color: var(--ink); }
+    /* Authentic Cambridge IELTS Academic Book Passage Typography */
+    #passageContent {
+      --cb-fs: 15px;
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      font-size: var(--cb-fs);
+      line-height: 1.82;
+      color: var(--ink-soft);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    #passageContent .cb-rubric {
+      margin: 0 0 22px;
+      padding: 12px 16px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      background: var(--rule-soft);
+      font-family: "Inter", sans-serif;
+    }
+    #passageContent .cb-rubric-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    #passageContent .cb-rubric-note {
+      font-family: "Lora", Georgia, serif;
+      font-size: 12.5px;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    #passageContent .cb-rubric-note strong {
+      font-style: normal;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    #passageContent .cb-passage-head {
+      text-align: center;
+      margin: 4px 0 24px;
+      padding: 0 8px 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    #passageContent h1,
+    #passageContent .cb-title {
+      font-family: "Fraunces", "Lora", Georgia, serif;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+    #passageContent .cb-standfirst {
+      font-family: "Lora", Georgia, serif;
+      font-size: calc(var(--cb-fs) * 0.96);
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--muted, #52525b);
+      margin: 10px auto 0;
+      max-width: 560px;
+    }
+    #passageContent .cb-subheading {
+      font-family: "Fraunces", "Lora", Georgia, serif;
+      font-size: calc(var(--cb-fs) * 1.12);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 24px 0 10px;
+      letter-spacing: -0.005em;
+    }
+    #passageContent p {
+      margin: 0 0 15px;
+      text-align: left;
+    }
+    #passageContent p:last-child { margin-bottom: 0; }
+    #passageContent p.cb-para-lettered {
+      position: relative;
+      padding-left: 32px;
+      margin-top: 20px;
+      margin-bottom: 14px;
+    }
+    #passageContent p.cb-para-lettered:first-child,
+    #passageContent .cb-passage-head + p.cb-para-lettered,
+    #passageContent .cb-subheading + p.cb-para-lettered {
+      margin-top: 0;
+    }
+    #passageContent .cb-letter-label {
+      position: absolute;
+      left: 0;
+      top: 0.04em;
+      width: 24px;
+      font-family: "Inter", sans-serif;
+      font-size: calc(var(--cb-fs) * 0.92);
+      font-weight: 800;
+      line-height: 1.82;
+      color: var(--ink);
+      user-select: none;
+    }
+    #passageContent p.cb-para-section-cont {
+      padding-left: 32px;
+      margin-top: 0;
+      margin-bottom: 14px;
+    }
+    #passageContent p.cb-footnote {
+      margin-top: 26px;
+      padding-top: 12px;
+      padding-left: 0;
+      border-top: 1px solid var(--rule);
+      border-left: none;
+      font-family: "Lora", Georgia, serif;
+      font-size: 12.5px;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--muted, #64748b);
+    }
+    #passageContent p.cb-footnote small { font-size: inherit; }
+    #passageContent p.cb-footnote + p.cb-footnote {
+      margin-top: 6px;
+      padding-top: 0;
+      border-top: none;
+    }
+    #passageContent strong, #passageContent b { color: var(--ink); font-weight: 700; }
+    #passageContent em, #passageContent i { font-style: italic; }
 
     .questions-pane { width: 50%; height: 100%; overflow-y: auto; background: var(--page-bg); padding: 28px 30px 60px; }
     .answer-sheet {
@@ -280,7 +419,19 @@
     }
     .fill-group-card.has-flagged { border-color: var(--gold); background: #fefce8; }
     .fill-group-body {
-      font-family: "Lora", serif; font-size: 14px; line-height: 2.1; color: var(--ink-soft);
+      font-family: "Lora", serif; font-size: 14px; line-height: 2.05; color: var(--ink-soft);
+    }
+    .fill-group-body b, .fill-group-body strong { color: var(--ink); font-weight: 700; }
+    .fill-group-notes-list {
+      border: 1px solid var(--rule); border-radius: 8px; padding: 14px 18px;
+      background: var(--rule-soft); margin-top: 4px;
+    }
+    .fill-group-notes-list ul {
+      margin: 0; padding-left: 18px; list-style: disc;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .fill-group-notes-list li {
+      font-family: "Lora", serif; font-size: 14px; line-height: 1.95; color: var(--ink-soft);
     }
     .fill-group-body br { display: block; margin: 0; }
     .inline-fill-wrap {
@@ -619,7 +770,7 @@
     .bottom-nav { height: 62px; background: var(--paper); border-top: 1px solid var(--rule); flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; gap: 10px; }
     .q-tray { display: flex; align-items: center; gap: 4px; overflow-x: auto; flex: 1; padding: 4px 0; }
     .q-tray::-webkit-scrollbar { height: 3px; }
-    .q-tray::-webkit-scrollbar-thumb { background: rgba(234,179,8,.45); border-radius: 4px; }
+    .q-tray::-webkit-scrollbar-thumb { background: rgba(100,116,139,.35); border-radius: 4px; }
     .q-nav-btn { width: 26px; height: 26px; border-radius: 6px; border: 1.5px solid var(--rule); background: var(--paper); font-size: 10.5px; font-weight: 700; color: var(--ink-soft); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; flex-shrink: 0; position: relative; font-family: "Inter", sans-serif; }
     .q-nav-btn:hover { border-color: var(--gold); background: #fefce8; }
     .q-nav-btn.answered { background: #facc15; border-color: #eab308; color: #111827; font-weight: 800; }
@@ -736,17 +887,21 @@
         padding: 18px 14px 26px !important;
         border-radius: 10px;
       }
+      .passage-toolbar { gap: 8px; padding-bottom: 10px; margin-bottom: 18px; }
       .passage-tabs {
         flex-wrap: nowrap;
         justify-content: flex-start;
         overflow-x: auto;
         overscroll-behavior-x: contain;
         -webkit-overflow-scrolling: touch;
-        padding-bottom: 8px;
         scrollbar-width: none;
       }
       .passage-tabs::-webkit-scrollbar { display: none; }
       .passage-tab { flex-shrink: 0; white-space: nowrap; min-height: 36px; }
+      #passageContent .cb-title { font-size: 20px; }
+      #passageContent p.cb-para-lettered,
+      #passageContent p.cb-para-section-cont { padding-left: 26px; }
+      #passageContent .cb-letter-label { width: 20px; }
       .tfng-row { flex-wrap: wrap; }
       .tfng-btn { min-height: 40px; }
       .inline-fill { width: min(150px, 46vw); font-size: 16px !important; }
@@ -885,6 +1040,37 @@
       color: var(--ink);
     }
     html[data-vtp-theme="dark"] .inline-fill { color: #F1F5F9; }
+    html[data-vtp-theme="dark"] #passageContent { color: #CBD5E1; }
+    html[data-vtp-theme="dark"] #passageContent .cb-rubric {
+      background: rgba(255, 255, 255, 0.03);
+      border-top-color: #CBD5E1;
+      border-bottom-color: var(--rule);
+    }
+    html[data-vtp-theme="dark"] #passageContent .cb-rubric-label,
+    html[data-vtp-theme="dark"] #passageContent .cb-title,
+    html[data-vtp-theme="dark"] #passageContent .cb-subheading,
+    html[data-vtp-theme="dark"] #passageContent .cb-letter-label,
+    html[data-vtp-theme="dark"] #passageContent strong,
+    html[data-vtp-theme="dark"] #passageContent b { color: #F8FAFC; }
+    html[data-vtp-theme="dark"] #passageContent .cb-standfirst,
+    html[data-vtp-theme="dark"] #passageContent .cb-rubric-note,
+    html[data-vtp-theme="dark"] #passageContent p.cb-footnote { color: #94A3B8; }
+    html[data-vtp-theme="dark"] .cb-font-controls { background: #0B1120; border-color: var(--rule); }
+    html[data-vtp-theme="dark"] .cb-font-btn.active { background: #1E293B; color: #F8FAFC; }
+    html[data-vtp-theme="dark"] .instruction-box div[style*="#fbfaf7"],
+    html[data-vtp-theme="dark"] .options-box {
+      background: #141C2B !important;
+      border-color: var(--rule) !important;
+      color: var(--ink) !important;
+    }
+    html[data-vtp-theme="dark"] .fill-group-notes-list {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--rule);
+    }
+    html[data-vtp-theme="dark"] .fill-group-body,
+    html[data-vtp-theme="dark"] .fill-group-notes-list li { color: #CBD5E1; }
+    html[data-vtp-theme="dark"] .fill-group-body b,
+    html[data-vtp-theme="dark"] .fill-group-body strong { color: #F8FAFC; }
   </style>
   <script src="security.js"></script>
   <script src="vtp-ui.js"></script>
@@ -924,7 +1110,14 @@
   <div id="testBody" class="test-container">
     <div class="passage-pane" id="passagePane" onmouseup="handleTextSelection(event)">
       <div class="passage-sheet">
-        <div class="passage-tabs" id="passageTabs"></div>
+        <div class="passage-toolbar">
+          <div class="passage-tabs" id="passageTabs"></div>
+          <div class="cb-font-controls" role="group" aria-label="Passage text size">
+            <button type="button" class="cb-font-btn" data-fs="sm" onclick="setPassageFontSize('sm')" title="Smaller text">A&minus;</button>
+            <button type="button" class="cb-font-btn active" data-fs="md" onclick="setPassageFontSize('md')" title="Default text size">A</button>
+            <button type="button" class="cb-font-btn" data-fs="lg" onclick="setPassageFontSize('lg')" title="Larger text">A+</button>
+          </div>
+        </div>
         <div id="passageContent"></div>
       </div>
     </div>
@@ -1363,6 +1556,137 @@
       }
     });
 
+    function escapeHtmlText(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setPassageFontSize(size) {
+      const map = { sm: '13.5px', md: '15px', lg: '17px' };
+      const key = map[size] ? size : 'md';
+      const el = document.getElementById('passageContent');
+      if (el) el.style.setProperty('--cb-fs', map[key]);
+      document.querySelectorAll('.cb-font-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.fs === key);
+      });
+      try { localStorage.setItem('vtp_reading_fs', key); } catch (e) {}
+    }
+
+    // Formats any passage into an authentic Cambridge IELTS Academic book sheet:
+    // rubric header, centered title, italic standfirst/deck, clean subheadings,
+    // hanging-indent lettered paragraphs (A, B, C...) with aligned continuations, and footnotes.
+    function formatCambridgePassageHTML(passage, pIdx) {
+      if (!passage) return '';
+      const rawHtml = (passage.text || '').trim();
+      const wrap = document.createElement('div');
+      wrap.innerHTML = rawHtml;
+
+      const passageNum = passage.origPassageNum || (pIdx + 1);
+      const qs = Array.isArray(passage.questions) ? passage.questions : [];
+      const firstQ = qs.length ? qs[0].num : null;
+      const lastQ = qs.length ? qs[qs.length - 1].num : null;
+
+      // Extract existing leading <h1> if present, otherwise fall back to passage.title
+      let headingText = (passage.title || '').trim();
+      const existingH1 = wrap.querySelector('h1');
+      if (existingH1) {
+        const h1Text = (existingH1.textContent || '').trim();
+        if (h1Text) headingText = h1Text;
+        existingH1.remove();
+      }
+
+      // Inspect remaining top-level nodes
+      const children = Array.from(wrap.children);
+      let standfirstHtml = '';
+      if (children.length && children[0].tagName === 'P') {
+        const firstP = children[0];
+        const inner = firstP.innerHTML.trim();
+        const plain = (firstP.textContent || '').replace(/\s+/g, ' ').trim();
+        const startsWithLetter = /^<(b|strong)>[A-K]\.?<\/\1>(?:\s|&nbsp;|<br\s*\/?>)/i.test(inner);
+        const isStandaloneBold = /^<(b|strong)>[\s\S]*<\/\1>$/i.test(inner) && plain.length < 70;
+        const isFootnote = /^\*/.test(plain);
+        if (plain.length > 0 && plain.length <= 185 && !startsWithLetter && !isStandaloneBold && !isFootnote) {
+          // Strip redundant outer <i> / <em> wrapper since .cb-standfirst is italic serif
+          standfirstHtml = inner.replace(/^<(i|em)>([\s\S]*)<\/\1>$/i, '$2').trim();
+          firstP.remove();
+          children.shift();
+        }
+      }
+
+      let insideLetteredSection = false;
+      children.forEach(node => {
+        if (node.tagName !== 'P') return;
+        const inner = node.innerHTML.trim();
+        const plain = (node.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!plain) return;
+
+        // Glossary / asterisk footnote (e.g. * Stand — ..., <small>* Neolithic...</small>)
+        if (
+          /^\*/.test(plain) ||
+          node.classList.contains('border-stone-500') ||
+          (/^<small>[\s\S]*<\/small>$/i.test(inner) && /\*/.test(plain))
+        ) {
+          node.removeAttribute('class');
+          node.className = 'cb-footnote';
+          insideLetteredSection = false;
+          return;
+        }
+
+        // Standalone bold section subheading (e.g. <b>Introduction</b>)
+        const subMatch = inner.match(/^<(b|strong)>([\s\S]+?)<\/\1>$/i);
+        if (subMatch && plain.length <= 80 && !/^[A-K]\.?$/.test(plain)) {
+          const h2 = document.createElement('h2');
+          h2.className = 'cb-subheading';
+          h2.innerHTML = subMatch[2].trim();
+          node.replaceWith(h2);
+          insideLetteredSection = false;
+          return;
+        }
+
+        // Lettered Cambridge section paragraph (<b>A</b> ..., <b>A</b><br/>..., <b>A</b>&nbsp;...)
+        const letterMatch = inner.match(/^<(b|strong)>\s*([A-K])\.?\s*<\/\1>(?:\s|&nbsp;|<br\s*\/?>)+([\s\S]*)$/i);
+        if (letterMatch) {
+          const letter = letterMatch[2].toUpperCase();
+          const rest = letterMatch[3].trim();
+          node.classList.add('cb-para-lettered');
+          node.setAttribute('data-letter', letter);
+          node.innerHTML = `<span class="cb-letter-label">${letter}</span>${rest}`;
+          insideLetteredSection = true;
+          return;
+        }
+
+        // Continuation paragraph inside a lettered section aligns cleanly with its section body
+        if (insideLetteredSection) {
+          node.classList.add('cb-para-section-cont');
+        }
+      });
+
+      const rubricRange = (firstQ !== null && lastQ !== null)
+        ? (firstQ === lastQ ? `Question ${firstQ}` : `Questions ${firstQ}&ndash;${lastQ}`)
+        : 'the questions';
+      const rubricLine = (typeof isSectionPractice !== 'undefined' && isSectionPractice)
+        ? `<strong>${rubricRange}</strong> are based on Reading Passage ${passageNum} below.`
+        : `You should spend about 20 minutes on <strong>${rubricRange}</strong>, which are based on Reading Passage ${passageNum} below.`;
+
+      const rubricHtml =
+        `<div class="cb-rubric">` +
+          `<div class="cb-rubric-label">READING PASSAGE ${passageNum}</div>` +
+          `<div class="cb-rubric-note">${rubricLine}</div>` +
+        `</div>`;
+
+      const headHtml = headingText
+        ? `<header class="cb-passage-head">` +
+            `<h1 class="cb-title">${escapeHtmlText(headingText)}</h1>` +
+            (standfirstHtml ? `<div class="cb-standfirst">${standfirstHtml}</div>` : '') +
+          `</header>`
+        : (standfirstHtml ? `<header class="cb-passage-head"><div class="cb-standfirst">${standfirstHtml}</div></header>` : '');
+
+      return rubricHtml + headHtml + wrap.innerHTML;
+    }
+
     function renderPassage() {
       const passage = testData.reading.passages[currentPassageIdx];
       const passageContent = document.getElementById('passageContent');
@@ -1370,8 +1694,12 @@
       if (highlightsStorage[key]) {
         passageContent.innerHTML = highlightsStorage[key];
       } else {
-        passageContent.innerHTML = passage.text;
+        passageContent.innerHTML = formatCambridgePassageHTML(passage, currentPassageIdx);
       }
+      try {
+        const savedFs = localStorage.getItem('vtp_reading_fs');
+        if (savedFs) setPassageFontSize(savedFs);
+      } catch (e) {}
     }
 
     // MCQ_MULTI: Checkbox multi-select handler
@@ -1571,37 +1899,22 @@
             );
           };
 
-          // Helper for inline blank widget (authentic booklet bold number + dotted line vs standard notes style)
+          // Helper for inline blank widget (clean circled number + underline input; review flags live in bottom bar)
           const renderInlineWidget = (qNum) => {
             const val = escapeHtml(userAnswers[qNum] || '');
-            const isFlagged = !!flaggedQuestions[qNum];
             if (isBooklet) {
               return `<span class="booklet-fill-wrap" id="qbox-anchor-${qNum}"><strong class="booklet-q-num">${qNum}</strong><input type="text" class="booklet-fill" value="${val}" oninput="handleInput(${qNum}, this.value)" aria-label="Question ${qNum}" autocomplete="off" spellcheck="false" /></span>`;
             }
-            return `<span class="inline-fill-wrap" id="qbox-anchor-${qNum}">
-              <span class="inline-q-num">${qNum}</span>
-              <input type="text" class="inline-fill" value="${val}"
-                oninput="handleInput(${qNum}, this.value)"
-                placeholder="..." />
-              <label class="inline-flag-label" title="Mark for review">
-                <input type="checkbox" onchange="toggleFlag(${qNum})"
-                  ${isFlagged ? 'checked' : ''} />
-                Review
-              </label>
-            </span>`;
+            return `<span class="inline-fill-wrap" id="qbox-anchor-${qNum}"><span class="inline-q-num">${qNum}</span><input type="text" class="inline-fill" value="${val}" oninput="handleInput(${qNum}, this.value)" aria-label="Question ${qNum}" autocomplete="off" spellcheck="false" /></span>`;
           };
 
-          // Strip the preamble lines (Questions N-M / Complete the ... / Choose ONE WORD...)
-          // while leaving the structured HTML notes/tables completely untouched.
+          // Strip the preamble lines (Questions N-M / Complete the ... / Choose|Write ... / Write your answers in boxes...)
+          // so only the clean structured summary/notes/table body remains.
           let bodyHtml = q.instruction || '';
-          bodyHtml = bodyHtml.replace(/^(?:questions?\s+\d+(?:\s*[-–]\s*\d+)?)/i, '');
-          bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Complete\s+the\s+[\s\S]+?below\.?/i, '');
-          if (isBooklet) {
-            bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*(?:Write|Choose)\s+[^<]+for\s+(?:each\s+)?answer\.?/i, '');
-            bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Write\s+your\s+answers?\s+in\s+boxes[^<]*\.?/i, '');
-          } else {
-            bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Write\s+[^<]+for\s+(?:each\s+)?answer\.?/i, '');
-          }
+          bodyHtml = bodyHtml.replace(/^(?:questions?\s+\d+(?:\s*[-–—]\s*\d+)?)/i, '');
+          bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Complete\s+the\s+[^<]+?below\.?/i, '');
+          bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*(?:Write|Choose)\s+[^<]+?for\s+(?:each\s+)?answer\.?/i, '');
+          bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>\s*)*Write\s+your\s+answers?\s+in\s+boxes[^<]*\.?/i, '');
           bodyHtml = bodyHtml.replace(/^(?:\s*<br\s*\/?>|\s)+/i, '');
 
           // Check if instruction actually contains structured notes/table placeholders.
@@ -1640,22 +1953,13 @@
               tblHtml += '</tbody></table>';
               bodyHtml = tblHtml;
             } else {
-              // Build a structured notes block dynamically using the question texts, preserving the word-limit rubric!
-              const rubricHtml = (q.instruction || '')
-                .replace(/^(?:questions?\s+\d+(?:\s*-\s*\d+)?)/i, '')
-                .replace(/(?:\s*<br\s*\/?>\s*)*Write\s+your\s+answers?\s+in\s+boxes[^<]*\.?/ig, '')
-                .replace(/^(?:\s*<br\s*\/?>|\s)+|(?:\s*<br\s*\/?>|\s)+$/ig, '');
-              let dynamicHtml = '';
-              if (rubricHtml) {
-                dynamicHtml += `<div class="fill-rubric" style="font-size:12.5px;line-height:1.55;color:var(--ink-soft);font-weight:600;margin-bottom:10px;">${rubricHtml}</div>`;
-              }
-              dynamicHtml += '<div class="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-2 text-slate-700 text-xs">';
-              dynamicHtml += '<ul class="list-disc pl-4 space-y-1.5">';
+              // Build a clean bulleted list from individual question texts (rubric is rendered cleanly in the card header)
+              let dynamicHtml = '<div class="fill-group-notes-list"><ul>';
               q.questions.forEach(gq => {
-                let text = gq.text;
+                let text = gq.text || '';
                 const placeholder = '<strong>[' + gq.num + ']</strong> _________';
-                if (/________+/g.test(text)) {
-                  text = text.replace(/________+/g, placeholder);
+                if (/_{3,}|\.{4,}/.test(text)) {
+                  text = text.replace(/_{3,}|\.{4,}/g, placeholder);
                 } else {
                   text = text + ' ' + placeholder;
                 }
@@ -1727,15 +2031,16 @@
             `;
           }
 
+          const limitMatch = (q.instruction || '').match(/(?:Write|Choose)\s+[^<]+?for\s+(?:each\s+)?answer\.?/i);
+          const taskLineMatch = (q.instruction || '').match(/Complete\s+the\s+[^<]+?below\.?/i);
+          const taskLine = taskLineMatch ? taskLineMatch[0].trim() : (isFormTask ? 'Complete the form below.' : (isTableTask ? 'Complete the table below.' : `Complete the ${taskName.replace(' Completion', '').toLowerCase()} below.`));
+          const limitLine = limitMatch ? formatBookletLimit(limitMatch[0].trim()) : '';
+          const flagChips = q.questions.map(gq => {
+            const fl = !!flaggedQuestions[gq.num];
+            return `<label class="booklet-flag-chip${fl ? ' flagged' : ''}" title="Flag question ${gq.num} for review"><input type="checkbox" onchange="toggleFlag(${gq.num})" ${fl ? 'checked' : ''} />Q${gq.num}</label>`;
+          }).join('');
+
           if (isBooklet) {
-            const limitMatch = (q.instruction || '').match(/(?:Write|Choose)\s+[^<]+for\s+(?:each\s+)?answer\.?/i);
-            const taskLineMatch = (q.instruction || '').match(/Complete\s+the\s+[^<]+below\.?/i);
-            const taskLine = taskLineMatch ? taskLineMatch[0].trim() : (isFormTask ? 'Complete the form below.' : 'Complete the table below.');
-            const limitLine = limitMatch ? formatBookletLimit(limitMatch[0].trim()) : '';
-            const flagChips = q.questions.map(gq => {
-              const fl = !!flaggedQuestions[gq.num];
-              return `<label class="booklet-flag-chip${fl ? ' flagged' : ''}" title="Flag question ${gq.num} for review"><input type="checkbox" onchange="toggleFlag(${gq.num})" ${fl ? 'checked' : ''} />Q${gq.num}</label>`;
-            }).join('');
             card.innerHTML = `
               <div class="booklet-rubric">
                 <div class="booklet-rubric-range">Questions ${rangeLabel}</div>
@@ -1748,12 +2053,17 @@
             `;
           } else {
             card.innerHTML = `
-              <div class="q-header" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div class="q-header" style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
                 <span class="q-num-badge" style="border-radius:12px;padding:2px 8px;width:auto;height:auto;min-width:24px;">${q.num === q.numEnd ? q.num : (q.num + ' – ' + q.numEnd)}</span>
-                <span style="font-size:11px;color:#9c9385;font-weight:600;">${taskName}</span>
+                <span style="font-size:11px;color:var(--muted,#64748b);font-weight:600;letter-spacing:0.02em;">${taskName}</span>
+              </div>
+              <div class="booklet-rubric" style="margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--rule-soft);">
+                <div class="booklet-rubric-task">${taskLine}</div>
+                ${limitLine ? `<div class="booklet-rubric-limit">${limitLine}</div>` : ''}
               </div>
               ${optionsHtml}
               <div class="fill-group-body">${bodyHtml}</div>
+              <div class="booklet-flag-bar"><span>Review flag:</span>${flagChips}</div>
             `;
           }
 
@@ -2352,7 +2662,7 @@
       reviewEvidenceMap = {};
       testData.reading.passages.forEach((passage, pIdx) => {
         const tmp = document.createElement('div');
-        tmp.innerHTML = passage.text || '';
+        tmp.innerHTML = formatCambridgePassageHTML(passage, pIdx);
         const blocks = evGetPassageBlocks(tmp);
         const origP = passage.origPassageNum || (pIdx + 1);
 
@@ -2588,8 +2898,8 @@
       const passage = testData.reading.passages[currentPassageIdx];
       if (!passageContent || !passage) return;
 
-      // Render fresh passage text in review so overlapping marks never stack
-      passageContent.innerHTML = passage.text || '';
+      // Render fresh formatted passage text in review so overlapping marks never stack
+      passageContent.innerHTML = formatCambridgePassageHTML(passage, currentPassageIdx);
       const allBlockEls = Array.from(passageContent.querySelectorAll('p, li, blockquote'));
 
       const toHighlight = [];
