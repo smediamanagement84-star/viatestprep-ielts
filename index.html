@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en" class="light" data-vtp-theme="light">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -8,86 +8,24 @@
 <meta property="og:title" content="ViATestPrep — IELTS &amp; PTE Preparation Portal" />
 <meta property="og:description" content="Practice real Cambridge IELTS &amp; PTE mock exams with automated band scoring, skill drills, and consultancy progress tracking." />
 <meta property="og:type" content="website" />
-<meta name="theme-color" content="#09090B" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23FAFAFA'%3EV%3C/text%3E%3C/svg%3E" />
+<meta name="theme-color" content="#F6F8FC" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='100%25' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23FFFFFF'%3EV%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="vtp.css" />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>
   (function () {
-    try {
-      var saved = localStorage.getItem('viatestprep_theme');
-      var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
-      document.documentElement.setAttribute('data-vtp-theme', theme);
-      document.documentElement.classList.toggle('dark', theme === 'dark');
-      document.documentElement.classList.toggle('light', theme === 'light');
-    } catch (e) {
-      document.documentElement.setAttribute('data-vtp-theme', 'dark');
-    }
+    document.documentElement.setAttribute('data-vtp-theme', 'light');
+    document.documentElement.classList.remove('dark');
+    document.documentElement.classList.add('light');
+    try { localStorage.removeItem('viatestprep_theme'); } catch (e) {}
   })();
-  window.applyVtpTheme = function (theme) {
-    var next = theme === 'light' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-vtp-theme', next);
-    document.documentElement.classList.toggle('dark', next === 'dark');
-    document.documentElement.classList.toggle('light', next === 'light');
-    try { localStorage.setItem('viatestprep_theme', next); } catch (e) {}
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#09090B' : '#FAFAFA');
-    document.querySelectorAll('[data-vtp-theme-btn]').forEach(function (btn) {
-      btn.setAttribute('aria-label', next === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme');
-      btn.setAttribute('title', next === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme');
-      btn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
-    });
+  window.applyVtpTheme = function () {
+    document.documentElement.setAttribute('data-vtp-theme', 'light');
+    document.documentElement.classList.remove('dark');
+    document.documentElement.classList.add('light');
   };
-  window.playVtpSwitchClick = function (turningOn) {
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      var ctx = window.__vtpSwitchCtx || (window.__vtpSwitchCtx = new AC());
-      if (ctx.state === 'suspended') ctx.resume();
-      var now = ctx.currentTime;
-      // Short filtered noise burst + crisp resonant snap like a real wall rocker switch
-      var bufLen = Math.floor(ctx.sampleRate * 0.018);
-      var buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
-      var data = buf.getChannelData(0);
-      for (var i = 0; i < bufLen; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.22));
-      }
-      var noise = ctx.createBufferSource();
-      noise.buffer = buf;
-      var filter = ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.value = turningOn ? 2200 : 1550;
-      filter.Q.value = 1.6;
-      var gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-      noise.start(now);
-
-      var osc = ctx.createOscillator();
-      var og = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(turningOn ? 340 : 240, now);
-      osc.frequency.exponentialRampToValueAtTime(turningOn ? 140 : 95, now + 0.022);
-      og.gain.setValueAtTime(0.08, now);
-      og.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
-      osc.connect(og);
-      og.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.024);
-    } catch (e) {}
-  };
-  window.toggleVtpTheme = function () {
-    var cur = document.documentElement.getAttribute('data-vtp-theme') || 'dark';
-    var next = cur === 'dark' ? 'light' : 'dark';
-    window.playVtpSwitchClick(next === 'light');
-    window.applyVtpTheme(next);
-  };
-  document.addEventListener('DOMContentLoaded', function () {
-    window.applyVtpTheme(document.documentElement.getAttribute('data-vtp-theme') || 'dark');
-  });
+  window.playVtpSwitchClick = function () {};
+  window.toggleVtpTheme = window.applyVtpTheme;
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -2241,406 +2179,346 @@
     border-color: rgba(15, 23, 42, 0.2) !important;
   }
   /* ==========================================================================
-     UNIFIED EXECUTIVE DESIGN SYSTEM: OBSIDIAN & PORCELAIN (Light + Dark)
+     UNIFIED SINGLE-MODE DESIGN SYSTEM: DAYLIGHT SLATE & VIVID COBALT
      --------------------------------------------------------------------------
-     Dark  (Obsidian):  Canvas #09090B | Surface #111113 | Elevated #18181B
-     Light (Porcelain): Canvas #FAFAFA | Surface #FFFFFF | Subtle   #F4F4F5
-     Primary CTA:       Monochrome Invert (Dark: #FAFAFA/#09090B, Light: #09090B/#FFF)
-     Accent (links/focus/active): Restrained Indigo (#4F46E5 light / #818CF8 dark)
-     Semantic feedback (Emerald / Amber / Rose) kept strictly for status signals.
+     60% Canvas:   #F6F8FC (bright, airy sunlit paper)
+     30% Surfaces: #FFFFFF cards · #EEF2F7 recessed trays · rgba(15,23,42,0.08)
+     10% Accent:   #2563EB Vivid Academic Cobalt (hover #1D4ED8 · soft #EFF6FF)
+     Semantic:     Emerald #059669 · Sky #0284C7 · Amber #D97706 · Rose #E11D48
+     Typography:   Plus Jakarta Sans (display) · DM Sans (body) · JetBrains Mono
      ========================================================================== */
   :root,
+  html,
   html[data-vtp-theme="light"] {
-    --vtp-bg: #FAFAFA;
+    color-scheme: light;
+    --vtp-bg: #F6F8FC;
     --vtp-surface: #FFFFFF;
-    --vtp-surface-subtle: #F4F4F5;
+    --vtp-surface-subtle: #EEF2F7;
     --vtp-surface-elev: #FFFFFF;
-    --vtp-ink: #09090B;
-    --vtp-ink-soft: #52525B;
-    --vtp-ink-muted: #71717A;
-    --vtp-border: rgba(9, 9, 11, 0.08);
-    --vtp-border-strong: rgba(9, 9, 11, 0.16);
-    --vtp-cta-bg: #09090B;
-    --vtp-cta-hover: #27272A;
+    --vtp-ink: #0F172A;
+    --vtp-ink-soft: #475569;
+    --vtp-ink-muted: #64748B;
+    --vtp-border: rgba(15, 23, 42, 0.08);
+    --vtp-border-strong: rgba(15, 23, 42, 0.16);
+    --vtp-cta-bg: #2563EB;
+    --vtp-cta-hover: #1D4ED8;
     --vtp-cta-ink: #FFFFFF;
-    --vtp-accent: #4F46E5;
-    --vtp-accent-hover: #4338CA;
-    --vtp-accent-text: #4338CA;
-    --vtp-accent-soft: #EEF2FF;
-    --vtp-accent-border: #C7D2FE;
+    --vtp-accent: #2563EB;
+    --vtp-accent-hover: #1D4ED8;
+    --vtp-accent-text: #1E40AF;
+    --vtp-accent-soft: #EFF6FF;
+    --vtp-accent-border: #BFDBFE;
     /* Legacy token aliases */
-    --vtp-yellow: #09090B;
-    --vtp-yellow-hover: #27272A;
-    --vtp-yellow-soft: #F4F4F5;
-    --vtp-yellow-deep: #18181B;
-    --accent: #4F46E5;
-    --gold: #4F46E5;
+    --vtp-yellow: #2563EB;
+    --vtp-yellow-hover: #1D4ED8;
+    --vtp-yellow-soft: #EFF6FF;
+    --vtp-yellow-deep: #1E40AF;
+    --accent: #2563EB;
+    --gold: #2563EB;
   }
 
-  html[data-vtp-theme="dark"] {
-    --vtp-bg: #09090B;
-    --vtp-surface: #111113;
-    --vtp-surface-subtle: #0C0C0E;
-    --vtp-surface-elev: #18181B;
-    --vtp-ink: #FAFAFA;
-    --vtp-ink-soft: #A1A1AA;
-    --vtp-ink-muted: #71717A;
-    --vtp-border: rgba(255, 255, 255, 0.08);
-    --vtp-border-strong: rgba(255, 255, 255, 0.16);
-    --vtp-cta-bg: #FAFAFA;
-    --vtp-cta-hover: #E4E4E7;
-    --vtp-cta-ink: #09090B;
-    --vtp-accent: #818CF8;
-    --vtp-accent-hover: #6366F1;
-    --vtp-accent-text: #A5B4FC;
-    --vtp-accent-soft: rgba(129, 140, 248, 0.10);
-    --vtp-accent-border: rgba(129, 140, 248, 0.25);
-    /* Legacy token aliases */
-    --vtp-yellow: #FAFAFA;
-    --vtp-yellow-hover: #E4E4E7;
-    --vtp-yellow-soft: rgba(255, 255, 255, 0.05);
-    --vtp-yellow-deep: #E4E4E7;
-    --accent: #818CF8;
-    --gold: #818CF8;
+  /* Hide any stray theme toggle buttons */
+  .vtp-theme-toggle,
+  [data-vtp-theme-btn] {
+    display: none !important;
   }
 
   /* ---- Global Canvas & Base Typography ---- */
-  html[data-vtp-theme="light"],
-  html[data-vtp-theme="light"] body {
-    background-color: #FAFAFA !important;
-    color: #09090B !important;
-  }
-  html[data-vtp-theme="dark"],
-  html[data-vtp-theme="dark"] body {
-    background-color: #09090B !important;
-    color: #FAFAFA !important;
+  html,
+  body {
+    background-color: #F6F8FC !important;
+    color: #0F172A !important;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* ---- Subtle Focus Rings (Never loud/chunky) ---- */
+  /* ---- Crisp Accessible Focus Rings ---- */
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 1.5px solid var(--vtp-accent) !important;
+    outline: 2px solid #2563EB !important;
     outline-offset: 2px !important;
   }
   input[type="checkbox"],
   input[type="radio"] {
-    accent-color: #4F46E5;
+    accent-color: #2563EB;
   }
   ::selection {
-    background: rgba(99, 102, 241, 0.28);
-    color: inherit;
+    background: rgba(37, 99, 235, 0.18);
+    color: #0F172A;
   }
 
-  /* ---- Ambient Glow Blobs: ultra-subtle architectural sheen ---- */
+  /* ---- Ambient Glow Blobs: gentle, sunny architectural warmth ---- */
   .glow-blob {
-    opacity: 0.22 !important;
+    opacity: 0.08 !important;
     pointer-events: none;
   }
 
   /* ---- Unified Scroll Progress Bar ---- */
   #lp-scroll-progress {
-    background: linear-gradient(90deg, #4F46E5, #818CF8) !important;
+    background: linear-gradient(90deg, #2563EB, #0EA5E9, #10B981) !important;
   }
 
-  /* ---- Landing Page Surface Harmony ---- */
-  html[data-vtp-theme="dark"] #view-landing {
-    background-color: #09090B !important;
-    color: #FAFAFA !important;
-  }
-  html[data-vtp-theme="dark"] #view-landing #lp-header,
-  html[data-vtp-theme="dark"] #view-landing .lp-header {
-    background-color: rgba(9, 9, 11, 0.84) !important;
-    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
-  }
-  html[data-vtp-theme="dark"] #view-landing .ln-showcase-frame,
-  html[data-vtp-theme="dark"] #view-landing .ln-bento-cell,
-  html[data-vtp-theme="dark"] #view-landing .ln-surface,
-  html[data-vtp-theme="dark"] #view-landing .ln-pricing-featured {
-    background-color: #111113 !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
-  }
-  html[data-vtp-theme="dark"] #view-landing .ln-pricing-featured {
-    border-color: rgba(255, 255, 255, 0.22) !important;
-    box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.7) !important;
-  }
+  /* ---- Landing Page: Sunlit Daylight Editorial Aesthetic ---- */
   html[data-vtp-theme="light"] #view-landing {
-    background-color: #FAFAFA !important;
-    color: #09090B !important;
+    background-color: #F6F8FC !important;
+    color: #0F172A !important;
+  }
+  html[data-vtp-theme="light"] #view-landing::before {
+    height: 880px;
+    background:
+      radial-gradient(ellipse 68% 48% at 50% -6%, rgba(37, 99, 235, 0.14) 0%, rgba(14, 165, 233, 0.08) 38%, transparent 72%),
+      radial-gradient(ellipse 42% 30% at 80% 8%, rgba(16, 185, 129, 0.07) 0%, transparent 65%),
+      radial-gradient(ellipse 38% 28% at 20% 10%, rgba(251, 191, 36, 0.06) 0%, transparent 65%),
+      radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 58%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 58%, transparent 100%);
   }
   html[data-vtp-theme="light"] #view-landing #lp-header,
   html[data-vtp-theme="light"] #view-landing .lp-header {
-    background-color: rgba(250, 250, 250, 0.88) !important;
-    border-bottom-color: rgba(9, 9, 11, 0.08) !important;
+    background-color: rgba(246, 248, 252, 0.86) !important;
+    backdrop-filter: saturate(150%) blur(14px);
+    -webkit-backdrop-filter: saturate(150%) blur(14px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
   }
-
-  /* ---- Portal Surfaces (Neutral Obsidian Dark / Crisp Porcelain Light) ---- */
-  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-owner, #view-auth) {
-    background-color: #09090B !important;
+  html[data-vtp-theme="light"] #view-landing #lp-header.lp-header-scrolled {
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    border-bottom-color: rgba(15, 23, 42, 0.10) !important;
+    box-shadow: 0 8px 28px -14px rgba(15, 23, 42, 0.10);
   }
-  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-owner) > header {
-    background-color: #0C0C0E !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    box-shadow: none !important;
-  }
-  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-owner) aside {
-    background-color: #0C0C0E !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-  }
-  html[data-vtp-theme="light"] :is(#view-student, #view-consultancy, #view-owner, #view-auth) {
-    background-color: #FAFAFA !important;
-  }
-  html[data-vtp-theme="light"] :is(#view-student, #view-consultancy, #view-owner) > header {
-    background-color: #FFFFFF !important;
-    border-bottom: 1px solid rgba(9, 9, 11, 0.08) !important;
-    color: #09090B !important;
-    box-shadow: none !important;
-  }
-  html[data-vtp-theme="light"] #view-consultancy > header #crmHeaderName {
-    color: #09090B !important;
-  }
-  html[data-vtp-theme="light"] #view-consultancy > header #crmHeaderPlan {
-    color: #71717A !important;
-  }
-  html[data-vtp-theme="light"] #view-consultancy > header .crm-hdr-btn {
-    color: #3F3F46 !important;
-    border-color: rgba(9, 9, 11, 0.12) !important;
-    background: transparent !important;
-  }
-  html[data-vtp-theme="light"] #view-consultancy > header .crm-hdr-btn:hover {
-    background: #F4F4F5 !important;
-    color: #09090B !important;
-  }
-  html[data-vtp-theme="light"] :is(#view-student, #view-consultancy, #view-owner) aside {
-    background-color: #FFFFFF !important;
-    border-right: 1px solid rgba(9, 9, 11, 0.08) !important;
-  }
-
-  /* ---- Dark Mode Card & Modal Surface Unification (Pure Charcoal, No Navy Tint) ---- */
-  html[data-vtp-theme="dark"] :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) :is(.bg-white, .bg-\[\#FAFAFA\], .bg-\[\#F9FAFB\]) {
-    background-color: #111113 !important;
-  }
-  html[data-vtp-theme="dark"] :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal) :is(.border-\[\#E5E7EB\], .border-\[\#D1D5DB\], .border-\[\#E2E8F0\], .border-\[\#F3F4F6\]) {
-    border-color: rgba(255, 255, 255, 0.08) !important;
-  }
-  html[data-vtp-theme="dark"] :is(#crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal) :is(input, select, textarea, .vtp-dropdown-trigger) {
-    background-color: #0C0C0E !important;
-    border-color: rgba(255, 255, 255, 0.12) !important;
-    color: #FAFAFA !important;
-  }
-
-  /* ---- Primary CTAs: Crisp Monochrome Invert (No cartoon yellow or neon blue) ---- */
-  html[data-vtp-theme="light"] :is(
-    #view-landing,
-    #view-auth,
-    #view-student,
-    #view-consultancy,
-    #view-owner,
-    #crmAddStudentModal,
-    #crm-book-date-modal,
-    #crm-manage-batches-modal,
-    #crmRecordFeeModal,
-    #crmManageTeamModal,
-    body
-  ) :is(
-    .bg-\[\#FACC15\],
-    .bg-\[\#FDE047\],
-    .bg-\[\#EAB308\],
-    .bg-yellow-400,
-    .bg-yellow-500,
-    .lp-btn-primary,
-    .lp-logo-badge,
-    .vtp-btn-primary
-  ) {
-    background-color: #09090B !important;
-    border-color: #09090B !important;
+  html[data-vtp-theme="light"] #view-landing .ln-btn-primary {
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%) !important;
     color: #FFFFFF !important;
-    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.12) !important;
+    border: 1px solid #1D4ED8 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 22px -8px rgba(37, 99, 235, 0.50) !important;
   }
-  html[data-vtp-theme="light"] :is(
-    .bg-\[\#FACC15\],
-    .bg-\[\#FDE047\],
-    .bg-\[\#EAB308\],
-    .bg-yellow-400,
-    .bg-yellow-500,
-    .lp-btn-primary,
-    .vtp-btn-primary
-  ):hover {
-    background-color: #27272A !important;
-    border-color: #27272A !important;
+  html[data-vtp-theme="light"] #view-landing .ln-btn-primary:hover {
+    background: linear-gradient(180deg, #1D4ED8 0%, #1E40AF 100%) !important;
+    border-color: #1E40AF !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 28px -8px rgba(37, 99, 235, 0.58) !important;
+    transform: translateY(-1px);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-btn-nav {
+    background: #2563EB !important;
     color: #FFFFFF !important;
+    border: 1px solid #2563EB !important;
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.24) !important;
   }
-
-  html[data-vtp-theme="dark"] :is(
-    #view-landing,
-    #view-auth,
-    #view-student,
-    #view-consultancy,
-    #view-owner,
-    #crmAddStudentModal,
-    #crm-book-date-modal,
-    #crm-manage-batches-modal,
-    #crmRecordFeeModal,
-    #crmManageTeamModal,
-    body
-  ) :is(
-    .bg-\[\#FACC15\],
-    .bg-\[\#FDE047\],
-    .bg-\[\#EAB308\],
-    .bg-yellow-400,
-    .bg-yellow-500,
-    .lp-btn-primary,
-    .lp-logo-badge,
-    .vtp-btn-primary
-  ) {
-    background-color: #FAFAFA !important;
-    border-color: #FAFAFA !important;
-    color: #09090B !important;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  html[data-vtp-theme="light"] #view-landing .ln-btn-nav:hover {
+    background: #1D4ED8 !important;
+    border-color: #1D4ED8 !important;
   }
-  html[data-vtp-theme="dark"] :is(
-    .bg-\[\#FACC15\],
-    .bg-\[\#FDE047\],
-    .bg-\[\#EAB308\],
-    .bg-yellow-400,
-    .bg-yellow-500,
-    .lp-btn-primary,
-    .vtp-btn-primary
-  ):hover {
-    background-color: #E4E4E7 !important;
-    border-color: #E4E4E7 !important;
-    color: #09090B !important;
-  }
-
-  /* Child text inside monochrome primary CTAs */
-  html[data-vtp-theme="light"] :is(.bg-\[\#FACC15\], .bg-\[\#FDE047\], .bg-\[\#EAB308\], .lp-btn-primary, .vtp-btn-primary) :is(span, svg, strong, b) {
-    color: #FFFFFF !important;
-  }
-  html[data-vtp-theme="dark"] :is(.bg-\[\#FACC15\], .bg-\[\#FDE047\], .bg-\[\#EAB308\], .lp-btn-primary, .vtp-btn-primary) :is(span, svg, strong, b) {
-    color: #09090B !important;
-  }
-
-  /* ---- Eliminate ALL Yellow / Olive / Brown Tint Leaks (High Specificity) ---- */
-  html[data-vtp-theme="light"] :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
-    .bg-\[\#FEFCE8\],
-    .bg-\[\#FEF9C3\],
-    .bg-\[\#FEF08A\],
-    .bg-yellow-50,
-    .bg-yellow-100,
-    .bg-\[\#FACC15\]\/10,
-    .bg-\[\#FACC15\]\/15,
-    .bg-\[\#FACC15\]\/20
-  ) {
-    background-color: #F4F4F5 !important;
-  }
-  html[data-vtp-theme="dark"] :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
-    .bg-\[\#FEFCE8\],
-    .bg-\[\#FEF9C3\],
-    .bg-\[\#FEF08A\],
-    .bg-yellow-50,
-    .bg-yellow-100,
-    .bg-\[\#FACC15\]\/10,
-    .bg-\[\#FACC15\]\/15,
-    .bg-\[\#FACC15\]\/20
-  ) {
-    background-color: rgba(255, 255, 255, 0.04) !important;
-  }
-
-  html[data-vtp-theme="light"] :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
-    .border-\[\#FACC15\],
-    .border-\[\#FDE047\],
-    .border-\[\#EAB308\],
-    .border-\[\#FEF08A\],
-    .border-yellow-200,
-    .border-yellow-300,
-    .border-yellow-400,
-    .border-\[\#FACC15\]\/30,
-    .border-\[\#FACC15\]\/40
-  ) {
-    border-color: rgba(9, 9, 11, 0.12) !important;
-  }
-  html[data-vtp-theme="dark"] :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
-    .border-\[\#FACC15\],
-    .border-\[\#FDE047\],
-    .border-\[\#EAB308\],
-    .border-\[\#FEF08A\],
-    .border-yellow-200,
-    .border-yellow-300,
-    .border-yellow-400,
-    .border-\[\#FACC15\]\/30,
-    .border-\[\#FACC15\]\/40
-  ) {
-    border-color: rgba(255, 255, 255, 0.10) !important;
-  }
-
-  /* Kill ALL remaining yellow/brown text links & underlines */
-  html[data-vtp-theme="light"] :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
-    .text-\[\#854D0E\],
-    .text-\[\#A16207\],
-    .text-\[\#CA8A04\],
-    .text-\[\#713F12\],
-    .text-\[\#EAB308\],
-    .text-\[\#FACC15\],
-    .text-\[\#FDE047\],
-    .text-yellow-400,
-    .text-yellow-500,
-    .text-yellow-600,
-    .text-yellow-700,
-    .text-yellow-800,
-    .lp-accent
-  ) {
-    color: #3F3F46 !important;
-    text-decoration-color: rgba(9, 9, 11, 0.25) !important;
-  }
-  html[data-vtp-theme="dark"] :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
-    .text-\[\#854D0E\],
-    .text-\[\#A16207\],
-    .text-\[\#CA8A04\],
-    .text-\[\#713F12\],
-    .text-\[\#EAB308\],
-    .text-\[\#FACC15\],
-    .text-\[\#FDE047\],
-    .text-yellow-400,
-    .text-yellow-500,
-    .text-yellow-600,
-    .text-yellow-700,
-    .text-yellow-800,
-    .lp-accent
-  ) {
-    color: #D4D4D8 !important;
-    text-decoration-color: rgba(255, 255, 255, 0.25) !important;
-  }
-  html[data-vtp-theme] .decoration-\[\#FACC15\] {
-    text-decoration-color: var(--vtp-border-strong) !important;
-  }
-
-  /* Explicitly neutralize #crm-capacity-card (beats earlier dark/light olive rules) */
-  html[data-vtp-theme="dark"] #view-consultancy #crm-capacity-card {
-    background: #111113 !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    box-shadow: none !important;
-  }
-  html[data-vtp-theme="light"] #view-consultancy #crm-capacity-card {
+  html[data-vtp-theme="light"] #view-landing .ln-btn-ghost {
     background: #FFFFFF !important;
-    border: 1px solid rgba(9, 9, 11, 0.08) !important;
-    box-shadow: none !important;
+    color: #0F172A !important;
+    border-color: rgba(15, 23, 42, 0.13) !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
   }
-  html[data-vtp-theme="dark"] #view-consultancy #c-cap-bar {
-    background: #FAFAFA !important;
+  html[data-vtp-theme="light"] #view-landing .ln-btn-ghost:hover {
+    background: #EFF6FF !important;
+    border-color: #BFDBFE !important;
+    color: #1E40AF !important;
   }
-  html[data-vtp-theme="light"] #view-consultancy #c-cap-bar {
-    background: #09090B !important;
+  html[data-vtp-theme="light"] #view-landing .ln-showcase-frame {
+    background: #FFFFFF;
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow:
+      0 0 0 6px rgba(37, 99, 235, 0.05),
+      0 28px 64px -24px rgba(15, 23, 42, 0.16),
+      0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-showcase-frame::after {
+    background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.45) 35%, rgba(14, 165, 233, 0.55) 50%, rgba(16, 185, 129, 0.45) 65%, transparent);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-pricing-featured {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(37, 99, 235, 0.36);
+    box-shadow: 0 22px 48px -22px rgba(37, 99, 235, 0.22), 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-pricing-featured::before {
+    background: linear-gradient(90deg, transparent, #2563EB 30%, #38BDF8 55%, #10B981 75%, transparent);
+  }
+  html[data-vtp-theme="light"] #view-landing mark {
+    background-color: #DBEAFE !important;
+    border-bottom-color: #2563EB !important;
+    color: #0F172A !important;
+  }
+  html[data-vtp-theme="light"] #view-landing input[type="range"].ln-range::-webkit-slider-thumb {
+    background: #2563EB !important;
+  }
+  html[data-vtp-theme="light"] #view-landing input[type="range"].ln-range::-moz-range-thumb {
+    background: #2563EB !important;
   }
 
-  /* ---- Executive Sidebar Navigation (Crisp Linear Style) ---- */
+  /* ---- Portal Surfaces (Sunlit Canvas + Pure White Chrome) ---- */
+  :is(#view-student, #view-consultancy, #view-owner, #view-auth, #view-public-inquiry, #view-parent-report) {
+    background-color: #F6F8FC !important;
+    color: #0F172A !important;
+  }
+  :is(#view-student, #view-consultancy, #view-owner) > header {
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+    color: #0F172A !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025) !important;
+  }
+  #view-consultancy > header #crmHeaderName {
+    color: #0F172A !important;
+  }
+  #view-consultancy > header #crmHeaderPlan {
+    color: #1E40AF !important;
+    background: #EFF6FF !important;
+    border-color: #BFDBFE !important;
+  }
+  #view-consultancy > header .crm-hdr-btn {
+    color: #334155 !important;
+    border-color: rgba(15, 23, 42, 0.11) !important;
+    background: #FFFFFF !important;
+  }
+  #view-consultancy > header .crm-hdr-btn:hover {
+    background: #F1F5F9 !important;
+    border-color: rgba(15, 23, 42, 0.20) !important;
+    color: #0F172A !important;
+  }
+  #view-consultancy > header button[onclick*="handleLogout"] {
+    background-color: #FFFFFF !important;
+    color: #475569 !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  }
+  #view-consultancy > header button[onclick*="handleLogout"]:hover {
+    background-color: #FFF1F2 !important;
+    color: #BE123C !important;
+    border-color: #FECDD3 !important;
+  }
+  :is(#view-student, #view-consultancy, #view-owner) > div > aside {
+    background-color: #FFFFFF !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+  }
+
+  /* ---- Brand Logo Badges: Signature Vivid Cobalt Gradient ---- */
+  .lp-logo-badge,
+  #lp-header a span.bg-\[\#FACC15\],
+  #view-consultancy > header .bg-\[\#FACC15\] {
+    background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 8px -2px rgba(37, 99, 235, 0.45) !important;
+  }
+
+  /* ---- Primary CTAs: Confident, Friendly Vivid Cobalt ---- */
+  :is(
+    #view-landing,
+    #view-auth,
+    #view-student,
+    #view-consultancy,
+    #view-owner,
+    #crmAddStudentModal,
+    #crm-book-date-modal,
+    #crm-manage-batches-modal,
+    #crmRecordFeeModal,
+    #crmManageTeamModal,
+    body
+  ) :is(
+    .bg-\[\#FACC15\],
+    .bg-\[\#FDE047\],
+    .bg-\[\#EAB308\],
+    .bg-yellow-400,
+    .bg-yellow-500,
+    .lp-btn-primary,
+    .vtp-btn-primary
+  ) {
+    background-color: #2563EB !important;
+    border-color: #2563EB !important;
+    color: #FFFFFF !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 8px -2px rgba(37, 99, 235, 0.36) !important;
+  }
+  :is(
+    .bg-\[\#FACC15\],
+    .bg-\[\#FDE047\],
+    .bg-\[\#EAB308\],
+    .bg-yellow-400,
+    .bg-yellow-500,
+    .lp-btn-primary,
+    .vtp-btn-primary
+  ):hover {
+    background-color: #1D4ED8 !important;
+    border-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+  }
+  :is(.bg-\[\#FACC15\], .bg-\[\#FDE047\], .bg-\[\#EAB308\], .lp-btn-primary, .vtp-btn-primary) :is(span, svg, strong, b) {
+    color: #FFFFFF !important;
+  }
+
+  /* ---- Replace Legacy Yellow Tints with Clean Soft Cobalt / Alabaster ---- */
+  :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
+    .bg-\[\#FEFCE8\],
+    .bg-\[\#FEF9C3\],
+    .bg-\[\#FEF08A\],
+    .bg-yellow-50,
+    .bg-yellow-100,
+    .bg-\[\#FACC15\]\/10,
+    .bg-\[\#FACC15\]\/15,
+    .bg-\[\#FACC15\]\/20
+  ) {
+    background-color: #EFF6FF !important;
+  }
+  :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
+    .border-\[\#FACC15\],
+    .border-\[\#FDE047\],
+    .border-\[\#EAB308\],
+    .border-\[\#FEF08A\],
+    .border-yellow-200,
+    .border-yellow-300,
+    .border-yellow-400,
+    .border-\[\#FACC15\]\/30,
+    .border-\[\#FACC15\]\/40
+  ) {
+    border-color: #BFDBFE !important;
+  }
+  :is(#view-consultancy, #view-student, #view-owner, #view-landing, body) :is(
+    .text-\[\#854D0E\],
+    .text-\[\#A16207\],
+    .text-\[\#CA8A04\],
+    .text-\[\#713F12\],
+    .text-\[\#EAB308\],
+    .text-\[\#FACC15\],
+    .text-\[\#FDE047\],
+    .text-yellow-400,
+    .text-yellow-500,
+    .text-yellow-600,
+    .text-yellow-700,
+    .text-yellow-800,
+    .lp-accent
+  ) {
+    color: #1D4ED8 !important;
+    text-decoration-color: rgba(37, 99, 235, 0.35) !important;
+  }
+  .decoration-\[\#FACC15\] {
+    text-decoration-color: rgba(37, 99, 235, 0.38) !important;
+  }
+
+  /* ---- Capacity Strip ---- */
+  #view-consultancy #crm-capacity-card {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  }
+  #view-consultancy #c-cap-bar {
+    background: linear-gradient(90deg, #2563EB, #38BDF8) !important;
+  }
+
+  /* ---- Executive Sidebar Navigation (Crisp Soft-Cobalt Active Pill) ---- */
   #view-consultancy .crm-nav-btn {
-    border-radius: 8px !important;
-    padding: 8px 10px !important;
+    border-radius: 9px !important;
+    padding: 8.5px 11px !important;
     font-size: 13px !important;
     font-weight: 500 !important;
     gap: 10px !important;
+    color: #475569 !important;
     border: 1px solid transparent !important;
     box-shadow: none !important;
     transition: background 140ms ease, color 140ms ease !important;
@@ -2655,162 +2533,639 @@
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    opacity: 0.72;
+    color: #64748B !important;
+    opacity: 1 !important;
   }
-  html[data-vtp-theme="dark"] #view-consultancy .crm-nav-btn {
-    color: #A1A1AA !important;
+  #view-consultancy .crm-nav-btn:hover {
+    background: #F1F5F9 !important;
+    color: #0F172A !important;
   }
-  html[data-vtp-theme="dark"] #view-consultancy .crm-nav-btn:hover {
-    background: rgba(255, 255, 255, 0.04) !important;
-    color: #FAFAFA !important;
+  #view-consultancy .crm-nav-btn:hover .crm-nav-icon {
+    color: #334155 !important;
   }
-  html[data-vtp-theme="dark"] #view-consultancy .crm-nav-btn.active-tab {
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: #FAFAFA !important;
+  #view-consultancy .crm-nav-btn.active-tab {
+    background: #EFF6FF !important;
+    color: #1D4ED8 !important;
     font-weight: 600 !important;
-    border-color: rgba(255, 255, 255, 0.06) !important;
+    border-color: #DBEAFE !important;
     box-shadow: none !important;
   }
-  html[data-vtp-theme="dark"] #view-consultancy .crm-nav-btn.active-tab .crm-nav-icon {
+  #view-consultancy .crm-nav-btn.active-tab .crm-nav-icon {
     background: transparent !important;
-    color: #FAFAFA !important;
-    opacity: 1;
-  }
-  html[data-vtp-theme="light"] #view-consultancy .crm-nav-btn {
-    color: #52525B !important;
-  }
-  html[data-vtp-theme="light"] #view-consultancy .crm-nav-btn:hover {
-    background: #F4F4F5 !important;
-    color: #09090B !important;
-  }
-  html[data-vtp-theme="light"] #view-consultancy .crm-nav-btn.active-tab {
-    background: #F4F4F5 !important;
-    color: #09090B !important;
-    font-weight: 600 !important;
-    border-color: rgba(9, 9, 11, 0.06) !important;
-    box-shadow: none !important;
-  }
-  html[data-vtp-theme="light"] #view-consultancy .crm-nav-btn.active-tab .crm-nav-icon {
-    background: transparent !important;
-    color: #09090B !important;
-    opacity: 1;
+    color: #2563EB !important;
   }
 
-  /* Student & Owner Sidebar Active Tabs */
-  html[data-vtp-theme="light"] #view-student .student-active-tab,
-  html[data-vtp-theme="light"] #view-owner .active-tab {
-    background: #F4F4F5 !important;
-    color: #09090B !important;
-    border: 1px solid rgba(9, 9, 11, 0.08) !important;
-    border-left: 2px solid #09090B !important;
+  /* Student & Owner Sidebar Navigation */
+  #view-student aside button {
+    border-radius: 9px !important;
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+    font-weight: 550 !important;
+    color: #475569 !important;
+    border: 1px solid transparent !important;
+    transition: background 140ms ease, color 140ms ease !important;
+  }
+  #view-student aside button:hover {
+    background: #F1F5F9 !important;
+    color: #0F172A !important;
+  }
+  #view-student aside button .s-tab-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748B;
+    flex-shrink: 0;
+    transition: color 140ms ease;
+  }
+  #view-student aside button:hover .s-tab-icon {
+    color: #334155;
+  }
+  #view-student .student-active-tab,
+  #view-owner .active-tab {
+    background: #EFF6FF !important;
+    color: #1D4ED8 !important;
+    font-weight: 650 !important;
+    border: 1px solid #DBEAFE !important;
     box-shadow: none !important;
   }
-  html[data-vtp-theme="dark"] #view-student .student-active-tab,
-  html[data-vtp-theme="dark"] #view-owner .active-tab {
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: #FAFAFA !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-left: 2px solid #FAFAFA !important;
-    box-shadow: none !important;
+  #view-student .student-active-tab .s-tab-icon {
+    color: #2563EB !important;
   }
 
-  /* Executive Segmented Controls (Teaching tools & View switcher) */
-  html[data-vtp-theme="light"] .crm-tool-tab.active-tool-tab,
-  html[data-vtp-theme="light"] .crm-view-btn.active-view-btn {
-    background: #09090B !important;
+  /* Segmented Controls (Teaching tools & View switcher) */
+  .crm-tool-tab.active-tool-tab,
+  .crm-view-btn.active-view-btn {
+    background: #2563EB !important;
     color: #FFFFFF !important;
-    border-color: #09090B !important;
-    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.14) !important;
-  }
-  html[data-vtp-theme="dark"] .crm-tool-tab.active-tool-tab,
-  html[data-vtp-theme="dark"] .crm-view-btn.active-view-btn {
-    background: #27272A !important;
-    color: #FAFAFA !important;
-    border-color: rgba(255, 255, 255, 0.14) !important;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+    border-color: #2563EB !important;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.24) !important;
   }
 
-  /* ---- Executive KPI Cards (Zero glow/bloat, crisp hairline borders) ---- */
+  /* ---- Executive KPI Cards (Crisp White + Soft Ambient Hover) ---- */
   #view-consultancy .crm-exec-kpi {
-    border-radius: 12px;
+    border-radius: 13px;
     padding: 18px 20px;
-    transition: border-color 140ms ease, background-color 140ms ease;
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
     text-align: left;
   }
-  html[data-vtp-theme="dark"] #view-consultancy .crm-exec-kpi {
-    background: #111113;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  html[data-vtp-theme="dark"] #view-consultancy .crm-exec-kpi:hover {
-    background: #151518;
-    border-color: rgba(255, 255, 255, 0.18);
-  }
-  html[data-vtp-theme="light"] #view-consultancy .crm-exec-kpi {
-    background: #FFFFFF;
-    border: 1px solid rgba(9, 9, 11, 0.08);
-  }
-  html[data-vtp-theme="light"] #view-consultancy .crm-exec-kpi:hover {
-    border-color: rgba(9, 9, 11, 0.20);
+  #view-consultancy .crm-exec-kpi:hover {
+    border-color: rgba(37, 99, 235, 0.30);
+    box-shadow: 0 10px 24px -14px rgba(37, 99, 235, 0.22), 0 2px 6px rgba(15, 23, 42, 0.04);
+    transform: translateY(-1px);
   }
 
-  /* Refined Inline Error Alert Bar (No screaming hot-pink banner) */
-  html[data-vtp-theme="dark"] #crm-error-alert-banner {
-    background: #140D10 !important;
-    border-bottom: 1px solid rgba(244, 63, 94, 0.25) !important;
-    color: #E4E4E7 !important;
-    box-shadow: none !important;
+  /* Clean Table Header */
+  #crmTableWrap thead {
+    background-color: #F8FAFC !important;
+    box-shadow: inset 0 -1px 0 rgba(15, 23, 42, 0.08) !important;
   }
-  html[data-vtp-theme="light"] #crm-error-alert-banner {
+  #crmTableWrap tbody tr {
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+    transition: background-color 120ms ease;
+  }
+  #crmTableWrap tbody tr:hover {
+    background-color: #F8FAFF !important;
+  }
+
+  /* Refined Inline Error Alert Bar */
+  #crm-error-alert-banner {
     background: #FFF1F2 !important;
     border-bottom: 1px solid #FECDD3 !important;
-    color: #18181B !important;
+    color: #881337 !important;
     box-shadow: none !important;
   }
 
   /* Discipline overly-round pill buttons inside CRM & modals */
   :is(#view-consultancy, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal) :is(button, a, input, select).rounded-2xl,
   :is(#view-consultancy, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal) :is(button, a, input, select).rounded-xl {
-    border-radius: 8px !important;
+    border-radius: 9px !important;
   }
 
   /* Hover states */
-  html[data-vtp-theme="light"] .hover\:bg-\[\#EAB308\]:hover,
-  html[data-vtp-theme="light"] .hover\:bg-\[\#FACC15\]:hover {
-    background-color: #27272A !important;
+  .hover\:bg-\[\#EAB308\]:hover,
+  .hover\:bg-\[\#FACC15\]:hover {
+    background-color: #1D4ED8 !important;
     color: #FFFFFF !important;
   }
-  html[data-vtp-theme="dark"] .hover\:bg-\[\#EAB308\]:hover,
-  html[data-vtp-theme="dark"] .hover\:bg-\[\#FACC15\]:hover {
-    background-color: #E4E4E7 !important;
-    color: #09090B !important;
-  }
-  html[data-vtp-theme] .hover\:border-\[\#FACC15\]:hover,
-  html[data-vtp-theme] .hover\:border-\[\#EAB308\]:hover,
-  html[data-vtp-theme] .hover\:border-\[\#FDE047\]:hover {
-    border-color: var(--vtp-border-strong) !important;
+  .hover\:border-\[\#FACC15\]:hover,
+  .hover\:border-\[\#EAB308\]:hover,
+  .hover\:border-\[\#FDE047\]:hover {
+    border-color: #93C5FD !important;
   }
 
-  /* Range Slider & Landing Marks */
-  html[data-vtp-theme] #view-landing input[type="range"].ln-range::-webkit-slider-thumb {
-    background: var(--vtp-accent) !important;
-  }
-  html[data-vtp-theme="light"] #view-landing mark {
-    background-color: #EEF2FF !important;
-    border-bottom-color: #4F46E5 !important;
-    color: #09090B !important;
-  }
-  html[data-vtp-theme="dark"] #view-landing mark {
-    background-color: rgba(129, 140, 248, 0.22) !important;
-    border-bottom-color: #818CF8 !important;
-    color: #FAFAFA !important;
-  }
-
-  /* Keep QR code box crisp white in both themes for camera scanning */
+  /* Keep QR code box crisp white for camera scanning */
   #crmInquiryQrBox,
   #crmInquiryQrBox canvas,
   #crmInquiryQrBox img {
     background: #FFFFFF !important;
   }
+
+  /* =========================================================================
+     EXECUTIVE CUSTOM CHECKBOXES (Linear / Radix aesthetic)
+     ========================================================================= */
+  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    border-radius: 5px !important;
+    border: 1.5px solid #D4D4D8 !important;
+    background-color: #FFFFFF !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 11px 11px !important;
+    display: inline-grid !important;
+    place-content: center !important;
+    vertical-align: middle !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease !important;
+  }
+  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:hover {
+    border-color: #64748B !important;
+  }
+  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:active {
+    transform: scale(0.9) !important;
+  }
+  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #2563EB !important;
+  }
+  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:checked {
+    background-color: #2563EB !important;
+    border-color: #2563EB !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M2.75 7.25L5.75 10.25L11.25 3.75' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  }
+  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:indeterminate {
+    background-color: #2563EB !important;
+    border-color: #2563EB !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3.25 7H10.75' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  }
+
+  /* =========================================================================
+     EXECUTIVE CRM STAGE UNDERLINE TABS & QUICK-FILTER STRIP
+     ========================================================================= */
+  #crmFiltersBar {
+    background: transparent !important;
+    border-bottom: none !important;
+    padding-top: 2px;
+    padding-bottom: 6px;
+  }
+  #crmStageChips {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid rgba(9, 9, 11, 0.09);
+    padding-bottom: 0;
+  }
+  #crmStageChips::-webkit-scrollbar { display: none; }
+  html[data-vtp-theme="dark"] #crmStageChips {
+    border-bottom-color: rgba(255, 255, 255, 0.09);
+  }
+  .crm-stage-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #52525B;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 6px 6px 0 0;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .crm-stage-tab:hover {
+    color: #09090B;
+    background: rgba(9, 9, 11, 0.03) !important;
+  }
+  .crm-stage-tab.is-active {
+    color: #1D4ED8 !important;
+    font-weight: 650;
+  }
+  .crm-stage-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: #2563EB;
+  }
+  .crm-stage-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .crm-stage-count {
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #A1A1AA;
+  }
+  .crm-stage-tab.is-active .crm-stage-count {
+    color: #3F3F46;
+  }
+  html[data-vtp-theme="dark"] .crm-stage-tab { color: #A1A1AA; }
+  html[data-vtp-theme="dark"] .crm-stage-tab:hover {
+    color: #FAFAFA;
+    background: rgba(255, 255, 255, 0.04) !important;
+  }
+  html[data-vtp-theme="dark"] .crm-stage-tab.is-active { color: #FAFAFA !important; }
+  html[data-vtp-theme="dark"] .crm-stage-tab.is-active::after { background: #FAFAFA; }
+  html[data-vtp-theme="dark"] .crm-stage-count { color: #52525B; }
+  html[data-vtp-theme="dark"] .crm-stage-tab.is-active .crm-stage-count { color: #D4D4D8; }
+
+  .crm-attr-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 550;
+    color: #52525B;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(9, 9, 11, 0.1) !important;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .crm-attr-btn:hover {
+    color: #09090B;
+    border-color: rgba(9, 9, 11, 0.22) !important;
+    background: #F4F4F5 !important;
+  }
+  .crm-attr-btn svg { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.72; }
+  .crm-attr-btn .crm-attr-num {
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #71717A;
+  }
+  .crm-attr-btn[data-tone="rose"].has-items svg { color: #E11D48; opacity: 1; }
+  .crm-attr-btn[data-tone="amber"].has-items svg { color: #D97706; opacity: 1; }
+  .crm-attr-btn.is-active[data-tone="rose"] {
+    background: rgba(225, 29, 72, 0.08) !important;
+    border-color: rgba(225, 29, 72, 0.35) !important;
+    color: #BE123C !important;
+  }
+  .crm-attr-btn.is-active[data-tone="amber"] {
+    background: rgba(217, 119, 6, 0.09) !important;
+    border-color: rgba(217, 119, 6, 0.35) !important;
+    color: #B45309 !important;
+  }
+  html[data-vtp-theme="dark"] .crm-attr-btn {
+    color: #A1A1AA;
+    background: #111113 !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+  }
+  html[data-vtp-theme="dark"] .crm-attr-btn:hover {
+    color: #FAFAFA;
+    background: #18181B !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+  }
+  html[data-vtp-theme="dark"] .crm-attr-btn .crm-attr-num { color: #71717A; }
+  html[data-vtp-theme="dark"] .crm-attr-btn[data-tone="rose"].has-items svg { color: #FB7185; }
+  html[data-vtp-theme="dark"] .crm-attr-btn[data-tone="amber"].has-items svg { color: #FBBF24; }
+  html[data-vtp-theme="dark"] .crm-attr-btn.is-active[data-tone="rose"] {
+    background: rgba(244, 63, 94, 0.14) !important;
+    border-color: rgba(251, 113, 133, 0.42) !important;
+    color: #FDA4AF !important;
+  }
+  html[data-vtp-theme="dark"] .crm-attr-btn.is-active[data-tone="amber"] {
+    background: rgba(245, 158, 11, 0.14) !important;
+    border-color: rgba(251, 191, 36, 0.42) !important;
+    color: #FDE68A !important;
+  }
+  .crm-attr-reset {
+    padding: 0 8px;
+    height: 30px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #71717A;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+  .crm-attr-reset:hover { color: #09090B; }
+  html[data-vtp-theme="dark"] .crm-attr-reset:hover { color: #FAFAFA; }
+
+  /* =========================================================================
+     EXECUTIVE STUDENT HUB STUDY MODULES UI
+     ========================================================================= */
+  .vtp-search-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 310px;
+  }
+  .vtp-search-wrap svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    color: #71717A;
+    pointer-events: none;
+  }
+  .vtp-search-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px 0 34px;
+    border-radius: 9px;
+    border: 1px solid rgba(9, 9, 11, 0.11);
+    background: #FFFFFF;
+    color: #09090B;
+    font-size: 12.5px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .vtp-search-input::placeholder { color: #A1A1AA; }
+  .vtp-search-input:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+
+  .vtp-seg-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 10px;
+    background: #EEF2F7;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+  }
+  .vtp-seg-btn {
+    height: 30px;
+    padding: 0 13px;
+    border-radius: 7px;
+    border: none !important;
+    background: transparent !important;
+    color: #475569 !important;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .vtp-seg-btn:hover { color: #0F172A !important; }
+  .vtp-seg-btn.is-active {
+    background: #FFFFFF !important;
+    color: #1D4ED8 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(37, 99, 235, 0.10);
+  }
+  html[data-vtp-theme="dark"] .vtp-seg-btn { color: #A1A1AA !important; }
+  html[data-vtp-theme="dark"] .vtp-seg-btn:hover { color: #FAFAFA !important; }
+  html[data-vtp-theme="dark"] .vtp-seg-btn.is-active {
+    background: #27272A !important;
+    color: #FAFAFA !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .vtp-mod-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(9, 9, 11, 0.08);
+  }
+  .vtp-mod-section-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #09090B !important;
+  }
+  .vtp-mod-section-sub {
+    font-size: 11.5px;
+    font-weight: 450;
+    color: #71717A !important;
+  }
+  .vtp-mod-section-count {
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #71717A !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-mod-section-head {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+  html[data-vtp-theme="dark"] .vtp-mod-section-title { color: #FAFAFA !important; }
+  html[data-vtp-theme="dark"] .vtp-mod-section-sub,
+  html[data-vtp-theme="dark"] .vtp-mod-section-count { color: #A1A1AA !important; }
+
+  .vtp-mod-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px 15px;
+    border-radius: 13px;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  }
+  .vtp-mod-card:hover {
+    border-color: rgba(37, 99, 235, 0.28) !important;
+    box-shadow: 0 12px 28px -14px rgba(37, 99, 235, 0.22), 0 2px 6px rgba(15, 23, 42, 0.04);
+    transform: translateY(-2px);
+  }
+  .vtp-mod-card.is-done {
+    border-color: rgba(5, 150, 105, 0.34) !important;
+  }
+  .vtp-mod-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: #09090B !important;
+    margin-top: 14px;
+  }
+  .vtp-mod-desc {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #52525B !important;
+    margin-top: 5px;
+    flex: 1;
+  }
+  .vtp-mod-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(9, 9, 11, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vtp-mod-meta {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #71717A !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .vtp-mod-num {
+    font-size: 11px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-weight: 600;
+    color: #A1A1AA !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .vtp-mod-rec {
+    font-size: 10.5px;
+    font-weight: 650;
+    color: #4F46E5 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  html[data-vtp-theme="dark"] .vtp-mod-card {
+    background: #111113 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-mod-card:hover {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+  }
+  html[data-vtp-theme="dark"] .vtp-mod-card.is-done {
+    border-color: rgba(52, 211, 153, 0.32) !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-mod-title { color: #FAFAFA !important; }
+  html[data-vtp-theme="dark"] .vtp-mod-desc { color: #A1A1AA !important; }
+  html[data-vtp-theme="dark"] .vtp-mod-footer { border-top-color: rgba(255, 255, 255, 0.07); }
+  html[data-vtp-theme="dark"] .vtp-mod-meta { color: #A1A1AA !important; }
+  html[data-vtp-theme="dark"] .vtp-mod-num { color: #52525B !important; }
+  html[data-vtp-theme="dark"] .vtp-mod-rec { color: #818CF8 !important; }
+
+  /* Bespoke Duotone Icon Badges (restrained semantic tints + subtle glass bevel) */
+  .vtp-mod-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ic-bg, #F4F4F5) !important;
+    color: var(--ic-fg, #18181B) !important;
+    border: 1px solid var(--ic-bd, rgba(9, 9, 11, 0.08)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 1px 2px rgba(9, 9, 11, 0.04);
+    flex-shrink: 0;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .vtp-mod-icon svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+  }
+  .vtp-mod-card:hover .vtp-mod-icon {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 12px -4px var(--ic-glow, rgba(9, 9, 11, 0.16));
+  }
+  html[data-vtp-theme="dark"] .vtp-mod-icon {
+    background: var(--ic-bg-d, rgba(255, 255, 255, 0.05)) !important;
+    color: var(--ic-fg-d, #E4E4E7) !important;
+    border-color: var(--ic-bd-d, rgba(255, 255, 255, 0.1)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+  html[data-vtp-theme="dark"] .vtp-mod-card:hover .vtp-mod-icon {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px -6px var(--ic-glow-d, rgba(0, 0, 0, 0.7));
+  }
+  .vtp-mod-icon[data-tone="indigo"]  { --ic-bg:#EEF2FF; --ic-fg:#4338CA; --ic-bd:rgba(79,70,229,0.16); --ic-glow:rgba(79,70,229,0.28);  --ic-bg-d:rgba(99,102,241,0.13);  --ic-fg-d:#A5B4FC; --ic-bd-d:rgba(129,140,248,0.26); --ic-glow-d:rgba(99,102,241,0.35); }
+  .vtp-mod-icon[data-tone="sky"]     { --ic-bg:#F0F9FF; --ic-fg:#0369A1; --ic-bd:rgba(2,132,199,0.16); --ic-glow:rgba(2,132,199,0.25);  --ic-bg-d:rgba(14,165,233,0.12);  --ic-fg-d:#7DD3FC; --ic-bd-d:rgba(56,189,248,0.24);  --ic-glow-d:rgba(14,165,233,0.32); }
+  .vtp-mod-icon[data-tone="violet"]  { --ic-bg:#F5F3FF; --ic-fg:#6D28D9; --ic-bd:rgba(124,58,237,0.16);--ic-glow:rgba(124,58,237,0.25); --ic-bg-d:rgba(139,92,246,0.13);  --ic-fg-d:#C4B5FD; --ic-bd-d:rgba(167,139,250,0.26); --ic-glow-d:rgba(139,92,246,0.35); }
+  .vtp-mod-icon[data-tone="emerald"] { --ic-bg:#ECFDF5; --ic-fg:#047857; --ic-bd:rgba(5,150,105,0.16); --ic-glow:rgba(5,150,105,0.25);  --ic-bg-d:rgba(16,185,129,0.12);  --ic-fg-d:#6EE7B7; --ic-bd-d:rgba(52,211,153,0.24);  --ic-glow-d:rgba(16,185,129,0.32); }
+  .vtp-mod-icon[data-tone="amber"]   { --ic-bg:#FFFBEB; --ic-fg:#B45309; --ic-bd:rgba(217,119,6,0.18); --ic-glow:rgba(217,119,6,0.24);  --ic-bg-d:rgba(245,158,11,0.12);  --ic-fg-d:#FCD34D; --ic-bd-d:rgba(251,191,36,0.24);  --ic-glow-d:rgba(245,158,11,0.3); }
+  .vtp-mod-icon[data-tone="slate"]   { --ic-bg:#F4F4F5; --ic-fg:#27272A; --ic-bd:rgba(9,9,11,0.1);     --ic-glow:rgba(9,9,11,0.18);     --ic-bg-d:rgba(255,255,255,0.06); --ic-fg-d:#E4E4E7; --ic-bd-d:rgba(255,255,255,0.12); --ic-glow-d:rgba(255,255,255,0.12); }
+  .vtp-mod-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid #D4D4D8 !important;
+    background: transparent !important;
+    color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .vtp-mod-check:hover {
+    border-color: #059669 !important;
+    color: rgba(5, 150, 105, 0.45);
+  }
+  .vtp-mod-check.is-done {
+    background: #059669 !important;
+    border-color: #059669 !important;
+    color: #FFFFFF !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-mod-check {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-mod-check:hover {
+    border-color: #34D399 !important;
+    color: rgba(52, 211, 153, 0.55);
+  }
+  html[data-vtp-theme="dark"] .vtp-mod-check.is-done {
+    background: #10B981 !important;
+    border-color: #10B981 !important;
+    color: #052E16 !important;
+  }
+  .vtp-mod-flag {
+    opacity: 0;
+    color: #A1A1AA;
+    background: transparent !important;
+    border: none !important;
+    padding: 3px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  }
+  .vtp-mod-card:hover .vtp-mod-flag,
+  .vtp-mod-flag:focus-visible { opacity: 1; }
+  .vtp-mod-flag:hover { color: #E11D48; background: rgba(225, 29, 72, 0.08) !important; }
+  html[data-vtp-theme="dark"] .vtp-mod-flag:hover { color: #FB7185; background: rgba(244, 63, 94, 0.14) !important; }
+  @media (hover: none) { .vtp-mod-flag { opacity: 0.6; } }
+  .vtp-mod-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 650;
+    color: #09090B !important;
+    text-decoration: none !important;
+    transition: color 0.15s ease;
+  }
+  .vtp-mod-open svg {
+    width: 13px;
+    height: 13px;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vtp-mod-card:hover .vtp-mod-open { color: #2563EB !important; }
+  .vtp-mod-card:hover .vtp-mod-open svg { transform: translateX(3px); }
 </style>
 </head>
 <body class="relative overflow-x-clip">
@@ -2838,14 +3193,6 @@
         <a href="#pricing" class="hover:text-[#f7f8f8] transition-colors whitespace-nowrap shrink-0">Pricing</a>
       </nav>
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" role="switch" data-vtp-theme-btn onclick="toggleVtpTheme()" aria-label="Toggle lights" title="Flip light switch" class="vtp-theme-toggle">
-          <span class="vtp-rocker-well" aria-hidden="true">
-            <span class="vtp-rocker-paddle">
-              <span class="vtp-rocker-off"></span>
-              <span class="vtp-rocker-on"></span>
-            </span>
-          </span>
-        </button>
         <button onclick="openAccessModal()" class="ln-btn-nav px-4 py-2 text-[13px] whitespace-nowrap shrink-0">Access Platform</button>
       </div>
     </header>
@@ -3662,44 +4009,37 @@
         <span class="student-brand-title font-extrabold text-base sm:text-lg tracking-tight text-[#111827] truncate">ViATestPrep Student Hub</span>
       </div>
       <div class="flex items-center gap-2.5 shrink-0">
-        <div id="studentHeaderProfileBadge" class="flex items-center gap-2.5 bg-[#FEFCE8] border border-[#FDE047] px-2.5 sm:px-3 py-1.5 rounded-xl">
-          <div id="studentHeaderAvatar" class="w-7 h-7 rounded-full bg-[#FACC15] text-[#111827] flex items-center justify-center text-xs font-extrabold shrink-0">
+        <div id="studentHeaderProfileBadge" class="flex items-center gap-2.5 bg-slate-50 border border-slate-200/90 px-2.5 sm:px-3 py-1.5 rounded-xl">
+          <div id="studentHeaderAvatar" class="w-7 h-7 rounded-full bg-[#2563EB] text-white flex items-center justify-center text-xs font-extrabold shrink-0">
             S
           </div>
           <div class="hidden sm:flex flex-col text-left leading-tight">
-            <span id="studentHeaderName" class="text-xs font-bold text-[#111827] whitespace-nowrap">Student Account</span>
-            <span id="studentHeaderMeta" class="text-[10px] font-semibold text-[#854D0E] whitespace-nowrap">Active Student</span>
+            <span id="studentHeaderName" class="text-xs font-bold text-[#0F172A] whitespace-nowrap">Student Account</span>
+            <span id="studentHeaderMeta" class="text-[10px] font-semibold text-slate-500 whitespace-nowrap">Active Student</span>
           </div>
         </div>
-        <button type="button" role="switch" data-vtp-theme-btn onclick="toggleVtpTheme()" aria-label="Toggle lights" title="Flip light switch" class="vtp-theme-toggle">
-          <span class="vtp-rocker-well" aria-hidden="true">
-            <span class="vtp-rocker-paddle">
-              <span class="vtp-rocker-off"></span>
-              <span class="vtp-rocker-on"></span>
-            </span>
-          </span>
-        </button>
-        <button onclick="handleLogout()" class="text-xs font-bold text-[#374151] bg-white hover:bg-[#FEF9C3] border border-[#E5E7EB] hover:border-[#FACC15] px-3.5 py-2 rounded-xl transition whitespace-nowrap">Logout</button>
+        <button onclick="handleLogout()" class="text-xs font-semibold text-slate-600 bg-white hover:bg-rose-50 hover:text-rose-700 border border-slate-200 hover:border-rose-200 px-3.5 py-2 rounded-lg transition whitespace-nowrap">Logout</button>
       </div>
     </header>
 
     <div class="flex-1 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden">
       <!-- Student Sidebar Tabs -->
-      <aside class="w-full md:w-64 bg-white border-b md:border-r border-[#E5E7EB] p-3 sm:p-4 flex flex-col gap-1.5 shrink-0">
-        <button onclick="switchStudentTab('vault')" id="s-tab-vault" class="student-active-tab w-full text-left px-4 py-3 rounded-xl text-xs font-bold text-[#4B5563] hover:bg-[#FEFCE8] hover:text-[#111827] transition flex items-center gap-2.5">
-          <span class="s-tab-icon text-base">📚</span><span class="s-tab-label"><span class="hidden md:inline">Skill </span>Vault</span>
+      <aside class="w-full md:w-60 bg-white border-b md:border-r border-slate-200/80 p-3 flex flex-row md:flex-col gap-1 shrink-0 overflow-x-auto" aria-label="Student Navigation">
+        <span class="hidden md:block text-[10px] font-semibold uppercase tracking-widest text-slate-400 px-3 pt-1 pb-2">Study Space</span>
+        <button onclick="switchStudentTab('vault')" id="s-tab-vault" class="student-active-tab w-full text-left transition flex items-center gap-2.5 whitespace-nowrap">
+          <span class="s-tab-icon"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="s-tab-label"><span class="hidden md:inline">Skill </span>Vault</span>
         </button>
-        <button onclick="switchStudentTab('writing')" id="s-tab-writing" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold text-[#4B5563] hover:bg-[#FEFCE8] hover:text-[#111827] transition flex items-center gap-2.5">
-          <span class="s-tab-icon text-base">✍️</span><span class="s-tab-label">Essay 7+</span>
+        <button onclick="switchStudentTab('writing')" id="s-tab-writing" class="w-full text-left transition flex items-center gap-2.5 whitespace-nowrap">
+          <span class="s-tab-icon"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="s-tab-label">Essay 7+</span>
         </button>
-        <button onclick="switchStudentTab('mocks')" id="s-tab-mocks" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold text-[#4B5563] hover:bg-[#FEFCE8] hover:text-[#111827] transition flex items-center gap-2.5">
-          <span class="s-tab-icon text-base">⏱️</span><span class="s-tab-label"><span class="hidden md:inline">Mock Exams</span><span class="md:hidden">Mocks</span></span>
+        <button onclick="switchStudentTab('mocks')" id="s-tab-mocks" class="w-full text-left transition flex items-center gap-2.5 whitespace-nowrap">
+          <span class="s-tab-icon"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></span><span class="s-tab-label"><span class="hidden md:inline">Mock Exams</span><span class="md:hidden">Mocks</span></span>
         </button>
-        <button onclick="switchStudentTab('speaking')" id="s-tab-speaking" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold text-[#4B5563] hover:bg-[#FEFCE8] hover:text-[#111827] transition flex items-center gap-2.5">
-          <span class="s-tab-icon text-base">🎤</span><span class="s-tab-label">Speaking</span>
+        <button onclick="switchStudentTab('speaking')" id="s-tab-speaking" class="w-full text-left transition flex items-center gap-2.5 whitespace-nowrap">
+          <span class="s-tab-icon"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg></span><span class="s-tab-label">Speaking</span>
         </button>
-        <button onclick="switchStudentTab('grades')" id="s-tab-grades" class="w-full text-left px-4 py-3 rounded-xl text-xs font-bold text-[#4B5563] hover:bg-[#FEFCE8] hover:text-[#111827] transition flex items-center gap-2.5">
-          <span class="s-tab-icon text-base">📊</span><span class="s-tab-label">Grades</span>
+        <button onclick="switchStudentTab('grades')" id="s-tab-grades" class="w-full text-left transition flex items-center gap-2.5 whitespace-nowrap">
+          <span class="s-tab-icon"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="s-tab-label">Grades</span>
         </button>
       </aside>
 
@@ -3774,14 +4114,17 @@
           </div>
 
           <!-- Search & Filter Controls -->
-          <div class="flex flex-col sm:flex-row gap-3 items-center justify-between">
-            <input type="text" id="vaultSearch" oninput="renderStudentModules()" placeholder="🔍 Search study modules..." class="w-full sm:w-72 px-4 py-2.5 border border-[#D1D5DB] rounded-xl text-xs font-medium text-[#111827] focus:outline-none focus:border-[#EAB308] bg-white shadow-2xs" />
-            <div class="flex gap-1.5 overflow-x-auto py-1 w-full sm:w-auto">
-              <button onclick="filterVaultTag('all')" id="v-tag-all" class="v-tag-btn px-3.5 py-2 bg-[#FACC15] text-[#111827] text-xs font-extrabold rounded-xl transition whitespace-nowrap">All</button>
-              <button onclick="filterVaultTag('core')" id="v-tag-core" class="v-tag-btn px-3.5 py-2 bg-white hover:bg-[#FEF9C3] border border-[#E5E7EB] text-xs font-bold rounded-xl text-[#4B5563] transition whitespace-nowrap">Core</button>
-              <button onclick="filterVaultTag('grammar')" id="v-tag-grammar" class="v-tag-btn px-3.5 py-2 bg-white hover:bg-[#FEF9C3] border border-[#E5E7EB] text-xs font-bold rounded-xl text-[#4B5563] transition whitespace-nowrap">Grammar</button>
-              <button onclick="filterVaultTag('ukvi')" id="v-tag-ukvi" class="v-tag-btn px-3.5 py-2 bg-white hover:bg-[#FEF9C3] border border-[#E5E7EB] text-xs font-bold rounded-xl text-[#4B5563] transition whitespace-nowrap">UKVI</button>
-              <button onclick="filterVaultTag('pte')" id="v-tag-pte" class="v-tag-btn px-3.5 py-2 bg-white hover:bg-[#FEF9C3] border border-[#E5E7EB] text-xs font-bold rounded-xl text-[#4B5563] transition whitespace-nowrap">PTE</button>
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div class="vtp-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="vaultSearch" oninput="renderStudentModules()" placeholder="Search study modules..." class="vtp-search-input" />
+            </div>
+            <div class="vtp-seg-control overflow-x-auto max-w-full" role="tablist" aria-label="Filter modules by category">
+              <button type="button" onclick="filterVaultTag('all')" id="v-tag-all" class="v-tag-btn vtp-seg-btn is-active">All</button>
+              <button type="button" onclick="filterVaultTag('core')" id="v-tag-core" class="v-tag-btn vtp-seg-btn">Core</button>
+              <button type="button" onclick="filterVaultTag('grammar')" id="v-tag-grammar" class="v-tag-btn vtp-seg-btn">Grammar</button>
+              <button type="button" onclick="filterVaultTag('ukvi')" id="v-tag-ukvi" class="v-tag-btn vtp-seg-btn">UKVI</button>
+              <button type="button" onclick="filterVaultTag('pte')" id="v-tag-pte" class="v-tag-btn vtp-seg-btn">PTE</button>
             </div>
           </div>
 
@@ -4154,77 +4497,61 @@
   <!-- VIEW 3: CONSULTANCY CRM DASHBOARD          -->
   <!-- ========================================== -->
   <div id="view-consultancy" class="view-container min-h-screen flex flex-col hidden bg-[#FAFAFA]">
-    <header class="h-14 px-5 flex items-center justify-between shrink-0 text-white bg-[#0C0C0E] border-b border-white/10 relative">
+    <header class="h-15 px-5 flex items-center justify-between shrink-0 text-slate-900 bg-white border-b border-slate-200/80 relative">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-7 h-7 rounded-md bg-[#FACC15] text-[#09090B] flex items-center justify-center font-extrabold text-xs tracking-tight shrink-0">V</div>
+        <div class="w-8 h-8 rounded-lg lp-logo-badge flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0">V</div>
         <div class="min-w-0 flex items-center gap-2.5">
-          <h2 class="font-semibold text-sm tracking-tight text-white truncate" id="crmHeaderName">Consultancy Portal</h2>
-          <span class="hidden sm:inline-block text-[10px] font-medium text-zinc-400 px-1.5 py-0.5 rounded border border-white/10" id="crmHeaderPlan">Growth Plan</span>
-          <span id="crmStaffRoleBadge" class="hidden px-1.5 py-0.5 rounded bg-white/10 text-[10px] font-medium text-zinc-200">Admin</span>
+          <h2 class="font-bold text-sm tracking-tight text-slate-900 truncate" id="crmHeaderName">Consultancy Portal</h2>
+          <span class="hidden sm:inline-block text-[10px] font-semibold text-blue-800 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200/80" id="crmHeaderPlan">Growth Plan</span>
+          <span id="crmStaffRoleBadge" class="hidden px-2 py-0.5 rounded-md bg-slate-100 text-[10px] font-semibold text-slate-700">Admin</span>
         </div>
       </div>
       <div class="flex items-center gap-2 md:hidden shrink-0">
-        <button type="button" role="switch" data-vtp-theme-btn onclick="toggleVtpTheme()" aria-label="Toggle theme" title="Switch light / dark" class="vtp-theme-toggle">
-          <span class="vtp-rocker-well" aria-hidden="true">
-            <span class="vtp-rocker-paddle">
-              <span class="vtp-rocker-off"></span>
-              <span class="vtp-rocker-on"></span>
-            </span>
-          </span>
-        </button>
-        <button id="crmMobileActionsBtn" type="button" onclick="toggleCRMMobileActions()" aria-label="Menu" aria-expanded="false" class="crm-hdr-btn px-2.5 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-medium rounded-lg text-xs transition flex items-center gap-1.5">
+        <button id="crmMobileActionsBtn" type="button" onclick="toggleCRMMobileActions()" aria-label="Menu" aria-expanded="false" class="crm-hdr-btn px-2.5 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold rounded-lg text-xs transition flex items-center gap-1.5">
           <span>Menu</span>
         </button>
       </div>
       <div id="crmHeaderActions" class="hidden md:flex items-center gap-1.5">
-        <button type="button" role="switch" data-vtp-theme-btn onclick="toggleVtpTheme()" aria-label="Toggle theme" title="Switch light / dark" class="vtp-theme-toggle hidden md:inline-flex mr-1">
-          <span class="vtp-rocker-well" aria-hidden="true">
-            <span class="vtp-rocker-paddle">
-              <span class="vtp-rocker-off"></span>
-              <span class="vtp-rocker-on"></span>
-            </span>
-          </span>
-        </button>
-        <button id="crmHeaderDevBtn" onclick="closeCRMMobileActions(); toggleDevConsoleDrawer()" class="crm-hdr-btn hidden px-2.5 h-8 bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-medium rounded-lg text-xs transition flex items-center gap-1.5 relative">
+        <button id="crmHeaderDevBtn" onclick="closeCRMMobileActions(); toggleDevConsoleDrawer()" class="crm-hdr-btn hidden px-2.5 h-8 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-medium rounded-lg text-xs transition flex items-center gap-1.5 relative">
           <span>Alerts</span>
           <span id="dev-header-badge" class="hidden px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-rose-600 text-white tabular-nums">0</span>
         </button>
-        <button id="crmTeamBtn" type="button" onclick="closeCRMMobileActions(); openStaffModal()" class="crm-hdr-btn px-2.5 h-8 bg-transparent hover:bg-white/[0.06] border border-white/10 text-zinc-300 hover:text-white font-medium rounded-lg text-xs transition flex items-center gap-1.5">
+        <button id="crmTeamBtn" type="button" onclick="closeCRMMobileActions(); openStaffModal()" class="crm-hdr-btn px-2.5 h-8 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 font-medium rounded-lg text-xs transition flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span>Team</span>
         </button>
-        <button onclick="closeCRMMobileActions(); exportCRMToCSV()" class="crm-hdr-btn px-2.5 h-8 bg-transparent hover:bg-white/[0.06] border border-white/10 text-zinc-300 hover:text-white font-medium rounded-lg text-xs transition flex items-center gap-1.5">
+        <button onclick="closeCRMMobileActions(); exportCRMToCSV()" class="crm-hdr-btn px-2.5 h-8 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 font-medium rounded-lg text-xs transition flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Export</span>
         </button>
-        <label id="crmImportCsvLabel" class="crm-hdr-btn px-2.5 h-8 bg-transparent hover:bg-white/[0.06] border border-white/10 text-zinc-300 hover:text-white font-medium rounded-lg text-xs transition cursor-pointer flex items-center gap-1.5">
+        <label id="crmImportCsvLabel" class="crm-hdr-btn px-2.5 h-8 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 font-medium rounded-lg text-xs transition cursor-pointer flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <span>Import</span>
           <input type="file" onchange="closeCRMMobileActions(); importCRMFromCSV(event)" accept=".csv" class="hidden" />
         </label>
-        <span class="w-px h-4 bg-white/10 mx-1" aria-hidden="true"></span>
-        <button onclick="closeCRMMobileActions(); handleLogout()" class="crm-hdr-btn px-2.5 h-8 bg-transparent hover:bg-white/[0.06] text-zinc-400 hover:text-white font-medium rounded-lg text-xs transition flex items-center gap-1.5">
+        <span class="w-px h-4 bg-slate-200 mx-1" aria-hidden="true"></span>
+        <button onclick="closeCRMMobileActions(); handleLogout()" class="crm-hdr-btn px-2.5 h-8 bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 font-medium rounded-lg text-xs transition flex items-center gap-1.5">
           <span>Sign out</span>
         </button>
       </div>
     </header>
 
     <!-- 7-Day Free Trial Top Countdown Banner -->
-    <div id="crm-trial-top-banner" class="hidden px-5 py-2 border-b flex flex-wrap items-center justify-between gap-3 text-xs bg-[#F4F4F5] border-black/10 text-[#18181B]">
+    <div id="crm-trial-top-banner" class="hidden px-5 py-2 border-b flex flex-wrap items-center justify-between gap-3 text-xs bg-blue-50 border-blue-200/80 text-slate-800">
       <div class="flex items-center gap-2.5 flex-wrap">
-        <span id="crm-trial-badge" class="px-2 py-0.5 rounded bg-black/10 text-[10px] font-semibold uppercase tracking-wider">7-Day Trial</span>
+        <span id="crm-trial-badge" class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-semibold uppercase tracking-wider">7-Day Trial</span>
         <span id="crm-trial-countdown-text" class="font-medium">7 days remaining — full access unlocked</span>
       </div>
-      <button type="button" onclick="openUpgradeFlow()" class="px-3 py-1 bg-[#FACC15] rounded-md text-[11px] font-semibold transition whitespace-nowrap">Upgrade plan →</button>
+      <button type="button" onclick="openUpgradeFlow()" class="vtp-btn-primary px-3 py-1 rounded-md text-[11px] font-semibold transition whitespace-nowrap">Upgrade plan →</button>
     </div>
 
     <!-- Subtle Real-Time Error Alert Strip -->
     <div id="crm-error-alert-banner" class="hidden px-5 py-2 flex items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0" aria-hidden="true"></span>
-        <span class="truncate font-medium"><span class="font-semibold text-rose-400 mr-1.5">Action needed</span><span id="crm-alert-text" class="opacity-90">Student error reports need review.</span></span>
+        <span class="truncate font-medium"><span class="font-semibold text-rose-700 mr-1.5">Action needed</span><span id="crm-alert-text" class="text-rose-900">Student error reports need review.</span></span>
       </div>
-      <button onclick="switchCRMTab('reports')" class="shrink-0 text-xs font-semibold text-rose-400 hover:text-rose-300 transition whitespace-nowrap">
+      <button onclick="switchCRMTab('reports')" class="shrink-0 text-xs font-semibold text-rose-700 hover:text-rose-900 transition whitespace-nowrap">
         Review reports →
       </button>
     </div>
@@ -4252,7 +4579,7 @@
         <button onclick="switchCRMTab('reports')" id="c-tab-reports" class="crm-nav-btn">
           <span class="crm-nav-icon"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>
           <span class="crm-nav-label">Reports</span>
-          <span id="crm-reports-badge" class="hidden ml-auto text-[10px] font-semibold bg-rose-500/15 text-rose-400 border border-rose-500/25 px-1.5 py-0.5 rounded tabular-nums">0</span>
+          <span id="crm-reports-badge" class="hidden ml-auto text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200 px-1.5 py-0.5 rounded tabular-nums">0</span>
         </button>
       </aside>
 
@@ -4353,43 +4680,43 @@
               </button>
             </section>
 
-            <!-- Compact Hairline Secondary Metrics Bar (Replaces 5 extra floating cards) -->
-            <section class="bg-white border border-[#E5E7EB] rounded-xl grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-white/10 overflow-hidden" aria-label="Operational Counters">
-              <button type="button" onclick="applyCRMQuickFilter('all')" class="px-4 py-3 text-left hover:bg-white/[0.03] transition">
-                <span class="text-[10px] font-medium text-[#71717A] block">Total roster</span>
-                <span id="c-kpi-total" class="text-sm font-semibold text-[#111827] tabular-nums mt-0.5 block">0</span>
+            <!-- Compact Hairline Secondary Metrics Bar -->
+            <section class="bg-white border border-slate-200/90 rounded-xl grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)]" aria-label="Operational Counters">
+              <button type="button" onclick="applyCRMQuickFilter('all')" class="px-4 py-3 text-left hover:bg-slate-50 transition">
+                <span class="text-[11px] font-medium text-slate-500 block">Total roster</span>
+                <span id="c-kpi-total" class="text-sm font-bold text-slate-900 tabular-nums mt-0.5 block">0</span>
               </button>
-              <button type="button" id="c-card-followups" onclick="applyCRMQuickFilter('followups')" class="px-4 py-3 text-left hover:bg-white/[0.03] transition">
-                <span class="text-[10px] font-medium text-[#71717A] block">Follow-ups due</span>
-                <span id="c-kpi-followups" class="text-sm font-semibold text-[#111827] tabular-nums mt-0.5 block">0</span>
+              <button type="button" id="c-card-followups" onclick="applyCRMQuickFilter('followups')" class="px-4 py-3 text-left hover:bg-slate-50 transition">
+                <span class="text-[11px] font-medium text-slate-500 block">Follow-ups due</span>
+                <span id="c-kpi-followups" class="text-sm font-bold text-slate-900 tabular-nums mt-0.5 block">0</span>
               </button>
-              <button type="button" id="c-card-expiring" onclick="applyCRMQuickFilter('expiring')" class="px-4 py-3 text-left hover:bg-white/[0.03] transition">
-                <span class="text-[10px] font-medium text-[#71717A] block">Expiring in 7d</span>
-                <span id="c-kpi-expiring" class="text-sm font-semibold text-amber-400 tabular-nums mt-0.5 block">0</span>
+              <button type="button" id="c-card-expiring" onclick="applyCRMQuickFilter('expiring')" class="px-4 py-3 text-left hover:bg-slate-50 transition">
+                <span class="text-[11px] font-medium text-slate-500 block">Expiring in 7d</span>
+                <span id="c-kpi-expiring" class="text-sm font-bold text-amber-600 tabular-nums mt-0.5 block">0</span>
                 <span id="c-kpi-expiring-sub" class="sr-only">Portal access alerts</span>
               </button>
-              <button type="button" id="c-card-inquiries" onclick="applyCRMQuickFilter('inquiries')" class="px-4 py-3 text-left hover:bg-white/[0.03] transition">
-                <span class="text-[10px] font-medium text-[#71717A] block">New inquiries (7d)</span>
-                <span id="c-kpi-inquiries" class="text-sm font-semibold text-[#111827] tabular-nums mt-0.5 block">0</span>
+              <button type="button" id="c-card-inquiries" onclick="applyCRMQuickFilter('inquiries')" class="px-4 py-3 text-left hover:bg-slate-50 transition">
+                <span class="text-[11px] font-medium text-slate-500 block">New inquiries (7d)</span>
+                <span id="c-kpi-inquiries" class="text-sm font-bold text-slate-900 tabular-nums mt-0.5 block">0</span>
                 <span id="c-kpi-inquiries-sub" class="sr-only">This week leads</span>
               </button>
-              <button type="button" onclick="switchCRMTab('grader')" class="px-4 py-3 text-left hover:bg-white/[0.03] transition col-span-2 sm:col-span-1">
-                <span class="text-[10px] font-medium text-[#71717A] block">Speaking graded</span>
-                <span id="c-kpi-speaking" class="text-sm font-semibold text-emerald-400 tabular-nums mt-0.5 block">0</span>
+              <button type="button" onclick="switchCRMTab('grader')" class="px-4 py-3 text-left hover:bg-slate-50 transition col-span-2 sm:col-span-1">
+                <span class="text-[11px] font-medium text-slate-500 block">Speaking graded</span>
+                <span id="c-kpi-speaking" class="text-sm font-bold text-emerald-600 tabular-nums mt-0.5 block">0</span>
               </button>
             </section>
 
             <!-- Quiet Seat Capacity Strip -->
-            <section id="crm-capacity-card" class="rounded-xl py-2.5 px-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs border border-[#E5E7EB]">
-              <span id="c-cap-plan" class="font-semibold text-[#111827]">Growth Plan</span>
-              <span id="c-cap-count" class="text-[#71717A] tabular-nums">0 / 25 seats</span>
-              <div class="flex-1 min-w-[90px] max-w-[180px] h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+            <section id="crm-capacity-card" class="rounded-xl py-2.5 px-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs border border-slate-200/90">
+              <span id="c-cap-plan" class="font-semibold text-slate-900">Growth Plan</span>
+              <span id="c-cap-count" class="text-slate-500 tabular-nums">0 / 25 seats</span>
+              <div class="flex-1 min-w-[90px] max-w-[180px] h-1.5 bg-slate-200 rounded-full overflow-hidden">
                 <div id="c-cap-bar" class="h-full rounded-full transition-all duration-300" style="width:0%"></div>
               </div>
-              <span id="c-cap-renewal" class="text-[11px] text-[#71717A]">Renews in — days</span>
+              <span id="c-cap-renewal" class="text-[11px] text-slate-500">Renews in — days</span>
               <span class="flex-1"></span>
-              <button onclick="openUpgradeFlow()" id="c-cap-upgrade-btn" class="hidden px-2.5 py-1 bg-[#FACC15] font-semibold rounded-md text-[11px] transition whitespace-nowrap">Upgrade</button>
-              <button onclick="openUpgradeFlow()" id="c-cap-manage-btn" class="px-2.5 py-1 border border-[#E5E7EB] hover:border-zinc-500 text-[#71717A] hover:text-[#111827] font-medium rounded-md text-[11px] transition whitespace-nowrap">Manage plan</button>
+              <button onclick="openUpgradeFlow()" id="c-cap-upgrade-btn" class="hidden vtp-btn-primary px-2.5 py-1 font-semibold rounded-md text-[11px] transition whitespace-nowrap">Upgrade</button>
+              <button onclick="openUpgradeFlow()" id="c-cap-manage-btn" class="px-2.5 py-1 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-600 hover:text-slate-900 font-medium rounded-md text-[11px] transition whitespace-nowrap">Manage plan</button>
             </section>
 
             <!-- Overview Panels: Pipeline Breakdown & Today Follow-ups -->
@@ -9248,10 +9575,72 @@
     function filterVaultTag(tag) {
       vaultFilterTag = tag;
       document.querySelectorAll('.v-tag-btn').forEach(btn => {
-        btn.className = "v-tag-btn px-3.5 py-2 bg-white hover:bg-[#FEF9C3] border border-[#E5E7EB] text-xs font-bold rounded-xl text-[#4B5563] transition whitespace-nowrap";
+        btn.className = "v-tag-btn vtp-seg-btn";
       });
-      document.getElementById('v-tag-' + tag).className = "v-tag-btn px-3.5 py-2 bg-[#FACC15] text-[#111827] border border-[#EAB308] text-xs font-extrabold rounded-xl transition whitespace-nowrap";
+      const active = document.getElementById('v-tag-' + tag);
+      if (active) active.className = "v-tag-btn vtp-seg-btn is-active";
       renderStudentModules();
+    }
+
+    function getModuleIconSpec(title, file, groupKey) {
+      const key = ((title || '') + ' ' + (file || '')).toLowerCase();
+      if (key.includes('orientation')) return {
+        tone: 'indigo',
+        svg: '<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" fill-opacity="0.28"/>'
+      };
+      if (key.includes('reading')) return {
+        tone: 'sky',
+        svg: '<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z" fill="currentColor" fill-opacity="0.14"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z" fill="currentColor" fill-opacity="0.06"/><path d="M5.5 8.5h2.5M5.5 12h2.5M16 8.5h2.5M16 12h2.5"/>'
+      };
+      if (key.includes('listening')) return {
+        tone: 'violet',
+        svg: '<path d="M3 13a9 9 0 0 1 18 0"/><rect x="2" y="13" width="4.5" height="7" rx="2" fill="currentColor" fill-opacity="0.2"/><rect x="17.5" y="13" width="4.5" height="7" rx="2" fill="currentColor" fill-opacity="0.2"/><path d="M9.5 14v3M12 12.5v6M14.5 14v3" stroke-opacity="0.7"/>'
+      };
+      if (key.includes('writing') || key.includes('essay')) return {
+        tone: 'emerald',
+        svg: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" fill="currentColor" fill-opacity="0.18"/><path d="m14.5 5.5 3 3"/>'
+      };
+      if (key.includes('speaking')) return {
+        tone: 'amber',
+        svg: '<rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" fill-opacity="0.2"/><path d="M19 10.5v1a7 7 0 0 1-14 0v-1"/><line x1="12" x2="12" y1="18.5" y2="21.5"/><line x1="8.5" x2="15.5" y1="21.5" y2="21.5"/>'
+      };
+      if (key.includes('cohes') || key.includes('link')) return {
+        tone: 'indigo',
+        svg: '<rect x="2.5" y="8" width="9" height="8" rx="4" fill="currentColor" fill-opacity="0.14"/><rect x="12.5" y="8" width="9" height="8" rx="4" fill="currentColor" fill-opacity="0.14"/><path d="M8.5 12h7"/>'
+      };
+      if (key.includes('tense') || key.includes('conditional')) return {
+        tone: 'sky',
+        svg: '<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.14"/><polyline points="12 7.5 12 12 15.5 14"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'
+      };
+      if (key.includes('punctuat')) return {
+        tone: 'violet',
+        svg: '<rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" fill-opacity="0.12"/><path d="M8 9V7.5h8V9M12 7.5v9M9.5 16.5h5"/>'
+      };
+      if (key.includes('voice') || key.includes('speech')) return {
+        tone: 'emerald',
+        svg: '<path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="currentColor" fill-opacity="0.15"/><path d="M8 8.5h8M8 12h5"/>'
+      };
+      if (key.includes('sentence')) return {
+        tone: 'amber',
+        svg: '<rect x="3" y="4" width="18" height="16" rx="3" fill="currentColor" fill-opacity="0.12"/><path d="M7 8.5h10M7 12h7M7 15.5h9"/>'
+      };
+      if (key.includes('vocab')) return {
+        tone: 'indigo',
+        svg: '<path d="m12 3-2.1 6-6 2.1 6 2.1L12 19.2l2.1-6 6-2.1-6-2.1Z" fill="currentColor" fill-opacity="0.2"/><path d="M18.5 17v3M17 18.5h3"/>'
+      };
+      if (key.includes('paraphrase')) return {
+        tone: 'violet',
+        svg: '<path d="M17 3l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>'
+      };
+      if (key.includes('tracker')) return {
+        tone: 'emerald',
+        svg: '<rect x="4" y="13" width="4" height="7" rx="1" fill="currentColor" fill-opacity="0.18"/><rect x="10" y="9" width="4" height="11" rx="1" fill="currentColor" fill-opacity="0.18"/><rect x="16" y="4" width="4" height="16" rx="1" fill="currentColor" fill-opacity="0.28"/>'
+      };
+      const defaultTone = groupKey === 'ukvi' ? 'emerald' : (groupKey === 'pte' ? 'sky' : 'slate');
+      return {
+        tone: defaultTone,
+        svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity="0.14"/><polyline points="14 2 14 8 20 8"/><line x1="8" x2="16" y1="13" y2="13"/><line x1="8" x2="13" y1="17" y2="17"/>'
+      };
     }
 
     function renderStudentModules() {
@@ -9260,18 +9649,15 @@
 
       const search = (document.getElementById('vaultSearch') ? document.getElementById('vaultSearch').value.toLowerCase() : '');
 
-      // Count recommended for target track
       let totalRecCount = 0;
       let completedRecCount = 0;
 
       const moduleGroups = [
-        { key: 'core', label: 'Core Modules', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253', iconBg: 'bg-[#FEF9C3] text-[#854D0E]' },
-        { key: 'grammar', label: 'Grammar & Mechanics', icon: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z', iconBg: 'bg-[#FEFCE8] text-[#A16207]' },
-        { key: 'ukvi', label: 'UKVI / General Training', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', iconBg: 'bg-emerald-50 text-emerald-700' },
-        { key: 'pte', label: 'PTE Academic', icon: 'M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z', iconBg: 'bg-[#F3F4F6] text-[#111827]' }
+        { key: 'core', label: 'Core Modules', sub: 'Foundational skills & exam structure' },
+        { key: 'grammar', label: 'Grammar & Mechanics', sub: 'Accuracy, cohesion & academic range' },
+        { key: 'ukvi', label: 'UKVI / General Training', sub: 'Practical letters, tasks & GT reading' },
+        { key: 'pte', label: 'PTE Academic', sub: 'Computer-scored strategies & drills' }
       ];
-
-      grid.innerHTML = '';
 
       moduleGroups.forEach(group => {
         const groupModules = modulesConfig.filter(m => {
@@ -9284,46 +9670,64 @@
 
         if (groupModules.length === 0) return;
 
+        const doneInGroup = groupModules.filter(m => completedModules.includes(m.file)).length;
         const section = document.createElement('div');
         section.innerHTML = `
-          <div class="flex items-center gap-2.5 mb-3">
-            <div class="w-7 h-7 rounded-lg ${group.iconBg} flex items-center justify-center shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="${group.icon}"></path></svg>
+          <div class="vtp-mod-section-head">
+            <div class="flex items-baseline gap-2.5 flex-wrap">
+              <h3 class="vtp-mod-section-title">${group.label}</h3>
+              <span class="vtp-mod-section-sub hidden sm:inline">${group.sub}</span>
             </div>
-            <h3 class="text-xs font-black text-[#475569] uppercase tracking-widest">${group.label}</h3>
-            <span class="text-[11px] text-[#94A3B8] font-bold tabular-nums">${groupModules.length}</span>
+            <span class="vtp-mod-section-count">${doneInGroup}/${groupModules.length} complete</span>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" data-group="${group.key}"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5" data-group="${group.key}"></div>
         `;
         const sectionGrid = section.querySelector(`[data-group="${group.key}"]`);
 
-        groupModules.forEach(m => {
+        groupModules.forEach((m, idx) => {
           const isRecommended = m.tracks.includes(studentTrack);
           if (isRecommended) totalRecCount++;
 
           const isCompleted = completedModules.includes(m.file);
           if (isRecommended && isCompleted) completedRecCount++;
 
+          const numStr = String(idx + 1).padStart(2, '0');
+          const diffLower = String(m.difficulty || '').toLowerCase();
+          const diffDot = diffLower.includes('hard') ? '#F43F5E' : (diffLower.includes('medium') ? '#F59E0B' : '#10B981');
+          const iconSpec = getModuleIconSpec(m.title, m.file, group.key);
+          const safeTitleJs = String(m.title || '').replace(/'/g, "\\'");
+
           const card = document.createElement('div');
-          card.className = `group relative bg-white border rounded-2xl p-5 shadow-xs hover:shadow-md transition flex flex-col ${isRecommended ? 'border-[#FACC15] ring-1 ring-[#FDE047]/60' : 'border-[#E5E7EB] hover:border-[#EAB308]'}`;
+          card.className = `vtp-mod-card${isCompleted ? ' is-done' : ''}`;
 
           card.innerHTML = `
-            ${isRecommended ? `<span class="absolute -top-2.5 right-3 text-[10px] font-black uppercase tracking-wide bg-[#FACC15] text-[#111827] px-2.5 py-0.5 rounded-full shadow-2xs border border-[#EAB308]">Recommended</span>` : ''}
-            <div class="flex items-start justify-between">
-              <div class="w-9 h-9 rounded-xl ${group.iconBg} flex items-center justify-center shrink-0">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:18px;height:18px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="${group.icon}"></path></svg>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <div class="vtp-mod-icon" data-tone="${iconSpec.tone}">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconSpec.svg}</svg>
+                </div>
+                <span class="vtp-mod-num">${numStr}</span>
+                ${isRecommended ? `<span class="vtp-mod-rec"><span style="width:5px;height:5px;border-radius:999px;background:currentColor;"></span>Recommended</span>` : ''}
               </div>
-              <button onclick="toggleStudentModuleComplete('${m.file}', this)" title="${isCompleted ? 'Mark incomplete' : 'Mark complete'}" class="w-6 h-6 rounded-full border flex items-center justify-center transition ${isCompleted ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-white border-[#D1D5DB] text-transparent hover:border-emerald-400'}">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+              <button type="button" onclick="toggleStudentModuleComplete('${m.file}', this)" title="${isCompleted ? 'Mark incomplete' : 'Mark complete'}" aria-label="${isCompleted ? 'Mark incomplete' : 'Mark complete'}" class="vtp-mod-check${isCompleted ? ' is-done' : ''}">
+                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px;"><path d="M2.5 7.2L5.6 10.2L11.5 3.8"/></svg>
               </button>
             </div>
-            <h4 class="font-bold text-sm text-[#111827] mt-3">${escapeHtml(m.title)}</h4>
-            <p class="text-xs text-[#6B7280] mt-1 leading-relaxed flex-1">${m.desc}</p>
-            <div class="mt-3 pt-3 border-t border-[#E5E7EB] flex items-center justify-between">
-              <span class="text-[11px] text-[#6B7280] font-semibold">${m.time} &middot; ${m.difficulty}</span>
-              <div class="flex items-center gap-3">
-                <button onclick="openErrorReportModal('Skill Vault', '${m.title}', '${m.file}')" class="text-[10px] font-bold text-[#9CA3AF] hover:text-rose-600 flex items-center gap-0.5 transition"><span>🚩</span></button>
-                <a href="${m.file}" target="_blank" class="text-xs font-extrabold text-[#111827] hover:text-[#A16207] underline decoration-[#FACC15] decoration-2 underline-offset-2">Open →</a>
+            <h4 class="vtp-mod-title">${escapeHtml(m.title)}</h4>
+            <p class="vtp-mod-desc">${m.desc}</p>
+            <div class="vtp-mod-footer">
+              <span class="vtp-mod-meta">
+                <span style="width:5px;height:5px;border-radius:999px;background:${diffDot};flex-shrink:0;"></span>
+                ${m.time} &middot; ${m.difficulty}
+              </span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openErrorReportModal('Skill Vault', '${safeTitleJs}', '${m.file}')" title="Report an issue" aria-label="Report an issue with ${escapeHtml(m.title)}" class="vtp-mod-flag">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+                </button>
+                <a href="${m.file}" target="_blank" class="vtp-mod-open">
+                  <span>${isCompleted ? 'Review' : 'Open'}</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
               </div>
             </div>
           `;
@@ -11138,43 +11542,48 @@
         if (isAccessExpiringSoon(s)) expiringCount++;
       });
 
-      const stageDotStyles = {
-        'Inquiry': 'bg-sky-500',
-        'Enrolled': 'bg-emerald-500',
-        'Mock Testing': 'bg-[#EAB308]',
-        'Exam Ready': 'bg-violet-500',
-        'Completed': 'bg-[#111827]',
+      const stageDotColors = {
+        'Inquiry': '#0EA5E9',
+        'Enrolled': '#10B981',
+        'Mock Testing': '#F59E0B',
+        'Exam Ready': '#8B5CF6',
+        'Completed': '#71717A',
       };
 
-      const chip = (label, count, active, onclick, extraCls, dotCls) => `
-        <button type="button" onclick="${onclick}" class="px-3 py-1.5 rounded-full text-[11px] font-bold border transition inline-flex items-center gap-1.5 whitespace-nowrap ${active
-          ? 'bg-[#FACC15] text-[#111827] border-[#EAB308] font-extrabold'
-          : (extraCls || 'bg-white text-[#4B5563] border-[#E5E7EB] hover:border-[#FACC15]')}">
-          ${dotCls ? `<span class="w-2 h-2 rounded-full ${dotCls}"></span>` : ''}
+      const stageTab = (label, count, active, onclick, dotHex) => `
+        <button type="button" onclick="${onclick}" class="crm-stage-tab${active ? ' is-active' : ''}">
+          ${dotHex ? `<span class="crm-stage-dot" style="background:${dotHex};"></span>` : ''}
           <span>${label}</span>
-          <span class="${active ? 'text-[#111827]/70' : 'text-[#9CA3AF]'} font-black tabular-nums">${count}</span>
+          <span class="crm-stage-count">${count}</span>
+        </button>`;
+
+      const attrBtn = (label, count, active, onclick, tone, svgPath) => `
+        <button type="button" onclick="${onclick}" data-tone="${tone}" class="crm-attr-btn${active ? ' is-active' : ''}${count > 0 ? ' has-items' : ''}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${svgPath}</svg>
+          <span>${label}</span>
+          <span class="crm-attr-num">${count}</span>
         </button>`;
 
       if (wrap) {
-        let html = chip('All Stages', crmStudents.length, crmStageFilter === 'all' && !crmFollowupOnly && crmAttrFilter === 'all', "setCRMStageFilter('all')");
+        let html = stageTab('All Stages', crmStudents.length, crmStageFilter === 'all' && !crmFollowupOnly && crmAttrFilter === 'all', "setCRMStageFilter('all')", '');
         CRM_STAGES.forEach(st => {
-          html += chip(st, counts[st], crmStageFilter === st && !crmFollowupOnly, `setCRMStageFilter('${st}')`, '', stageDotStyles[st]);
+          html += stageTab(st, counts[st], crmStageFilter === st && !crmFollowupOnly, `setCRMStageFilter('${st}')`, stageDotColors[st]);
         });
         wrap.innerHTML = html;
       }
 
       if (attrWrap) {
         let attrHtml = '';
-        attrHtml += chip('📞 Overdue / Due', dueCount, crmAttrFilter === 'overdue' || crmFollowupOnly, "setCRMAttrFilter('overdue')", 'bg-white text-rose-700 border-rose-200 hover:border-rose-400');
-        attrHtml += chip('💳 Unpaid', unpaidCount, crmAttrFilter === 'unpaid', "setCRMAttrFilter('unpaid')", 'bg-white text-[#854D0E] border-[#FDE047] hover:border-[#EAB308]');
-        attrHtml += chip('⚠️ At-Risk', riskCount, crmAttrFilter === 'at_risk', "setCRMAttrFilter('at_risk')", 'bg-white text-rose-700 border-rose-200 hover:border-rose-400');
+        attrHtml += attrBtn('Overdue / Due', dueCount, crmAttrFilter === 'overdue' || crmFollowupOnly, "setCRMAttrFilter('overdue')", 'rose', '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>');
+        attrHtml += attrBtn('Unpaid', unpaidCount, crmAttrFilter === 'unpaid', "setCRMAttrFilter('unpaid')", 'amber', '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>');
+        attrHtml += attrBtn('At-Risk', riskCount, crmAttrFilter === 'at_risk', "setCRMAttrFilter('at_risk')", 'rose', '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/>');
         if (expiringCount > 0 || crmAttrFilter === 'expiring') {
-          attrHtml += chip('⏳ Expiring ≤7d', expiringCount, crmAttrFilter === 'expiring', "setCRMAttrFilter('expiring')", 'bg-white text-amber-800 border-amber-200 hover:border-amber-400');
+          attrHtml += attrBtn('Expiring ≤7d', expiringCount, crmAttrFilter === 'expiring', "setCRMAttrFilter('expiring')", 'amber', '<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>');
         }
         const search = (document.getElementById('rosterSearch')?.value || '').trim();
         const statusFilter = document.getElementById('rosterStatusFilter')?.value || 'all';
         if (crmStageFilter !== 'all' || crmFollowupOnly || crmAttrFilter !== 'all' || search || statusFilter !== 'all') {
-          attrHtml += `<button type="button" onclick="clearCRMRosterFilters()" class="px-2.5 py-1.5 text-[11px] font-extrabold text-[#6B7280] hover:text-[#111827] underline">Clear</button>`;
+          attrHtml += `<button type="button" onclick="clearCRMRosterFilters()" class="crm-attr-reset">Reset</button>`;
         }
         attrWrap.innerHTML = attrHtml;
       }

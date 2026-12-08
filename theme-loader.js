@@ -1,9 +1,8 @@
 /**
- * ViATestPrep — Universal Theme Loader (Slate & Academic Cobalt)
- * --------------------------------------------------------------
- * Syncs all resource, lesson, UKVI, and PTE sub-pages with the main app's
- * saved theme preference (`viatestprep_theme`: 'light' | 'dark') using a
- * single unified Slate & Academic Cobalt palette.
+ * ViATestPrep — Universal Theme Loader (Daylight Slate & Vivid Cobalt)
+ * --------------------------------------------------------------------
+ * Applies one crisp, friendly, high-craft light design system across all
+ * resource, lesson, UKVI, and PTE sub-pages.
  *
  * Semantic colors (emerald = correct, rose = wrong, amber = warning) and
  * reading passage highlighter markers (.marker-yellow, etc.) are preserved.
@@ -14,108 +13,61 @@
 (function () {
   'use strict';
 
-  function resolveTheme() {
-    try {
-      var saved = localStorage.getItem('viatestprep_theme');
-      if (saved === 'dark' || saved === 'light') return saved;
-    } catch (e) {}
-    return 'light';
-  }
-
-  function applySubpageTheme(theme) {
-    var next = theme === 'dark' ? 'dark' : 'light';
+  function enforceLightTheme() {
     var root = document.documentElement;
-    root.setAttribute('data-vtp-theme', next);
-    root.classList.toggle('dark', next === 'dark');
-    root.classList.toggle('light', next === 'light');
+    root.setAttribute('data-vtp-theme', 'light');
+    root.classList.remove('dark');
+    root.classList.add('light');
     try {
-      localStorage.setItem('viatestprep_theme', next);
+      localStorage.removeItem('viatestprep_theme');
     } catch (e) {}
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', next === 'dark' ? '#0B0F19' : '#F4F6F9');
+      meta.setAttribute('content', '#F6F8FC');
     }
   }
 
-  // ---- 1. Instant Theme Application (no flash) ----
-  applySubpageTheme(resolveTheme());
+  enforceLightTheme();
 
-  // Keep open sub-pages synced if user toggles theme in another tab
-  window.addEventListener('storage', function (ev) {
-    if (ev.key === 'viatestprep_theme' && (ev.newValue === 'dark' || ev.newValue === 'light')) {
-      applySubpageTheme(ev.newValue);
-    }
-  });
+  // Safe no-op stubs in case any legacy inline handler references them
+  window.applyVtpTheme = enforceLightTheme;
+  window.toggleVtpTheme = enforceLightTheme;
 
-  // Expose helper so any sub-page button can toggle cleanly
-  window.applyVtpTheme = applySubpageTheme;
-  window.toggleVtpTheme = function () {
-    var cur = document.documentElement.getAttribute('data-vtp-theme') === 'dark' ? 'dark' : 'light';
-    applySubpageTheme(cur === 'dark' ? 'light' : 'dark');
-  };
-
-  // ---- 2. Inject Unified Slate & Academic Cobalt Stylesheet ----
+  // Inject Unified Daylight Slate & Vivid Cobalt Stylesheet
   var styleEl = document.createElement('style');
   styleEl.id = 'vtp-unified-theme-overrides';
   styleEl.textContent = `
-    /* ============================================================
-       LIGHT MODE — PAPER SLATE & ACADEMIC COBALT
-       ============================================================ */
     :root,
+    html,
     html.light,
     html[data-vtp-theme="light"] {
-      --vtp-bg: #FAFAFA;
+      color-scheme: light;
+      --vtp-bg: #F6F8FC;
       --vtp-surface: #FFFFFF;
-      --vtp-surface-subtle: #F4F4F5;
-      --vtp-ink: #09090B;
-      --vtp-ink-soft: #52525B;
-      --vtp-ink-muted: #71717A;
-      --vtp-border: rgba(9, 9, 11, 0.09);
-      --vtp-accent: #4F46E5;
-      --vtp-accent-hover: #4338CA;
-      --vtp-accent-text: #4338CA;
-      --vtp-accent-soft: #EEF2FF;
-      --vtp-accent-border: #C7D2FE;
+      --vtp-surface-subtle: #EEF2F7;
+      --vtp-ink: #0F172A;
+      --vtp-ink-soft: #475569;
+      --vtp-ink-muted: #64748B;
+      --vtp-border: rgba(15, 23, 42, 0.08);
+      --vtp-border-strong: rgba(15, 23, 42, 0.16);
+      --vtp-accent: #2563EB;
+      --vtp-accent-hover: #1D4ED8;
+      --vtp-accent-text: #1E40AF;
+      --vtp-accent-soft: #EFF6FF;
+      --vtp-accent-border: #BFDBFE;
       /* Map common lesson variables without breaking semantic --green / --terra */
       --paper: #FFFFFF !important;
-      --page-bg: #FAFAFA !important;
-      --ink: #09090B !important;
-      --soft: #52525B !important;
-      --line: rgba(9, 9, 11, 0.09) !important;
-      --accent: #4F46E5 !important;
-      --gold: #4F46E5 !important;
-      --blue: #4F46E5 !important;
+      --page-bg: #F6F8FC !important;
+      --ink: #0F172A !important;
+      --soft: #475569 !important;
+      --line: rgba(15, 23, 42, 0.08) !important;
+      --accent: #2563EB !important;
+      --navy: #1E3A8A !important;
+      --navy-d: #1D4ED8 !important;
+      --gold: #2563EB !important;
+      --blue: #2563EB !important;
       --green: #059669;
       --terra: #E11D48;
-    }
-
-    /* ============================================================
-       DARK MODE — OBSIDIAN & RESTRAINED INDIGO
-       ============================================================ */
-    html.dark,
-    html[data-vtp-theme="dark"] {
-      --vtp-bg: #09090B;
-      --vtp-surface: #111113;
-      --vtp-surface-subtle: #0C0C0E;
-      --vtp-ink: #FAFAFA;
-      --vtp-ink-soft: #A1A1AA;
-      --vtp-ink-muted: #71717A;
-      --vtp-border: rgba(255, 255, 255, 0.09);
-      --vtp-accent: #818CF8;
-      --vtp-accent-hover: #6366F1;
-      --vtp-accent-text: #A5B4FC;
-      --vtp-accent-soft: rgba(129, 140, 248, 0.12);
-      --vtp-accent-border: rgba(129, 140, 248, 0.28);
-      --paper: #111113 !important;
-      --page-bg: #09090B !important;
-      --ink: #FAFAFA !important;
-      --soft: #A1A1AA !important;
-      --line: rgba(255, 255, 255, 0.09) !important;
-      --accent: #818CF8 !important;
-      --gold: #818CF8 !important;
-      --blue: #A5B4FC !important;
-      --green: #34D399;
-      --terra: #FB7185;
     }
 
     /* ---- Base Canvas ---- */
@@ -135,15 +87,40 @@
       outline-offset: 2px !important;
     }
 
-    /* ---- Header & Footer ---- */
+    /* ---- Header, Lesson Sticky Toolbar & Footer ---- */
     html header,
     html header[class*="bg-black"],
     html header.bg-black\\/40,
     html .site-header,
-    html .topbar {
-      background: var(--vtp-surface) !important;
+    html .topbar,
+    html .toolbar {
+      background: rgba(255, 255, 255, 0.92) !important;
       border-bottom: 1px solid var(--vtp-border) !important;
       color: var(--vtp-ink) !important;
+      backdrop-filter: saturate(150%) blur(14px) !important;
+      -webkit-backdrop-filter: saturate(150%) blur(14px) !important;
+    }
+    html .toolbar .nav-step {
+      color: var(--vtp-ink-soft) !important;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 12px !important;
+      font-weight: 500;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    html .toolbar .nav-step:hover {
+      color: var(--vtp-accent-text) !important;
+      background: var(--vtp-accent-soft) !important;
+    }
+    html .chip {
+      background: var(--vtp-accent-soft) !important;
+      color: var(--vtp-accent-text) !important;
+      border: 1px solid var(--vtp-accent-border) !important;
+      border-radius: 7px !important;
+      letter-spacing: 0.06em !important;
+    }
+    html .badge {
+      border-radius: 7px !important;
     }
     html header h1,
     html header h2,
@@ -205,14 +182,11 @@
       border-color: var(--vtp-border) !important;
       color: var(--vtp-ink) !important;
     }
-    html.light :is(.card, .pillar, .case-card, .model-essay, .module-mock, .q-box, .audio-player-card) {
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04) !important;
-    }
-    html.dark :is(.card, .pillar, .case-card, .model-essay, .module-mock, .q-box, .audio-player-card) {
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+    html :is(.card, .pillar, .case-card, .model-essay, .module-mock, .q-box, .audio-player-card) {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 20px -12px rgba(15, 23, 42, 0.08) !important;
     }
 
-    /* Inputs & Selects in Dark/Light */
+    /* Inputs & Selects */
     html input[type="text"],
     html input[type="search"],
     html input[type="number"],
@@ -221,7 +195,7 @@
     html select,
     html .input-fill {
       background: var(--vtp-surface) !important;
-      border-color: var(--vtp-border) !important;
+      border-color: var(--vtp-border-strong) !important;
       color: var(--vtp-ink) !important;
     }
     html input:focus,
@@ -229,14 +203,14 @@
     html select:focus,
     html .input-fill:focus {
       border-color: var(--vtp-accent) !important;
-      box-shadow: 0 0 0 3px var(--vtp-accent-soft) !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
     }
     html option {
       background: var(--vtp-surface) !important;
       color: var(--vtp-ink) !important;
     }
 
-    /* ---- Primary Buttons & Play Controls (Cobalt + White Ink) ---- */
+    /* ---- Primary Buttons & Play Controls (Vivid Cobalt + White Ink) ---- */
     html button#playBtn,
     html .btn-primary,
     html .bg-\\[\\#FACC15\\],
@@ -245,9 +219,9 @@
     html .bg-yellow-400,
     html .bg-yellow-500 {
       background-color: var(--vtp-accent) !important;
-      border-color: var(--vtp-accent-hover) !important;
+      border-color: var(--vtp-accent) !important;
       color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24) !important;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.22), 0 6px 16px -6px rgba(37, 99, 235, 0.36) !important;
     }
     html button#playBtn:hover,
     html .btn-primary:hover,
@@ -255,6 +229,7 @@
     html .bg-\\[\\#facc15\\]:hover,
     html .bg-yellow-400:hover {
       background-color: var(--vtp-accent-hover) !important;
+      border-color: var(--vtp-accent-hover) !important;
       color: #FFFFFF !important;
     }
     html button[onclick="stopAudio()"] {
@@ -305,8 +280,8 @@
     /* ---- Blueprint Grid ---- */
     html .blueprint {
       background:
-        linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px) 0 0/24px 24px,
-        linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px) 0 0/24px 24px,
+        linear-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px) 0 0/24px 24px,
+        linear-gradient(90deg, rgba(37, 99, 235, 0.06) 1px, transparent 1px) 0 0/24px 24px,
         var(--vtp-surface) !important;
       border-color: var(--vtp-accent-border) !important;
       color: var(--vtp-ink) !important;
@@ -314,8 +289,8 @@
 
     /* ---- Modal Backdrop ---- */
     html .modal-backdrop {
-      background: rgba(11, 15, 25, 0.62) !important;
-      backdrop-filter: blur(4px) !important;
+      background: rgba(15, 23, 42, 0.45) !important;
+      backdrop-filter: blur(6px) !important;
     }
     html .modal-head {
       background: var(--vtp-surface) !important;
@@ -330,33 +305,33 @@
     }
     html .opt.correct {
       border-color: #10B981 !important;
-      background: rgba(16, 185, 129, 0.12) !important;
-      color: var(--green) !important;
+      background: #ECFDF5 !important;
+      color: #065F46 !important;
     }
     html .opt.wrong {
       border-color: #F43F5E !important;
-      background: rgba(244, 63, 94, 0.12) !important;
-      color: var(--terra) !important;
+      background: #FFF1F2 !important;
+      color: #9F1239 !important;
     }
     html .feedback.good {
-      border-color: #10B981 !important;
-      background: rgba(16, 185, 129, 0.09) !important;
+      border-color: #A7F3D0 !important;
+      background: #ECFDF5 !important;
     }
     html .feedback.bad {
-      border-color: #F43F5E !important;
-      background: rgba(244, 63, 94, 0.09) !important;
+      border-color: #FECDD3 !important;
+      background: #FFF1F2 !important;
     }
 
     /* ---- Badges ---- */
     html .badge[style*="terra"] {
-      background: rgba(244, 63, 94, 0.12) !important;
-      color: var(--terra) !important;
-      border: 1px solid rgba(244, 63, 94, 0.28) !important;
+      background: #FFF1F2 !important;
+      color: #BE123C !important;
+      border: 1px solid #FECDD3 !important;
     }
     html .badge[style*="green"] {
-      background: rgba(16, 185, 129, 0.12) !important;
-      color: var(--green) !important;
-      border: 1px solid rgba(16, 185, 129, 0.28) !important;
+      background: #ECFDF5 !important;
+      color: #047857 !important;
+      border: 1px solid #A7F3D0 !important;
     }
     html .badge[style*="gold"] {
       background: var(--vtp-accent-soft) !important;
@@ -453,84 +428,30 @@
     }
     html .q-nav-btn.flagged {
       border-color: #D97706 !important;
-      background: rgba(217, 119, 6, 0.12) !important;
-      color: #D97706 !important;
+      background: #FFFBEB !important;
+      color: #B45309 !important;
     }
 
     /* ---- Passage Highlight Markers (Preserved) ---- */
-    html.light .marker-yellow { background: linear-gradient(transparent 60%, rgba(250, 204, 21, 0.45) 60%) !important; }
-    html.dark  .marker-yellow { background: rgba(250, 204, 21, 0.25) !important; }
-    html .marker-pink  { background: linear-gradient(transparent 60%, rgba(244, 114, 182, 0.36) 60%) !important; }
-    html .marker-green { background: linear-gradient(transparent 60%, rgba(74, 222, 128, 0.36) 60%) !important; }
-    html .marker-blue  { background: linear-gradient(transparent 60%, rgba(96, 165, 250, 0.36) 60%) !important; }
+    html .marker-yellow { background: linear-gradient(transparent 62%, rgba(250, 204, 21, 0.42) 62%) !important; color: #0F172A !important; padding: 0 3px; border-radius: 2px; }
+    html .marker-pink   { background: linear-gradient(transparent 62%, rgba(244, 114, 182, 0.34) 62%) !important; }
+    html .marker-green  { background: linear-gradient(transparent 62%, rgba(74, 222, 128, 0.34) 62%) !important; }
+    html .marker-blue   { background: linear-gradient(transparent 62%, rgba(96, 165, 250, 0.34) 62%) !important; }
 
     /* ---- Essay Annotation Markers ---- */
-    html.light .annot-paraphrase { background-color: rgba(253, 224, 71, 0.32) !important; color: #854D0E !important; }
-    html.dark  .annot-paraphrase { background-color: rgba(250, 204, 21, 0.20) !important; color: #FDE047 !important; }
-    html.light .annot-thesis { background-color: rgba(96, 165, 250, 0.26) !important; color: #1E40AF !important; }
-    html.dark  .annot-thesis { background-color: rgba(59, 130, 246, 0.24) !important; color: #93C5FD !important; }
-    html.light .annot-topic { background-color: rgba(74, 222, 128, 0.26) !important; color: #166534 !important; }
-    html.dark  .annot-topic { background-color: rgba(16, 185, 129, 0.22) !important; color: #6EE7B7 !important; }
-    html.light .annot-cohesion { background-color: rgba(244, 114, 182, 0.26) !important; color: #9D174D !important; }
-    html.dark  .annot-cohesion { background-color: rgba(244, 114, 182, 0.22) !important; color: #F9A8D4 !important; }
-    html.light .annot-lexis { background-color: rgba(192, 132, 252, 0.26) !important; color: #6B21A8 !important; }
-    html.dark  .annot-lexis { background-color: rgba(168, 85, 247, 0.22) !important; color: #D8B4FE !important; }
+    html .annot-paraphrase { background-color: rgba(253, 224, 71, 0.32) !important; color: #854D0E !important; }
+    html .annot-thesis     { background-color: rgba(96, 165, 250, 0.24) !important; color: #1E40AF !important; }
+    html .annot-topic      { background-color: rgba(74, 222, 128, 0.24) !important; color: #166534 !important; }
+    html .annot-cohesion   { background-color: rgba(244, 114, 182, 0.24) !important; color: #9D174D !important; }
+    html .annot-lexis      { background-color: rgba(192, 132, 252, 0.24) !important; color: #6B21A8 !important; }
 
-    /* Hide legacy duplicate theme toggle buttons if page defines its own broken one */
+    /* Hide any legacy theme toggle buttons on standalone pages */
     #darkModeToggle,
-    .theme-toggle-btn {
+    #vtp-subpage-theme-btn,
+    .theme-toggle-btn,
+    [data-vtp-theme-btn] {
       display: none !important;
-    }
-
-    /* Tables in Dark Mode */
-    html.dark table,
-    html.dark th,
-    html.dark td {
-      border-color: var(--vtp-border) !important;
-    }
-    html.dark th {
-      background-color: var(--vtp-surface-subtle) !important;
-      color: var(--vtp-ink) !important;
-    }
-    html.dark code,
-    html.dark pre {
-      background-color: var(--vtp-surface-subtle) !important;
-      color: var(--vtp-ink) !important;
-      border-color: var(--vtp-border) !important;
     }
   `;
   document.head.appendChild(styleEl);
-
-  // ---- 3. Inject subtle floating theme toggle button on sub-pages ----
-  function mountFloatingToggle() {
-    if (!document.body || document.getElementById('vtp-subpage-theme-btn')) return;
-    var btn = document.createElement('button');
-    btn.id = 'vtp-subpage-theme-btn';
-    btn.type = 'button';
-    btn.setAttribute('aria-label', 'Toggle light and dark theme');
-    btn.style.cssText =
-      'position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:6px;' +
-      'padding:8px 12px;border-radius:999px;font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:700;' +
-      'cursor:pointer;background:var(--vtp-surface);color:var(--vtp-ink);border:1px solid var(--vtp-border);' +
-      'box-shadow:0 6px 20px rgba(15,23,42,0.14);transition:transform .15s,border-color .15s;';
-    function syncLabel() {
-      var isDark = document.documentElement.getAttribute('data-vtp-theme') === 'dark';
-      btn.textContent = isDark ? '☀ Light' : '☾ Dark';
-    }
-    syncLabel();
-    btn.addEventListener('click', function () {
-      window.toggleVtpTheme();
-      syncLabel();
-    });
-    window.addEventListener('storage', function (ev) {
-      if (ev.key === 'viatestprep_theme') syncLabel();
-    });
-    document.body.appendChild(btn);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountFloatingToggle);
-  } else {
-    mountFloatingToggle();
-  }
 })();

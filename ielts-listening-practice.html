@@ -6,26 +6,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IELTS Listening Test — ViATestPrep</title>
   <script>
-    (function(){try{var s=localStorage.getItem('viatestprep_theme');var t=(s==='dark'||s==='light')?s:'light';document.documentElement.setAttribute('data-vtp-theme',t);document.documentElement.classList.toggle('dark',t==='dark');document.documentElement.classList.toggle('light',t==='light');}catch(e){}})();
+    (function(){document.documentElement.setAttribute('data-vtp-theme','light');document.documentElement.classList.remove('dark');document.documentElement.classList.add('light');try{localStorage.removeItem('viatestprep_theme');}catch(e){}})();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     :root {
+      color-scheme: light;
       --paper: #FFFFFF;
-      --page-bg: #FAFAFA;
-      --ink: #09090B;
-      --ink-soft: #52525B;
-      --rule: rgba(9, 9, 11, 0.09);
-      --rule-soft: rgba(9, 9, 11, 0.05);
-      --accent: #4F46E5;
-      --accent-hover: #4338CA;
-      --accent-text: #4338CA;
-      --accent-soft: #EEF2FF;
-      --accent-border: #C7D2FE;
-      --gold: #4F46E5;
+      --page-bg: #F6F8FC;
+      --ink: #0F172A;
+      --ink-soft: #475569;
+      --rule: rgba(15, 23, 42, 0.09);
+      --rule-soft: rgba(15, 23, 42, 0.05);
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-text: #1E40AF;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+      --gold: #2563EB;
     }
-    body { background: var(--page-bg); color: var(--ink); font-family: "Inter", sans-serif; margin: 0; }
+    body { background: var(--page-bg); color: var(--ink); font-family: "Plus Jakarta Sans", system-ui, sans-serif; margin: 0; }
 
     .site-header {
       background: var(--paper); border-bottom: 1px solid var(--rule); height: 62px;

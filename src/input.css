@@ -1,3 +1,4 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.__vtp-never-dark, .__vtp-never-dark *));
 @source "../*.html";
 @source "../vtp-ui.js";
