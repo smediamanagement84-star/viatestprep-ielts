@@ -1,376 +1,536 @@
 /**
- * ViATestPrep — Universal Theme Loader
- * ------------------------------------
- * Injected into every sub-page to force the premium light color scheme
- * and apply high-contrast, premium styling across all preparation resources.
+ * ViATestPrep — Universal Theme Loader (Slate & Academic Cobalt)
+ * --------------------------------------------------------------
+ * Syncs all resource, lesson, UKVI, and PTE sub-pages with the main app's
+ * saved theme preference (`viatestprep_theme`: 'light' | 'dark') using a
+ * single unified Slate & Academic Cobalt palette.
+ *
+ * Semantic colors (emerald = correct, rose = wrong, amber = warning) and
+ * reading passage highlighter markers (.marker-yellow, etc.) are preserved.
  *
  * © 2026 ViATestPrep. All Rights Reserved.
  */
 
-(function() {
+(function () {
   'use strict';
 
+  function resolveTheme() {
+    try {
+      var saved = localStorage.getItem('viatestprep_theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch (e) {}
+    return 'light';
+  }
+
+  function applySubpageTheme(theme) {
+    var next = theme === 'dark' ? 'dark' : 'light';
+    var root = document.documentElement;
+    root.setAttribute('data-vtp-theme', next);
+    root.classList.toggle('dark', next === 'dark');
+    root.classList.toggle('light', next === 'light');
+    try {
+      localStorage.setItem('viatestprep_theme', next);
+    } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', next === 'dark' ? '#0B0F19' : '#F4F6F9');
+    }
+  }
+
   // ---- 1. Instant Theme Application (no flash) ----
-  // Force light mode globally to maintain a single, highly readable premium color scheme
-  document.documentElement.classList.add('light');
-  document.documentElement.classList.remove('dark');
-  localStorage.setItem('theme', 'light');
+  applySubpageTheme(resolveTheme());
 
-  // ---- 2. Inject Light Mode CSS Overrides ----
-  var lightCSS = document.createElement('style');
-  lightCSS.id = 'vtp-light-mode-overrides';
-  lightCSS.textContent = `
-    /* === VTP Universal Light Mode Overrides === */
-    /* NOTE: --paper/--ink/--line/--soft/--blue/--terra/--gold/--green are intentionally
-       NOT forced here anymore. Every page now defines its own paper/ink/accent/gold
-       values (maroon #7a2331 + gold #a8792f house palette) to match the rest of the
-       site, and forcing shared values here with !important previously fought those
-       per-page definitions - most visibly, forcing --green globally broke the
-       semantic "correct answer = green" feedback color on quiz pages that reuse
-       --green for both their brand accent and answer-checking UI. */
+  // Keep open sub-pages synced if user toggles theme in another tab
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === 'viatestprep_theme' && (ev.newValue === 'dark' || ev.newValue === 'light')) {
+      applySubpageTheme(ev.newValue);
+    }
+  });
+
+  // Expose helper so any sub-page button can toggle cleanly
+  window.applyVtpTheme = applySubpageTheme;
+  window.toggleVtpTheme = function () {
+    var cur = document.documentElement.getAttribute('data-vtp-theme') === 'dark' ? 'dark' : 'light';
+    applySubpageTheme(cur === 'dark' ? 'light' : 'dark');
+  };
+
+  // ---- 2. Inject Unified Slate & Academic Cobalt Stylesheet ----
+  var styleEl = document.createElement('style');
+  styleEl.id = 'vtp-unified-theme-overrides';
+  styleEl.textContent = `
+    /* ============================================================
+       LIGHT MODE — PAPER SLATE & ACADEMIC COBALT
+       ============================================================ */
+    :root,
     html.light,
-    :root {
-      --paper: #ffffff !important;
-      --ink: #111827 !important;
+    html[data-vtp-theme="light"] {
+      --vtp-bg: #F4F6F9;
+      --vtp-surface: #FFFFFF;
+      --vtp-surface-subtle: #F8FAFC;
+      --vtp-ink: #0F172A;
+      --vtp-ink-soft: #475569;
+      --vtp-ink-muted: #64748B;
+      --vtp-border: #E2E8F0;
+      --vtp-accent: #2563EB;
+      --vtp-accent-hover: #1D4ED8;
+      --vtp-accent-text: #1D4ED8;
+      --vtp-accent-soft: #EFF6FF;
+      --vtp-accent-border: #BFDBFE;
+      /* Map common lesson variables without breaking semantic --green / --terra */
+      --paper: #FFFFFF !important;
+      --page-bg: #F4F6F9 !important;
+      --ink: #0F172A !important;
+      --soft: #475569 !important;
+      --line: #E2E8F0 !important;
+      --accent: #2563EB !important;
+      --gold: #2563EB !important;
+      --blue: #2563EB !important;
+      --green: #059669;
+      --terra: #E11D48;
     }
 
-    html.light body,
-    html.light {
-      background: #fafafa !important;
-      color: #111827 !important;
+    /* ============================================================
+       DARK MODE — MIDNIGHT SLATE & ACADEMIC COBALT
+       ============================================================ */
+    html.dark,
+    html[data-vtp-theme="dark"] {
+      --vtp-bg: #0B0F19;
+      --vtp-surface: #111827;
+      --vtp-surface-subtle: #0E1422;
+      --vtp-ink: #F1F5F9;
+      --vtp-ink-soft: #CBD5E1;
+      --vtp-ink-muted: #94A3B8;
+      --vtp-border: rgba(148, 163, 184, 0.16);
+      --vtp-accent: #3B82F6;
+      --vtp-accent-hover: #2563EB;
+      --vtp-accent-text: #60A5FA;
+      --vtp-accent-soft: rgba(59, 130, 246, 0.14);
+      --vtp-accent-border: rgba(96, 165, 250, 0.32);
+      --paper: #111827 !important;
+      --page-bg: #0B0F19 !important;
+      --ink: #F1F5F9 !important;
+      --soft: #CBD5E1 !important;
+      --line: rgba(148, 163, 184, 0.16) !important;
+      --accent: #3B82F6 !important;
+      --gold: #3B82F6 !important;
+      --blue: #60A5FA !important;
+      --green: #34D399;
+      --terra: #FB7185;
     }
 
-    /* Header & Footer Navigation in Mock Simulator (Clean, professional look) */
-    html.light header,
-    html.light header[class*="bg-black"],
-    html.light header.bg-black\/40 {
-      background: #ffffff !important;
-      border-bottom: 1px solid #e5e7eb !important;
-      color: #111827 !important;
-    }
-    html.light header h2,
-    html.light header span,
-    html.light header a,
-    html.light header div {
-      color: #111827 !important;
-    }
-    html.light header a[class*="bg-white"],
-    html.light header div[class*="bg-white"],
-    html.light header button[class*="bg-white"] {
-      background: #fefce8 !important;
-      border: 1px solid #fde047 !important;
-      color: #111827 !important;
-    }
-    html.light header a[class*="bg-white"]:hover,
-    html.light header button[class*="bg-white"]:hover {
-      background: #fef08a !important;
-    }
-    html.light header span[class*="text-purple-400"] {
-      color: #a16207 !important;
-    }
-    html.light header .timer-pill,
-    html.light header span#timerText {
-      color: #854d0e !important;
+    /* ---- Base Canvas ---- */
+    html,
+    body {
+      background: var(--vtp-bg) !important;
+      color: var(--vtp-ink) !important;
     }
 
-    /* Main Content Layout Panels */
-    html.light .audio-pane,
-    html.light .passage-pane {
-      background: #fafafa !important;
-      border-right: 1px solid #e5e7eb !important;
-    }
-    html.light .questions-pane {
-      background: #fafafa !important;
-    }
-
-    /* Bottom Nav Tray in Simulator */
-    html.light footer,
-    html.light div[class*="border-t"][class*="bg-black"] {
-      background: #ffffff !important;
-      border-top: 1px solid #e5e7eb !important;
-      color: #111827 !important;
+    /* ---- Focus Ring ---- */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--vtp-accent) !important;
+      outline-offset: 2px !important;
     }
 
-    /* Audio Player Control Card (Light theme styling) */
-    html.light .audio-player-card {
-      background: #ffffff !important;
-      border: 1px solid #e5e7eb !important;
-      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.04) !important;
+    /* ---- Header & Footer ---- */
+    html header,
+    html header[class*="bg-black"],
+    html header.bg-black\\/40,
+    html .site-header,
+    html .topbar {
+      background: var(--vtp-surface) !important;
+      border-bottom: 1px solid var(--vtp-border) !important;
+      color: var(--vtp-ink) !important;
     }
-    html.light .audio-player-card select,
-    html.light .audio-player-card option {
-      background: #ffffff !important;
-      color: #111827 !important;
+    html header h1,
+    html header h2,
+    html header span,
+    html header a,
+    html header div {
+      color: var(--vtp-ink) !important;
     }
-    html.light button#playBtn {
-      background-color: #facc15 !important;
-      color: #111827 !important;
-      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.25) !important;
+    html header a[class*="bg-white"],
+    html header div[class*="bg-white"],
+    html header button[class*="bg-white"] {
+      background: var(--vtp-accent-soft) !important;
+      border: 1px solid var(--vtp-accent-border) !important;
+      color: var(--vtp-accent-text) !important;
     }
-    html.light button#playBtn:hover {
-      background-color: #eab308 !important;
+    html header a[class*="bg-white"]:hover,
+    html header button[class*="bg-white"]:hover {
+      background: var(--vtp-accent) !important;
+      border-color: var(--vtp-accent) !important;
+      color: #FFFFFF !important;
     }
-    html.light button[onclick="stopAudio()"] {
-      background: #f3f4f6 !important;
-      border: 1px solid #e5e7eb !important;
-      color: #374151 !important;
+    html header span[class*="text-purple-400"] {
+      color: var(--vtp-accent-text) !important;
     }
-    html.light button[onclick="stopAudio()"]:hover {
-      background: #e5e7eb !important;
-      color: #111827 !important;
-    }
-    html.light .audio-player-card div[class*="bg-black/20"] {
-      background: #fefce8 !important;
-      border: 1px solid #fde047 !important;
-    }
-    html.light .audio-player-card span[class*="text-stone-500"] {
-      color: #4b5563 !important;
-    }
-    html.light #audioSpeed {
-      color: #111827 !important;
-    }
-    html.light #audioSpeed option {
-      background: #ffffff !important;
-      color: #111827 !important;
-    }
-    html.light input[type="range"]#audioTimeline {
-      background: rgba(17, 24, 39, 0.08) !important;
-    }
-    html.light #currentTime,
-    html.light #totalDuration {
-      color: #6b7280 !important;
+    html footer,
+    html div[class*="border-t"][class*="bg-black"] {
+      background: var(--vtp-surface) !important;
+      border-top: 1px solid var(--vtp-border) !important;
+      color: var(--vtp-ink) !important;
     }
 
-    /* Simulator Warnings & Tips */
-    html.light div[class*="bg-teal-500/8"],
-    html.light div[class*="border-teal-500"],
-    html.light div[class*="text-teal-200"],
-    html.light .instruction-box,
-    html.light div[class*="bg-teal-500/10"] {
-      background-color: #fefce8 !important;
-      border-color: #fde047 !important;
-      color: #854d0e !important;
-    }
-    html.light div[class*="bg-teal-500/8"] strong,
-    html.light div[class*="bg-teal-500/8"] span,
-    html.light .instruction-box *,
-    html.light div[class*="bg-teal-500/10"] * {
-      color: #713f12 !important;
+    /* ---- Layout Panes ---- */
+    html .audio-pane,
+    html .passage-pane,
+    html .questions-pane {
+      background: var(--vtp-bg) !important;
+      border-color: var(--vtp-border) !important;
     }
 
-    /* Hide all theme toggles */
+    /* ---- Cards, Panels, Modals, Inputs ---- */
+    html .card,
+    html .pillar,
+    html .case-card,
+    html .model-essay,
+    html .modal-box,
+    html .tpl-input,
+    html .tpl-tab,
+    html .btn-ghost,
+    html .opt,
+    html .formula,
+    html .tpl-meta,
+    html .tpl-starter-prefix,
+    html .tpl-word-count,
+    html [class*="card"],
+    html .module-mock,
+    html .q-box,
+    html .audio-player-card {
+      background: var(--vtp-surface) !important;
+      border-color: var(--vtp-border) !important;
+      color: var(--vtp-ink) !important;
+    }
+    html.light :is(.card, .pillar, .case-card, .model-essay, .module-mock, .q-box, .audio-player-card) {
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04) !important;
+    }
+    html.dark :is(.card, .pillar, .case-card, .model-essay, .module-mock, .q-box, .audio-player-card) {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+    }
+
+    /* Inputs & Selects in Dark/Light */
+    html input[type="text"],
+    html input[type="search"],
+    html input[type="number"],
+    html input[type="email"],
+    html textarea,
+    html select,
+    html .input-fill {
+      background: var(--vtp-surface) !important;
+      border-color: var(--vtp-border) !important;
+      color: var(--vtp-ink) !important;
+    }
+    html input:focus,
+    html textarea:focus,
+    html select:focus,
+    html .input-fill:focus {
+      border-color: var(--vtp-accent) !important;
+      box-shadow: 0 0 0 3px var(--vtp-accent-soft) !important;
+    }
+    html option {
+      background: var(--vtp-surface) !important;
+      color: var(--vtp-ink) !important;
+    }
+
+    /* ---- Primary Buttons & Play Controls (Cobalt + White Ink) ---- */
+    html button#playBtn,
+    html .btn-primary,
+    html .bg-\\[\\#FACC15\\],
+    html .bg-\\[\\#facc15\\],
+    html .bg-\\[\\#eab308\\],
+    html .bg-yellow-400,
+    html .bg-yellow-500 {
+      background-color: var(--vtp-accent) !important;
+      border-color: var(--vtp-accent-hover) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24) !important;
+    }
+    html button#playBtn:hover,
+    html .btn-primary:hover,
+    html .bg-\\[\\#FACC15\\]:hover,
+    html .bg-\\[\\#facc15\\]:hover,
+    html .bg-yellow-400:hover {
+      background-color: var(--vtp-accent-hover) !important;
+      color: #FFFFFF !important;
+    }
+    html button[onclick="stopAudio()"] {
+      background: var(--vtp-surface-subtle) !important;
+      border: 1px solid var(--vtp-border) !important;
+      color: var(--vtp-ink-soft) !important;
+    }
+
+    /* ---- Soft Accent Banners, Instruction Boxes & Timers ---- */
+    html .timer-pill {
+      background: var(--vtp-accent-soft) !important;
+      color: var(--vtp-accent-text) !important;
+      border: 1px solid var(--vtp-accent-border) !important;
+    }
+    html header .timer-pill,
+    html header span#timerText {
+      color: var(--vtp-accent-text) !important;
+    }
+    html div[class*="bg-teal-500/8"],
+    html div[class*="border-teal-500"],
+    html div[class*="text-teal-200"],
+    html .instruction-box,
+    html div[class*="bg-teal-500/10"],
+    html .audio-player-card div[class*="bg-black/20"],
+    html .feedback.tip,
+    html .bg-\\[\\#fefce8\\],
+    html .bg-\\[\\#fef9c3\\],
+    html .bg-\\[\\#FEFCE8\\],
+    html .bg-\\[\\#FEF9C3\\],
+    html .bg-yellow-50,
+    html .bg-yellow-100 {
+      background-color: var(--vtp-accent-soft) !important;
+      border-color: var(--vtp-accent-border) !important;
+      color: var(--vtp-ink) !important;
+    }
+    html .instruction-box strong,
+    html .instruction-box a,
+    html .text-\\[\\#854d0e\\],
+    html .text-\\[\\#a16207\\],
+    html .text-\\[\\#854D0E\\],
+    html .text-\\[\\#A16207\\],
+    html .text-yellow-600,
+    html .text-yellow-700,
+    html .text-yellow-800 {
+      color: var(--vtp-accent-text) !important;
+    }
+
+    /* ---- Blueprint Grid ---- */
+    html .blueprint {
+      background:
+        linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px) 0 0/24px 24px,
+        linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px) 0 0/24px 24px,
+        var(--vtp-surface) !important;
+      border-color: var(--vtp-accent-border) !important;
+      color: var(--vtp-ink) !important;
+    }
+
+    /* ---- Modal Backdrop ---- */
+    html .modal-backdrop {
+      background: rgba(11, 15, 25, 0.62) !important;
+      backdrop-filter: blur(4px) !important;
+    }
+    html .modal-head {
+      background: var(--vtp-surface) !important;
+      border-bottom: 1px solid var(--vtp-border) !important;
+      color: var(--vtp-ink) !important;
+    }
+
+    /* ---- Quiz Options & Semantic Feedback ---- */
+    html .opt:hover {
+      background: var(--vtp-accent-soft) !important;
+      border-color: var(--vtp-accent) !important;
+    }
+    html .opt.correct {
+      border-color: #10B981 !important;
+      background: rgba(16, 185, 129, 0.12) !important;
+      color: var(--green) !important;
+    }
+    html .opt.wrong {
+      border-color: #F43F5E !important;
+      background: rgba(244, 63, 94, 0.12) !important;
+      color: var(--terra) !important;
+    }
+    html .feedback.good {
+      border-color: #10B981 !important;
+      background: rgba(16, 185, 129, 0.09) !important;
+    }
+    html .feedback.bad {
+      border-color: #F43F5E !important;
+      background: rgba(244, 63, 94, 0.09) !important;
+    }
+
+    /* ---- Badges ---- */
+    html .badge[style*="terra"] {
+      background: rgba(244, 63, 94, 0.12) !important;
+      color: var(--terra) !important;
+      border: 1px solid rgba(244, 63, 94, 0.28) !important;
+    }
+    html .badge[style*="green"] {
+      background: rgba(16, 185, 129, 0.12) !important;
+      color: var(--green) !important;
+      border: 1px solid rgba(16, 185, 129, 0.28) !important;
+    }
+    html .badge[style*="gold"] {
+      background: var(--vtp-accent-soft) !important;
+      color: var(--vtp-accent-text) !important;
+      border: 1px solid var(--vtp-accent-border) !important;
+    }
+
+    /* ---- Passage & Text Contrast ---- */
+    html .q-box p,
+    html .instruction-box p {
+      color: var(--vtp-ink) !important;
+    }
+    html #passageContent p,
+    html #passageContent span,
+    html #passageContent li {
+      color: var(--vtp-ink-soft) !important;
+    }
+    html #passageContent h1,
+    html #passageContent h2,
+    html #passageContent h3,
+    html #passageContent strong {
+      color: var(--vtp-ink) !important;
+    }
+
+    /* Tailwind Utility Harmony */
+    html .text-stone-500, html .text-stone-600, html .text-stone-700,
+    html .text-gray-500, html .text-gray-600, html .text-gray-700,
+    html .text-slate-500, html .text-slate-600, html .text-slate-700 {
+      color: var(--vtp-ink-soft) !important;
+    }
+    html .text-stone-800, html .text-stone-900,
+    html .text-gray-800, html .text-gray-900,
+    html .text-slate-800, html .text-slate-900 {
+      color: var(--vtp-ink) !important;
+    }
+    html .bg-white {
+      background-color: var(--vtp-surface) !important;
+    }
+    html .bg-gray-50, html .bg-gray-100,
+    html .bg-stone-50, html .bg-stone-100,
+    html .bg-slate-50, html .bg-slate-100 {
+      background-color: var(--vtp-surface-subtle) !important;
+    }
+    html .border,
+    html .border-gray-200,
+    html .border-stone-200,
+    html .border-slate-200,
+    html .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+      border-color: var(--vtp-border) !important;
+    }
+
+    /* ---- Active MCQ / TFNG Controls ---- */
+    html button[onclick*="selectOption"] {
+      background-color: var(--vtp-surface) !important;
+      border-color: var(--vtp-border) !important;
+      color: var(--vtp-ink-soft) !important;
+    }
+    html button[onclick*="selectOption"]:hover {
+      background-color: var(--vtp-accent-soft) !important;
+      border-color: var(--vtp-accent) !important;
+      color: var(--vtp-ink) !important;
+    }
+    html button[onclick*="selectOption"][class*="bg-purple-600/30"] {
+      background-color: var(--vtp-accent-soft) !important;
+      border-color: var(--vtp-accent) !important;
+      color: var(--vtp-ink) !important;
+      font-weight: 700 !important;
+    }
+    html button[onclick*="selectOption"][class*="bg-purple-600/30"] span {
+      color: var(--vtp-accent-text) !important;
+    }
+    html button[onclick*="selectOption"][class*="bg-purple-600"]:not([class*="/30"]) {
+      background-color: var(--vtp-accent) !important;
+      border-color: var(--vtp-accent-hover) !important;
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+    }
+
+    /* ---- Bottom Nav Tray ---- */
+    html .q-nav-btn {
+      background: var(--vtp-surface) !important;
+      border-color: var(--vtp-border) !important;
+      color: var(--vtp-ink-soft) !important;
+    }
+    html .q-nav-btn.current {
+      border-color: var(--vtp-accent) !important;
+      color: var(--vtp-accent-text) !important;
+      box-shadow: 0 0 0 2px var(--vtp-accent-soft) !important;
+    }
+    html .q-nav-btn.answered {
+      background: var(--vtp-accent-soft) !important;
+      border-color: var(--vtp-accent) !important;
+      color: var(--vtp-accent-text) !important;
+    }
+    html .q-nav-btn.flagged {
+      border-color: #D97706 !important;
+      background: rgba(217, 119, 6, 0.12) !important;
+      color: #D97706 !important;
+    }
+
+    /* ---- Passage Highlight Markers (Preserved) ---- */
+    html.light .marker-yellow { background: linear-gradient(transparent 60%, rgba(250, 204, 21, 0.45) 60%) !important; }
+    html.dark  .marker-yellow { background: rgba(250, 204, 21, 0.25) !important; }
+    html .marker-pink  { background: linear-gradient(transparent 60%, rgba(244, 114, 182, 0.36) 60%) !important; }
+    html .marker-green { background: linear-gradient(transparent 60%, rgba(74, 222, 128, 0.36) 60%) !important; }
+    html .marker-blue  { background: linear-gradient(transparent 60%, rgba(96, 165, 250, 0.36) 60%) !important; }
+
+    /* ---- Essay Annotation Markers ---- */
+    html.light .annot-paraphrase { background-color: rgba(253, 224, 71, 0.32) !important; color: #854D0E !important; }
+    html.dark  .annot-paraphrase { background-color: rgba(250, 204, 21, 0.20) !important; color: #FDE047 !important; }
+    html.light .annot-thesis { background-color: rgba(96, 165, 250, 0.26) !important; color: #1E40AF !important; }
+    html.dark  .annot-thesis { background-color: rgba(59, 130, 246, 0.24) !important; color: #93C5FD !important; }
+    html.light .annot-topic { background-color: rgba(74, 222, 128, 0.26) !important; color: #166534 !important; }
+    html.dark  .annot-topic { background-color: rgba(16, 185, 129, 0.22) !important; color: #6EE7B7 !important; }
+    html.light .annot-cohesion { background-color: rgba(244, 114, 182, 0.26) !important; color: #9D174D !important; }
+    html.dark  .annot-cohesion { background-color: rgba(244, 114, 182, 0.22) !important; color: #F9A8D4 !important; }
+    html.light .annot-lexis { background-color: rgba(192, 132, 252, 0.26) !important; color: #6B21A8 !important; }
+    html.dark  .annot-lexis { background-color: rgba(168, 85, 247, 0.22) !important; color: #D8B4FE !important; }
+
+    /* Hide legacy duplicate theme toggle buttons if page defines its own broken one */
     #darkModeToggle,
-    .theme-toggle-btn,
-    .vtp-theme-toggle {
+    .theme-toggle-btn {
       display: none !important;
     }
 
-    /* Standard Card & Element Styling for Light Theme */
-    html.light .card,
-    html.light .pillar,
-    html.light .case-card,
-    html.light .model-essay,
-    html.light .modal-box,
-    html.light .tpl-input,
-    html.light .tpl-tab,
-    html.light .btn-ghost,
-    html.light .opt,
-    html.light .formula,
-    html.light .tpl-meta,
-    html.light .tpl-starter-prefix,
-    html.light .tpl-word-count,
-    html.light [class*="card"],
-    html.light .module-mock,
-    html.light .q-box {
-      background: #ffffff !important;
-      border-color: var(--line) !important;
-      color: var(--ink) !important;
-      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.03) !important;
+    /* Tables in Dark Mode */
+    html.dark table,
+    html.dark th,
+    html.dark td {
+      border-color: var(--vtp-border) !important;
     }
-
-    /* Modal Styling */
-    html.light .modal-backdrop {
-      background: rgba(17, 24, 39, 0.45) !important;
-      backdrop-filter: blur(4px) !important;
+    html.dark th {
+      background-color: var(--vtp-surface-subtle) !important;
+      color: var(--vtp-ink) !important;
     }
-    html.light .modal-head {
-      background: #ffffff !important;
-      border-bottom: 1px solid var(--line) !important;
-      color: var(--ink) !important;
-    }
-
-    /* Premium Blueprint Grid Override */
-    html.light .blueprint {
-      background: linear-gradient(rgba(234, 179, 8, 0.07) 1px, transparent 1px) 0 0/24px 24px,
-                  linear-gradient(90deg, rgba(234, 179, 8, 0.07) 1px, transparent 1px) 0 0/24px 24px,
-                  #ffffff !important;
-      border-color: #eab308 !important;
-      color: var(--ink) !important;
-    }
-
-    /* Option states in lessons */
-    html.light .opt:hover {
-      background: #fefce8 !important;
-      border-color: #eab308 !important;
-    }
-    html.light .opt.correct {
-      border-color: var(--green) !important;
-      background: rgba(5, 150, 105, 0.06) !important;
-      color: var(--green) !important;
-    }
-    html.light .opt.wrong {
-      border-color: var(--terra) !important;
-      background: rgba(234, 88, 12, 0.06) !important;
-      color: var(--terra) !important;
-    }
-
-    /* Feedbacks in lessons */
-    html.light .feedback.good { border-color: var(--green) !important; background: rgba(5, 150, 105, 0.04) !important; }
-    html.light .feedback.bad { border-color: var(--terra) !important; background: rgba(234, 88, 12, 0.04) !important; }
-    html.light .feedback.tip { border-color: var(--gold) !important; background: #fefce8 !important; }
-
-    /* Badges */
-    html.light .badge[style*="var(--terra)"],
-    html.light .badge[style*="terra"] {
-      background: rgba(234, 88, 12, 0.08) !important;
-      color: #c2410c !important;
-      border: 1px solid rgba(234, 88, 12, 0.15) !important;
-    }
-    html.light .badge[style*="var(--green)"],
-    html.light .badge[style*="green"] {
-      background: rgba(5, 150, 105, 0.08) !important;
-      color: #047857 !important;
-      border: 1px solid rgba(5, 150, 105, 0.15) !important;
-    }
-    html.light .badge[style*="var(--gold)"],
-    html.light .badge[style*="gold"] {
-      background: #fef9c3 !important;
-      color: #854d0e !important;
-      border: 1px solid #fde047 !important;
-    }
-
-    /* Question box and passage text visibility overrides */
-    html.light .q-box p,
-    html.light .instruction-box p {
-      color: #111827 !important;
-    }
-    
-    html.light #passageContent p,
-    html.light #passageContent span,
-    html.light #passageContent li {
-      color: #374151 !important;
-    }
-    html.light #passageContent h1,
-    html.light #passageContent h2,
-    html.light #passageContent h3,
-    html.light #passageContent strong {
-      color: #111827 !important;
-    }
-
-    /* Sub-page text contrast adjustments */
-    html.light .text-stone-500, html.light .text-stone-600, html.light .text-stone-700 { color: #4b5563 !important; }
-    html.light .text-stone-800, html.light .text-stone-900 { color: #111827 !important; }
-    html.light .text-gray-500, html.light .text-gray-600, html.light .text-gray-700 { color: #4b5563 !important; }
-    html.light .text-gray-800, html.light .text-gray-900 { color: #111827 !important; }
-    html.light .text-slate-500, html.light .text-slate-600, html.light .text-slate-700 { color: #4b5563 !important; }
-
-    /* Background overrides for Tailwind utility classes */
-    html.light .bg-white { background-color: #ffffff !important; }
-    html.light .bg-gray-50, html.light .bg-gray-100, html.light .bg-stone-50, html.light .bg-stone-100 { background-color: #fafafa !important; }
-    html.light .bg-slate-50, html.light .bg-slate-100 { background-color: #fafafa !important; }
-
-    html.light .border, html.light .border-gray-200, html.light .border-stone-200, html.light .border-slate-200 {
-      border-color: #e5e7eb !important;
-    }
-    html.light .divide-gray-200 > :not([hidden]) ~ :not([hidden]) { border-color: #e5e7eb !important; }
-
-    html.light .shadow-sm, html.light .shadow-md, html.light .shadow-lg {
-      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.04) !important;
-    }
-
-    html.light .timer-pill {
-      background: #fef9c3 !important;
-      color: #854d0e !important;
-      border-color: #fde047 !important;
-    }
-
-    /* Highlight Marker Overrides */
-    html.light .marker-yellow { background: linear-gradient(transparent 60%, rgba(250, 204, 21, 0.45) 60%) !important; }
-    html.light .marker-pink { background: linear-gradient(transparent 60%, rgba(244, 114, 182, 0.4) 60%) !important; }
-    html.light .marker-green { background: linear-gradient(transparent 60%, rgba(74, 222, 128, 0.4) 60%) !important; }
-    html.light .marker-blue { background: linear-gradient(transparent 60%, rgba(96, 165, 250, 0.4) 60%) !important; }
-
-    /* Annotation Contrast Overrides */
-    html.light .annot-paraphrase { background-color: rgba(253, 224, 71, 0.35) !important; color: #854d0e !important; }
-    html.light .annot-thesis { background-color: rgba(96, 165, 250, 0.3) !important; color: #1e40af !important; }
-    html.light .annot-topic { background-color: rgba(74, 222, 128, 0.3) !important; color: #166534 !important; }
-    html.light .annot-cohesion { background-color: rgba(244, 114, 182, 0.3) !important; color: #9d174d !important; }
-    html.light .annot-lexis { background-color: rgba(192, 132, 252, 0.3) !important; color: #6b21a8 !important; }
-
-    /* Selected Option Highlights in MCQ */
-    html.light button[onclick*="selectOption"] {
-      background-color: #ffffff !important;
-      border-color: #e5e7eb !important;
-      color: #374151 !important;
-    }
-    html.light button[onclick*="selectOption"]:hover {
-      background-color: #fefce8 !important;
-      border-color: #eab308 !important;
-    }
-    
-    /* MCQ Selected (Vibrant Sun Yellow Highlight) */
-    html.light button[onclick*="selectOption"][class*="bg-purple-600/30"] {
-      background-color: #fef9c3 !important;
-      border-color: #eab308 !important;
-      color: #111827 !important;
-      font-weight: 700 !important;
-      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.16) !important;
-    }
-    html.light button[onclick*="selectOption"][class*="bg-purple-600/30"] span {
-      color: #854d0e !important;
-    }
-
-    /* TFNG Selected (Sun Yellow / Ink high-contrast active state) */
-    html.light button[onclick*="selectOption"][class*="bg-purple-600"]:not([class*="/30"]) {
-      background-color: #facc15 !important;
-      border-color: #eab308 !important;
-      color: #111827 !important;
-      font-weight: 700 !important;
-      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.22) !important;
-    }
-
-    /* Input blanks in mock simulator */
-    html.light .input-fill {
-      background: #ffffff !important;
-      border-color: #d1d5db !important;
-      color: #111827 !important;
-    }
-    html.light .input-fill:focus {
-      border-color: #eab308 !important;
-      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25) !important;
-    }
-
-    /* Bottom Nav Tray Buttons */
-    html.light .q-nav-btn {
-      background: #ffffff !important;
-      border-color: #e5e7eb !important;
-      color: #374151 !important;
-    }
-    html.light .q-nav-btn.current {
-      border-color: #eab308 !important;
-      color: #111827 !important;
-      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35) !important;
-    }
-    html.light .q-nav-btn.answered {
-      background: #fef9c3 !important;
-      border-color: #eab308 !important;
-      color: #111827 !important;
-    }
-    html.light .q-nav-btn.flagged {
-      border-color: #ea580c !important;
-      background: rgba(234, 88, 12, 0.08) !important;
-      color: #ea580c !important;
+    html.dark code,
+    html.dark pre {
+      background-color: var(--vtp-surface-subtle) !important;
+      color: var(--vtp-ink) !important;
+      border-color: var(--vtp-border) !important;
     }
   `;
-  document.head.appendChild(lightCSS);
+  document.head.appendChild(styleEl);
+
+  // ---- 3. Inject subtle floating theme toggle button on sub-pages ----
+  function mountFloatingToggle() {
+    if (!document.body || document.getElementById('vtp-subpage-theme-btn')) return;
+    var btn = document.createElement('button');
+    btn.id = 'vtp-subpage-theme-btn';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Toggle light and dark theme');
+    btn.style.cssText =
+      'position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:6px;' +
+      'padding:8px 12px;border-radius:999px;font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:700;' +
+      'cursor:pointer;background:var(--vtp-surface);color:var(--vtp-ink);border:1px solid var(--vtp-border);' +
+      'box-shadow:0 6px 20px rgba(15,23,42,0.14);transition:transform .15s,border-color .15s;';
+    function syncLabel() {
+      var isDark = document.documentElement.getAttribute('data-vtp-theme') === 'dark';
+      btn.textContent = isDark ? '☀ Light' : '☾ Dark';
+    }
+    syncLabel();
+    btn.addEventListener('click', function () {
+      window.toggleVtpTheme();
+      syncLabel();
+    });
+    window.addEventListener('storage', function (ev) {
+      if (ev.key === 'viatestprep_theme') syncLabel();
+    });
+    document.body.appendChild(btn);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountFloatingToggle);
+  } else {
+    mountFloatingToggle();
+  }
 })();

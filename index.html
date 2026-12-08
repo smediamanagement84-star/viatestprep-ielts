@@ -8,8 +8,8 @@
 <meta property="og:title" content="ViATestPrep — IELTS &amp; PTE Preparation Portal" />
 <meta property="og:description" content="Practice real Cambridge IELTS &amp; PTE mock exams with automated band scoring, skill drills, and consultancy progress tracking." />
 <meta property="og:type" content="website" />
-<meta name="theme-color" content="#FACC15" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FACC15'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='%23111827'%3EV%3C/text%3E%3C/svg%3E" />
+<meta name="theme-color" content="#0B0F19" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='36' fill='%23FFFFFF'%3EV%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="vtp.css" />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>
@@ -31,7 +31,7 @@
     document.documentElement.classList.toggle('light', next === 'light');
     try { localStorage.setItem('viatestprep_theme', next); } catch (e) {}
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#101217' : '#EEF2F7');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0B0F19' : '#F4F6F9');
     document.querySelectorAll('[data-vtp-theme-btn]').forEach(function (btn) {
       btn.setAttribute('aria-label', next === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme');
       btn.setAttribute('title', next === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme');
@@ -257,7 +257,7 @@
     box-shadow: inset 0 0 0 1px #FDE047;
   }
   button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
-    outline: 2px solid var(--vtp-yellow-hover);
+    outline: 2px solid #0ea5e9;
     outline-offset: 2px;
   }
 
@@ -456,19 +456,19 @@
     .crm-nav-btn.active-tab { box-shadow: inset 0 -2px 0 #EAB308; }
   }
 
-  /* Segmented sub-navigation inside Teaching Tools */
+  /* Clean sub-navigation tabs inside Teaching Tools */
   .crm-tool-tab {
     display: inline-flex; align-items: center; gap: 0.45rem;
-    padding: 0.55rem 0.9rem; min-height: 40px;
-    border-radius: 0.65rem; font-size: 0.75rem; font-weight: 700;
+    padding: 0.55rem 0.95rem; min-height: 38px;
+    border-radius: 0.6rem; font-size: 0.75rem; font-weight: 700;
     color: #4B5563; background: transparent; border: 1px solid transparent;
     transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
     white-space: nowrap; cursor: pointer;
   }
-  .crm-tool-tab:hover { color: #111827; background: #FEFCE8; }
+  .crm-tool-tab:hover { color: #0F172A; background: #F1F5F9; }
   .crm-tool-tab.active-tool-tab {
-    background: #FACC15; color: #111827; font-weight: 800;
-    border-color: #EAB308; box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+    background: #0F172A; color: #FFFFFF; font-weight: 800;
+    border-color: #0F172A; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
   }
 
   /* Phase 2: Drawer tabs, view toggle & Kanban drag-and-drop styles */
@@ -1630,14 +1630,14 @@
     background: rgba(148, 163, 184, 0.10) !important;
     color: #cbd5e1 !important;
   }
-  html[data-vtp-theme="dark"] .crm-nav-btn.active-tab {
-    background: rgba(56, 189, 248, 0.12) !important;
+  html[data-vtp-theme="dark"] #view-consultancy .crm-nav-btn.active-tab {
+    background-color: rgba(56, 189, 248, 0.12) !important;
     background-image: none !important;
     color: #f8fafc !important;
     box-shadow: inset 3px 0 0 #38bdf8 !important;
-    border-color: transparent !important;
+    border-color: rgba(56, 189, 248, 0.22) !important;
   }
-  html[data-vtp-theme="dark"] .crm-nav-btn.active-tab .crm-nav-icon {
+  html[data-vtp-theme="dark"] #view-consultancy .crm-nav-btn.active-tab .crm-nav-icon {
     background: rgba(56, 189, 248, 0.22) !important;
     color: #e0f2fe !important;
   }
@@ -1716,10 +1716,12 @@
     color: #fde047 !important;
   }
 
-  /* Keep dark readable ink on solid yellow/gold buttons, avatars & badges! */
+  /* Keep dark readable ink on solid yellow/gold buttons, avatars & badges! (ID-level specificity beats .text-[#111827] override above) */
   html[data-vtp-theme="dark"] :is(.bg-\[\#FACC15\], .bg-\[\#FDE047\], .bg-\[\#EAB308\], .lp-btn-primary, .lp-logo-badge),
-  html[data-vtp-theme="dark"] :is(.bg-\[\#FACC15\], .bg-\[\#FDE047\], .bg-\[\#EAB308\], .lp-btn-primary, .lp-logo-badge) * {
-    color: #0f1117 !important;
+  html[data-vtp-theme="dark"] :is(.bg-\[\#FACC15\], .bg-\[\#FDE047\], .bg-\[\#EAB308\], .lp-btn-primary, .lp-logo-badge) *,
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) :is(.bg-\[\#FACC15\], .bg-\[\#FDE047\], .bg-\[\#EAB308\], .lp-btn-primary, .lp-logo-badge),
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #view-parent-report, #accessModal, #crmProfileDrawer, #dev-console-drawer, [id$="Modal"], [id$="-modal"]) :is(.bg-\[\#FACC15\], .bg-\[\#FDE047\], .bg-\[\#EAB308\], .lp-btn-primary, .lp-logo-badge) * {
+    color: #0f172a !important;
   }
   html[data-vtp-theme="dark"] .lp-badge-pill {
     background-color: rgba(250, 204, 21, 0.14) !important;
@@ -1767,11 +1769,81 @@
     color: #c4b5fd !important;
   }
 
-  /* Form controls & tables in dark mode */
+  /* Form controls, native selects & custom VTP dropdowns in dark mode */
   html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #accessModal, #crmProfileDrawer, [id$="Modal"], [id$="-modal"]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select) {
-    background-color: #101217 !important;
+    background-color: #10131b !important;
     color: #f3f4f6 !important;
-    border-color: rgba(255, 255, 255, 0.13) !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+  }
+  html[data-vtp-theme="dark"] select,
+  html[data-vtp-theme="dark"] .select-elegant {
+    background-color: #10131b !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7' fill='none'%3E%3Cpath d='M1 1.5L6 6L11 1.5' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.85rem center !important;
+    background-size: 12px 7px !important;
+    color: #f3f4f6 !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+    box-shadow: none !important;
+  }
+  html[data-vtp-theme="dark"] select:hover,
+  html[data-vtp-theme="dark"] .select-elegant:hover {
+    background-color: #151a26 !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7' fill='none'%3E%3Cpath d='M1 1.5L6 6L11 1.5' stroke='%2338bdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    border-color: rgba(56, 189, 248, 0.45) !important;
+    box-shadow: none !important;
+  }
+  html[data-vtp-theme="dark"] select:focus,
+  html[data-vtp-theme="dark"] .select-elegant:focus {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important;
+  }
+  html[data-vtp-theme="dark"] select option,
+  html[data-vtp-theme="dark"] .select-elegant option {
+    background-color: #161b26 !important;
+    color: #f3f4f6 !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-dropdown-trigger {
+    background: #10131b !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+    color: #f3f4f6 !important;
+    box-shadow: none !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-dropdown-trigger:hover {
+    background: #151a26 !important;
+    border-color: rgba(56, 189, 248, 0.45) !important;
+    box-shadow: none !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-dropdown-container.open .vtp-dropdown-trigger {
+    background: #151a26 !important;
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-dropdown-trigger .vtp-chevron {
+    stroke: #94a3b8 !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-dropdown-container.open .vtp-chevron {
+    stroke: #38bdf8 !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-dropdown-menu {
+    background: #161b26 !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+    box-shadow: 0 18px 40px -8px rgba(0, 0, 0, 0.65) !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-dropdown-option {
+    color: #cbd5e1 !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-dropdown-option:hover,
+  html[data-vtp-theme="dark"] .vtp-dropdown-option.selected {
+    background: rgba(56, 189, 248, 0.14) !important;
+    color: #f8fafc !important;
+  }
+  html[data-vtp-theme="dark"] .vtp-dropdown-option .vtp-check {
+    color: #38bdf8 !important;
+  }
+  html[data-vtp-theme="dark"] input[type="checkbox"] {
+    color-scheme: dark;
+    accent-color: #38bdf8;
   }
   html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-public-inquiry, #accessModal, #crmProfileDrawer, [id$="Modal"], [id$="-modal"]) :is(input, textarea)::placeholder {
     color: #64748b !important;
@@ -2168,13 +2240,442 @@
     color: #0F172A !important;
     border-color: rgba(15, 23, 42, 0.2) !important;
   }
+  /* ==========================================================================
+     UNIFIED DESIGN SYSTEM: SLATE & ACADEMIC COBALT (Light + Dark)
+     --------------------------------------------------------------------------
+     Light (Paper Slate):    Canvas #F4F6F9 | Surface #FFFFFF | Accent #2563EB
+     Dark  (Midnight Slate): Canvas #0B0F19 | Surface #111827 | Accent #3B82F6
+     Semantic states (Emerald / Amber / Rose) remain intact for status feedback.
+     ========================================================================== */
+  :root,
+  html[data-vtp-theme="light"] {
+    --vtp-bg: #F4F6F9;
+    --vtp-surface: #FFFFFF;
+    --vtp-surface-subtle: #F8FAFC;
+    --vtp-ink: #0F172A;
+    --vtp-ink-soft: #475569;
+    --vtp-ink-muted: #64748B;
+    --vtp-border: rgba(15, 23, 42, 0.09);
+    --vtp-border-strong: rgba(15, 23, 42, 0.16);
+    --vtp-accent: #2563EB;
+    --vtp-accent-hover: #1D4ED8;
+    --vtp-accent-text: #1D4ED8;
+    --vtp-accent-soft: #EFF6FF;
+    --vtp-accent-border: #BFDBFE;
+    --vtp-accent-ink: #FFFFFF;
+    /* Legacy aliases mapped to Cobalt so older rules stay unified */
+    --vtp-yellow: #2563EB;
+    --vtp-yellow-hover: #1D4ED8;
+    --vtp-yellow-soft: #EFF6FF;
+    --vtp-yellow-deep: #1D4ED8;
+    --accent: #2563EB;
+    --gold: #2563EB;
+  }
+
+  html[data-vtp-theme="dark"] {
+    --vtp-bg: #0B0F19;
+    --vtp-surface: #111827;
+    --vtp-surface-subtle: #0E1422;
+    --vtp-surface-elev: #182234;
+    --vtp-ink: #F1F5F9;
+    --vtp-ink-soft: #CBD5E1;
+    --vtp-ink-muted: #94A3B8;
+    --vtp-border: rgba(148, 163, 184, 0.14);
+    --vtp-border-strong: rgba(148, 163, 184, 0.24);
+    --vtp-accent: #3B82F6;
+    --vtp-accent-hover: #2563EB;
+    --vtp-accent-text: #60A5FA;
+    --vtp-accent-soft: rgba(59, 130, 246, 0.14);
+    --vtp-accent-border: rgba(96, 165, 250, 0.30);
+    --vtp-accent-ink: #FFFFFF;
+    /* Legacy aliases mapped to Cobalt */
+    --vtp-yellow: #3B82F6;
+    --vtp-yellow-hover: #2563EB;
+    --vtp-yellow-soft: rgba(59, 130, 246, 0.14);
+    --vtp-yellow-deep: #60A5FA;
+    --accent: #3B82F6;
+    --gold: #3B82F6;
+  }
+
+  /* ---- Global Canvas & Base Typography ---- */
+  html[data-vtp-theme="light"],
+  html[data-vtp-theme="light"] body {
+    background-color: #F4F6F9 !important;
+    color: #0F172A !important;
+  }
+  html[data-vtp-theme="dark"],
+  html[data-vtp-theme="dark"] body {
+    background-color: #0B0F19 !important;
+    color: #F1F5F9 !important;
+  }
+
+  /* ---- Focus Rings (Consistent Academic Cobalt) ---- */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--vtp-accent) !important;
+    outline-offset: 2px !important;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--vtp-accent);
+  }
+  ::selection {
+    background: rgba(59, 130, 246, 0.28);
+    color: inherit;
+  }
+
+  /* ---- Unified Scroll Progress Bar ---- */
+  #lp-scroll-progress {
+    background: linear-gradient(90deg, #2563EB, #60A5FA) !important;
+  }
+
+  /* ---- Landing Page Surface Harmony (Eliminates pitch-black #08090a mismatch) ---- */
+  html[data-vtp-theme="dark"] #view-landing {
+    background-color: #0B0F19 !important;
+    color: #F1F5F9 !important;
+  }
+  html[data-vtp-theme="dark"] #view-landing #lp-header,
+  html[data-vtp-theme="dark"] #view-landing .lp-header {
+    background-color: rgba(11, 15, 25, 0.84) !important;
+    border-bottom-color: rgba(148, 163, 184, 0.12) !important;
+  }
+  html[data-vtp-theme="dark"] #view-landing .ln-showcase-frame,
+  html[data-vtp-theme="dark"] #view-landing .ln-bento-cell,
+  html[data-vtp-theme="dark"] #view-landing .ln-surface,
+  html[data-vtp-theme="dark"] #view-landing .ln-pricing-featured {
+    background-color: #111827 !important;
+    border-color: rgba(148, 163, 184, 0.14) !important;
+  }
+  html[data-vtp-theme="dark"] #view-landing .ln-pricing-featured {
+    border-color: rgba(96, 165, 250, 0.45) !important;
+    box-shadow: 0 20px 50px -20px rgba(37, 99, 235, 0.25) !important;
+  }
+  html[data-vtp-theme="dark"] #view-landing .bg-\[\#08090a\],
+  html[data-vtp-theme="dark"] #view-landing .bg-\[\#0d0e11\],
+  html[data-vtp-theme="dark"] #view-landing .bg-\[\#0a0b0e\] {
+    background-color: #0B0F19 !important;
+  }
+  html[data-vtp-theme="dark"] #view-landing .bg-\[\#111216\],
+  html[data-vtp-theme="dark"] #view-landing .bg-\[\#14151a\],
+  html[data-vtp-theme="dark"] #view-landing .bg-\[\#16181d\] {
+    background-color: #111827 !important;
+  }
+  html[data-vtp-theme="light"] #view-landing {
+    background-color: #F4F6F9 !important;
+    color: #0F172A !important;
+  }
+  html[data-vtp-theme="light"] #view-landing #lp-header,
+  html[data-vtp-theme="light"] #view-landing .lp-header {
+    background-color: rgba(255, 255, 255, 0.88) !important;
+    border-bottom-color: rgba(15, 23, 42, 0.09) !important;
+  }
+  html[data-vtp-theme="light"] #view-landing .ln-pricing-featured {
+    border-color: #93C5FD !important;
+    box-shadow: 0 20px 44px -20px rgba(37, 99, 235, 0.18) !important;
+  }
+
+  /* ---- Dark Mode Portal Surfaces Unified to Midnight Slate (#0B0F19 / #111827) ---- */
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-owner, #view-auth) {
+    background-color: #0B0F19 !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-owner) header {
+    background-color: rgba(14, 20, 34, 0.92) !important;
+    border-bottom-color: rgba(148, 163, 184, 0.13) !important;
+  }
+  html[data-vtp-theme="dark"] :is(#view-student, #view-consultancy, #view-owner) aside {
+    background-color: #0E1422 !important;
+    border-right-color: rgba(148, 163, 184, 0.13) !important;
+  }
+  html[data-vtp-theme="light"] :is(#view-student, #view-consultancy, #view-owner, #view-auth) {
+    background-color: #F4F6F9 !important;
+  }
+  html[data-vtp-theme="light"] :is(#view-student, #view-consultancy, #view-owner) aside {
+    background-color: #FFFFFF !important;
+    border-right-color: #E2E8F0 !important;
+  }
+
+  /* ---- Solid Brand Accent Buttons, Badges & Logos (Yellow -> Academic Cobalt + White Ink) ---- */
+  html[data-vtp-theme="light"] :is(
+    .bg-\[\#FACC15\],
+    .bg-\[\#FDE047\],
+    .bg-\[\#EAB308\],
+    .bg-yellow-400,
+    .bg-yellow-500,
+    .lp-btn-primary,
+    .lp-logo-badge
+  ) {
+    background-color: #2563EB !important;
+    border-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+  }
+  html[data-vtp-theme="light"] :is(
+    .bg-\[\#FACC15\],
+    .bg-\[\#FDE047\],
+    .bg-\[\#EAB308\],
+    .bg-yellow-400,
+    .bg-yellow-500,
+    .lp-btn-primary
+  ):hover {
+    background-color: #1D4ED8 !important;
+    border-color: #1E40AF !important;
+    color: #FFFFFF !important;
+  }
+
+  html[data-vtp-theme="dark"] :is(
+    .bg-\[\#FACC15\],
+    .bg-\[\#FDE047\],
+    .bg-\[\#EAB308\],
+    .bg-yellow-400,
+    .bg-yellow-500,
+    .lp-btn-primary,
+    .lp-logo-badge
+  ) {
+    background-color: #3B82F6 !important;
+    border-color: #2563EB !important;
+    color: #FFFFFF !important;
+  }
+  html[data-vtp-theme="dark"] :is(
+    .bg-\[\#FACC15\],
+    .bg-\[\#FDE047\],
+    .bg-\[\#EAB308\],
+    .bg-yellow-400,
+    .bg-yellow-500,
+    .lp-btn-primary
+  ):hover {
+    background-color: #2563EB !important;
+    border-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+  }
+
+  /* ID-level ink guard: ensure dark/light text overrides inside portals NEVER override white ink on solid Cobalt controls */
+  html[data-vtp-theme] :is(
+    #view-landing,
+    #view-auth,
+    #view-student,
+    #view-consultancy,
+    #view-owner,
+    #crmAddStudentModal,
+    #crm-book-date-modal,
+    #crm-manage-batches-modal,
+    #crmRecordFeeModal,
+    #crmManageTeamModal,
+    body
+  ) :is(
+    .bg-\[\#FACC15\],
+    .bg-\[\#FDE047\],
+    .bg-\[\#EAB308\],
+    .bg-yellow-400,
+    .bg-yellow-500,
+    .lp-btn-primary,
+    .lp-logo-badge
+  ),
+  html[data-vtp-theme] :is(
+    #view-landing,
+    #view-auth,
+    #view-student,
+    #view-consultancy,
+    #view-owner,
+    body
+  ) :is(
+    .bg-\[\#FACC15\],
+    .bg-\[\#FDE047\],
+    .bg-\[\#EAB308\],
+    .bg-yellow-400,
+    .bg-yellow-500,
+    .lp-btn-primary
+  ) :is(span, svg, strong, b, i) {
+    color: #FFFFFF !important;
+  }
+
+  /* ---- Soft Brand Tint Surfaces (Yellow Tint -> Soft Cobalt Tint) ---- */
+  html[data-vtp-theme="light"] :is(
+    .bg-\[\#FEFCE8\],
+    .bg-\[\#FEF9C3\],
+    .bg-\[\#FEF08A\],
+    .bg-yellow-50,
+    .bg-yellow-100,
+    .bg-\[\#FACC15\]\/10,
+    .bg-\[\#FACC15\]\/15,
+    .bg-\[\#FACC15\]\/20
+  ) {
+    background-color: #EFF6FF !important;
+  }
+  html[data-vtp-theme="dark"] :is(
+    .bg-\[\#FEFCE8\],
+    .bg-\[\#FEF9C3\],
+    .bg-\[\#FEF08A\],
+    .bg-yellow-50,
+    .bg-yellow-100,
+    .bg-\[\#FACC15\]\/10,
+    .bg-\[\#FACC15\]\/15,
+    .bg-\[\#FACC15\]\/20
+  ) {
+    background-color: rgba(59, 130, 246, 0.14) !important;
+  }
+
+  /* ---- Brand Borders (Yellow -> Cobalt) ---- */
+  html[data-vtp-theme="light"] :is(
+    .border-\[\#FACC15\],
+    .border-\[\#FDE047\],
+    .border-\[\#EAB308\],
+    .border-\[\#FEF08A\],
+    .border-yellow-200,
+    .border-yellow-300,
+    .border-yellow-400,
+    .border-\[\#FACC15\]\/30,
+    .border-\[\#FACC15\]\/40
+  ) {
+    border-color: #BFDBFE !important;
+  }
+  html[data-vtp-theme="dark"] :is(
+    .border-\[\#FACC15\],
+    .border-\[\#FDE047\],
+    .border-\[\#EAB308\],
+    .border-\[\#FEF08A\],
+    .border-yellow-200,
+    .border-yellow-300,
+    .border-yellow-400,
+    .border-\[\#FACC15\]\/30,
+    .border-\[\#FACC15\]\/40
+  ) {
+    border-color: rgba(96, 165, 250, 0.30) !important;
+  }
+
+  /* ---- Hover Brand Borders & Backgrounds ---- */
+  html[data-vtp-theme="light"] .hover\:bg-\[\#EAB308\]:hover,
+  html[data-vtp-theme="light"] .hover\:bg-\[\#FACC15\]:hover,
+  html[data-vtp-theme="light"] .hover\:bg-\[\#FDE047\]:hover {
+    background-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+  }
+  html[data-vtp-theme="dark"] .hover\:bg-\[\#EAB308\]:hover,
+  html[data-vtp-theme="dark"] .hover\:bg-\[\#FACC15\]:hover,
+  html[data-vtp-theme="dark"] .hover\:bg-\[\#FDE047\]:hover {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+  }
+  html[data-vtp-theme="light"] .hover\:bg-\[\#FEFCE8\]:hover,
+  html[data-vtp-theme="light"] .hover\:bg-\[\#FEF9C3\]:hover {
+    background-color: #EFF6FF !important;
+  }
+  html[data-vtp-theme="dark"] .hover\:bg-\[\#FEFCE8\]:hover,
+  html[data-vtp-theme="dark"] .hover\:bg-\[\#FEF9C3\]:hover {
+    background-color: rgba(59, 130, 246, 0.16) !important;
+  }
+  html[data-vtp-theme] .hover\:border-\[\#FACC15\]:hover,
+  html[data-vtp-theme] .hover\:border-\[\#EAB308\]:hover,
+  html[data-vtp-theme] .hover\:border-\[\#FDE047\]:hover {
+    border-color: var(--vtp-accent) !important;
+  }
+
+  /* ---- Brand Text Accents (Brown/Yellow -> Cobalt) ---- */
+  html[data-vtp-theme="light"] :is(
+    .text-\[\#854D0E\],
+    .text-\[\#A16207\],
+    .text-\[\#CA8A04\],
+    .text-\[\#713F12\],
+    .text-\[\#EAB308\],
+    .text-\[\#FACC15\],
+    .text-\[\#FDE047\],
+    .text-yellow-400,
+    .text-yellow-500,
+    .text-yellow-600,
+    .text-yellow-700,
+    .text-yellow-800,
+    .lp-accent
+  ) {
+    color: #1D4ED8 !important;
+  }
+  html[data-vtp-theme="dark"] :is(
+    .text-\[\#854D0E\],
+    .text-\[\#A16207\],
+    .text-\[\#CA8A04\],
+    .text-\[\#713F12\],
+    .text-\[\#EAB308\],
+    .text-\[\#FACC15\],
+    .text-\[\#FDE047\],
+    .text-yellow-400,
+    .text-yellow-500,
+    .text-yellow-600,
+    .text-yellow-700,
+    .text-yellow-800,
+    .lp-accent
+  ) {
+    color: #60A5FA !important;
+  }
+
+  /* ---- Active Sidebar & Portal Tabs Unified to Academic Cobalt ---- */
+  html[data-vtp-theme="light"] #view-consultancy .crm-nav-btn.active-tab,
+  html[data-vtp-theme="light"] #view-student .student-active-tab,
+  html[data-vtp-theme="light"] #view-owner .active-tab {
+    background: #EFF6FF !important;
+    color: #1D4ED8 !important;
+    border: 1px solid #BFDBFE !important;
+    border-left: 3px solid #2563EB !important;
+    box-shadow: none !important;
+  }
+  html[data-vtp-theme="dark"] #view-consultancy .crm-nav-btn.active-tab,
+  html[data-vtp-theme="dark"] #view-student .student-active-tab,
+  html[data-vtp-theme="dark"] #view-owner .active-tab {
+    background: rgba(59, 130, 246, 0.14) !important;
+    color: #F1F5F9 !important;
+    border: 1px solid rgba(96, 165, 250, 0.28) !important;
+    border-left: 3px solid #3B82F6 !important;
+    box-shadow: none !important;
+  }
+
+  /* Active Teaching Tools & CRM View Switcher Tabs */
+  html[data-vtp-theme="light"] .crm-tool-tab.active-tool-tab,
+  html[data-vtp-theme="light"] .crm-view-btn.active-view-btn {
+    background: #2563EB !important;
+    color: #FFFFFF !important;
+    border-color: #1D4ED8 !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22) !important;
+  }
+  html[data-vtp-theme="dark"] .crm-tool-tab.active-tool-tab,
+  html[data-vtp-theme="dark"] .crm-view-btn.active-view-btn {
+    background: #1D4ED8 !important;
+    color: #FFFFFF !important;
+    border-color: rgba(96, 165, 250, 0.45) !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28) !important;
+  }
+
+  /* Subtle Range Slider Thumb & Landing Highlights */
+  html[data-vtp-theme="light"] #view-landing input[type="range"].ln-range::-webkit-slider-thumb,
+  html[data-vtp-theme="dark"] #view-landing input[type="range"].ln-range::-webkit-slider-thumb {
+    background: var(--vtp-accent) !important;
+  }
+  html[data-vtp-theme="light"] #view-landing input[type="range"].ln-range::-moz-range-thumb,
+  html[data-vtp-theme="dark"] #view-landing input[type="range"].ln-range::-moz-range-thumb {
+    background: var(--vtp-accent) !important;
+  }
+  html[data-vtp-theme="light"] #view-landing mark {
+    background-color: #DBEAFE !important;
+    border-bottom-color: #2563EB !important;
+    color: #0F172A !important;
+  }
+  html[data-vtp-theme="dark"] #view-landing mark {
+    background-color: rgba(59, 130, 246, 0.24) !important;
+    border-bottom-color: #60A5FA !important;
+    color: #F1F5F9 !important;
+  }
+
+  /* Keep QR code box crisp white in both themes so cameras can scan it */
+  #crmInquiryQrBox,
+  #crmInquiryQrBox canvas,
+  #crmInquiryQrBox img {
+    background: #FFFFFF !important;
+  }
 </style>
 </head>
 <body class="relative overflow-x-clip">
 
   <!-- Ambient Glow Background Blobs -->
-  <div class="glow-blob w-[540px] h-[540px] bg-[#FACC15]/30 top-[-140px] right-[-100px]"></div>
-  <div class="glow-blob w-[560px] h-[560px] bg-[#FEF08A]/45 bottom-[8%] left-[-180px]"></div>
+  <div class="glow-blob w-[540px] h-[540px] bg-blue-500/15 top-[-140px] right-[-100px]"></div>
+  <div class="glow-blob w-[560px] h-[560px] bg-indigo-500/10 bottom-[8%] left-[-180px]"></div>
 
   <!-- ========================================== -->
   <!-- VIEW 1: LINEAR-DARK GUEST LANDING PAGE     -->
@@ -3836,6 +4337,7 @@
                   <button type="button" id="crmViewBoardBtn" onclick="setCRMViewMode('board')" class="crm-view-btn">🗂️ Board</button>
                   <button type="button" id="crmViewBatchesBtn" onclick="setCRMViewMode('batches')" class="crm-view-btn">🏫 Batches</button>
                 </div>
+                <button type="button" id="crmManageBatchesBtn" onclick="openManageBatchesModal()" class="px-3.5 py-2 bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#111827] font-bold rounded-xl text-xs transition min-h-[40px] flex items-center gap-1.5">🏫 Manage Batches</button>
                 <button id="crmSeedDemoBtn" onclick="loadCRMDemoData()" class="hidden px-3.5 py-2 bg-white hover:bg-[#FEFCE8] border border-[#E5E7EB] text-[#374151] font-bold rounded-xl text-xs transition min-h-[40px]">Seed Demo Students</button>
                 <button onclick="openCRMAddModal()" class="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-xl text-xs transition shadow-xs min-h-[40px]">+ Register Student</button>
               </div>
@@ -3906,18 +4408,18 @@
             <div id="crmRosterContainer" class="bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden">
               <!-- Desktop Sticky-Header Table -->
               <div id="crmTableWrap" class="hidden md:block overflow-x-auto max-h-[65vh] overflow-y-auto">
-                <table class="w-full text-sm text-left border-collapse min-w-[820px]">
+                <table class="w-full text-sm text-left border-collapse">
                   <thead class="sticky top-0 z-10 bg-[#FAFAFA] shadow-[0_1px_0_#E5E7EB]">
                     <tr class="text-[#6B7280] font-bold text-[10px] uppercase tracking-wider">
-                      <th class="p-3.5 w-10 text-center">
+                      <th class="px-2.5 py-3 w-9 text-center">
                         <input type="checkbox" id="crmSelectAllCheckbox" onchange="toggleSelectAllFilteredStudents(this.checked)" aria-label="Select all visible students" class="w-4 h-4 accent-[#EAB308] rounded cursor-pointer" />
                       </th>
-                      <th class="p-3.5">Student</th>
-                      <th class="p-3.5">Contacts</th>
-                      <th class="p-3.5">Band Progress</th>
-                      <th class="p-3.5 text-center">Stage</th>
-                      <th class="p-3.5 text-center">Follow-up</th>
-                      <th class="p-3.5 text-right">Actions</th>
+                      <th class="px-2.5 py-3">Student</th>
+                      <th class="px-2.5 py-3">Contacts</th>
+                      <th class="px-2.5 py-3">Band</th>
+                      <th class="px-2.5 py-3 text-center">Stage</th>
+                      <th class="px-2.5 py-3 text-center whitespace-nowrap">Follow-up</th>
+                      <th class="px-2.5 py-3 text-right whitespace-nowrap">Actions</th>
                     </tr>
                   </thead>
                   <tbody id="crmTableBody" class="divide-y divide-[#E5E7EB] text-[#374151]">
@@ -3979,12 +4481,12 @@
           <!-- CRM TAB 3: TEACHING TOOLS (MERGED)         -->
           <!-- ========================================== -->
           <div id="crm-tools-view" class="crm-subview hidden space-y-6">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-4">
               <div>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] tracking-tight">Teaching tools</h2>
                 <p class="text-xs text-[#6B7280] mt-0.5">Review Task 2 essays, conduct live 1-on-1 speaking interviews, open skill drills, and preview mocks.</p>
               </div>
-              <div class="inline-flex items-center gap-1 p-1 bg-white border border-[#E5E7EB] rounded-2xl overflow-x-auto max-w-full" role="tablist" aria-label="Teaching Tools">
+              <div class="flex flex-wrap items-center gap-1.5 p-1.5 bg-white border border-[#E5E7EB] rounded-xl w-fit max-w-full" role="tablist" aria-label="Teaching Tools">
                 <button type="button" role="tab" onclick="switchCRMTool('writing')" id="crm-tool-tab-writing" class="crm-tool-tab active-tool-tab">✍️ Essay 7+ Review</button>
                 <button type="button" role="tab" onclick="switchCRMTool('grader')" id="crm-tool-tab-grader" class="crm-tool-tab">🎤 Speaking Grader</button>
                 <button type="button" role="tab" onclick="switchCRMTool('vault')" id="crm-tool-tab-vault" class="crm-tool-tab">📦 Material Vault</button>
@@ -4296,14 +4798,15 @@
                 </div>
 
                 <div class="overflow-x-auto">
-                  <table class="w-full text-left border-collapse min-w-[640px]">
+                  <table class="w-full text-left border-collapse min-w-[680px]">
                     <thead>
                       <tr class="bg-[#FAFAFA] text-[10px] font-black text-[#6B7280] uppercase tracking-wider border-b border-[#E5E7EB]">
-                        <th class="p-4">Student Profile</th>
-                        <th class="p-4">Custom Fee (Rs.)</th>
-                        <th class="p-4 text-center">Tuition Status</th>
-                        <th class="p-4 text-center">Paid Amount (Rs.)</th>
-                        <th class="p-4 text-right">Actions</th>
+                        <th class="px-3.5 py-3.5">Student</th>
+                        <th class="px-3 py-3.5">Total Fee (Rs.)</th>
+                        <th class="px-3 py-3.5 text-center">Paid (Rs.)</th>
+                        <th class="px-3 py-3.5 text-center">Balance Due</th>
+                        <th class="px-3 py-3.5 text-center">Status</th>
+                        <th class="px-3.5 py-3.5 text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody id="crmBillingTableBody" class="divide-y divide-[#E5E7EB] text-xs font-medium text-[#374151]">
@@ -4918,98 +5421,116 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- ADD STUDENT MODAL (CRM)                    -->
+  <!-- ADD STUDENT MODAL (CRM - QUICK & COMPLETE) -->
   <!-- ========================================== -->
-  <div class="fixed inset-0 bg-[#111827]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" id="crmAddStudentModal">
-    <div class="bg-white border-t-4 border-[#FACC15] rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
-      <div class="p-5 border-b border-[#E5E7EB] flex justify-between items-center">
-        <h3 class="text-sm font-extrabold text-[#111827]" id="crmModalTitle">Register New Student</h3>
-        <button onclick="closeCRMAddModal()" class="w-8 h-8 rounded-full bg-[#F3F4F6] text-[#4B5563] font-bold hover:bg-[#FEF9C3] hover:text-[#111827] flex items-center justify-center">✕</button>
+  <div class="fixed inset-0 bg-[#111827]/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden" id="crmAddStudentModal" onclick="if(event.target===this) closeCRMAddModal()">
+    <div class="bg-white border border-[#E5E7EB] rounded-2xl max-w-md w-full shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-[#E5E7EB] flex justify-between items-center shrink-0">
+        <div>
+          <h3 class="text-sm font-extrabold text-[#111827]" id="crmModalTitle">Quick Register Student</h3>
+          <p class="text-[11px] text-[#6B7280] mt-0.5" id="crmModalSubtitle">Takes ~10 seconds · generates a personal login link automatically.</p>
+        </div>
+        <button type="button" onclick="closeCRMAddModal()" class="w-8 h-8 rounded-full bg-[#F3F4F6] text-[#4B5563] font-bold hover:bg-[#E5E7EB] hover:text-[#111827] flex items-center justify-center">✕</button>
       </div>
-      <form onsubmit="handleCRMStudentSubmit(event)" class="p-5 space-y-4">
+      <form onsubmit="handleCRMStudentSubmit(event)" class="p-5 space-y-3.5 overflow-y-auto">
         <input type="hidden" id="crmStudId" />
         <div class="flex flex-col gap-1">
-          <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Full Name</label>
-          <input type="text" id="crmStudName" required placeholder="e.g. Milan Karki" class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#EAB308]" />
+          <label for="crmStudName" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Full Name *</label>
+          <input type="text" id="crmStudName" required placeholder="e.g. Milan Karki" class="px-3.5 py-2.5 border border-[#E5E7EB] rounded-xl text-xs font-semibold bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#0EA5E9]" />
         </div>
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-2 gap-3">
           <div class="flex flex-col gap-1">
-            <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Email Address</label>
-            <input type="email" id="crmStudEmail" required placeholder="name@email.com" class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#EAB308]" />
+            <label for="crmStudPhone" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Phone Number *</label>
+            <input type="tel" id="crmStudPhone" required placeholder="98XXXXXXXX" class="px-3.5 py-2.5 border border-[#E5E7EB] rounded-xl text-xs font-semibold bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#0EA5E9]" />
           </div>
           <div class="flex flex-col gap-1">
-            <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Phone Number</label>
-            <input type="text" id="crmStudPhone" required placeholder="98510•••••" class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#EAB308]" />
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div class="flex flex-col gap-1">
-            <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Target Band</label>
-            <input type="number" id="crmStudTarget" required min="4" max="9" step="0.5" value="7.0" class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#EAB308]" />
-          </div>
-          <div class="flex flex-col gap-1">
-            <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Status</label>
-            <select id="crmStudStatus" class="select-elegant px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-white focus:outline-none">
-              <option value="Active">Active</option>
-              <option value="Paused">Paused</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div class="flex flex-col gap-1">
-            <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Pipeline Stage</label>
-            <select id="crmStudStage" class="select-elegant px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-white focus:outline-none">
-              <option value="Inquiry">Inquiry</option>
-              <option value="Enrolled" selected>Enrolled</option>
-              <option value="Mock Testing">Mock Testing</option>
-              <option value="Exam Ready">Exam Ready</option>
-              <option value="Completed">Completed</option>
-            </select>
-          </div>
-          <div class="flex flex-col gap-1">
-            <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Next Follow-up</label>
-            <input type="date" id="crmStudFollowUp" class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#EAB308]" />
+            <label for="crmStudEmail" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Email Address *</label>
+            <input type="email" id="crmStudEmail" required placeholder="name@email.com" class="px-3.5 py-2.5 border border-[#E5E7EB] rounded-xl text-xs font-semibold bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#0EA5E9]" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div class="flex flex-col gap-1">
-            <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Access Package</label>
-            <select id="crmStudAccessLevel" class="select-elegant px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-white focus:outline-none">
-              <option value="full">Full Course &amp; Resource Packet</option>
+            <label for="crmStudAccessLevel" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Access Package</label>
+            <select id="crmStudAccessLevel" class="select-elegant w-full px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-white focus:outline-none">
+              <option value="full">Full Course &amp; Packet</option>
               <option value="mocks">Mock Test Pack Only</option>
-              <option value="speaking">Live Speaking Grader Only</option>
+              <option value="speaking">Speaking Grader Only</option>
             </select>
           </div>
           <div class="flex flex-col gap-1">
-            <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Tuition Fee (Rs.)</label>
-            <input type="number" id="crmStudTuitionFee" placeholder="1500" class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#EAB308]" />
+            <label for="crmStudTuitionFee" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Tuition Fee (Rs.)</label>
+            <input type="number" id="crmStudTuitionFee" min="0" step="1" placeholder="1500" class="px-3.5 py-2.5 border border-[#E5E7EB] rounded-xl text-xs font-semibold bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#0EA5E9]" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div class="flex flex-col gap-1">
-            <label for="crmStudSource" class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Lead Source</label>
-            <select id="crmStudSource" class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-white focus:outline-none focus:border-[#EAB308]">
-              <option value="">Manual Entry</option>
-              <option value="Facebook">Facebook</option>
-              <option value="Walk-in">Walk-in</option>
-              <option value="Referral">Referral</option>
-              <option value="Website">Website</option>
-              <option value="Instagram">Instagram</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div class="flex flex-col gap-1">
-            <label for="crmStudBatch" class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Class Batch</label>
-            <select id="crmStudBatch" class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-white focus:outline-none focus:border-[#EAB308]">
+            <label for="crmStudBatch" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Class Batch</label>
+            <select id="crmStudBatch" class="w-full px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-white focus:outline-none">
               <option value="">Unassigned</option>
             </select>
           </div>
+          <div class="flex flex-col gap-1">
+            <label for="crmStudTarget" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Target Band</label>
+            <input type="number" id="crmStudTarget" required min="4" max="9" step="0.5" value="7.0" class="px-3.5 py-2.5 border border-[#E5E7EB] rounded-xl text-xs font-semibold bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#0EA5E9]" />
+          </div>
         </div>
-        <div class="flex flex-col gap-1">
-          <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Academic Notes</label>
-          <textarea id="crmStudNotes" rows="2" placeholder="Academic weak points, target country, etc..." class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#EAB308]"></textarea>
+
+        <!-- Optional Details Toggle for fast registration -->
+        <button type="button" id="crmStudMoreToggle" onclick="toggleCRMStudMoreFields()" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border border-[#E5E7EB] bg-[#FAFAFA] text-[11px] font-bold text-[#4B5563] hover:text-[#111827] transition">
+          <span>More details (stage, status, follow-up, notes)</span>
+          <span id="crmStudMoreChevron" class="text-[10px] transition-transform">▾</span>
+        </button>
+
+        <div id="crmStudMoreFields" class="hidden space-y-3 pt-0.5">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1">
+              <label for="crmStudStage" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Pipeline Stage</label>
+              <select id="crmStudStage" class="select-elegant w-full px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-white focus:outline-none">
+                <option value="Inquiry">Inquiry</option>
+                <option value="Enrolled" selected>Enrolled</option>
+                <option value="Mock Testing">Mock Testing</option>
+                <option value="Exam Ready">Exam Ready</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="crmStudStatus" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Status</label>
+              <select id="crmStudStatus" class="select-elegant w-full px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-white focus:outline-none">
+                <option value="Active">Active</option>
+                <option value="Paused">Paused</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1">
+              <label for="crmStudFollowUp" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Next Follow-up</label>
+              <input type="date" id="crmStudFollowUp" class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#0EA5E9]" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="crmStudSource" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Lead Source</label>
+              <select id="crmStudSource" class="w-full px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-white focus:outline-none">
+                <option value="">Manual Entry</option>
+                <option value="Walk-in">Walk-in</option>
+                <option value="Referral">Referral</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Website">Website</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="crmStudNotes" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Academic Notes</label>
+            <textarea id="crmStudNotes" rows="2" placeholder="Target country, weak modules, preferred exam month..." class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#0EA5E9]"></textarea>
+          </div>
         </div>
-        <button type="submit" id="crmStudSubmitBtn" class="w-full py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-xl text-xs transition">Save Student Profile</button>
+
+        <label id="crmStudAutoLinkRow" class="flex items-center gap-2 text-[11px] font-semibold text-[#4B5563] cursor-pointer select-none pt-0.5">
+          <input type="checkbox" id="crmStudAutoLink" checked class="w-4 h-4 rounded cursor-pointer" />
+          <span>Show &amp; copy student access link right after saving</span>
+        </label>
+
+        <button type="submit" id="crmStudSubmitBtn" class="w-full py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-xl text-xs transition shadow-xs">Save &amp; Generate Access Link</button>
       </form>
     </div>
   </div>
@@ -5032,6 +5553,7 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <a id="drawerWhatsappLink" href="#" target="_blank" rel="noopener" title="Message on WhatsApp" class="w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center text-sm transition">💬</a>
+            <button type="button" id="drawerBookDateBtn" onclick="if(drawerActiveStudentId) openBookDateModal(drawerActiveStudentId)" title="Book IELTS Exam Date (IDP / British Council)" class="w-9 h-9 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 flex items-center justify-center text-sm transition">📅</button>
             <button type="button" id="drawerCopyAccessBtn" onclick="if(drawerActiveStudentId) copyStudentAccessLink(drawerActiveStudentId)" title="Copy personal access link" class="w-9 h-9 rounded-xl bg-[#FEF9C3] hover:bg-[#FACC15] text-[#111827] border border-[#FDE047] flex items-center justify-center text-sm transition">🔗</button>
             <button type="button" onclick="closeCRMProfileDrawer()" aria-label="Close drawer" class="w-9 h-9 rounded-xl bg-[#F3F4F6] text-[#4B5563] font-bold hover:bg-[#FEF9C3] hover:text-[#111827] flex items-center justify-center">✕</button>
           </div>
@@ -6615,10 +7137,12 @@
               targetBand: match.target || 7.0,
               status: match.status || 'Active',
               accessLevel: match.accessLevel || 'full',
+              accessExpiresAt: match.access_expires_at || '',
             };
-            
-            // Sync to backend in background if missing
-            if (typeof supabaseClient !== 'undefined' && supabaseClient) {
+
+            const activeCid = localStorage.getItem('viatestprep_consultancy_id');
+            // Sync to backend in background if missing (skip in isolated demo sandbox)
+            if (activeCid !== 'demo-sandbox' && typeof supabaseClient !== 'undefined' && supabaseClient) {
               supabaseClient.from('students').upsert([{
                 id: match.id,
                 name: match.name,
@@ -6642,9 +7166,16 @@
           return;
         }
 
+        if (student.status === 'Paused') {
+          vtpToast('This student portal access is currently paused. Please contact your consultancy.', 'warning');
+          window.history.replaceState({}, document.title, window.location.pathname);
+          renderAppView();
+          return;
+        }
+
         localStorage.setItem('viatestprep_unlocked', 'true');
         localStorage.setItem('viatestprep_user_role', 'student');
-        localStorage.setItem('viatestprep_student_access', student.accessLevel === 'mocks' ? 'mocks' : 'full');
+        localStorage.setItem('viatestprep_student_access', student.accessLevel === 'mocks' ? 'mocks' : (student.accessLevel === 'speaking' ? 'speaking' : 'full'));
         localStorage.setItem('viatestprep_active_student_id', student.id);
         localStorage.setItem('viatestprep_active_student_name', student.name || '');
         localStorage.setItem('viatestprep_active_student_expires_at', student.accessExpiresAt || '');
@@ -6656,9 +7187,10 @@
           localStorage.setItem('viatestprep_target_track', student.targetTrack);
         }
         storeSessionToken(student.sessionToken);
-        
+
         window.history.replaceState({}, document.title, window.location.pathname);
         renderAppView();
+        vtpToast(`Signed in as ${student.name || 'Student'}.`, 'success');
       } catch (err) {
         console.error('Student token login failed:', err);
         vtpToast('Could not verify your access link right now. Please try again in a moment.', 'error');
@@ -10938,49 +11470,65 @@
               ? `<span class="text-[11px] font-bold tabular-nums ${fs === 'overdue' ? 'text-rose-600' : (fs === 'today' ? 'text-[#A16207]' : 'text-[#6B7280]')}">${fs === 'overdue' ? '⚠ ' : ''}${escapeHtml(s.followUp)}${fs === 'today' ? ' (today)' : ''}</span>`
               : '<span class="text-[11px] text-[#9CA3AF]">—</span>';
 
+            const batchObj = s.batchId && Array.isArray(crmBatches) ? crmBatches.find(b => b.id === s.batchId) : null;
+            const examBooking = s.examBooking && s.examBooking.date ? s.examBooking : null;
+            const isExamReady = stage === 'Exam Ready' || (avg !== null && Number(avg) >= Number(s.target || 7.0));
+            const examBadgeHtml = examBooking
+              ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-sky-50 text-sky-700 border border-sky-200 whitespace-nowrap" title="Booked with ${escapeHtml(examBooking.provider === 'bc' ? 'British Council' : 'IDP')} (${escapeHtml(examBooking.mode || 'Computer')})">📅 ${examBooking.provider === 'bc' ? 'BC' : 'IDP'} · ${escapeHtml(examBooking.date.slice(5))}</span>`
+              : '';
+
             const badgesHtml = [
               s.status === 'Paused' ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-[#F3F4F6] text-[#6B7280] border border-[#E5E7EB]">Paused</span>' : '',
+              examBadgeHtml,
               fs === 'overdue' ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-rose-100 text-rose-800">Overdue</span>' : '',
               risk.atRisk ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-rose-50 text-rose-700 border border-rose-200" title="${escapeHtml(risk.reasons.join(' · '))}">At-Risk</span>` : '',
               expSoon ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-amber-50 text-amber-800 border border-amber-200">${expDays <= 0 ? 'Expired' : expDays + 'd left'}</span>` : '',
             ].filter(Boolean).join(' ');
+
+            const bookBtnClass = examBooking
+              ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
+              : (isExamReady ? 'bg-sky-50 hover:bg-sky-100 text-sky-700 border-sky-200' : 'bg-[#FAFAFA] hover:bg-sky-50 hover:border-sky-300 border-[#E5E7EB]');
+            const bookBtnTitle = examBooking
+              ? `Exam Booked: ${examBooking.provider === 'bc' ? 'British Council' : 'IDP'} on ${examBooking.date} (click to edit)`
+              : (isExamReady ? 'Student is Exam Ready — Book IELTS Date (IDP / BC)' : 'Book IELTS Date (IDP / British Council)');
 
             const initials = String(s.name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
             const tr = document.createElement('tr');
             tr.className = `hover:bg-[#FEFCE8]/60 transition cursor-pointer ${isSelected ? 'bg-[#FEFCE8]' : ''}`;
             tr.onclick = () => openCRMProfileDrawer(s.id);
             tr.innerHTML = `
-              <td class="p-3.5 text-center" onclick="event.stopPropagation()">
+              <td class="px-2.5 py-2.5 text-center" onclick="event.stopPropagation()">
                 <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleCRMStudentSelection('${escapeHtml(s.id)}', this.checked)" aria-label="Select ${escapeHtml(s.name || 'student')}" class="w-4 h-4 accent-[#EAB308] rounded cursor-pointer" />
               </td>
-              <td class="p-3.5 font-bold text-[#111827]">
-                <div class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-black shrink-0 bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047]">${escapeHtml(initials)}</div>
+              <td class="px-2.5 py-2.5 font-bold text-[#111827]">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-black shrink-0 bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047]">${escapeHtml(initials)}</div>
                   <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="truncate">${escapeHtml(s.name || '(unnamed)')}</span>
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <span class="truncate max-w-[140px] text-xs font-extrabold">${escapeHtml(s.name || '(unnamed)')}</span>
                       ${badgesHtml}
                     </div>
-                    <span class="block text-[10px] font-mono font-bold text-[#A16207] mt-0.5">${escapeHtml(s.studentId || '—')}${feeDue > 0 ? ` · <span class="text-[#854D0E]">Due Rs. ${feeDue.toLocaleString()}</span>` : ''}</span>
+                    <span class="block text-[10px] font-mono font-bold text-[#A16207] mt-0.5 whitespace-nowrap">${escapeHtml(s.studentId || '—')}${batchObj ? ` · <span class="font-sans text-[#6B7280]">${escapeHtml(batchObj.name)}</span>` : ''}${feeDue > 0 ? ` · <span class="text-[#854D0E]">Due Rs. ${feeDue.toLocaleString()}</span>` : ''}</span>
                   </div>
                 </div>
               </td>
-              <td class="p-3.5 text-xs">
-                <span class="text-[#4B5563] block truncate max-w-[190px]">${escapeHtml(s.email || '—')}</span>
-                <span class="text-[#111827] font-bold block mt-0.5 tabular-nums">${escapeHtml(formatNepalPhoneDisplay(s.phone))}</span>
+              <td class="px-2.5 py-2.5 text-[11px]">
+                <span class="text-[#4B5563] block truncate max-w-[155px]">${escapeHtml(s.email || '—')}</span>
+                <span class="text-[#111827] font-bold block mt-0.5 tabular-nums whitespace-nowrap">${escapeHtml(formatNepalPhoneDisplay(s.phone))}</span>
               </td>
-              <td class="p-3.5">${renderBandProgressHtml(avg, s.target, false)}</td>
-              <td class="p-3.5 text-center">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase border whitespace-nowrap ${stageStyles[stage]}">${stage}</span>
+              <td class="px-2.5 py-2.5">${renderBandProgressHtml(avg, s.target, false)}</td>
+              <td class="px-2.5 py-2.5 text-center">
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase border whitespace-nowrap ${stageStyles[stage]}">${stage}</span>
               </td>
-              <td class="p-3.5 text-center">${fuLabel}</td>
-              <td class="p-3.5 text-right" onclick="event.stopPropagation()">
+              <td class="px-2.5 py-2.5 text-center whitespace-nowrap">${fuLabel}</td>
+              <td class="px-2.5 py-2.5 text-right whitespace-nowrap" onclick="event.stopPropagation()">
                 <div class="inline-flex items-center justify-end gap-1">
-                  <a href="${waUrl}" target="_blank" rel="noopener" title="Message on WhatsApp" class="w-8 h-8 inline-flex items-center justify-center border border-[#E5E7EB] rounded-lg text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition">💬</a>
-                  <button type="button" onclick="copyStudentAccessLink('${escapeHtml(s.id)}')" title="Copy personal access link" class="w-8 h-8 inline-flex items-center justify-center border border-[#E5E7EB] rounded-lg text-xs bg-[#FAFAFA] hover:bg-[#FEF9C3] hover:border-[#EAB308] transition">🔗</button>
-                  <button type="button" onclick="openCRMQuickNote('${escapeHtml(s.id)}')" title="Add note" class="w-8 h-8 inline-flex items-center justify-center border border-[#E5E7EB] rounded-lg text-xs bg-[#FAFAFA] hover:bg-[#FEF9C3] hover:border-[#EAB308] transition">📝</button>
-                  <button type="button" onclick="editCRMStudent('${escapeHtml(s.id)}')" title="Edit student" class="px-2.5 h-8 border border-[#E5E7EB] rounded-lg text-xs font-bold bg-[#FAFAFA] hover:bg-[#FEF9C3] hover:text-[#111827] hover:border-[#EAB308] transition">Edit</button>
-                  <button type="button" onclick="deleteCRMStudent('${escapeHtml(s.id)}')" title="Delete student" class="w-8 h-8 inline-flex items-center justify-center border border-[#E5E7EB] rounded-lg text-xs bg-[#FAFAFA] hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition">✕</button>
+                  <button type="button" onclick="openBookDateModal('${escapeHtml(s.id)}')" title="${escapeHtml(bookBtnTitle)}" class="px-2 h-7 inline-flex items-center justify-center gap-1 border rounded-lg text-[10px] font-extrabold transition ${bookBtnClass}">📅<span class="hidden xl:inline">${examBooking ? 'Booked' : 'Book'}</span></button>
+                  <a href="${waUrl}" target="_blank" rel="noopener" title="Message on WhatsApp" class="w-7 h-7 inline-flex items-center justify-center border border-[#E5E7EB] rounded-lg text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition">💬</a>
+                  <button type="button" onclick="copyStudentAccessLink('${escapeHtml(s.id)}')" title="Copy personal access link" class="w-7 h-7 inline-flex items-center justify-center border border-[#E5E7EB] rounded-lg text-[11px] bg-[#FAFAFA] hover:bg-[#FEF9C3] hover:border-[#EAB308] transition">🔗</button>
+                  <button type="button" onclick="openCRMQuickNote('${escapeHtml(s.id)}')" title="Add note" class="w-7 h-7 inline-flex items-center justify-center border border-[#E5E7EB] rounded-lg text-[11px] bg-[#FAFAFA] hover:bg-[#FEF9C3] hover:border-[#EAB308] transition">📝</button>
+                  <button type="button" onclick="editCRMStudent('${escapeHtml(s.id)}')" title="Edit student" class="px-2 h-7 border border-[#E5E7EB] rounded-lg text-[11px] font-bold bg-[#FAFAFA] hover:bg-[#FEF9C3] hover:text-[#111827] hover:border-[#EAB308] transition">Edit</button>
+                  <button type="button" onclick="deleteCRMStudent('${escapeHtml(s.id)}')" title="Delete student" class="w-7 h-7 inline-flex items-center justify-center border border-[#E5E7EB] rounded-lg text-[11px] bg-[#FAFAFA] hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition">✕</button>
                 </div>
               </td>
             `;
@@ -11091,11 +11639,18 @@
       if (riskEl) riskEl.textContent = atRiskCount;
     }
 
+    function toggleCRMStudMoreFields(forceOpen) {
+      const box = document.getElementById('crmStudMoreFields');
+      const chev = document.getElementById('crmStudMoreChevron');
+      if (!box) return;
+      const shouldShow = typeof forceOpen === 'boolean' ? forceOpen : box.classList.contains('hidden');
+      box.classList.toggle('hidden', !shouldShow);
+      if (chev) chev.style.transform = shouldShow ? 'rotate(180deg)' : '';
+    }
+
     function openCRMAddModal() {
       const rawPlan = (localStorage.getItem('viatestprep_consultancy_plan') || 'Growth').replace(' Plan', '');
       const capacity = PLAN_CAPACITY[rawPlan] || 25;
-      // Hard block, not a confirm()-to-override warning: a plan's seat cap is
-      // a real limit now, consistent with CSV import (see importCRMFromCSV).
       if (rawPlan !== 'Developer Bypass' && crmStudents.length >= capacity) {
         vtpToast(`You've reached your ${rawPlan} plan's ${capacity}-student capacity. Upgrade your plan to register more students.`, 'warning');
         openUpgradeFlow();
@@ -11111,14 +11666,23 @@
       document.getElementById('crmStudStage').value = 'Enrolled';
       document.getElementById('crmStudFollowUp').value = '';
       document.getElementById('crmStudAccessLevel').value = 'full';
-      if (document.getElementById('crmStudTuitionFee')) document.getElementById('crmStudTuitionFee').value = '';
+      if (document.getElementById('crmStudTuitionFee')) document.getElementById('crmStudTuitionFee').value = '1500';
       if (document.getElementById('crmStudSource')) document.getElementById('crmStudSource').value = '';
       populateBatchSelectOptions();
       if (document.getElementById('crmStudBatch')) document.getElementById('crmStudBatch').value = '';
       document.getElementById('crmStudNotes').value = '';
 
-      document.getElementById('crmModalTitle').textContent = 'Register New Student';
+      toggleCRMStudMoreFields(false);
+      const autoRow = document.getElementById('crmStudAutoLinkRow');
+      if (autoRow) autoRow.classList.remove('hidden');
+      const subEl = document.getElementById('crmModalSubtitle');
+      if (subEl) subEl.textContent = 'Takes ~10 seconds · generates a personal login link automatically.';
+      const btnEl = document.getElementById('crmStudSubmitBtn');
+      if (btnEl) btnEl.textContent = 'Save & Generate Access Link';
+      document.getElementById('crmModalTitle').textContent = 'Quick Register Student';
       document.getElementById('crmAddStudentModal').classList.remove('hidden');
+      if (typeof initVTPCustomDropdowns === 'function') initVTPCustomDropdowns();
+      setTimeout(() => { document.getElementById('crmStudName')?.focus(); }, 40);
     }
 
     function closeCRMAddModal() {
@@ -11180,20 +11744,23 @@
           ...(tuitionFee !== null ? { tuition_fee: tuitionFee } : {}),
         };
         if (isOwnerSession) {
-          // The owner bypass has no real Supabase Auth session, so its
-          // anon-key writes are blocked by RLS (see security-rls.sql) - this
-          // goes through a service-role-backed admin endpoint instead.
           fetch('/api/admin/roster', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() },
             body: JSON.stringify({ action: 'update_student', id, fields }),
           }).then(r => r.json()).then(d => { warnIfSupabaseWriteFailed(d.ok ? null : { message: d.error }, `Updating ${name}`); });
-        } else if (supabaseClient) {
+        } else if (consultancyId !== 'demo-sandbox' && supabaseClient) {
           supabaseClient.from('students').update(fields).eq('id', id).then();
         }
+        localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
+        renderCRMTable();
+        renderCRMBillingView();
+        renderCRMDashboardOverview();
+        populateCRMGraderSelect();
+        closeCRMAddModal();
+        vtpToast(`✓ Updated ${name}.`, 'success');
+        return;
       } else {
-        // Hard cap re-check: guards CRM-only "Save" flows (e.g. reopening the
-        // modal in another tab) that skip openCRMAddModal()'s own gate.
         const rawPlan = (localStorage.getItem('viatestprep_consultancy_plan') || 'Growth').replace(' Plan', '');
         const capacity = PLAN_CAPACITY[rawPlan] || 25;
         if (rawPlan !== 'Developer Bypass' && crmStudents.length >= capacity) {
@@ -11205,26 +11772,29 @@
 
         const newId = 'st-' + Date.now();
         const studentId = nextStudentDisplayId();
-        // The secret half of this student's own "?student=<token>" login
-        // link - generated once here, shown to staff via "Copy Access Link",
-        // never displayed anywhere a non-staff visitor would see.
-        const accessToken = crypto.randomUUID();
+        const accessToken = (typeof crypto !== 'undefined' && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : 'st-tok-' + Date.now() + '-' + Math.random().toString(36).substring(2, 10);
         const createdAt = new Date().toISOString();
+        const initialFee = (tuitionFee !== null && !isNaN(tuitionFee) && tuitionFee >= 0) ? tuitionFee : 1500;
         crmStudents.push({
-          id: newId, studentId, accessToken,
-          name, email, phone, target, status, stage, followUp, accessLevel, notes, access_expires_at,
-          tuitionFee, inquirySource, batchId, createdAt,
-          activityLog: [],
+          id: newId, studentId, accessToken, access_token: accessToken,
+          name, email, phone, target: isNaN(target) ? 7.0 : target, status, stage, followUp, accessLevel, notes, access_expires_at,
+          tuitionFee: initialFee, tuitionPaidAmount: 0, tuitionStatus: initialFee === 0 ? 'Paid' : 'Pending',
+          inquirySource, batchId, createdAt,
+          activityLog: [{ date: createdAt, type: 'note', text: 'Registered in Consultancy CRM' }],
           mockHistory: []
         });
         const fields = {
           id: newId, student_id: studentId, name, email, phone,
-          target_band: target, status, stage, next_follow_up: followUp, notes, access_expires_at,
+          target_band: isNaN(target) ? 7.0 : target, status, stage, next_follow_up: followUp, notes, access_expires_at,
           access_token: accessToken, access_level: accessLevel,
           inquiry_source: inquirySource || null,
           batch_id: batchId || null,
-          ...(tuitionFee !== null ? { tuition_fee: tuitionFee } : {}),
-          ...(isRealConsultancy ? { consultancy_id: consultancyId } : {}),
+          tuition_fee: initialFee,
+          tuition_paid_amount: 0,
+          tuition_status: initialFee === 0 ? 'Paid' : 'Pending',
+          ...(isRealConsultancy && consultancyId !== 'demo-sandbox' ? { consultancy_id: consultancyId } : {}),
         };
         if (isOwnerSession) {
           fetch('/api/admin/roster', {
@@ -11232,16 +11802,25 @@
             headers: { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() },
             body: JSON.stringify({ action: 'create_student', fields }),
           }).then(r => r.json()).then(d => { warnIfSupabaseWriteFailed(d.ok ? null : { message: d.error }, `Registering ${name}`); });
-        } else if (supabaseClient) {
+        } else if (consultancyId !== 'demo-sandbox' && supabaseClient) {
           supabaseClient.from('students').insert([fields]).then(({ error }) => { warnIfSupabaseWriteFailed(error, `Registering ${name}`); });
         }
-      }
 
-      localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
-      renderCRMTable();
-      renderCRMDashboardOverview();
-      populateCRMGraderSelect();
-      closeCRMAddModal();
+        localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
+        renderCRMTable();
+        renderCRMBillingView();
+        renderCRMDashboardOverview();
+        populateCRMGraderSelect();
+        closeCRMAddModal();
+        const autoLink = document.getElementById('crmStudAutoLink');
+        if (autoLink && autoLink.checked) {
+          copyStudentAccessLink(newId);
+          vtpToast(`✓ ${name} registered! Access link copied to clipboard.`, 'success');
+        } else {
+          vtpToast(`✓ ${name} registered (${studentId}).`, 'success');
+        }
+        return;
+      }
     }
 
     // The only way a specific roster student gets into their own tracked
@@ -11254,12 +11833,12 @@
       const stud = crmStudents.find(s => s.id === id);
       if (!stud) return;
       let token = stud.accessToken || stud.access_token;
+      const consultancyId = localStorage.getItem('viatestprep_consultancy_id');
       if (!token) {
         token = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : 'st-tok-' + Date.now() + '-' + Math.random().toString(36).substring(2, 9);
         stud.accessToken = token;
         stud.access_token = token;
         localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
-        const consultancyId = localStorage.getItem('viatestprep_consultancy_id');
         const isOwnerSession = consultancyId === '__owner__';
         if (isOwnerSession) {
           fetch('/api/admin/roster', {
@@ -11267,14 +11846,12 @@
             headers: { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() },
             body: JSON.stringify({ action: 'update_student', id: stud.id, fields: { access_token: token } }),
           }).catch(e => console.warn('Could not update access token on backend:', e));
-        } else if (typeof supabaseClient !== 'undefined' && supabaseClient) {
+        } else if (consultancyId !== 'demo-sandbox' && typeof supabaseClient !== 'undefined' && supabaseClient) {
           supabaseClient.from('students').update({ access_token: token }).eq('id', stud.id).then(({ error }) => { if (error) console.warn('Could not update access token on Supabase:', error); });
         }
       }
-      
-      const link = `${window.location.origin}${window.location.pathname}?student=${token}`;
-      
-      // Copy link to clipboard automatically
+
+      const link = `${window.location.origin}${window.location.pathname}?student=${encodeURIComponent(token)}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(link).catch(() => {});
       }
@@ -11283,6 +11860,12 @@
       if (stud.accessLevel === 'mocks') pkgTitle = 'Mock Test Pack Only';
       else if (stud.accessLevel === 'speaking') pkgTitle = 'Live Speaking Grader Only';
 
+      const expiryStr = stud.access_expires_at ? String(stud.access_expires_at).split('T')[0] : '30 days';
+      const waMsg = `Hello ${stud.name}, here is your personal ViaTestPrep IELTS Portal access link: ${link}`;
+      const waHref = typeof buildWhatsAppUrl === 'function'
+        ? buildWhatsAppUrl(stud.phone, waMsg)
+        : `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+
       const body = document.getElementById('accessModalBody');
       body.innerHTML = `
         <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 shadow-xs space-y-4">
@@ -11290,6 +11873,7 @@
             <div>
               <span class="text-[9px] font-bold text-[#6B7280] uppercase block">Student Name</span>
               <span class="font-extrabold text-sm text-[#111827]">${escapeHtml(stud.name)}</span>
+              <span class="block text-[10px] text-[#6B7280] mt-0.5">${escapeHtml(pkgTitle)} · Valid until ${escapeHtml(expiryStr)}</span>
             </div>
             <div class="text-right">
               <span class="text-[9px] font-bold text-[#6B7280] uppercase block">Student ID</span>
@@ -11297,20 +11881,18 @@
             </div>
           </div>
 
-          <!-- Link Box -->
           <div class="space-y-1.5">
             <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider block">Personal Login Link (Copied to Clipboard ✓)</label>
             <div class="flex items-center gap-2">
               <input type="text" id="modalAccessLinkInput" readonly value="${escapeHtml(link)}" class="w-full px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs font-mono bg-[#FAFAFA] text-[#111827] font-bold select-all focus:outline-none" />
-              <button onclick="copyModalAccessLinkText()" id="btnCopyModalLink" class="px-3.5 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] font-extrabold text-xs rounded-xl shrink-0 transition flex items-center gap-1">
+              <button type="button" onclick="copyModalAccessLinkText()" id="btnCopyModalLink" class="px-3.5 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] font-extrabold text-xs rounded-xl shrink-0 transition flex items-center gap-1">
                 📋 Copy
               </button>
             </div>
           </div>
 
-          <!-- Social Sharing Buttons -->
           <div class="grid grid-cols-2 gap-2 pt-1">
-            <a href="https://wa.me/?text=${encodeURIComponent('Hello ' + stud.name + ', here is your personal ViaTestPrep IELTS Portal access link: ' + link)}" target="_blank" class="py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+            <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
               💬 Share WhatsApp
             </a>
             <a href="mailto:${encodeURIComponent(stud.email || '')}?subject=${encodeURIComponent('Your ViaTestPrep IELTS Access Link')}&body=${encodeURIComponent('Hello ' + stud.name + ',\n\nHere is your personal login link to access your IELTS mock tests and speaking practice:\n' + link)}" class="py-2 px-3 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
@@ -11318,12 +11900,20 @@
             </a>
           </div>
 
-          <!-- Explanatory Banner -->
+          <div class="grid grid-cols-2 gap-2">
+            <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 bg-[#FAFAFA] hover:bg-[#F3F4F6] text-[#111827] border border-[#E5E7EB] font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+              🧪 Test Link in New Tab ↗
+            </a>
+            <button type="button" onclick="closeAccessLinkModal(); openBookDateModal('${escapeHtml(stud.id)}')" class="py-2 px-3 bg-[#FAFAFA] hover:bg-[#F3F4F6] text-[#111827] border border-[#E5E7EB] font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+              📅 Send Exam Date Link
+            </button>
+          </div>
+
           <div class="p-3 bg-[#FEFCE8] border border-[#FDE047] rounded-xl text-xs text-[#374151] space-y-1">
             <div class="font-extrabold text-[#854D0E] flex items-center gap-1">
               <span>💡 How this link works</span>
             </div>
-            <p class="text-[11px] text-[#4B5563] leading-relaxed">Sending this link logs ${escapeHtml(stud.name)} straight into their portal without passwords. All mock scores and speaking grades will automatically sync to your roster.</p>
+            <p class="text-[11px] text-[#4B5563] leading-relaxed">Opening this link logs ${escapeHtml(stud.name)} straight into their student portal without a password. ${consultancyId === 'demo-sandbox' ? 'In demo mode, test this link in the same browser so it can read your sandbox student profile.' : 'All mock scores and speaking grades sync automatically to your roster.'}</p>
           </div>
         </div>
       `;
@@ -11339,7 +11929,8 @@
       const input = document.getElementById('modalAccessLinkInput');
       if (!input) return;
       input.select();
-      navigator.clipboard.writeText(input.value).then(() => {
+      input.setSelectionRange(0, 99999);
+      const showCopied = () => {
         const btn = document.getElementById('btnCopyModalLink');
         if (btn) {
           btn.textContent = '✓ Copied!';
@@ -11351,7 +11942,14 @@
             btn.classList.replace('text-white', 'text-[#111827]');
           }, 2000);
         }
-      });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).then(showCopied).catch(() => {
+          try { document.execCommand('copy'); showCopied(); } catch (e) {}
+        });
+      } else {
+        try { document.execCommand('copy'); showCopied(); } catch (e) {}
+      }
     }
 
     function editCRMStudent(id) {
@@ -11367,14 +11965,22 @@
       document.getElementById('crmStudStage').value = getStudentStage(stud);
       document.getElementById('crmStudFollowUp').value = stud.followUp || '';
       document.getElementById('crmStudAccessLevel').value = stud.accessLevel || 'full';
-      if (document.getElementById('crmStudTuitionFee')) document.getElementById('crmStudTuitionFee').value = stud.tuitionFee || '';
+      if (document.getElementById('crmStudTuitionFee')) document.getElementById('crmStudTuitionFee').value = getStudentFeeAmount(stud);
       if (document.getElementById('crmStudSource')) document.getElementById('crmStudSource').value = stud.inquirySource || '';
       populateBatchSelectOptions();
       if (document.getElementById('crmStudBatch')) document.getElementById('crmStudBatch').value = stud.batchId || '';
       document.getElementById('crmStudNotes').value = stud.notes || '';
 
-      document.getElementById('crmModalTitle').textContent = 'Modify Student Profile';
+      toggleCRMStudMoreFields(true);
+      const autoRow = document.getElementById('crmStudAutoLinkRow');
+      if (autoRow) autoRow.classList.add('hidden');
+      const subEl = document.getElementById('crmModalSubtitle');
+      if (subEl) subEl.textContent = 'Update profile details, package, batch, or notes.';
+      const btnEl = document.getElementById('crmStudSubmitBtn');
+      if (btnEl) btnEl.textContent = 'Save Changes';
+      document.getElementById('crmModalTitle').textContent = 'Edit Student Profile';
       document.getElementById('crmAddStudentModal').classList.remove('hidden');
+      if (typeof initVTPCustomDropdowns === 'function') initVTPCustomDropdowns();
     }
 
     async function deleteCRMStudent(id) {
@@ -12194,6 +12800,7 @@
     // Shared write path for drawer edits (stage/follow-up/notes/payments/access)
     function patchStudentCloud(studentId, fields, label) {
       const consultancyId = localStorage.getItem('viatestprep_consultancy_id');
+      if (consultancyId === 'demo-sandbox') return;
       if (consultancyId === '__owner__') {
         fetch('/api/admin/roster', {
           method: 'POST',
@@ -13959,8 +14566,89 @@
       if (panel) panel.classList.toggle('hidden');
     }
 
+    async function hashLocalStaffPassword(password, existingSalt) {
+      const salt = existingSalt || Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join('');
+      if (crypto && crypto.subtle) {
+        const enc = new TextEncoder().encode(salt + ':' + String(password));
+        const buf = await crypto.subtle.digest('SHA-256', enc);
+        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        return `sha256:${salt}:${hex}`;
+      }
+      return `sha256:${salt}:${btoa(unescape(encodeURIComponent(salt + ':' + String(password))))}`;
+    }
+
+    async function verifyLocalStaffPassword(password, storedHash) {
+      if (!storedHash || typeof storedHash !== 'string') return false;
+      const parts = storedHash.split(':');
+      if (parts.length !== 3 || parts[0] !== 'sha256') return false;
+      const expected = await hashLocalStaffPassword(password, parts[1]);
+      return expected === storedHash;
+    }
+
+    function findLocalStaffByEmail(emailLower) {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key || !key.startsWith('viatestprep_staff_cache_')) continue;
+        try {
+          const list = JSON.parse(localStorage.getItem(key) || '[]');
+          if (!Array.isArray(list)) continue;
+          const match = list.find(m => String(m.email || '').toLowerCase() === emailLower);
+          if (match) {
+            return { member: match, consultancyId: key.replace('viatestprep_staff_cache_', '') || 'demo-sandbox' };
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function generateTempStaffPassword() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$';
+      let out = 'VTP-';
+      const arr = new Uint8Array(8);
+      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(arr);
+      for (let i = 0; i < arr.length; i++) out += chars[arr[i] % chars.length];
+      const inp = document.getElementById('staffNewPassword');
+      if (inp) { inp.value = out; inp.focus(); inp.select(); }
+    }
+
+    function showStaffCredentialsCard({ name, email, password, role, isLocal }) {
+      const card = document.getElementById('crmStaffCredentialsCard');
+      if (!card) return;
+      const loginUrl = `${window.location.origin}${window.location.pathname}`;
+      const shareText = `Hello ${name}, your ViaTestPrep Consultancy staff account is ready!\nPortal: ${loginUrl}\nClick: Sign In → Consultancy → Staff Sign In\nEmail: ${email}\nPassword: ${password}\nRole: ${role}`;
+      card.dataset.shareText = shareText;
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-emerald-700 block">✓ Staff Login Ready</span>
+            <p class="text-xs font-extrabold text-[#111827] mt-0.5">${escapeHtml(name)} · <span class="uppercase">${escapeHtml(role)}</span></p>
+          </div>
+          <button type="button" onclick="document.getElementById('crmStaffCredentialsCard').classList.add('hidden')" class="text-xs font-bold text-[#6B7280] hover:text-[#111827]">✕</button>
+        </div>
+        <div class="bg-white border border-emerald-200 rounded-xl p-3 text-[11px] font-mono space-y-1 text-[#111827]">
+          <div><span class="text-[#6B7280]">Email:</span> <strong>${escapeHtml(email)}</strong></div>
+          <div><span class="text-[#6B7280]">Password:</span> <strong>${escapeHtml(password)}</strong></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="copyStaffCredentialsText()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-lg text-[11px] transition">📋 Copy Credentials</button>
+          <a href="https://wa.me/?text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-white border border-emerald-300 text-emerald-800 font-extrabold rounded-lg text-[11px] hover:bg-emerald-100 transition">💬 Share on WhatsApp</a>
+        </div>
+        <p class="text-[10px] text-[#4B5563]">Save or share this password now—it is stored hashed and won't be shown again.${isLocal ? ' (Local/Demo mode: sign in via Consultancy → Staff Sign In in this browser.)' : ''}</p>
+      `;
+      card.classList.remove('hidden');
+    }
+
+    function copyStaffCredentialsText() {
+      const card = document.getElementById('crmStaffCredentialsCard');
+      const txt = card && card.dataset.shareText;
+      if (!txt) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => vtpToast('Staff login credentials copied!', 'success')).catch(() => {});
+      }
+    }
+
     async function handleStaffLoginSubmit() {
-      const email = (document.getElementById('m-staff-email')?.value || '').trim();
+      const email = (document.getElementById('m-staff-email')?.value || '').trim().toLowerCase();
       const password = document.getElementById('m-staff-password')?.value || '';
       const statusEl = document.getElementById('m-staff-status');
       const btn = document.getElementById('m-staff-login-btn');
@@ -13971,12 +14659,47 @@
       }
       if (btn) { btn.disabled = true; btn.textContent = 'Signing in...'; }
       try {
-        const res = await fetch('/api/crm/staff-login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password }),
-        });
-        const data = await readApiJson(res, 'Invalid credentials.');
+        let data = null;
+        try {
+          const res = await fetch('/api/crm/staff-login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password }),
+          });
+          if (res.status === 503 || res.status === 404) {
+            throw Object.assign(new Error('Database not configured.'), { status: res.status });
+          }
+          data = await readApiJson(res, 'Invalid staff email or password.');
+        } catch (apiErr) {
+          // Local / Demo-sandbox staff login fallback when backend DB isn't configured
+          if (shouldUseLocalStaffFallback(apiErr)) {
+            const localMatch = findLocalStaffByEmail(email);
+            if (!localMatch) {
+              throw new Error('Invalid staff email or password. (In demo mode, create the staff account in Team first.)');
+            }
+            if (localMatch.member.is_active === false) {
+              throw new Error('Your staff account has been deactivated. Contact your consultancy admin.');
+            }
+            const okPw = await verifyLocalStaffPassword(password, localMatch.member.local_pw_hash);
+            if (!okPw) {
+              throw new Error('Invalid staff email or password.');
+            }
+            const isDemo = localMatch.consultancyId === 'demo-sandbox';
+            data = {
+              ok: true,
+              id: localMatch.consultancyId,
+              name: localStorage.getItem('viatestprep_consultancy_name') || (isDemo ? 'Himalaya Global Education (Demo)' : 'Consultancy Portal'),
+              planName: localStorage.getItem('viatestprep_consultancy_plan') || 'Enterprise Plan',
+              expiresAt: localStorage.getItem('viatestprep_consultancy_expires_at') || new Date(Date.now() + 30 * 86400000).toISOString(),
+              staffId: localMatch.member.id,
+              staffName: localMatch.member.name,
+              staffRole: localMatch.member.role || 'counsellor',
+              sessionToken: null,
+            };
+          } else {
+            throw apiErr;
+          }
+        }
 
         localStorage.setItem('viatestprep_unlocked', 'true');
         localStorage.setItem('viatestprep_user_role', 'consultancy');
@@ -13987,9 +14710,10 @@
         localStorage.setItem('viatestprep_staff_role', data.staffRole || 'counsellor');
         localStorage.setItem('viatestprep_staff_name', data.staffName || '');
         localStorage.setItem('viatestprep_staff_id', data.staffId || '');
-        storeSessionToken(data.sessionToken);
+        if (data.sessionToken) storeSessionToken(data.sessionToken);
         closeAccessModal();
         renderAppView();
+        vtpToast(`Signed in as ${data.staffName || email} (${data.staffRole || 'staff'}).`, 'success');
       } catch (err) {
         if (statusEl) statusEl.textContent = err.message;
       } finally {
@@ -14100,7 +14824,7 @@
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Creating...'; }
       let savedLocallyInPreview = false;
       try {
-        if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__') {
+        if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__' && cid !== 'demo-sandbox') {
           try {
             const res = await fetch('/api/crm/staff', {
               method: 'POST',
@@ -14110,27 +14834,31 @@
             await readApiJson(res, 'Could not create staff login.');
           } catch (apiErr) {
             if (!shouldUseLocalStaffFallback(apiErr)) throw apiErr;
+            const localPwHash = await hashLocalStaffPassword(password);
             saveStaffToLocalCache(cid, (list) => {
               if (list.some(m => String(m.email || '').toLowerCase() === email)) {
                 throw new Error('A staff account with that email already exists.');
               }
-              return [...list, { id: 'staff-' + Date.now(), name, email, role, is_active: true }];
+              return [...list, { id: 'staff-' + Date.now(), name, email, role, is_active: true, local_pw_hash: localPwHash }];
             });
             savedLocallyInPreview = true;
           }
         } else {
+          const localPwHash = await hashLocalStaffPassword(password);
           saveStaffToLocalCache(cid, (list) => {
             if (list.some(m => String(m.email || '').toLowerCase() === email)) {
               throw new Error('A staff account with that email already exists.');
             }
-            return [...list, { id: 'staff-' + Date.now(), name, email, role, is_active: true }];
+            return [...list, { id: 'staff-' + Date.now(), name, email, role, is_active: true, local_pw_hash: localPwHash }];
           });
+          savedLocallyInPreview = true;
         }
         if (form) form.reset();
         await loadStaffMembers();
+        showStaffCredentialsCard({ name, email, password, role, isLocal: savedLocallyInPreview });
         vtpToast(
           savedLocallyInPreview
-            ? `✓ Staff account added in preview (${name} · ${role}).`
+            ? `✓ Staff login ready in preview (${name} · ${role}).`
             : `✓ Staff account created for ${name} (${role}).`,
           'success'
         );
@@ -14238,42 +14966,55 @@
     }
 
     function getStudentFeeAmount(s) {
-      if (s.tuitionFee !== undefined && s.tuitionFee !== null && s.tuitionFee !== '' && !isNaN(parseInt(s.tuitionFee))) {
-        return parseInt(s.tuitionFee);
+      if (s && s.tuitionFee !== undefined && s.tuitionFee !== null && s.tuitionFee !== '' && !isNaN(parseInt(s.tuitionFee, 10))) {
+        return Math.max(0, parseInt(s.tuitionFee, 10));
       }
       return 1500;
     }
 
-    function getStudentTuitionStatus(s, idx) {
+    function getStudentPaidAmount(s) {
+      if (!s) return 0;
+      const fee = getStudentFeeAmount(s);
+      if (s.tuitionPaidAmount !== undefined && s.tuitionPaidAmount !== null && s.tuitionPaidAmount !== '' && !isNaN(parseInt(s.tuitionPaidAmount, 10))) {
+        return Math.max(0, parseInt(s.tuitionPaidAmount, 10));
+      }
+      if (s.tuitionStatus === 'Paid') return fee;
+      return 0;
+    }
+
+    function getStudentTuitionStatus(s) {
+      if (!s) return 'Pending';
+      const fee = getStudentFeeAmount(s);
+      const hasExplicitPaid = s.tuitionPaidAmount !== undefined && s.tuitionPaidAmount !== null && s.tuitionPaidAmount !== '' && !isNaN(parseInt(s.tuitionPaidAmount, 10));
+      if (hasExplicitPaid) {
+        const paid = Math.max(0, parseInt(s.tuitionPaidAmount, 10));
+        if (fee === 0 || paid >= fee) return 'Paid';
+        if (paid > 0) return 'Partially Paid';
+        return 'Pending';
+      }
       if (s.tuitionStatus === 'Paid' || s.tuitionStatus === 'Partially Paid' || s.tuitionStatus === 'Pending') {
         return s.tuitionStatus;
       }
-      if (typeof idx === 'number') {
-        if (idx % 3 === 0) return 'Paid';
-        if (idx % 3 === 1) return 'Partially Paid';
-        return 'Pending';
-      }
-      return 'Paid';
-    }
-
-    function getStudentPaidAmount(s) {
-      const fee = getStudentFeeAmount(s);
-      const status = getStudentTuitionStatus(s);
-      if (s.tuitionPaidAmount !== undefined && s.tuitionPaidAmount !== null && s.tuitionPaidAmount !== '' && !isNaN(parseInt(s.tuitionPaidAmount))) {
-        return parseInt(s.tuitionPaidAmount);
-      }
-      if (status === 'Paid') return fee;
-      if (status === 'Partially Paid') return Math.round(fee / 2);
-      return 0;
+      return fee === 0 ? 'Paid' : 'Pending';
     }
 
     function updateStudentFeeAmount(studentId, amount) {
       const stud = crmStudents.find(s => String(s.id) === String(studentId));
       if (!stud) return;
-      const val = parseInt(amount);
-      stud.tuitionFee = isNaN(val) ? 0 : val;
+      const parsed = parseInt(amount, 10);
+      const newFee = isNaN(parsed) ? 0 : Math.max(0, parsed);
+      const paid = getStudentPaidAmount(stud);
+      stud.tuitionFee = newFee;
+      stud.tuitionPaidAmount = paid;
+      stud.tuitionStatus = (newFee === 0 || paid >= newFee) ? 'Paid' : (paid > 0 ? 'Partially Paid' : 'Pending');
       localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
+      patchStudentCloud(stud.id, {
+        tuition_fee: newFee,
+        tuition_paid_amount: paid,
+        tuition_status: stud.tuitionStatus,
+      }, `Updating fee for ${stud.name}`);
       renderCRMBillingView();
+      renderCRMTable();
     }
 
     function updateStudentStatus(studentId, newStatus) {
@@ -14290,25 +15031,34 @@
       }
       stud.tuitionDate = new Date().toISOString().split('T')[0];
       localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
+      patchStudentCloud(stud.id, {
+        tuition_fee: fee,
+        tuition_paid_amount: stud.tuitionPaidAmount,
+        tuition_status: stud.tuitionStatus,
+        tuition_date: stud.tuitionDate,
+      }, `Updating tuition status for ${stud.name}`);
       renderCRMBillingView();
+      renderCRMTable();
     }
 
     function updateStudentPaidAmount(studentId, amount) {
       const stud = crmStudents.find(s => String(s.id) === String(studentId));
       if (!stud) return;
-      const val = parseInt(amount);
+      const parsed = parseInt(amount, 10);
       const fee = getStudentFeeAmount(stud);
-      const paidVal = isNaN(val) ? 0 : val;
+      const paidVal = isNaN(parsed) ? 0 : Math.max(0, parsed);
       stud.tuitionPaidAmount = paidVal;
-      if (paidVal >= fee && fee > 0) {
-        stud.tuitionStatus = 'Paid';
-      } else if (paidVal > 0) {
-        stud.tuitionStatus = 'Partially Paid';
-      } else {
-        stud.tuitionStatus = 'Pending';
-      }
+      stud.tuitionStatus = (fee === 0 || paidVal >= fee) ? 'Paid' : (paidVal > 0 ? 'Partially Paid' : 'Pending');
+      stud.tuitionDate = new Date().toISOString().split('T')[0];
       localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
+      patchStudentCloud(stud.id, {
+        tuition_fee: fee,
+        tuition_paid_amount: paidVal,
+        tuition_status: stud.tuitionStatus,
+        tuition_date: stud.tuitionDate,
+      }, `Updating paid amount for ${stud.name}`);
       renderCRMBillingView();
+      renderCRMTable();
     }
 
     let billingSearchQuery = '';
@@ -14387,65 +15137,75 @@
       });
 
       if (!displayStudents.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-xs text-[#6B7280]">No matching student records found (${crmStudents.length} total in roster).</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-xs text-[#6B7280]">No matching student records found (${crmStudents.length} total in roster).</td></tr>`;
       } else {
-        displayStudents.forEach((s, idx) => {
-          const status = getStudentTuitionStatus(s, crmStudents.indexOf(s));
+        let totalBilledRs = 0;
+        crmStudents.forEach(s => { totalBilledRs += getStudentFeeAmount(s); });
+
+        displayStudents.forEach(s => {
+          const status = getStudentTuitionStatus(s);
           const feeAmount = getStudentFeeAmount(s);
           const paidAmount = getStudentPaidAmount(s);
+          const dueAmount = Math.max(0, feeAmount - paidAmount);
           const initials = String(s.name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
 
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-[#FEFCE8]/60 transition';
           tr.innerHTML = `
-            <td class="p-4 font-bold text-[#111827]">
+            <td class="px-3.5 py-3 font-bold text-[#111827]">
               <div class="flex items-center gap-2.5">
                 <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0 bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047]">${escapeHtml(initials)}</div>
-                <div>
-                  <span class="block font-bold text-[#111827]">${escapeHtml(s.name)}</span>
-                  <span class="block text-[9px] font-mono text-[#A16207]">${escapeHtml(s.studentId || 'st-demo')}</span>
+                <div class="min-w-0">
+                  <span class="block font-bold text-[#111827] truncate">${escapeHtml(s.name)}</span>
+                  <span class="block text-[9px] font-mono text-[#A16207]">${escapeHtml(s.studentId || s.id)}</span>
                 </div>
               </div>
             </td>
-            <td class="p-4">
+            <td class="px-3 py-3">
               <div class="flex items-center gap-1">
-                <span class="text-xs font-extrabold text-[#111827]">Rs.</span>
-                <input type="number" value="${feeAmount}" onchange="updateStudentFeeAmount('${s.id}', this.value)" class="w-24 px-2 py-1 border border-[#D1D5DB] rounded-lg text-xs font-extrabold text-[#111827] outline-none focus:border-[#EAB308] bg-white" title="Click to edit custom fee amount" />
+                <span class="text-xs font-extrabold text-[#6B7280]">Rs.</span>
+                <input type="number" min="0" value="${feeAmount}" onchange="updateStudentFeeAmount('${escapeHtml(s.id)}', this.value)" class="w-24 px-2 py-1 border border-[#D1D5DB] rounded-lg text-xs font-extrabold text-[#111827] tabular-nums outline-none focus:border-[#0EA5E9] bg-white" title="Edit total tuition fee" />
               </div>
             </td>
-            <td class="p-4 text-center">
-              <select onchange="updateStudentStatus('${s.id}', this.value)" class="px-2.5 py-1 rounded-lg text-xs font-black uppercase border outline-none cursor-pointer transition ${
+            <td class="px-3 py-3 text-center">
+              <div class="inline-flex items-center gap-1">
+                <span class="text-xs font-bold text-[#6B7280]">Rs.</span>
+                <input type="number" min="0" value="${paidAmount}" onchange="updateStudentPaidAmount('${escapeHtml(s.id)}', this.value)" class="w-24 px-2 py-1 border border-[#D1D5DB] rounded-lg text-xs font-bold text-[#111827] tabular-nums outline-none focus:border-[#0EA5E9] bg-white" title="Edit total paid amount" />
+              </div>
+            </td>
+            <td class="px-3 py-3 text-center whitespace-nowrap">
+              <span class="font-mono text-xs font-black tabular-nums ${dueAmount > 0 ? 'text-rose-700' : 'text-emerald-700'}">
+                ${dueAmount > 0 ? 'Rs. ' + dueAmount.toLocaleString() : 'Settled'}
+              </span>
+            </td>
+            <td class="px-3 py-3 text-center">
+              <select onchange="updateStudentStatus('${escapeHtml(s.id)}', this.value)" class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase border outline-none cursor-pointer transition ${
                 status === 'Paid' ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : (status === 'Partially Paid' ? 'bg-blue-50 text-blue-700 border-blue-300' : 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]')
               }">
                 <option value="Paid" ${status === 'Paid' ? 'selected' : ''}>✓ Paid</option>
-                <option value="Partially Paid" ${status === 'Partially Paid' ? 'selected' : ''}>🌓 Partially Paid</option>
+                <option value="Partially Paid" ${status === 'Partially Paid' ? 'selected' : ''}>🌓 Partial</option>
                 <option value="Pending" ${status === 'Pending' ? 'selected' : ''}>⏳ Pending</option>
               </select>
             </td>
-            <td class="p-4 text-center">
-              <div class="flex items-center justify-center gap-1">
-                <span class="text-xs font-bold text-[#4B5563]">Rs.</span>
-                <input type="number" value="${paidAmount}" onchange="updateStudentPaidAmount('${s.id}', this.value)" class="w-24 px-2 py-1 border border-[#D1D5DB] rounded-lg text-xs font-bold text-[#111827] outline-none focus:border-[#EAB308] bg-white" title="Click to edit paid amount" />
+            <td class="px-3.5 py-3 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                ${dueAmount > 0 ? `<button type="button" onclick="openRecordFeeModal('${escapeHtml(s.id)}')" class="px-2.5 py-1.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] font-extrabold rounded-lg text-[11px] transition">+ Pay</button>` : ''}
+                <button type="button" onclick="issueStudentReceipt('${escapeHtml(s.id)}')" class="px-2.5 py-1.5 bg-[#111827] hover:bg-[#1F2937] text-[#FACC15] font-bold rounded-lg text-[11px] transition border border-white/15">🧾 Receipt</button>
               </div>
-            </td>
-            <td class="p-4 text-right">
-              <button onclick="issueStudentReceipt('${s.id}')" class="px-3 py-1.5 bg-[#111827] hover:bg-[#1F2937] text-[#FACC15] font-bold rounded-xl text-xs transition shadow-xs">
-                🧾 Receipt
-              </button>
             </td>
           `;
           tbody.appendChild(tr);
         });
 
-        // Add a summary row at the bottom of the table
         const summaryTr = document.createElement('tr');
         summaryTr.className = 'bg-[#FAFAFA] font-black text-xs border-t-2 border-[#E5E7EB]';
         summaryTr.innerHTML = `
-          <td class="p-4 text-[#111827]">Total Roster Finances (${crmStudents.length} Students)</td>
-          <td class="p-4 text-emerald-700">Collected: Rs. ${totalCollectedRs.toLocaleString()}</td>
-          <td class="p-4 text-center text-[#111827]">${totalPaidCount} Paid | ${totalPartialCount} Partial | ${totalPendingCount} Pending</td>
-          <td class="p-4 text-center text-[#A16207]">Outstanding Due: Rs. ${totalPendingRs.toLocaleString()}</td>
-          <td class="p-4 text-right text-emerald-700">✓ Live Sync</td>
+          <td class="px-3.5 py-3.5 text-[#111827]">Totals (${crmStudents.length} Students)</td>
+          <td class="px-3 py-3.5 text-[#111827] tabular-nums">Rs. ${totalBilledRs.toLocaleString()}</td>
+          <td class="px-3 py-3.5 text-center text-emerald-700 tabular-nums">Rs. ${totalCollectedRs.toLocaleString()}</td>
+          <td class="px-3 py-3.5 text-center text-rose-700 tabular-nums">Rs. ${totalPendingRs.toLocaleString()}</td>
+          <td class="px-3 py-3.5 text-center text-[10px] text-[#6B7280] whitespace-nowrap">${totalPaidCount} Paid · ${totalPartialCount} Partial · ${totalPendingCount} Due</td>
+          <td class="px-3.5 py-3.5 text-right text-emerald-700 text-[11px]">✓ Synced</td>
         `;
         tbody.appendChild(summaryTr);
       }
@@ -14577,7 +15337,7 @@
       }
     }
 
-    function openRecordFeeModal() {
+    function openRecordFeeModal(preselectStudentId) {
       const select = document.getElementById('recFeeStudentSelect');
       if (!select) return;
 
@@ -14588,16 +15348,54 @@
 
       select.innerHTML = '<option value="" disabled selected>-- Select a student --</option>';
       crmStudents.forEach(s => {
+        const due = Math.max(0, getStudentFeeAmount(s) - getStudentPaidAmount(s));
         const opt = document.createElement('option');
         opt.value = s.id;
-        opt.textContent = `${s.name} (${s.studentId || s.id})`;
+        opt.textContent = `${s.name} (${s.studentId || s.id})${due > 0 ? ' · Due Rs. ' + due.toLocaleString() : ' · Paid'}`;
         select.appendChild(opt);
       });
+      if (preselectStudentId) select.value = preselectStudentId;
+
       document.getElementById('recFeeDate').value = new Date().toISOString().split('T')[0];
       document.getElementById('recFeeAmount').value = '';
-
-      setTimeout(initVTPCustomDropdowns, 50);
+      syncRecordFeeSummary();
       document.getElementById('crm-record-fee-modal').classList.remove('hidden');
+    }
+
+    function syncRecordFeeSummary() {
+      const id = document.getElementById('recFeeStudentSelect')?.value;
+      const snap = document.getElementById('recFeeSnapshot');
+      const quick = document.getElementById('recFeeQuickBtns');
+      const totalInp = document.getElementById('recFeeTotalOverride');
+      const amtInp = document.getElementById('recFeeAmount');
+      const stud = crmStudents.find(s => String(s.id) === String(id));
+      if (!stud) {
+        if (snap) snap.classList.add('hidden');
+        if (quick) quick.classList.add('hidden');
+        return;
+      }
+      const fee = getStudentFeeAmount(stud);
+      const paid = getStudentPaidAmount(stud);
+      const due = Math.max(0, fee - paid);
+      if (document.getElementById('recFeeSnapTotal')) document.getElementById('recFeeSnapTotal').textContent = `Rs. ${fee.toLocaleString()}`;
+      if (document.getElementById('recFeeSnapPaid')) document.getElementById('recFeeSnapPaid').textContent = `Rs. ${paid.toLocaleString()}`;
+      if (document.getElementById('recFeeSnapDue')) document.getElementById('recFeeSnapDue').textContent = due > 0 ? `Rs. ${due.toLocaleString()}` : 'Settled';
+      if (snap) snap.classList.remove('hidden');
+      if (quick) quick.classList.toggle('hidden', due <= 0);
+      if (totalInp) totalInp.value = fee;
+      if (amtInp && !amtInp.value && due > 0) amtInp.value = due;
+    }
+
+    function fillRecordFeeQuick(ratio) {
+      const id = document.getElementById('recFeeStudentSelect')?.value;
+      const stud = crmStudents.find(s => String(s.id) === String(id));
+      if (!stud) return;
+      const totalOverride = parseInt(document.getElementById('recFeeTotalOverride')?.value, 10);
+      const fee = !isNaN(totalOverride) && totalOverride >= 0 ? totalOverride : getStudentFeeAmount(stud);
+      const paid = getStudentPaidAmount(stud);
+      const due = Math.max(0, fee - paid);
+      const amtInp = document.getElementById('recFeeAmount');
+      if (amtInp) amtInp.value = Math.max(0, Math.round(due * ratio));
     }
 
     function closeRecordFeeModal() {
@@ -14607,37 +15405,41 @@
     function handleRecordFeeSubmit(e) {
       e.preventDefault();
       const id = document.getElementById('recFeeStudentSelect').value;
-      const amountInput = document.getElementById('recFeeAmount').value;
-      const status = document.getElementById('recFeeStatus').value;
+      const paymentParsed = parseInt(document.getElementById('recFeeAmount').value, 10);
+      const totalOverrideParsed = parseInt(document.getElementById('recFeeTotalOverride')?.value, 10);
       const method = document.getElementById('recFeeMethod').value;
-      const date = document.getElementById('recFeeDate').value;
+      const date = document.getElementById('recFeeDate').value || new Date().toISOString().split('T')[0];
 
       if (!id) {
-        vtpToast('Please select a student from the dropdown list.', 'warning');
+        vtpToast('Please select a student from the list.', 'warning');
         return;
       }
-
-      const stud = crmStudents.find(s => s.id === id);
+      const stud = crmStudents.find(s => String(s.id) === String(id));
       if (!stud) {
         vtpToast('Selected student profile was not found.', 'error');
         return;
       }
+      if (isNaN(paymentParsed) || paymentParsed < 0) {
+        vtpToast('Enter a valid non-negative payment amount.', 'warning');
+        return;
+      }
 
-      const amount = (amountInput !== '' && !isNaN(parseInt(amountInput))) ? parseInt(amountInput) : getStudentFeeAmount(stud);
+      const totalFee = (!isNaN(totalOverrideParsed) && totalOverrideParsed >= 0) ? totalOverrideParsed : getStudentFeeAmount(stud);
+      const prevPaid = getStudentPaidAmount(stud);
+      const newPaid = prevPaid + paymentParsed;
+      const newStatus = (totalFee === 0 || newPaid >= totalFee) ? 'Paid' : (newPaid > 0 ? 'Partially Paid' : 'Pending');
 
-      stud.tuitionFee = amount;
-      stud.tuitionStatus = status;
-      if (status === 'Paid') stud.tuitionPaidAmount = amount;
-      else if (status === 'Pending') stud.tuitionPaidAmount = 0;
-      else if (stud.tuitionPaidAmount == null) stud.tuitionPaidAmount = Math.round(amount / 2);
+      stud.tuitionFee = totalFee;
+      stud.tuitionPaidAmount = newPaid;
+      stud.tuitionStatus = newStatus;
       stud.tuitionMethod = method;
       stud.tuitionDate = date;
-      logStudentActivity(stud, 'payment', `Fee updated: ${status} — Rs. ${(stud.tuitionPaidAmount || 0).toLocaleString()} / Rs. ${amount.toLocaleString()} (${method})`);
+      logStudentActivity(stud, 'payment', `Recorded Rs. ${paymentParsed.toLocaleString()} via ${method} — Total Paid Rs. ${newPaid.toLocaleString()} / Rs. ${totalFee.toLocaleString()} (${newStatus})`);
 
       patchStudentCloud(stud.id, {
-        tuition_fee: amount,
-        tuition_paid_amount: stud.tuitionPaidAmount,
-        tuition_status: status,
+        tuition_fee: totalFee,
+        tuition_paid_amount: newPaid,
+        tuition_status: newStatus,
         tuition_method: method,
         tuition_date: date,
         activity_log: stud.activityLog,
@@ -14645,8 +15447,337 @@
       saveCRMStudentsToLocal();
       closeRecordFeeModal();
       renderCRMBillingView();
+      renderCRMTable();
       updateCRMKPIs();
-      vtpToast(`✓ Tuition payment record of Rs. ${amount.toLocaleString()} saved for ${stud.name}!`, 'success');
+      vtpToast(`✓ Recorded Rs. ${paymentParsed.toLocaleString()} for ${stud.name} (${newStatus}).`, 'success');
+    }
+
+    // ── Per-Student Official IELTS Test Date Booking & Readiness (IDP / British Council) ──
+    const IELTS_BOOKING_URLS = {
+      idp: 'https://ielts.idp.com/nepal/test-dates',
+      bc: 'https://www.britishcouncil.org.np/exam/ielts/dates-fees-locations',
+    };
+
+    function openBookDateModal(preselectStudentId) {
+      const sel = document.getElementById('bookDateStudentSelect');
+      if (sel) {
+        sel.innerHTML = '<option value="">— Select a student —</option>';
+        crmStudents.forEach(s => {
+          const bk = s.examBooking && s.examBooking.date ? ` · Booked ${s.examBooking.provider === 'bc' ? 'BC' : 'IDP'} (${s.examBooking.date})` : '';
+          const opt = document.createElement('option');
+          opt.value = s.id;
+          opt.textContent = `${s.name} (${s.studentId || s.id})${bk}`;
+          sel.appendChild(opt);
+        });
+        if (preselectStudentId) sel.value = preselectStudentId;
+      }
+      updateBookDateShareLinks();
+      document.getElementById('crm-book-date-modal')?.classList.remove('hidden');
+    }
+
+    function closeBookDateModal() {
+      document.getElementById('crm-book-date-modal')?.classList.add('hidden');
+    }
+
+    function updateBookDateShareLinks() {
+      const id = document.getElementById('bookDateStudentSelect')?.value || '';
+      const stud = crmStudents.find(s => String(s.id) === String(id));
+      const greeting = stud ? `Namaste ${stud.name}, ` : 'Namaste, ';
+      const idpMsg = `${greeting}you can check available official IELTS exam dates and book directly with IDP here: ${IELTS_BOOKING_URLS.idp}`;
+      const bcMsg = `${greeting}you can check available official IELTS exam dates and book directly with British Council here: ${IELTS_BOOKING_URLS.bc}`;
+      const idpWa = document.getElementById('bookDateIdpWa');
+      const bcWa = document.getElementById('bookDateBcWa');
+      if (idpWa) idpWa.href = (typeof buildWhatsAppUrl === 'function' && stud && stud.phone) ? buildWhatsAppUrl(stud.phone, idpMsg) : `https://wa.me/?text=${encodeURIComponent(idpMsg)}`;
+      if (bcWa) bcWa.href = (typeof buildWhatsAppUrl === 'function' && stud && stud.phone) ? buildWhatsAppUrl(stud.phone, bcMsg) : `https://wa.me/?text=${encodeURIComponent(bcMsg)}`;
+
+      // Sync Exam Readiness snapshot & saved booking form
+      const readinessBox = document.getElementById('bookDateReadinessBox');
+      const trackSection = document.getElementById('bookDateTrackSection');
+      const clearBtn = document.getElementById('bookDateClearBtn');
+      if (!stud) {
+        if (readinessBox) readinessBox.classList.add('hidden');
+        if (trackSection) trackSection.classList.add('hidden');
+        return;
+      }
+      const avg = avgBand(stud.mockHistory);
+      const stage = getStudentStage(stud);
+      const bk = stud.examBooking && stud.examBooking.date ? stud.examBooking : null;
+      const ready = stage === 'Exam Ready' || (avg !== null && Number(avg) >= Number(stud.target || 7.0));
+      if (readinessBox) {
+        readinessBox.classList.remove('hidden');
+        readinessBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="text-xs font-extrabold text-[#111827]">${escapeHtml(stud.name)} <span class="font-mono text-[10px] text-[#6B7280]">(${escapeHtml(stud.studentId || stud.id)})</span></div>
+              <div class="text-[11px] text-[#6B7280] mt-0.5">Avg Band: <strong class="text-[#111827]">${avg !== null ? avg : 'No mocks yet'}</strong> · Target: <strong class="text-[#111827]">${escapeHtml(String(stud.target || '7.0'))}</strong> · Stage: <strong class="text-[#111827]">${escapeHtml(stage)}</strong></div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase border ${bk ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : (ready ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]')}">
+              ${bk ? `✓ Booked · ${bk.provider === 'bc' ? 'BC' : 'IDP'} (${escapeHtml(bk.date)})` : (ready ? '★ Exam Ready' : 'In Prep')}
+            </span>
+          </div>
+        `;
+      }
+      if (trackSection) {
+        trackSection.classList.remove('hidden');
+        const provEl = document.getElementById('bookDateProvider');
+        const dateEl = document.getElementById('bookDateInput');
+        const modeEl = document.getElementById('bookDateMode');
+        const markEl = document.getElementById('bookDateMarkReady');
+        if (provEl) provEl.value = (bk && bk.provider) || 'idp';
+        if (dateEl) dateEl.value = (bk && bk.date) || '';
+        if (modeEl) modeEl.value = (bk && bk.mode) || 'Computer-delivered';
+        if (markEl) markEl.checked = true;
+        if (clearBtn) clearBtn.classList.toggle('hidden', !bk);
+      }
+    }
+
+    function saveStudentExamBooking(e) {
+      e.preventDefault();
+      const id = document.getElementById('bookDateStudentSelect')?.value;
+      const stud = crmStudents.find(s => String(s.id) === String(id));
+      if (!stud) {
+        vtpToast('Please select a student first.', 'warning');
+        return;
+      }
+      const provider = document.getElementById('bookDateProvider')?.value || 'idp';
+      const date = document.getElementById('bookDateInput')?.value || '';
+      const mode = document.getElementById('bookDateMode')?.value || 'Computer-delivered';
+      const markReady = !!document.getElementById('bookDateMarkReady')?.checked;
+      if (!date) {
+        vtpToast('Please pick the official IELTS exam date.', 'warning');
+        return;
+      }
+      stud.examBooking = { provider, date, mode, status: 'booked', updatedAt: new Date().toISOString() };
+      if (markReady && getStudentStage(stud) !== 'Completed') {
+        stud.stage = 'Exam Ready';
+      }
+      const providerLabel = provider === 'bc' ? 'British Council' : 'IDP';
+      logStudentActivity(stud, 'stage', `IELTS exam booked: ${providerLabel} (${mode}) on ${date}`);
+      localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
+      patchStudentCloud(stud.id, {
+        stage: stud.stage,
+        activity_log: stud.activityLog,
+      }, `Saving exam booking for ${stud.name}`);
+      renderCRMTable();
+      updateBookDateShareLinks();
+      vtpToast(`✓ Saved ${providerLabel} exam date (${date}) for ${stud.name}.`, 'success');
+    }
+
+    function clearStudentExamBooking() {
+      const id = document.getElementById('bookDateStudentSelect')?.value;
+      const stud = crmStudents.find(s => String(s.id) === String(id));
+      if (!stud) return;
+      delete stud.examBooking;
+      logStudentActivity(stud, 'note', 'Cleared booked IELTS exam date.');
+      localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
+      renderCRMTable();
+      updateBookDateShareLinks();
+      vtpToast(`Cleared exam booking for ${stud.name}.`, 'info');
+    }
+
+    function copyBookingLink(provider) {
+      const url = IELTS_BOOKING_URLS[provider] || IELTS_BOOKING_URLS.idp;
+      const label = provider === 'bc' ? 'British Council' : 'IDP IELTS';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => vtpToast(`${label} booking link copied!`, 'success')).catch(() => {});
+      }
+    }
+
+    // ── Manage Batches Modal (Create, Filter, Shift Students Between Batches) ──
+    let manageBatchFilter = 'all';
+
+    function openManageBatchesModal() {
+      manageBatchFilter = 'all';
+      const searchEl = document.getElementById('mbStudentSearch');
+      if (searchEl) searchEl.value = '';
+      renderManageBatchesModal();
+      document.getElementById('crm-manage-batches-modal')?.classList.remove('hidden');
+    }
+
+    function closeManageBatchesModal() {
+      document.getElementById('crm-manage-batches-modal')?.classList.add('hidden');
+    }
+
+    function setManageBatchFilter(filterVal) {
+      manageBatchFilter = filterVal;
+      renderManageBatchesModal();
+    }
+
+    async function createBatchFromModal(e) {
+      e.preventDefault();
+      const nameEl = document.getElementById('mbNewBatchName');
+      const schedEl = document.getElementById('mbNewBatchSchedule');
+      const instEl = document.getElementById('mbNewBatchInstructor');
+      const name = (nameEl?.value || '').trim();
+      const schedule = (schedEl?.value || '').trim() || 'Sun–Fri';
+      const instructor = (instEl?.value || '').trim() || 'Instructor';
+      if (!name) {
+        vtpToast('Enter a batch name (e.g. Morning IELTS 7–9 AM).', 'warning');
+        return;
+      }
+
+      let created = null;
+      const cid = localStorage.getItem('viatestprep_consultancy_id');
+      if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__' && cid !== 'demo-sandbox') {
+        try {
+          const res = await fetch('/api/crm/batches', {
+            method: 'POST',
+            headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({ name, schedule, instructor }),
+          });
+          const data = await res.json();
+          if (res.ok && data.ok && data.batch) created = data.batch;
+        } catch (err) {}
+      }
+      if (!created) {
+        created = {
+          id: 'batch-' + Date.now(),
+          name, schedule, instructor, status: 'active',
+          created_at: new Date().toISOString(),
+        };
+      }
+      crmBatches.unshift(created);
+      if (!crmSelectedBatchId) crmSelectedBatchId = created.id;
+      localStorage.setItem(getBatchesLocalKey(), JSON.stringify(crmBatches));
+      if (nameEl) nameEl.value = '';
+      if (schedEl) schedEl.value = '';
+      if (instEl) instEl.value = '';
+      populateBatchSelectOptions();
+      renderManageBatchesModal();
+      if (crmViewMode === 'batches') renderBatchesView();
+      vtpToast(`✓ Batch "${created.name}" created.`, 'success');
+    }
+
+    function shiftStudentBatch(studentId, newBatchId) {
+      const stud = crmStudents.find(s => String(s.id) === String(studentId));
+      if (!stud) return;
+      const normalized = newBatchId || null;
+      const targetBatch = normalized ? crmBatches.find(b => b.id === normalized) : null;
+      const label = targetBatch ? targetBatch.name : 'Unassigned';
+      stud.batchId = normalized;
+      logStudentActivity(stud, 'note', `Shifted batch to ${label}`);
+      localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
+      patchStudentCloud(stud.id, { batch_id: normalized, activity_log: stud.activityLog }, `Shifting ${stud.name} to ${label}`);
+      renderManageBatchesModal();
+      renderCRMTable();
+      if (crmViewMode === 'batches') renderBatchesView();
+      vtpToast(`✓ Moved ${stud.name} → ${label}.`, 'success');
+    }
+
+    async function deleteBatchFromModal(batchId) {
+      const batch = crmBatches.find(b => b.id === batchId);
+      if (!batch) return;
+      const affected = crmStudents.filter(s => s.batchId === batchId).length;
+      const ok = await vtpConfirm({
+        title: `Delete "${batch.name}"?`,
+        message: affected > 0
+          ? `${affected} student${affected === 1 ? '' : 's'} currently in this batch will be moved to Unassigned (no student profiles will be deleted).`
+          : 'This empty batch will be removed.',
+        confirmText: 'Delete Batch',
+        danger: true,
+      });
+      if (!ok) return;
+
+      crmStudents.forEach(s => {
+        if (s.batchId === batchId) {
+          s.batchId = null;
+          patchStudentCloud(s.id, { batch_id: null }, `Unassigning ${s.name}`);
+        }
+      });
+      crmBatches = crmBatches.filter(b => b.id !== batchId);
+      if (crmSelectedBatchId === batchId) crmSelectedBatchId = crmBatches[0]?.id || null;
+      if (manageBatchFilter === batchId) manageBatchFilter = 'all';
+      localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
+      localStorage.setItem(getBatchesLocalKey(), JSON.stringify(crmBatches));
+
+      const cid = localStorage.getItem('viatestprep_consultancy_id');
+      if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__' && cid !== 'demo-sandbox') {
+        fetch('/api/crm/batches?batchId=' + encodeURIComponent(batchId), {
+          method: 'DELETE',
+          headers: apiAuthHeaders(),
+        }).catch(() => {});
+      }
+      populateBatchSelectOptions();
+      renderManageBatchesModal();
+      renderCRMTable();
+      if (crmViewMode === 'batches') renderBatchesView();
+      vtpToast(`Removed batch "${batch.name}".`, 'info');
+    }
+
+    function renderManageBatchesModal() {
+      const chipsEl = document.getElementById('mbBatchChips');
+      const listEl = document.getElementById('mbStudentList');
+      const q = (document.getElementById('mbStudentSearch')?.value || '').trim().toLowerCase();
+      if (!chipsEl || !listEl) return;
+
+      const unassignedCount = crmStudents.filter(s => !s.batchId || !crmBatches.some(b => b.id === s.batchId)).length;
+      const chipBase = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer';
+      const chipActive = 'bg-[#FACC15] text-[#111827] border-[#EAB308] font-extrabold';
+      const chipIdle = 'bg-white text-[#374151] border-[#E5E7EB] hover:border-sky-400';
+
+      let chipsHtml = `
+        <button type="button" onclick="setManageBatchFilter('all')" class="${chipBase} ${manageBatchFilter === 'all' ? chipActive : chipIdle}">
+          All Students <span class="font-mono text-[10px] opacity-80">(${crmStudents.length})</span>
+        </button>
+        <button type="button" onclick="setManageBatchFilter('unassigned')" class="${chipBase} ${manageBatchFilter === 'unassigned' ? chipActive : chipIdle}">
+          Unassigned <span class="font-mono text-[10px] opacity-80">(${unassignedCount})</span>
+        </button>
+      `;
+      crmBatches.forEach(b => {
+        const cnt = crmStudents.filter(s => s.batchId === b.id).length;
+        const active = manageBatchFilter === b.id;
+        chipsHtml += `
+          <div class="inline-flex items-center rounded-xl border overflow-hidden ${active ? 'border-[#EAB308] bg-[#FACC15]' : 'border-[#E5E7EB] bg-white'}">
+            <button type="button" onclick="setManageBatchFilter('${escapeHtml(b.id)}')" class="px-3 py-1.5 text-[11px] transition flex items-center gap-1.5 ${active ? 'text-[#111827] font-extrabold' : 'text-[#374151] font-bold hover:text-[#111827]'}" title="${escapeHtml((b.schedule || 'Sun–Fri') + ' · ' + (b.instructor || 'Instructor'))}">
+              <span>${escapeHtml(b.name)}</span>
+              <span class="font-mono text-[10px] opacity-80">(${cnt})</span>
+            </button>
+            <button type="button" onclick="deleteBatchFromModal('${escapeHtml(b.id)}')" title="Delete batch" class="px-2 py-1.5 text-[10px] font-bold border-l ${active ? 'border-[#EAB308] text-[#111827] hover:bg-black/10' : 'border-[#E5E7EB] text-[#6B7280] hover:text-rose-600 hover:bg-rose-50'}">✕</button>
+          </div>
+        `;
+      });
+      chipsEl.innerHTML = chipsHtml;
+
+      const filtered = crmStudents.filter(s => {
+        const hasValidBatch = s.batchId && crmBatches.some(b => b.id === s.batchId);
+        if (manageBatchFilter === 'unassigned' && hasValidBatch) return false;
+        if (manageBatchFilter !== 'all' && manageBatchFilter !== 'unassigned' && s.batchId !== manageBatchFilter) return false;
+        if (q) {
+          const hay = `${s.name || ''} ${s.studentId || ''} ${s.phone || ''} ${s.email || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="p-6 text-center text-xs text-[#6B7280] bg-white border border-[#E5E7EB] rounded-xl">No students match this batch filter.</div>';
+        return;
+      }
+
+      const optsHtml = (currentId) => '<option value="">Unassigned</option>' + crmBatches.map(b =>
+        `<option value="${escapeHtml(b.id)}" ${currentId === b.id ? 'selected' : ''}>${escapeHtml(b.name)}${b.schedule ? ' (' + escapeHtml(b.schedule) + ')' : ''}</option>`
+      ).join('');
+
+      listEl.innerHTML = filtered.map(s => {
+        const initials = String(s.name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
+        return `
+          <div class="bg-white border border-[#E5E7EB] rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-full bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047] flex items-center justify-center text-[11px] font-black shrink-0">${escapeHtml(initials)}</div>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-[#111827] truncate">${escapeHtml(s.name)}</div>
+                <div class="text-[10px] font-mono text-[#6B7280] truncate">${escapeHtml(s.studentId || s.id)} · ${escapeHtml(getStudentStage(s))}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[10px] font-bold text-[#6B7280] uppercase hidden sm:inline">Batch:</span>
+              <select aria-label="Assign batch for ${escapeHtml(s.name)}" onchange="shiftStudentBatch('${escapeHtml(s.id)}', this.value)" class="px-3 py-1.5 border border-[#D1D5DB] rounded-lg text-xs font-semibold bg-white min-w-[190px]">
+                ${optsHtml(s.batchId)}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function loadCRMDemoData() {
@@ -15951,56 +17082,231 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
   <!-- ========================================== -->
   <!-- RECORD STUDENT TUITION FEE MODAL -->
   <!-- ========================================== -->
-  <div id="crm-record-fee-modal" class="hidden fixed inset-0 z-50 bg-[#111827]/70 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-white border border-[#E5E7EB] rounded-3xl shadow-2xl max-w-md w-full p-6 space-y-4">
+  <div id="crm-record-fee-modal" class="hidden fixed inset-0 z-50 bg-[#111827]/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeRecordFeeModal()">
+    <div class="bg-white border border-[#E5E7EB] rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4">
       <div class="flex justify-between items-center border-b border-[#E5E7EB] pb-3">
         <div>
-          <h3 class="text-base font-extrabold text-[#111827]">💰 Record Student Tuition Fee</h3>
-          <p class="text-xs text-[#6B7280]">Log fee payment details and update student tuition status.</p>
+          <h3 class="text-base font-extrabold text-[#111827]">💰 Record Tuition Payment</h3>
+          <p class="text-xs text-[#6B7280]">Add a full or partial payment without overwriting total tuition fee.</p>
         </div>
-        <button onclick="closeRecordFeeModal()" class="text-[#6B7280] hover:text-[#111827] font-bold">✕</button>
+        <button type="button" onclick="closeRecordFeeModal()" class="w-8 h-8 rounded-full bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827] font-bold flex items-center justify-center">✕</button>
       </div>
 
       <form onsubmit="handleRecordFeeSubmit(event)" class="space-y-3.5">
         <div class="form-group flex flex-col gap-1">
-          <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Select Student</label>
-          <select id="recFeeStudentSelect" required class="select-elegant w-full px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white">
+          <label for="recFeeStudentSelect" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Select Student *</label>
+          <select id="recFeeStudentSelect" required onchange="syncRecordFeeSummary()" class="w-full px-3 py-2.5 border border-[#D1D5DB] rounded-xl text-xs bg-white">
             <!-- Populated by JS -->
           </select>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div class="form-group flex flex-col gap-1">
-            <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Fee Amount (Rs.)</label>
-            <input type="number" id="recFeeAmount" placeholder="Optional custom fee..." class="w-full px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs font-bold text-[#111827] outline-none focus:border-[#EAB308]" />
+        <!-- Live Balance Snapshot -->
+        <div id="recFeeSnapshot" class="hidden grid grid-cols-3 gap-2 p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-center">
+          <div>
+            <span class="text-[9px] font-bold uppercase text-[#6B7280] block">Total Fee</span>
+            <span id="recFeeSnapTotal" class="text-xs font-black text-[#111827] tabular-nums">Rs. 0</span>
           </div>
-          <div class="form-group flex flex-col gap-1">
-            <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Payment Status</label>
-            <select id="recFeeStatus" class="select-elegant w-full px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white">
-              <option value="Paid">✓ Paid</option>
-              <option value="Pending">⏳ Pending</option>
-            </select>
+          <div>
+            <span class="text-[9px] font-bold uppercase text-[#6B7280] block">Paid So Far</span>
+            <span id="recFeeSnapPaid" class="text-xs font-black text-emerald-700 tabular-nums">Rs. 0</span>
+          </div>
+          <div>
+            <span class="text-[9px] font-bold uppercase text-[#6B7280] block">Balance Due</span>
+            <span id="recFeeSnapDue" class="text-xs font-black text-rose-700 tabular-nums">Rs. 0</span>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div class="form-group flex flex-col gap-1">
-            <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Payment Method</label>
-            <select id="recFeeMethod" class="select-elegant w-full px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white">
+            <label for="recFeeAmount" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Payment Received (Rs.) *</label>
+            <input type="number" id="recFeeAmount" min="0" step="1" required placeholder="e.g. 5000" class="w-full px-3 py-2.5 border border-[#D1D5DB] rounded-xl text-xs font-bold text-[#111827] outline-none focus:border-[#0EA5E9]" />
+          </div>
+          <div class="form-group flex flex-col gap-1">
+            <label for="recFeeTotalOverride" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Total Fee (Rs.)</label>
+            <input type="number" id="recFeeTotalOverride" min="0" step="1" placeholder="1500" class="w-full px-3 py-2.5 border border-[#D1D5DB] rounded-xl text-xs font-bold text-[#111827] outline-none focus:border-[#0EA5E9]" />
+          </div>
+        </div>
+
+        <div id="recFeeQuickBtns" class="hidden flex items-center gap-2">
+          <button type="button" onclick="fillRecordFeeQuick(1)" class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-extrabold hover:bg-emerald-100 transition">Pay Full Balance</button>
+          <button type="button" onclick="fillRecordFeeQuick(0.5)" class="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 text-[10px] font-extrabold hover:bg-sky-100 transition">Pay 50% Balance</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="form-group flex flex-col gap-1">
+            <label for="recFeeMethod" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Payment Method</label>
+            <select id="recFeeMethod" class="w-full px-3 py-2.5 border border-[#D1D5DB] rounded-xl text-xs bg-white">
               <option value="eSewa QR">eSewa Merchant QR</option>
               <option value="Khalti QR">Khalti Wallet</option>
-              <option value="Bank Transfer">Fonepay Bank Transfer</option>
+              <option value="Bank Transfer">Fonepay / Bank Transfer</option>
               <option value="Cash">Cash at Counter</option>
             </select>
           </div>
           <div class="form-group flex flex-col gap-1">
-            <label class="text-[9px] font-bold text-[#6B7280] uppercase tracking-wider">Payment Date</label>
-            <input type="date" id="recFeeDate" class="px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-[#FAFAFA] outline-none focus:border-[#EAB308]" />
+            <label for="recFeeDate" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Payment Date</label>
+            <input type="date" id="recFeeDate" class="px-3 py-2.5 border border-[#D1D5DB] rounded-xl text-xs bg-[#FAFAFA] outline-none focus:border-[#0EA5E9]" />
           </div>
         </div>
 
-        <button type="submit" class="w-full py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] font-extrabold rounded-xl text-xs shadow-sm transition">Save Tuition Record ✓</button>
+        <button type="submit" class="w-full py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] font-extrabold rounded-xl text-xs shadow-sm transition">Save Payment &amp; Update Ledger ✓</button>
       </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- BOOK OFFICIAL IELTS DATE MODAL (IDP / BC)  -->
+  <!-- ========================================== -->
+  <div id="crm-book-date-modal" class="hidden fixed inset-0 z-50 bg-[#111827]/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeBookDateModal()">
+    <div class="bg-white border border-[#E5E7EB] rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-[#E5E7EB] flex justify-between items-start gap-3 bg-[#FAFAFA] shrink-0">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-widest text-sky-700">Official Exam Booking &amp; Tracking</span>
+          <h3 class="text-base font-extrabold text-[#111827] mt-0.5">📅 Book IELTS Test Date</h3>
+          <p class="text-xs text-[#6B7280] mt-0.5">Book via IDP or British Council and record the student's confirmed date.</p>
+        </div>
+        <button type="button" onclick="closeBookDateModal()" class="w-8 h-8 rounded-full bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827] font-bold flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-6 space-y-4 overflow-y-auto">
+        <div class="flex flex-col gap-1">
+          <label for="bookDateStudentSelect" class="text-[10px] font-bold text-[#6B7280] uppercase tracking-wider">Student</label>
+          <select id="bookDateStudentSelect" onchange="updateBookDateShareLinks()" class="w-full px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white">
+            <option value="">— Select a student —</option>
+          </select>
+        </div>
+
+        <!-- Exam Readiness Snapshot -->
+        <div id="bookDateReadinessBox" class="hidden p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB]"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- IDP IELTS Card -->
+          <div class="border border-[#E5E7EB] rounded-2xl p-4 bg-[#FAFAFA] flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">IDP Official</span>
+                <span class="text-[10px] font-bold text-[#6B7280]">Computer &amp; Paper</span>
+              </div>
+              <h4 class="text-sm font-extrabold text-[#111827] mt-2">Book with IDP</h4>
+              <p class="text-[11px] text-[#6B7280] mt-1 leading-relaxed">Check live Kathmandu, Pokhara, Chitwan, Biratnagar &amp; Butwal dates.</p>
+            </div>
+            <div class="space-y-1.5">
+              <a href="https://ielts.idp.com/nepal/test-dates" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+                Open IDP Booking ↗
+              </a>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="copyBookingLink('idp')" class="py-1.5 px-2 bg-white border border-[#E5E7EB] rounded-lg text-[11px] font-bold text-[#374151] hover:border-sky-400 transition">📋 Copy</button>
+                <a id="bookDateIdpWa" href="#" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 bg-emerald-50 border border-emerald-200 rounded-lg text-[11px] font-bold text-emerald-700 hover:bg-emerald-100 transition text-center">💬 WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- British Council Card -->
+          <div class="border border-[#E5E7EB] rounded-2xl p-4 bg-[#FAFAFA] flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-sky-50 text-sky-700 border border-sky-200">British Council</span>
+                <span class="text-[10px] font-bold text-[#6B7280]">Computer &amp; Paper</span>
+              </div>
+              <h4 class="text-sm font-extrabold text-[#111827] mt-2">Book with British Council</h4>
+              <p class="text-[11px] text-[#6B7280] mt-1 leading-relaxed">Check official test dates, fees, and Nepal test center locations.</p>
+            </div>
+            <div class="space-y-1.5">
+              <a href="https://www.britishcouncil.org.np/exam/ielts/dates-fees-locations" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 bg-[#111827] hover:bg-[#1F2937] text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-1.5 border border-white/15">
+                Open BC Booking ↗
+              </a>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="copyBookingLink('bc')" class="py-1.5 px-2 bg-white border border-[#E5E7EB] rounded-lg text-[11px] font-bold text-[#374151] hover:border-sky-400 transition">📋 Copy</button>
+                <a id="bookDateBcWa" href="#" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 bg-emerald-50 border border-emerald-200 rounded-lg text-[11px] font-bold text-emerald-700 hover:bg-emerald-100 transition text-center">💬 WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Log Confirmed Exam Date for This Student -->
+        <form id="bookDateTrackSection" onsubmit="saveStudentExamBooking(event)" class="hidden p-4 rounded-2xl border border-[#E5E7EB] bg-[#FAFAFA] space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-black uppercase tracking-wider text-[#6B7280]">Record Booked Exam Date</span>
+            <button type="button" id="bookDateClearBtn" onclick="clearStudentExamBooking()" class="hidden text-[10px] font-bold text-rose-600 hover:underline">Clear booking</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="flex flex-col gap-1">
+              <label for="bookDateProvider" class="text-[9px] font-bold uppercase text-[#6B7280]">Provider</label>
+              <select id="bookDateProvider" class="px-2.5 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white">
+                <option value="idp">IDP IELTS</option>
+                <option value="bc">British Council</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="bookDateInput" class="text-[9px] font-bold uppercase text-[#6B7280]">Exam Date *</label>
+              <input type="date" id="bookDateInput" required class="px-2.5 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white" />
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="bookDateMode" class="text-[9px] font-bold uppercase text-[#6B7280]">Format</label>
+              <select id="bookDateMode" class="px-2.5 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white">
+                <option value="Computer-delivered">Computer</option>
+                <option value="Paper-based">Paper-based</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 flex-wrap pt-0.5">
+            <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-[#4B5563] cursor-pointer">
+              <input type="checkbox" id="bookDateMarkReady" checked class="w-4 h-4 rounded cursor-pointer" />
+              <span>Move stage to <strong>Exam Ready</strong></span>
+            </label>
+            <button type="submit" class="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] font-extrabold text-xs rounded-xl transition">Save Booking ✓</button>
+          </div>
+        </form>
+
+        <div class="flex items-center justify-between text-[10px] text-[#6B7280] pt-1 border-t border-[#E5E7EB]">
+          <span>Booking outside Nepal?</span>
+          <div class="flex items-center gap-3 font-bold">
+            <a href="https://ielts.idp.com/book" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline">IDP Global ↗</a>
+            <a href="https://takeielts.britishcouncil.org/take-ielts/book" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline">British Council Global ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MANAGE BATCHES & SHIFT STUDENTS MODAL      -->
+  <!-- ========================================== -->
+  <div id="crm-manage-batches-modal" class="hidden fixed inset-0 z-50 bg-[#111827]/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeManageBatchesModal()">
+    <div class="bg-white border border-[#E5E7EB] rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-[#E5E7EB] flex justify-between items-start gap-3 bg-[#FAFAFA] shrink-0">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-widest text-sky-700">Class Organization</span>
+          <h3 class="text-base font-extrabold text-[#111827] mt-0.5">🏫 Manage Batches &amp; Shift Students</h3>
+          <p class="text-xs text-[#6B7280] mt-0.5">Create new batches anytime and move students between Batch A, Batch B, or Unassigned in one click.</p>
+        </div>
+        <button type="button" onclick="closeManageBatchesModal()" class="w-8 h-8 rounded-full bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827] font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <!-- Create New Batch Form -->
+        <form onsubmit="createBatchFromModal(event)" class="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-2.5">
+          <span class="text-[10px] font-black uppercase tracking-wider text-[#6B7280] block">+ Create New Batch</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="mbNewBatchName" required placeholder="e.g. Batch A · Morning" class="px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white outline-none focus:border-[#0EA5E9]" />
+            <input type="text" id="mbNewBatchSchedule" placeholder="Schedule (e.g. 7–9 AM)" class="px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white outline-none focus:border-[#0EA5E9]" />
+            <input type="text" id="mbNewBatchInstructor" placeholder="Instructor name" class="px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white outline-none focus:border-[#0EA5E9]" />
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] font-extrabold text-xs rounded-xl transition">+ Add Batch</button>
+          </div>
+        </form>
+
+        <!-- Batch Filter Pills (with quick delete) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[10px] font-black uppercase tracking-wider text-[#6B7280]">Filter by Batch</span>
+            <input type="text" id="mbStudentSearch" oninput="renderManageBatchesModal()" placeholder="🔍 Search student..." class="px-3 py-1.5 border border-[#D1D5DB] rounded-xl text-xs bg-white w-48 outline-none focus:border-[#0EA5E9]" />
+          </div>
+          <div id="mbBatchChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Student Shift List -->
+        <div id="mbStudentList" class="space-y-2 max-h-[38vh] overflow-y-auto pr-0.5"></div>
+      </div>
     </div>
   </div>
 
@@ -16139,10 +17445,14 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
               <option value="accountant">Accountant (Fees &amp; Installments)</option>
               <option value="admin">Admin (Full Team &amp; CRM Access)</option>
             </select>
-            <input type="password" id="staffNewPassword" required minlength="6" placeholder="Temp Password (6+ chars)" class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#EAB308]" />
+            <div class="relative flex items-center gap-1.5">
+              <input type="text" id="staffNewPassword" required minlength="6" autocomplete="new-password" placeholder="Temp Password (6+ chars)" class="w-full px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-[#FAFAFA] focus:bg-white outline-none focus:border-[#0EA5E9]" />
+              <button type="button" onclick="generateTempStaffPassword()" title="Generate strong temporary password" class="px-2.5 py-2 border border-[#E5E7EB] rounded-xl text-[10px] font-bold bg-[#FAFAFA] text-[#374151] hover:border-sky-400 shrink-0 transition">🎲 Auto</button>
+            </div>
           </div>
           <button type="submit" class="w-full py-2.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-xl text-xs transition">Create Staff Login</button>
         </form>
+        <div id="crmStaffCredentialsCard" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2.5"></div>
         <div id="crmStaffList" class="space-y-2">
           <!-- Populated by loadStaffMembers() -->
         </div>

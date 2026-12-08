@@ -5,19 +5,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IELTS Reading Test — ViATestPrep</title>
+  <script>
+    (function(){try{var s=localStorage.getItem('viatestprep_theme');var t=(s==='dark'||s==='light')?s:'light';document.documentElement.setAttribute('data-vtp-theme',t);document.documentElement.classList.toggle('dark',t==='dark');document.documentElement.classList.toggle('light',t==='light');}catch(e){}})();
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     :root {
-      --paper: #ffffff;
-      --page-bg: #fafafa;
-      --ink: #111827;
-      --ink-soft: #4b5563;
-      --rule: rgba(17, 24, 39, 0.12);
-      --rule-soft: rgba(17, 24, 39, 0.06);
-      --accent: #111827;
-      --accent-soft: #fef9c3;
-      --gold: #eab308;
+      --paper: #FFFFFF;
+      --page-bg: #F4F6F9;
+      --ink: #0F172A;
+      --ink-soft: #475569;
+      --rule: rgba(15, 23, 42, 0.11);
+      --rule-soft: rgba(15, 23, 42, 0.06);
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-text: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+      --gold: #2563EB;
     }
     body { background: var(--page-bg); color: var(--ink); font-family: "Inter", sans-serif; margin: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
 
@@ -770,6 +776,115 @@
       .nav-arrow { padding: 8px 11px; min-height: 36px; font-size: 11.5px; }
       #error-report-modal { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
     }
+    /* === Unified Slate & Academic Cobalt Theme === */
+    html[data-vtp-theme="dark"] {
+      --paper: #111827;
+      --page-bg: #0B0F19;
+      --ink: #F1F5F9;
+      --ink-soft: #CBD5E1;
+      --rule: rgba(148, 163, 184, 0.16);
+      --rule-soft: rgba(148, 163, 184, 0.09);
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
+      --accent-text: #60A5FA;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --accent-border: rgba(96, 165, 250, 0.34);
+      --gold: #3B82F6;
+    }
+    .timer-dot { background: #3B82F6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.28); }
+    .submit-btn,
+    .coming-soon a {
+      background: var(--accent) !important;
+      border-color: var(--accent-hover) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.25) !important;
+    }
+    .submit-btn:hover,
+    .coming-soon a:hover {
+      background: var(--accent-hover) !important;
+      color: #FFFFFF !important;
+    }
+    .passage-tab.active,
+    .locate-btn.active {
+      background: var(--accent) !important;
+      border-color: var(--accent-hover) !important;
+      color: #FFFFFF !important;
+    }
+    .scratchpad-toggle,
+    .mcq-option .opt-letter { color: var(--accent-text) !important; }
+    .tfng-btn:hover,
+    .mcq-option:hover,
+    .r-letter-btn:hover,
+    .q-nav-btn:hover,
+    .nav-arrow:hover {
+      border-color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+      color: var(--ink) !important;
+    }
+    .tfng-btn.selected,
+    .r-letter-btn.selected,
+    .q-nav-btn.answered {
+      background: var(--accent) !important;
+      border-color: var(--accent-hover) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.28) !important;
+    }
+    .mcq-option.selected {
+      background: var(--accent-soft) !important;
+      border-color: var(--accent) !important;
+      color: var(--ink) !important;
+    }
+    .r-match-row.answered { border-left-color: var(--accent) !important; }
+    .q-box.flagged,
+    .r-match-row.flagged,
+    .fill-group-card.has-flagged {
+      border-color: #D97706 !important;
+      background: rgba(217, 119, 6, 0.08) !important;
+    }
+    .input-fill:focus {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 2px var(--accent-soft) !important;
+    }
+    .inline-fill:focus { border-bottom-color: var(--accent) !important; }
+    .ev-para-active {
+      border-left-color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+    }
+    .ev-badge.ev-wrong {
+      background: var(--accent) !important;
+      color: #FFFFFF !important;
+    }
+    html[data-vtp-theme="dark"] .site-header,
+    html[data-vtp-theme="dark"] .bottom-nav {
+      background: #0E1422;
+      border-color: var(--rule);
+    }
+    html[data-vtp-theme="dark"] .test-title,
+    html[data-vtp-theme="dark"] .exit-link:hover,
+    html[data-vtp-theme="dark"] .hdr-text-action:hover { color: #F1F5F9; }
+    html[data-vtp-theme="dark"] .exit-link,
+    html[data-vtp-theme="dark"] .hdr-text-action,
+    html[data-vtp-theme="dark"] .book-badge { color: #94A3B8; }
+    html[data-vtp-theme="dark"] .timer-pill {
+      background: #182234;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    html[data-vtp-theme="dark"] .passage-sheet,
+    html[data-vtp-theme="dark"] .q-box,
+    html[data-vtp-theme="dark"] .fill-group-card,
+    html[data-vtp-theme="dark"] .passage-tab,
+    html[data-vtp-theme="dark"] .tfng-btn,
+    html[data-vtp-theme="dark"] .mcq-option,
+    html[data-vtp-theme="dark"] .r-letter-btn,
+    html[data-vtp-theme="dark"] .q-nav-btn,
+    html[data-vtp-theme="dark"] .nav-arrow,
+    html[data-vtp-theme="dark"] .input-fill,
+    html[data-vtp-theme="dark"] select {
+      background: #111827;
+      border-color: var(--rule);
+      color: var(--ink);
+    }
+    html[data-vtp-theme="dark"] .inline-fill { color: #F1F5F9; }
   </style>
   <script src="security.js"></script>
   <script src="vtp-ui.js"></script>

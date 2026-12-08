@@ -5,19 +5,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IELTS Listening Test — ViATestPrep</title>
+  <script>
+    (function(){try{var s=localStorage.getItem('viatestprep_theme');var t=(s==='dark'||s==='light')?s:'light';document.documentElement.setAttribute('data-vtp-theme',t);document.documentElement.classList.toggle('dark',t==='dark');document.documentElement.classList.toggle('light',t==='light');}catch(e){}})();
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     :root {
-      --paper: #ffffff;
-      --page-bg: #fafafa;
-      --ink: #111827;
-      --ink-soft: #4b5563;
-      --rule: rgba(17, 24, 39, 0.12);
-      --rule-soft: rgba(17, 24, 39, 0.06);
-      --accent: #111827;
-      --accent-soft: #fef9c3;
-      --gold: #eab308;
+      --paper: #FFFFFF;
+      --page-bg: #F4F6F9;
+      --ink: #0F172A;
+      --ink-soft: #475569;
+      --rule: rgba(15, 23, 42, 0.11);
+      --rule-soft: rgba(15, 23, 42, 0.06);
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-text: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+      --gold: #2563EB;
     }
     body { background: var(--page-bg); color: var(--ink); font-family: "Inter", sans-serif; margin: 0; }
 
@@ -689,6 +695,90 @@
       .q-nav-btn { width: 34px; height: 34px; font-size: 12px; }
       .nav-arrow { padding: 8px 11px; min-height: 36px; font-size: 11.5px; }
       #error-report-modal { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    }
+    /* === Unified Slate & Academic Cobalt Theme === */
+    html[data-vtp-theme="dark"] {
+      --paper: #111827;
+      --page-bg: #0B0F19;
+      --ink: #F1F5F9;
+      --ink-soft: #CBD5E1;
+      --rule: rgba(148, 163, 184, 0.16);
+      --rule-soft: rgba(148, 163, 184, 0.09);
+      --accent: #3B82F6;
+      --accent-hover: #2563EB;
+      --accent-text: #60A5FA;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --accent-border: rgba(96, 165, 250, 0.34);
+      --gold: #3B82F6;
+    }
+    .book-badge,
+    .audio-card .sec-label { color: var(--accent-text) !important; }
+    .timer-pill {
+      background: var(--accent-soft) !important;
+      border-color: var(--accent-border) !important;
+    }
+    .timer-text { color: var(--accent-text) !important; }
+    .submit-btn,
+    .play-btn,
+    .section-tab.active,
+    .q-nav-btn.answered,
+    .mcq-btn.selected {
+      background: var(--accent) !important;
+      border-color: var(--accent-hover) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.25) !important;
+    }
+    .submit-btn:hover,
+    .play-btn:hover {
+      background: var(--accent-hover) !important;
+      color: #FFFFFF !important;
+    }
+    .audio-card {
+      background: linear-gradient(180deg, var(--paper) 0%, var(--accent-soft) 100%) !important;
+      border-color: var(--accent-border) !important;
+    }
+    .timeline-bar { background: rgba(59, 130, 246, 0.28) !important; }
+    .timeline-bar::-webkit-slider-thumb {
+      background: var(--accent) !important;
+      box-shadow: 0 0 0 3px var(--accent-soft) !important;
+    }
+    .q-nav-btn:hover,
+    .nav-arrow:hover,
+    .mcq-option:hover {
+      border-color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+      color: var(--ink) !important;
+    }
+    .mcq-option.selected {
+      background: var(--accent-soft) !important;
+      border-color: var(--accent) !important;
+      color: var(--ink) !important;
+    }
+    .mcq-option .opt-letter { color: var(--accent-text) !important; }
+    .input-fill:focus,
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 2px var(--accent-soft) !important;
+    }
+    html[data-vtp-theme="dark"] .site-header,
+    html[data-vtp-theme="dark"] .bottom-nav,
+    html[data-vtp-theme="dark"] .audio-panel {
+      background: #0E1422;
+      border-color: var(--rule);
+    }
+    html[data-vtp-theme="dark"] .q-box,
+    html[data-vtp-theme="dark"] .q-sheet,
+    html[data-vtp-theme="dark"] .q-nav-btn,
+    html[data-vtp-theme="dark"] .nav-arrow,
+    html[data-vtp-theme="dark"] .mcq-option,
+    html[data-vtp-theme="dark"] .input-fill,
+    html[data-vtp-theme="dark"] input[type="text"],
+    html[data-vtp-theme="dark"] select,
+    html[data-vtp-theme="dark"] textarea {
+      background: #111827;
+      border-color: var(--rule);
+      color: var(--ink);
     }
   </style>
   <script src="security.js"></script>
