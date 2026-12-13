@@ -57,7 +57,7 @@ function sanitizeCompletedModules(input) {
 }
 
 function sanitizeTargetTrack(track) {
-  const allowed = ['6.5', '7.0', '7.5', '8.0'];
+  const allowed = ['6.5', '7.0', '7.5', '8.0', 'ielts-7.0', 'ielts-7.5', 'ukvi', 'pte'];
   const val = String(track || '').trim();
   return allowed.includes(val) ? val : null;
 }

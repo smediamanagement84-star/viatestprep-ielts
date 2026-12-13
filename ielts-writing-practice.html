@@ -600,9 +600,10 @@ async function submitTest(autoSubmit = false) {
           task2Prompt
         })
       });
-      const data = await res.json();
+      const resText = typeof res.text === 'function' ? await res.text() : '';
+      const data = resText && !/^\s*</.test(resText) ? JSON.parse(resText) : (typeof res.json === 'function' && !resText ? await res.json() : null);
       cloudSaved = Boolean(res.ok && data && data.ok && !data.previewMode);
-      graded = data.graded;
+      graded = data && data.graded;
       if (!graded) {
         // Could not save to the student's record (for example a login from before the
         // last update) - still grade the essay so they always get their result.
@@ -611,8 +612,9 @@ async function submitTest(autoSubmit = false) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ testId, testName: testData.title, writingTask1: essayContent[1], writingTask2: essayContent[2], task1Prompt, task2Prompt })
         });
-        const data2 = await res2.json();
-        if (data2.ok) graded = data2.graded;
+        const res2Text = typeof res2.text === 'function' ? await res2.text() : '';
+        const data2 = res2Text && !/^\s*</.test(res2Text) ? JSON.parse(res2Text) : (typeof res2.json === 'function' && !res2Text ? await res2.json() : null);
+        if (data2 && data2.ok) graded = data2.graded;
       }
     } else {
       const res = await fetch('/api/writing/grade', {
@@ -620,11 +622,12 @@ async function submitTest(autoSubmit = false) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ testId, testName: testData.title, writingTask1: essayContent[1], writingTask2: essayContent[2], task1Prompt, task2Prompt })
       });
-      const data = await res.json();
-      if (data.ok) graded = data.graded;
+      const resText = typeof res.text === 'function' ? await res.text() : '';
+      const data = resText && !/^\s*</.test(resText) ? JSON.parse(resText) : (typeof res.json === 'function' && !resText ? await res.json() : null);
+      if (data && data.ok) graded = data.graded;
     }
   } catch (e) {
-    console.error('Could not grade/sync writing submission:', e);
+    console.warn('Could not grade/sync writing submission:', e);
   }
 
   renderWritingResults(graded, cloudSaved, !!activeStudentId);

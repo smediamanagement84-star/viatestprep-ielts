@@ -2385,10 +2385,11 @@
         var ansRes = await fetch('/api/test-answers?testId=' + encodeURIComponent(testId) + '&module=listening&studentId=' + encodeURIComponent(activeStudentId || ''), {
           headers: { 'X-Session-Token': localStorage.getItem('viatestprep_session_token') || '', 'X-Owner-Key': localStorage.getItem('viatestprep_owner_key') || '' }
         });
-        var ansData = await ansRes.json();
-        if (ansData.ok) realAnswers = ansData.answers;
+        var ansText = typeof ansRes.text === 'function' ? await ansRes.text() : '';
+        var ansData = ansText && !/^\s*</.test(ansText) ? JSON.parse(ansText) : (typeof ansRes.json === 'function' && !ansText ? await ansRes.json() : null);
+        if (ansData && ansData.ok) realAnswers = ansData.answers;
       } catch (e) {
-        console.error('Could not fetch answer key:', e);
+        console.warn('Could not fetch answer key:', e);
       }
       if (!realAnswers) {
         vtpToast("Could not load your results. Please log in (or check that your access hasn't expired) and try submitting again.", 'error');
@@ -2484,10 +2485,11 @@
               answerReview: answerReview
             })
           });
-          var saveData = await saveRes.json();
+          var saveText = typeof saveRes.text === 'function' ? await saveRes.text() : '';
+          var saveData = saveText && !/^\s*</.test(saveText) ? JSON.parse(saveText) : (typeof saveRes.json === 'function' && !saveText ? await saveRes.json() : null);
           cloudSaved = !!(saveData && saveData.ok);
         } catch(e) {
-          console.error('Could not sync listening result to CRM:', e);
+          console.warn('Could not sync listening result to CRM:', e);
         }
       }
 

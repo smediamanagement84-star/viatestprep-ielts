@@ -49,7 +49,14 @@ async function restRequest(table, { method = 'GET', query = '', body, headers = 
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await res.text();
-  const data = text ? JSON.parse(text) : null;
+  let data = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch (e) {
+      throw new Error(`Supabase REST ${method} ${table} returned non-JSON (${res.status}): ${text.slice(0, 120)}`);
+    }
+  }
   if (!res.ok) {
     const err = new Error(`Supabase REST ${method} ${table} failed: ${res.status} ${text}`);
     err.status = res.status;
@@ -74,7 +81,14 @@ async function restRequestAsUser(table, accessToken, { method = 'GET', query = '
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await res.text();
-  const data = text ? JSON.parse(text) : null;
+  let data = null;
+  if (text) {
+    try {
+      data = JSON.parse(text);
+    } catch (e) {
+      throw new Error(`Supabase user REST ${method} ${table} returned non-JSON (${res.status}): ${text.slice(0, 120)}`);
+    }
+  }
   if (!res.ok) {
     const err = new Error(`Supabase user REST ${method} ${table} failed: ${res.status} ${text}`);
     err.status = res.status;

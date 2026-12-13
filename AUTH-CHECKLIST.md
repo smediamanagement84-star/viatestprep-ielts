@@ -28,6 +28,11 @@ If login ever breaks and the tests are green, it is almost always one of these.
   and the link brings them back signed in. Turn it on together with your own SMTP (above) or emails will be rate-limited.
 
 ## Vercel
+- **Every Vercel project that serves this repo needs the same env vars.** If
+  `SUPABASE_SERVICE_ROLE_KEY` is missing on one, consultancy login fails there (the API now answers 503
+  "missing a server setting"; `/api/keepalive` logs "SUPABASE_SERVICE_ROLE_KEY is not set").
+  Also add every live domain to Supabase > Authentication > URL Configuration > Redirect URLs, or reset emails
+  sent from a non-listed domain land on the Site URL instead.
 - `OWNER_BYPASS_KEY` (Production AND Preview): unset = owner/admin endpoints refuse everyone.
   Rotate it if it is ever shared or committed.
 - `SUPABASE_SERVICE_ROLE_KEY`: required. It is also what signs login session tokens unless you set

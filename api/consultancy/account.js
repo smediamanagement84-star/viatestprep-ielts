@@ -27,6 +27,18 @@ function isAdminConfigured() {
     : Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
 }
 
+// Without the service-role key this endpoint cannot read or write the
+// consultancies table or sign session tokens. It used to pretend everything
+// was fine (a fake "no plan" account with no token), which made consultancy
+// login look randomly broken. Fail loudly with a clear message instead.
+function sendNotConfigured(res) {
+  console.error('consultancy/account: SUPABASE_SERVICE_ROLE_KEY is not set on this deployment. Add it in Vercel > Project > Settings > Environment Variables and redeploy.');
+  res.status(503).json({
+    ok: false,
+    error: 'Consultancy accounts are temporarily unavailable because this site is missing a server setting. Please tell the site owner (ViaTestPrep) - it is a quick fix.',
+  });
+}
+
 function canonicalizeEmail(email) {
   const raw = String(email || '').trim().toLowerCase();
   const at = raw.indexOf('@');
@@ -107,10 +119,14 @@ async function computeTrialStatus(row, user, deviceId, req) {
       };
     }
   } catch (err) {
-    if (isMissingTableError(err) || String((err && err.message) || '').includes('42703')) {
-      return { trialUsed: false, trialEligible: true, trialBlockedReason: null };
+    // This lookup only decides whether to show the "start free trial" button.
+    // It must never block login/password-reset sign-in: the real abuse check
+    // runs again server-side inside the `start_trial` action, which refuses to
+    // grant a trial if it cannot complete. So log and carry on.
+    if (!(isMissingTableError(err) || String((err && err.message) || '').includes('42703'))) {
+      console.error('consultancy/account: trial eligibility check failed (login continues):', err);
     }
-    throw err;
+    return { trialUsed: false, trialEligible: true, trialBlockedReason: null };
   }
   return { trialUsed: false, trialEligible: true, trialBlockedReason: null };
 }
@@ -125,7 +141,7 @@ module.exports = async (req, res) => {
       }
 
       if (!isAdminConfigured()) {
-        res.status(404).json({ ok: false, error: 'No consultancy found for that account' });
+        sendNotConfigured(res);
         return;
       }
 
@@ -180,17 +196,7 @@ module.exports = async (req, res) => {
         const trialEndsAt = new Date(Date.now() + TRIAL_DAYS * 86400000).toISOString();
 
         if (!isAdminConfigured()) {
-          res.status(200).json({
-            ok: true,
-            id: user.id,
-            name: cleanName,
-            planName: 'Trial',
-            expiresAt: trialEndsAt,
-            trialUsed: true,
-            trialEligible: false,
-            trialBlockedReason: null,
-            sessionToken: signSession('consultancy', user.id),
-          });
+          sendNotConfigured(res);
           return;
         }
 
@@ -283,12 +289,8 @@ module.exports = async (req, res) => {
       let row;
       let trialStatus = { trialUsed: false, trialEligible: true, trialBlockedReason: null };
       if (!isAdminConfigured()) {
-        row = {
-          id: user.id,
-          name: cleanName,
-          plan_name: 'None',
-          expires_at: new Date(0).toISOString(),
-        };
+        sendNotConfigured(res);
+        return;
       } else {
         row = await getConsultancyByEmail(user.email);
         if (row && !row.owner_user_id) {
@@ -303,6 +305,8 @@ module.exports = async (req, res) => {
         trialStatus = await computeTrialStatus(row, user, deviceId, req);
       }
 
+      const sessionToken = signSession('consultancy', row.id);
+      if (!sessionToken) { sendNotConfigured(res); return; }
       res.status(200).json({
         ok: true,
         id: row.id,
@@ -310,7 +314,7 @@ module.exports = async (req, res) => {
         planName: row.plan_name,
         expiresAt: row.expires_at,
         ...trialStatus,
-        sessionToken: signSession('consultancy', row.id),
+        sessionToken,
       });
     } catch (err) {
       console.error('consultancy/account POST error:', err);
