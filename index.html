@@ -6983,15 +6983,15 @@
     // ------------------------------------------------------------------
     // Decides which portal a freshly established Supabase session belongs
     // to. Priority: what the visitor explicitly chose this page load > the
-    // portal they are already in > the role remembered across a redirect
-    // (Google / email links) > the role stored on the account itself.
+    // role remembered across a redirect (Google / email / confirmation links)
+    // > the role stored on the account itself > the portal already in storage.
     function routeSession(session, explicitRole) {
       const meta = (session.user && session.user.user_metadata) || {};
       const name = meta.full_name || meta.name || '';
       const unlocked = localStorage.getItem('viatestprep_unlocked') === 'true';
       const storedRole = unlocked ? localStorage.getItem('viatestprep_user_role') : null;
       const pendingRole = localStorage.getItem('oauth_pending_role');
-      const role = explicitRole || authIntentRole || pendingRole || storedRole || meta.role || null;
+      const role = explicitRole || authIntentRole || pendingRole || meta.role || storedRole || null;
 
       const guard = (p) => Promise.resolve(p).catch(e => console.error('Sign-in could not be completed:', e));
       if (role === 'consultancy') {
@@ -7067,10 +7067,15 @@
               setTimeout(openRecoveryModal, 0);
               return;
             }
-            if (session && !recoveryInProgress &&
-                localStorage.getItem('viatestprep_unlocked') === 'true' &&
-                !localStorage.getItem('viatestprep_session_token')) {
-              setTimeout(() => routeSession(session, null), 0);
+            if (session && !recoveryInProgress && localStorage.getItem('viatestprep_unlocked') === 'true') {
+              const initMeta = (session.user && session.user.user_metadata) || {};
+              const trappedConsultancy = initMeta.role === 'consultancy'
+                && localStorage.getItem('viatestprep_user_role') === 'student'
+                && (initMeta.name || initMeta.full_name)
+                && localStorage.getItem('viatestprep_active_student_name') === (initMeta.full_name || initMeta.name);
+              if (!localStorage.getItem('viatestprep_session_token') || trappedConsultancy) {
+                setTimeout(() => routeSession(session, trappedConsultancy ? 'consultancy' : null), 0);
+              }
             }
             return;
           }
@@ -8428,6 +8433,7 @@
             return;
           }
           if (!data.session) {
+            try { localStorage.setItem('oauth_pending_role', role); } catch (e) {}
             startEmailCooldown('confirm:' + email, 60);
             setAuthStatus(role, '');
             showAuthSent(role, 'confirm', email);
@@ -8441,6 +8447,7 @@
           session = data.session;
         }
 
+        try { localStorage.removeItem('oauth_pending_role'); } catch (e) {}
         await finishSession(role, session, name);
       } catch (err) {
         const raw = (err && err.message) || '';
@@ -8467,6 +8474,7 @@
       const email = normalizeEmail(document.getElementById('m-' + role + '-auth-email').value);
       if (!isValidEmail(email)) { setAuthStatus(role, 'Enter your email above first, then tap resend.'); return; }
       if (!supabaseClient) return;
+      try { localStorage.setItem('oauth_pending_role', role); } catch (e) {}
       const key = 'confirm:' + email;
       if (emailCooldownLeft(key) <= 0) {
         const { error } = await supabaseClient.auth.resend({ type: 'signup', email, options: { emailRedirectTo: authRedirectUrl() } });
@@ -8626,6 +8634,13 @@
         showAuthNotice('You are signed in, but your profile could not be loaded yet. Refresh the page if your progress does not appear.', true);
       }
 
+      [
+        'viatestprep_consultancy_id', 'viatestprep_consultancy_name',
+        'viatestprep_consultancy_plan', 'viatestprep_consultancy_expires_at',
+        'viatestprep_consultancy_trial_used', 'viatestprep_consultancy_trial_eligible', 'viatestprep_consultancy_trial_reason',
+        'viatestprep_staff_role', 'viatestprep_staff_name', 'viatestprep_staff_id',
+        'viatestprep_demo_mode', 'oauth_pending_role'
+      ].forEach(k => localStorage.removeItem(k));
       localStorage.setItem('viatestprep_unlocked', 'true');
       localStorage.setItem('viatestprep_user_role', 'student');
       localStorage.setItem('userEmail', session.user.email);
@@ -8746,6 +8761,12 @@
         }
         if (!regData.ok) throw new Error(regData.error || 'Could not load your consultancy account.');
 
+        [
+          'viatestprep_active_student_id', 'viatestprep_active_student_name',
+          'viatestprep_active_student_expires_at', 'viatestprep_student_access',
+          'viatestprep_student_program_locked', 'viatestprep_target_track',
+          'viatestprep_demo_mode', 'oauth_pending_role'
+        ].forEach(k => localStorage.removeItem(k));
         localStorage.setItem('viatestprep_unlocked', 'true');
         localStorage.setItem('viatestprep_user_role', 'consultancy');
         localStorage.setItem('userEmail', session.user.email);
