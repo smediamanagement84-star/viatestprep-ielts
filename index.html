@@ -4824,7 +4824,6 @@
                   <button type="button" id="crmViewBoardBtn" onclick="setCRMViewMode('board')" class="crm-view-btn">🗂️ Board</button>
                   <button type="button" id="crmViewBatchesBtn" onclick="setCRMViewMode('batches')" class="crm-view-btn">🏫 Batches</button>
                 </div>
-                <button type="button" id="crmManageBatchesBtn" onclick="openManageBatchesModal()" class="px-3.5 py-2 bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#111827] font-bold rounded-xl text-xs transition min-h-[40px] flex items-center gap-1.5">🏫 Manage Batches</button>
                 <button id="crmSeedDemoBtn" onclick="loadCRMDemoData()" class="hidden px-3.5 py-2 bg-white hover:bg-[#FEFCE8] border border-[#E5E7EB] text-[#374151] font-bold rounded-xl text-xs transition min-h-[40px]">Seed Demo Students</button>
                 <button onclick="openCRMAddModal()" class="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-xl text-xs transition shadow-xs min-h-[40px]">+ Register Student</button>
               </div>
@@ -6739,7 +6738,11 @@
     }
 
     function shouldUseLocalStaffFallback(err) {
-      return isPreviewHost() && Boolean(err && (err.isHtmlProxy || err.status === 503));
+      return isPreviewHost() && Boolean(err && (err.isHtmlProxy || err.status === 503 || err.status === 404 || err.status === 0));
+    }
+
+    function isStaffApiSession() {
+      return Boolean(localStorage.getItem('viatestprep_staff_id') && localStorage.getItem('viatestprep_session_token'));
     }
 
     // ------------------------------------------------------------------
@@ -7274,13 +7277,14 @@
       try {
         let cloudStudents, mockHistoryByStudent, speakingGradesByStudent;
 
-        if (isOwner) {
-          // The owner bypass has no real Supabase Auth session, so it can't
-          // rely on RLS letting its anon-key requests through (see
-          // security-rls.sql) - this goes through a service-role-backed
-          // admin endpoint instead, one bulk fetch instead of per-student
-          // queries.
-          const res = await fetch('/api/admin/roster', { headers: { 'X-Owner-Key': getOwnerKey() } });
+        const useStaffApi = !isOwner && isStaffApiSession();
+        if (isOwner || useStaffApi) {
+          // Owner bypass and staff logins do not hold a Supabase Auth session
+          // matching RLS policies (see security-rls.sql), so they load their
+          // scoped roster through a service-role-backed API endpoint instead.
+          const res = await fetch(isOwner ? '/api/admin/roster' : '/api/crm/roster', {
+            headers: isOwner ? { 'X-Owner-Key': getOwnerKey() } : apiAuthHeaders(),
+          });
           const data = await safeParseJsonResponse(res);
           if (!data || !data.ok) {
             console.warn('Cloud load error:', (data && data.error) || ('HTTP ' + res.status));
@@ -7293,10 +7297,24 @@
           if (!supabaseClient) return;
           const { data, error } = await supabaseClient.from('students').select('*').eq('consultancy_id', consultancyId);
           if (error) {
-            console.error('Cloud load error:', error);
-            return;
+            if (localStorage.getItem('viatestprep_session_token')) {
+              const res = await fetch('/api/crm/roster', { headers: apiAuthHeaders() });
+              const apiData = await safeParseJsonResponse(res);
+              if (apiData && apiData.ok) {
+                cloudStudents = apiData.students;
+                mockHistoryByStudent = groupBy(apiData.mockHistory, 'student_id');
+                speakingGradesByStudent = groupBy(apiData.speakingGrades, 'student_id');
+              } else {
+                console.error('Cloud load error:', error);
+                return;
+              }
+            } else {
+              console.error('Cloud load error:', error);
+              return;
+            }
+          } else {
+            cloudStudents = data;
           }
-          cloudStudents = data;
         }
 
         if (cloudStudents) {
@@ -7327,11 +7345,12 @@
             mockHistory: []
           }));
           
+          const usePreloadedMaps = isOwner || Boolean(mockHistoryByStudent);
           for (let s of crmStudents) {
             let mH, sG;
-            if (isOwner) {
-              mH = mockHistoryByStudent[s.id] || [];
-              sG = speakingGradesByStudent[s.id] || [];
+            if (usePreloadedMaps) {
+              mH = (mockHistoryByStudent && mockHistoryByStudent[s.id]) || [];
+              sG = (speakingGradesByStudent && speakingGradesByStudent[s.id]) || [];
             } else {
               ({ data: mH } = await supabaseClient.from('mock_history').select('*').eq('student_id', s.id));
               ({ data: sG } = await supabaseClient.from('speaking_grades').select('*').eq('student_id', s.id));
@@ -8443,7 +8462,13 @@
         } else {
           setAuthStatus(role, 'Logging in...');
           const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-          if (error) throw error;
+          if (error) {
+            if (role === 'consultancy' && /invalid login credentials|email not confirmed/i.test(error.message || '') && typeof loginStaffMember === 'function') {
+              const staffOutcome = await loginStaffMember(email, password, { silentNotFound: true });
+              if (staffOutcome && staffOutcome.ok) return;
+            }
+            throw error;
+          }
           session = data.session;
         }
 
@@ -11534,6 +11559,9 @@
       if (mainTab === 'billing' && getCurrentStaffRole() === 'teacher') {
         mainTab = 'dashboard';
       }
+      if (mainTab === 'tools' && getCurrentStaffRole() === 'accountant') {
+        mainTab = 'dashboard';
+      }
 
       document.querySelectorAll('.crm-subview').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.crm-nav-btn').forEach(el => {
@@ -12539,10 +12567,12 @@
           batch_id: batchId || null,
           ...(tuitionFee !== null ? { tuition_fee: tuitionFee } : {}),
         };
-        if (isOwnerSession) {
-          fetch('/api/admin/roster', {
+        if (isOwnerSession || isStaffApiSession()) {
+          fetch(isOwnerSession ? '/api/admin/roster' : '/api/crm/roster', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() },
+            headers: isOwnerSession
+              ? { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() }
+              : apiAuthHeaders({ 'Content-Type': 'application/json' }),
             body: JSON.stringify({ action: 'update_student', id, fields }),
           }).then(r => r.json()).then(d => { warnIfSupabaseWriteFailed(d.ok ? null : { message: d.error }, `Updating ${name}`); });
         } else if (consultancyId !== 'demo-sandbox' && supabaseClient) {
@@ -12592,10 +12622,12 @@
           tuition_status: initialFee === 0 ? 'Paid' : 'Pending',
           ...(isRealConsultancy && consultancyId !== 'demo-sandbox' ? { consultancy_id: consultancyId } : {}),
         };
-        if (isOwnerSession) {
-          fetch('/api/admin/roster', {
+        if (isOwnerSession || isStaffApiSession()) {
+          fetch(isOwnerSession ? '/api/admin/roster' : '/api/crm/roster', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() },
+            headers: isOwnerSession
+              ? { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() }
+              : apiAuthHeaders({ 'Content-Type': 'application/json' }),
             body: JSON.stringify({ action: 'create_student', fields }),
           }).then(r => r.json()).then(d => { warnIfSupabaseWriteFailed(d.ok ? null : { message: d.error }, `Registering ${name}`); });
         } else if (consultancyId !== 'demo-sandbox' && supabaseClient) {
@@ -12636,10 +12668,12 @@
         stud.access_token = token;
         localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
         const isOwnerSession = consultancyId === '__owner__';
-        if (isOwnerSession) {
-          fetch('/api/admin/roster', {
+        if (isOwnerSession || isStaffApiSession()) {
+          fetch(isOwnerSession ? '/api/admin/roster' : '/api/crm/roster', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() },
+            headers: isOwnerSession
+              ? { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() }
+              : apiAuthHeaders({ 'Content-Type': 'application/json' }),
             body: JSON.stringify({ action: 'update_student', id: stud.id, fields: { access_token: token } }),
           }).catch(e => console.warn('Could not update access token on backend:', e));
         } else if (consultancyId !== 'demo-sandbox' && typeof supabaseClient !== 'undefined' && supabaseClient) {
@@ -12790,10 +12824,13 @@
         renderCRMTable();
         populateCRMGraderSelect();
         vtpToast('Student profile removed.', 'info');
-        if (localStorage.getItem('viatestprep_consultancy_id') === '__owner__') {
-          fetch('/api/admin/roster', {
+        if (localStorage.getItem('viatestprep_consultancy_id') === '__owner__' || isStaffApiSession()) {
+          const isOwn = localStorage.getItem('viatestprep_consultancy_id') === '__owner__';
+          fetch(isOwn ? '/api/admin/roster' : '/api/crm/roster', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() },
+            headers: isOwn
+              ? { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() }
+              : apiAuthHeaders({ 'Content-Type': 'application/json' }),
             body: JSON.stringify({ action: 'delete_student', id }),
           }).then(r => r.json()).then(d => {
             if (!d.ok) console.error('Admin student delete error:', d.error);
@@ -13266,10 +13303,13 @@
         fluency_score: f, vocab_score: v, grammar_score: g, pronunciation_score: p,
         overall_band: overall, feedback: notes
       };
-      if (localStorage.getItem('viatestprep_consultancy_id') === '__owner__') {
-        fetch('/api/admin/roster', {
+      if (localStorage.getItem('viatestprep_consultancy_id') === '__owner__' || isStaffApiSession()) {
+        const isOwn = localStorage.getItem('viatestprep_consultancy_id') === '__owner__';
+        fetch(isOwn ? '/api/admin/roster' : '/api/crm/roster', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() },
+          headers: isOwn
+            ? { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() }
+            : apiAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({ action: 'speaking_grade', fields: gradeFields }),
         }).then(r => r.json()).then(d => {
           if (!d.ok) console.error('Admin speaking grade error:', d.error);
@@ -13595,10 +13635,13 @@
     function patchStudentCloud(studentId, fields, label) {
       const consultancyId = localStorage.getItem('viatestprep_consultancy_id');
       if (consultancyId === 'demo-sandbox') return;
-      if (consultancyId === '__owner__') {
-        fetch('/api/admin/roster', {
+      if (consultancyId === '__owner__' || isStaffApiSession()) {
+        const isOwn = consultancyId === '__owner__';
+        fetch(isOwn ? '/api/admin/roster' : '/api/crm/roster', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() },
+          headers: isOwn
+            ? { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() }
+            : apiAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({ action: 'update_student', id: studentId, fields }),
         }).then(r => r.json()).then(d => { warnIfSupabaseWriteFailed(d.ok ? null : { message: d.error }, label); });
       } else if (supabaseClient) {
@@ -13894,10 +13937,13 @@
         writing_task2_band: task2Band || null,
         writing_auto_graded: false,
       };
-      if (localStorage.getItem('viatestprep_consultancy_id') === '__owner__') {
-        fetch('/api/admin/roster', {
+      if (localStorage.getItem('viatestprep_consultancy_id') === '__owner__' || isStaffApiSession()) {
+        const isOwn = localStorage.getItem('viatestprep_consultancy_id') === '__owner__';
+        fetch(isOwn ? '/api/admin/roster' : '/api/crm/roster', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() },
+          headers: isOwn
+            ? { 'Content-Type': 'application/json', 'X-Owner-Key': getOwnerKey() }
+            : apiAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({ action: 'writing_grade', studentId, testName: testRecord.test, fields: gradeFields }),
         }).then(r => r.json()).then(d => {
           if (!d.ok) console.error('Admin grade update error:', d.error);
@@ -14712,17 +14758,107 @@
             const count = crmStudents.filter(s => s.batchId === b.id).length;
             const active = b.id === crmSelectedBatchId;
             return `
-              <button type="button" onclick="selectBatch('${escapeHtml(b.id)}')" class="w-full text-left p-3 rounded-xl border transition ${active ? 'bg-[#FEFCE8] border-[#EAB308] shadow-xs' : 'bg-white border-[#E5E7EB] hover:border-[#FACC15]'}">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-xs font-extrabold text-[#111827] truncate">${escapeHtml(b.name)}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-white border border-[#E5E7EB] tabular-nums">${count}</span>
-                </div>
-                <div class="text-[11px] text-[#6B7280] mt-1 truncate">${escapeHtml(b.schedule || 'Sun–Fri')} · ${escapeHtml(b.instructor || 'Instructor')}</div>
-              </button>`;
+              <div class="w-full p-3 rounded-xl border transition flex items-start justify-between gap-2 ${active ? 'bg-[#FEFCE8] border-[#EAB308] shadow-xs' : 'bg-white border-[#E5E7EB] hover:border-[#FACC15]'}">
+                <button type="button" onclick="selectBatch('${escapeHtml(b.id)}')" class="flex-1 min-w-0 text-left">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-extrabold text-[#111827] truncate">${escapeHtml(b.name)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-white border border-[#E5E7EB] tabular-nums shrink-0">${count}</span>
+                  </div>
+                  <div class="text-[11px] text-[#6B7280] mt-1 truncate">${escapeHtml(b.schedule || 'Sun–Fri')} · ${escapeHtml(b.instructor || 'Instructor')}</div>
+                </button>
+                <button type="button" onclick="deleteBatchFromModal('${escapeHtml(b.id)}')" title="Delete batch" aria-label="Delete batch ${escapeHtml(b.name)}" class="px-2 py-1 rounded-lg text-[10px] font-bold text-[#6B7280] hover:text-rose-600 hover:bg-rose-50 shrink-0">✕</button>
+              </div>`;
           }).join('');
         }
       }
       renderBatchDetail();
+    }
+
+    function getBatchShiftFilteredContentHtml() {
+      const q = (document.getElementById('mbStudentSearch')?.value || '').trim().toLowerCase();
+      const unassignedCount = crmStudents.filter(s => !s.batchId || !crmBatches.some(b => b.id === s.batchId)).length;
+      const chipBase = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer';
+      const chipActive = 'bg-[#FACC15] text-[#111827] border-[#EAB308] font-extrabold';
+      const chipIdle = 'bg-white text-[#374151] border-[#E5E7EB] hover:border-sky-400';
+
+      let chipsHtml = `
+        <button type="button" onclick="setManageBatchFilter('all')" class="${chipBase} ${manageBatchFilter === 'all' ? chipActive : chipIdle}">
+          All Students <span class="font-mono text-[10px] opacity-80">(${crmStudents.length})</span>
+        </button>
+        <button type="button" onclick="setManageBatchFilter('unassigned')" class="${chipBase} ${manageBatchFilter === 'unassigned' ? chipActive : chipIdle}">
+          Unassigned <span class="font-mono text-[10px] opacity-80">(${unassignedCount})</span>
+        </button>
+      `;
+      crmBatches.forEach(b => {
+        const cnt = crmStudents.filter(s => s.batchId === b.id).length;
+        const active = manageBatchFilter === b.id;
+        chipsHtml += `
+          <button type="button" onclick="setManageBatchFilter('${escapeHtml(b.id)}')" class="${chipBase} ${active ? chipActive : chipIdle}">
+            <span>${escapeHtml(b.name)}</span>
+            <span class="font-mono text-[10px] opacity-80">(${cnt})</span>
+          </button>`;
+      });
+
+      const filtered = crmStudents.filter(s => {
+        const hasValidBatch = s.batchId && crmBatches.some(b => b.id === s.batchId);
+        if (manageBatchFilter === 'unassigned' && hasValidBatch) return false;
+        if (manageBatchFilter !== 'all' && manageBatchFilter !== 'unassigned' && s.batchId !== manageBatchFilter) return false;
+        if (q) {
+          const hay = `${s.name || ''} ${s.studentId || ''} ${s.phone || ''} ${s.email || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const optsHtml = (currentId) => '<option value="">Unassigned</option>' + crmBatches.map(b =>
+        `<option value="${escapeHtml(b.id)}" ${currentId === b.id ? 'selected' : ''}>${escapeHtml(b.name)}${b.schedule ? ' (' + escapeHtml(b.schedule) + ')' : ''}</option>`
+      ).join('');
+
+      const rowsHtml = !filtered.length
+        ? '<div class="p-4 text-center text-xs text-[#6B7280] bg-white border border-[#E5E7EB] rounded-xl">No students match this batch filter.</div>'
+        : filtered.map(s => {
+            const initials = String(s.name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
+            return `
+              <div class="bg-white border border-[#E5E7EB] rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-8 h-8 rounded-full bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047] flex items-center justify-center text-[11px] font-black shrink-0">${escapeHtml(initials)}</div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-[#111827] truncate">${escapeHtml(s.name)}</div>
+                    <div class="text-[10px] font-mono text-[#6B7280] truncate">${escapeHtml(s.studentId || s.id)} · ${escapeHtml(getStudentStage(s))}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-[10px] font-bold text-[#6B7280] uppercase hidden sm:inline">Batch:</span>
+                  <select aria-label="Shift batch for ${escapeHtml(s.name)}" onchange="shiftStudentBatch('${escapeHtml(s.id)}', this.value)" class="px-3 py-1.5 border border-[#D1D5DB] rounded-lg text-xs font-semibold bg-white min-w-[180px]">
+                    ${optsHtml(s.batchId)}
+                  </select>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      return `<div class="flex flex-wrap gap-1.5">${chipsHtml}</div><div class="space-y-2 max-h-[280px] overflow-y-auto pr-0.5">${rowsHtml}</div>`;
+    }
+
+    function renderBatchShiftResults() {
+      const wrap = document.getElementById('mbShiftResultsWrap');
+      if (wrap) wrap.innerHTML = getBatchShiftFilteredContentHtml();
+    }
+
+    function renderBatchShiftSectionHtml() {
+      const prevQ = (document.getElementById('mbStudentSearch')?.value || '');
+      return `
+        <div class="border-t border-[#E5E7EB] pt-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-extrabold text-[#111827] uppercase tracking-wider">Shift &amp; Assign Students</h4>
+              <p class="text-[11px] text-[#6B7280]">Move students between batches or assign unassigned students in one click.</p>
+            </div>
+            <input type="text" id="mbStudentSearch" value="${escapeHtml(prevQ)}" oninput="renderBatchShiftResults()" placeholder="🔍 Search student..." class="px-3 py-1.5 border border-[#D1D5DB] rounded-xl text-xs bg-white w-48 outline-none focus:border-[#EAB308]" />
+          </div>
+          <div id="mbShiftResultsWrap" class="space-y-3">${getBatchShiftFilteredContentHtml()}</div>
+        </div>
+      `;
     }
 
     function renderBatchDetail() {
@@ -14731,11 +14867,12 @@
       const batch = crmBatches.find(b => b.id === crmSelectedBatchId) || crmBatches[0];
       if (!batch) {
         panel.innerHTML = `
-          <div class="py-10 text-center space-y-2">
+          <div class="py-8 text-center space-y-2">
             <span class="text-3xl block">🏫</span>
             <h4 class="text-sm font-extrabold text-[#111827]">Create your first Class Batch</h4>
-            <p class="text-xs text-[#6B7280] max-w-sm mx-auto">Add a batch on the left to enroll students, mark daily attendance, and broadcast WhatsApp announcements to the whole class.</p>
-          </div>`;
+            <p class="text-xs text-[#6B7280] max-w-sm mx-auto">Add a batch on the left to enroll students, mark daily attendance, shift students between classes, and broadcast WhatsApp announcements.</p>
+          </div>
+          ${crmStudents.length ? renderBatchShiftSectionHtml() : ''}`;
         return;
       }
       crmSelectedBatchId = batch.id;
@@ -14770,12 +14907,13 @@
             <h3 class="text-base font-extrabold text-[#111827] mt-1">${escapeHtml(batch.name)}</h3>
             <p class="text-xs text-[#6B7280]">Instructor: ${escapeHtml(batch.instructor || '—')} · ${members.length} student${members.length === 1 ? '' : 's'}</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <select id="batchAssignStudentSelect" aria-label="Add student to batch" class="px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-white outline-none max-w-[200px]">
               <option value="">+ Assign student...</option>
               ${unassigned.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('')}
             </select>
             <button type="button" onclick="assignStudentToSelectedBatch()" class="px-3 py-2 bg-[#111827] hover:bg-[#1F2937] text-[#FACC15] font-extrabold rounded-xl text-xs transition shrink-0">Add</button>
+            <button type="button" onclick="deleteBatchFromModal('${escapeHtml(batch.id)}')" class="px-3 py-2 bg-white hover:bg-rose-50 border border-[#E5E7EB] hover:border-rose-200 text-rose-600 font-bold rounded-xl text-xs transition shrink-0">Delete Batch</button>
           </div>
         </div>
 
@@ -14795,7 +14933,9 @@
           <h4 class="text-xs font-extrabold text-[#111827] uppercase tracking-wider">📢 Announce to Whole Batch (WhatsApp)</h4>
           <textarea id="batchBroadcastMsg" rows="2" class="w-full px-3 py-2 border border-[#E5E7EB] rounded-xl text-xs bg-white outline-none focus:border-[#EAB308]">Namaste {name}, announcement for ${escapeHtml(batch.name)}: class runs on schedule tomorrow. Please confirm your attendance!</textarea>
           <button type="button" onclick="announceToBatchWhatsApp()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl text-xs transition">💬 Open WhatsApp Broadcast (${members.length})</button>
-        </div>`;
+        </div>
+
+        ${renderBatchShiftSectionHtml()}`;
     }
 
     function setAttendanceMark(studentId, status) {
@@ -15441,6 +15581,100 @@
       }
     }
 
+    async function loginStaffMember(rawEmail, password, opts = {}) {
+      const email = normalizeEmail(rawEmail);
+      let data = null;
+      try {
+        const res = await fetch('/api/crm/staff-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+        if (res.status === 503 || res.status === 404) {
+          throw Object.assign(new Error('Database not configured.'), { status: res.status });
+        }
+        data = await readApiJson(res, 'Invalid staff email or password.');
+      } catch (apiErr) {
+        const localMatch = findLocalStaffByEmail(email);
+        const isSandboxLocalEntry = Boolean(
+          localMatch && (localMatch.consultancyId === 'demo-sandbox' || localMatch.consultancyId === '__owner__')
+        );
+        const allowLocalFallback = shouldUseLocalStaffFallback(apiErr) || (apiErr && apiErr.status === 401 && isSandboxLocalEntry);
+        if (allowLocalFallback) {
+          if (!localMatch) {
+            if (opts.silentNotFound) return { ok: false, notStaff: true };
+            throw new Error('Invalid staff email or password. (In demo mode, create the staff account in Team first.)');
+          }
+          if (localMatch.member.is_active === false) {
+            throw new Error('Your staff account has been deactivated. Contact your consultancy admin.');
+          }
+          const okPw = await verifyLocalStaffPassword(password, localMatch.member.local_pw_hash);
+          if (!okPw) {
+            throw new Error('Invalid staff email or password.');
+          }
+          const targetCid = localMatch.consultancyId === '__owner__' ? 'demo-sandbox' : localMatch.consultancyId;
+          const isDemo = targetCid === 'demo-sandbox';
+          data = {
+            ok: true,
+            id: targetCid,
+            name: (isDemo ? 'Himalaya Global Education (Demo)' : (localStorage.getItem('viatestprep_consultancy_name') || 'Consultancy Portal')),
+            planName: localStorage.getItem('viatestprep_consultancy_plan') || 'Enterprise Plan',
+            expiresAt: localStorage.getItem('viatestprep_consultancy_expires_at') || new Date(Date.now() + 30 * 86400000).toISOString(),
+            staffId: localMatch.member.id,
+            staffName: localMatch.member.name,
+            staffRole: localMatch.member.role || 'counsellor',
+            sessionToken: null,
+          };
+        } else {
+          if (opts.silentNotFound && apiErr && apiErr.status === 401) {
+            return { ok: false, notStaff: true };
+          }
+          throw apiErr;
+        }
+      }
+
+      const prevCid = localStorage.getItem('viatestprep_consultancy_id');
+      if (prevCid && prevCid !== data.id) {
+        if (typeof crmStudents !== 'undefined') crmStudents = [];
+        localStorage.removeItem('viatestprep_students');
+      }
+
+      [
+        'viatestprep_active_student_id', 'viatestprep_active_student_name',
+        'viatestprep_active_student_expires_at', 'viatestprep_student_access',
+        'viatestprep_student_program_locked', 'viatestprep_target_track',
+        'viatestprep_owner_key', 'oauth_pending_role', 'viatestprep_demo_mode'
+      ].forEach(k => localStorage.removeItem(k));
+
+      if (data.id === 'demo-sandbox') {
+        localStorage.setItem('viatestprep_demo_mode', 'true');
+      }
+
+      if (supabaseClient && supabaseClient.auth && typeof supabaseClient.auth.signOut === 'function') {
+        try { await supabaseClient.auth.signOut({ scope: 'local' }); } catch (e) {}
+      }
+
+      localStorage.setItem('viatestprep_unlocked', 'true');
+      localStorage.setItem('viatestprep_user_role', 'consultancy');
+      localStorage.setItem('userEmail', email);
+      localStorage.setItem('viatestprep_consultancy_id', data.id);
+      localStorage.setItem('viatestprep_consultancy_name', data.name);
+      localStorage.setItem('viatestprep_consultancy_plan', data.planName || 'Growth Plan');
+      localStorage.setItem('viatestprep_consultancy_expires_at', data.expiresAt || '');
+      localStorage.setItem('viatestprep_staff_role', data.staffRole || 'counsellor');
+      localStorage.setItem('viatestprep_staff_name', data.staffName || '');
+      localStorage.setItem('viatestprep_staff_id', data.staffId || '');
+      storeSessionToken(data.sessionToken || null);
+      currentCRMTab = 'dashboard';
+      if (typeof window !== 'undefined') window.currentCRMTab = 'dashboard';
+
+      hideAuthNotice();
+      closeAccessModal();
+      renderAppView();
+      vtpToast(`Signed in as ${data.staffName || email} (${data.staffRole || 'staff'}).`, 'success');
+      return { ok: true, data };
+    }
+
     async function handleStaffLoginSubmit() {
       const email = (document.getElementById('m-staff-email')?.value || '').trim().toLowerCase();
       const password = document.getElementById('m-staff-password')?.value || '';
@@ -15453,61 +15687,7 @@
       }
       if (btn) { btn.disabled = true; btn.textContent = 'Signing in...'; }
       try {
-        let data = null;
-        try {
-          const res = await fetch('/api/crm/staff-login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password }),
-          });
-          if (res.status === 503 || res.status === 404) {
-            throw Object.assign(new Error('Database not configured.'), { status: res.status });
-          }
-          data = await readApiJson(res, 'Invalid staff email or password.');
-        } catch (apiErr) {
-          // Local / Demo-sandbox staff login fallback when backend DB isn't configured
-          if (shouldUseLocalStaffFallback(apiErr)) {
-            const localMatch = findLocalStaffByEmail(email);
-            if (!localMatch) {
-              throw new Error('Invalid staff email or password. (In demo mode, create the staff account in Team first.)');
-            }
-            if (localMatch.member.is_active === false) {
-              throw new Error('Your staff account has been deactivated. Contact your consultancy admin.');
-            }
-            const okPw = await verifyLocalStaffPassword(password, localMatch.member.local_pw_hash);
-            if (!okPw) {
-              throw new Error('Invalid staff email or password.');
-            }
-            const isDemo = localMatch.consultancyId === 'demo-sandbox';
-            data = {
-              ok: true,
-              id: localMatch.consultancyId,
-              name: localStorage.getItem('viatestprep_consultancy_name') || (isDemo ? 'Himalaya Global Education (Demo)' : 'Consultancy Portal'),
-              planName: localStorage.getItem('viatestprep_consultancy_plan') || 'Enterprise Plan',
-              expiresAt: localStorage.getItem('viatestprep_consultancy_expires_at') || new Date(Date.now() + 30 * 86400000).toISOString(),
-              staffId: localMatch.member.id,
-              staffName: localMatch.member.name,
-              staffRole: localMatch.member.role || 'counsellor',
-              sessionToken: null,
-            };
-          } else {
-            throw apiErr;
-          }
-        }
-
-        localStorage.setItem('viatestprep_unlocked', 'true');
-        localStorage.setItem('viatestprep_user_role', 'consultancy');
-        localStorage.setItem('viatestprep_consultancy_id', data.id);
-        localStorage.setItem('viatestprep_consultancy_name', data.name);
-        localStorage.setItem('viatestprep_consultancy_plan', data.planName || 'Growth Plan');
-        localStorage.setItem('viatestprep_consultancy_expires_at', data.expiresAt || '');
-        localStorage.setItem('viatestprep_staff_role', data.staffRole || 'counsellor');
-        localStorage.setItem('viatestprep_staff_name', data.staffName || '');
-        localStorage.setItem('viatestprep_staff_id', data.staffId || '');
-        if (data.sessionToken) storeSessionToken(data.sessionToken);
-        closeAccessModal();
-        renderAppView();
-        vtpToast(`Signed in as ${data.staffName || email} (${data.staffRole || 'staff'}).`, 'success');
+        await loginStaffMember(email, password);
       } catch (err) {
         if (statusEl) statusEl.textContent = err.message;
       } finally {
@@ -16379,15 +16559,12 @@
       }
     }
 
-    // ── Manage Batches Modal (Create, Filter, Shift Students Between Batches) ──
+    // ── Batch Management (Unified under Students -> Batches section) ──
     let manageBatchFilter = 'all';
 
     function openManageBatchesModal() {
-      manageBatchFilter = 'all';
-      const searchEl = document.getElementById('mbStudentSearch');
-      if (searchEl) searchEl.value = '';
-      renderManageBatchesModal();
-      document.getElementById('crm-manage-batches-modal')?.classList.remove('hidden');
+      switchCRMTab('crm');
+      setCRMViewMode('batches');
     }
 
     function closeManageBatchesModal() {
@@ -16396,7 +16573,7 @@
 
     function setManageBatchFilter(filterVal) {
       manageBatchFilter = filterVal;
-      renderManageBatchesModal();
+      renderBatchesView();
     }
 
     async function createBatchFromModal(e) {
@@ -16447,6 +16624,7 @@
     function shiftStudentBatch(studentId, newBatchId) {
       const stud = crmStudents.find(s => String(s.id) === String(studentId));
       if (!stud) return;
+      const prevBatchId = stud.batchId || null;
       const normalized = newBatchId || null;
       const targetBatch = normalized ? crmBatches.find(b => b.id === normalized) : null;
       const label = targetBatch ? targetBatch.name : 'Unassigned';
@@ -16454,7 +16632,17 @@
       logStudentActivity(stud, 'note', `Shifted batch to ${label}`);
       localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
       patchStudentCloud(stud.id, { batch_id: normalized, activity_log: stud.activityLog }, `Shifting ${stud.name} to ${label}`);
-      renderManageBatchesModal();
+      const cid = localStorage.getItem('viatestprep_consultancy_id');
+      if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__' && cid !== 'demo-sandbox' && (normalized || prevBatchId)) {
+        fetch('/api/crm/batches', {
+          method: 'PATCH',
+          headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            batchId: normalized || prevBatchId,
+            ...(normalized ? { assignStudentIds: [stud.id] } : { unassignStudentIds: [stud.id] }),
+          }),
+        }).catch(() => {});
+      }
       renderCRMTable();
       if (crmViewMode === 'batches') renderBatchesView();
       vtpToast(`✓ Moved ${stud.name} → ${label}.`, 'success');
@@ -16494,86 +16682,13 @@
         }).catch(() => {});
       }
       populateBatchSelectOptions();
-      renderManageBatchesModal();
       renderCRMTable();
       if (crmViewMode === 'batches') renderBatchesView();
       vtpToast(`Removed batch "${batch.name}".`, 'info');
     }
 
     function renderManageBatchesModal() {
-      const chipsEl = document.getElementById('mbBatchChips');
-      const listEl = document.getElementById('mbStudentList');
-      const q = (document.getElementById('mbStudentSearch')?.value || '').trim().toLowerCase();
-      if (!chipsEl || !listEl) return;
-
-      const unassignedCount = crmStudents.filter(s => !s.batchId || !crmBatches.some(b => b.id === s.batchId)).length;
-      const chipBase = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer';
-      const chipActive = 'bg-[#FACC15] text-[#111827] border-[#EAB308] font-extrabold';
-      const chipIdle = 'bg-white text-[#374151] border-[#E5E7EB] hover:border-sky-400';
-
-      let chipsHtml = `
-        <button type="button" onclick="setManageBatchFilter('all')" class="${chipBase} ${manageBatchFilter === 'all' ? chipActive : chipIdle}">
-          All Students <span class="font-mono text-[10px] opacity-80">(${crmStudents.length})</span>
-        </button>
-        <button type="button" onclick="setManageBatchFilter('unassigned')" class="${chipBase} ${manageBatchFilter === 'unassigned' ? chipActive : chipIdle}">
-          Unassigned <span class="font-mono text-[10px] opacity-80">(${unassignedCount})</span>
-        </button>
-      `;
-      crmBatches.forEach(b => {
-        const cnt = crmStudents.filter(s => s.batchId === b.id).length;
-        const active = manageBatchFilter === b.id;
-        chipsHtml += `
-          <div class="inline-flex items-center rounded-xl border overflow-hidden ${active ? 'border-[#EAB308] bg-[#FACC15]' : 'border-[#E5E7EB] bg-white'}">
-            <button type="button" onclick="setManageBatchFilter('${escapeHtml(b.id)}')" class="px-3 py-1.5 text-[11px] transition flex items-center gap-1.5 ${active ? 'text-[#111827] font-extrabold' : 'text-[#374151] font-bold hover:text-[#111827]'}" title="${escapeHtml((b.schedule || 'Sun–Fri') + ' · ' + (b.instructor || 'Instructor'))}">
-              <span>${escapeHtml(b.name)}</span>
-              <span class="font-mono text-[10px] opacity-80">(${cnt})</span>
-            </button>
-            <button type="button" onclick="deleteBatchFromModal('${escapeHtml(b.id)}')" title="Delete batch" class="px-2 py-1.5 text-[10px] font-bold border-l ${active ? 'border-[#EAB308] text-[#111827] hover:bg-black/10' : 'border-[#E5E7EB] text-[#6B7280] hover:text-rose-600 hover:bg-rose-50'}">✕</button>
-          </div>
-        `;
-      });
-      chipsEl.innerHTML = chipsHtml;
-
-      const filtered = crmStudents.filter(s => {
-        const hasValidBatch = s.batchId && crmBatches.some(b => b.id === s.batchId);
-        if (manageBatchFilter === 'unassigned' && hasValidBatch) return false;
-        if (manageBatchFilter !== 'all' && manageBatchFilter !== 'unassigned' && s.batchId !== manageBatchFilter) return false;
-        if (q) {
-          const hay = `${s.name || ''} ${s.studentId || ''} ${s.phone || ''} ${s.email || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      if (!filtered.length) {
-        listEl.innerHTML = '<div class="p-6 text-center text-xs text-[#6B7280] bg-white border border-[#E5E7EB] rounded-xl">No students match this batch filter.</div>';
-        return;
-      }
-
-      const optsHtml = (currentId) => '<option value="">Unassigned</option>' + crmBatches.map(b =>
-        `<option value="${escapeHtml(b.id)}" ${currentId === b.id ? 'selected' : ''}>${escapeHtml(b.name)}${b.schedule ? ' (' + escapeHtml(b.schedule) + ')' : ''}</option>`
-      ).join('');
-
-      listEl.innerHTML = filtered.map(s => {
-        const initials = String(s.name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
-        return `
-          <div class="bg-white border border-[#E5E7EB] rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-8 h-8 rounded-full bg-[#FEF9C3] text-[#854D0E] border border-[#FDE047] flex items-center justify-center text-[11px] font-black shrink-0">${escapeHtml(initials)}</div>
-              <div class="min-w-0">
-                <div class="text-xs font-extrabold text-[#111827] truncate">${escapeHtml(s.name)}</div>
-                <div class="text-[10px] font-mono text-[#6B7280] truncate">${escapeHtml(s.studentId || s.id)} · ${escapeHtml(getStudentStage(s))}</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="text-[10px] font-bold text-[#6B7280] uppercase hidden sm:inline">Batch:</span>
-              <select aria-label="Assign batch for ${escapeHtml(s.name)}" onchange="shiftStudentBatch('${escapeHtml(s.id)}', this.value)" class="px-3 py-1.5 border border-[#D1D5DB] rounded-lg text-xs font-semibold bg-white min-w-[190px]">
-                ${optsHtml(s.batchId)}
-              </select>
-            </div>
-          </div>
-        `;
-      }).join('');
+      renderBatchesView();
     }
 
     function loadCRMDemoData() {
@@ -18092,48 +18207,7 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- MANAGE BATCHES & SHIFT STUDENTS MODAL      -->
-  <!-- ========================================== -->
-  <div id="crm-manage-batches-modal" class="hidden fixed inset-0 z-50 bg-[#111827]/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeManageBatchesModal()">
-    <div class="bg-white border border-[#E5E7EB] rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-6 py-4 border-b border-[#E5E7EB] flex justify-between items-start gap-3 bg-[#FAFAFA] shrink-0">
-        <div>
-          <span class="text-[10px] font-black uppercase tracking-widest text-sky-700">Class Organization</span>
-          <h3 class="text-base font-extrabold text-[#111827] mt-0.5">🏫 Manage Batches &amp; Shift Students</h3>
-          <p class="text-xs text-[#6B7280] mt-0.5">Create new batches anytime and move students between Batch A, Batch B, or Unassigned in one click.</p>
-        </div>
-        <button type="button" onclick="closeManageBatchesModal()" class="w-8 h-8 rounded-full bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827] font-bold flex items-center justify-center">✕</button>
-      </div>
-
-      <div class="p-5 space-y-4 overflow-y-auto">
-        <!-- Create New Batch Form -->
-        <form onsubmit="createBatchFromModal(event)" class="p-4 rounded-2xl bg-[#FAFAFA] border border-[#E5E7EB] space-y-2.5">
-          <span class="text-[10px] font-black uppercase tracking-wider text-[#6B7280] block">+ Create New Batch</span>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <input type="text" id="mbNewBatchName" required placeholder="e.g. Batch A · Morning" class="px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white outline-none focus:border-[#0EA5E9]" />
-            <input type="text" id="mbNewBatchSchedule" placeholder="Schedule (e.g. 7–9 AM)" class="px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white outline-none focus:border-[#0EA5E9]" />
-            <input type="text" id="mbNewBatchInstructor" placeholder="Instructor name" class="px-3 py-2 border border-[#D1D5DB] rounded-xl text-xs bg-white outline-none focus:border-[#0EA5E9]" />
-          </div>
-          <div class="flex justify-end">
-            <button type="submit" class="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] font-extrabold text-xs rounded-xl transition">+ Add Batch</button>
-          </div>
-        </form>
-
-        <!-- Batch Filter Pills (with quick delete) -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[10px] font-black uppercase tracking-wider text-[#6B7280]">Filter by Batch</span>
-            <input type="text" id="mbStudentSearch" oninput="renderManageBatchesModal()" placeholder="🔍 Search student..." class="px-3 py-1.5 border border-[#D1D5DB] rounded-xl text-xs bg-white w-48 outline-none focus:border-[#0EA5E9]" />
-          </div>
-          <div id="mbBatchChips" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <!-- Student Shift List -->
-        <div id="mbStudentList" class="space-y-2 max-h-[38vh] overflow-y-auto pr-0.5"></div>
-      </div>
-    </div>
-  </div>
+  <!-- Batch management is unified inside #crmBatchesView (Students -> Batches). -->
 
 
   <!-- ========================================== -->

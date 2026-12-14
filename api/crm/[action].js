@@ -4,7 +4,7 @@ const { inquiryInfo, inquirySubmit } = require('../_crm/inquiry');
 const { notesHandler, installmentsHandler } = require('../_crm/notes-installments');
 const { batchesHandler, attendanceHandler } = require('../_crm/batches-attendance');
 const { parentLinkHandler, parentReportViewHandler } = require('../_crm/parent-reports');
-const { staffHandler, staffLoginHandler, csvImportHandler } = require('../_crm/staff-and-csv');
+const { staffHandler, staffLoginHandler, csvImportHandler, rosterHandler } = require('../_crm/staff-and-csv');
 
 const handlers = {
   'inquiry-info': inquiryInfo,
@@ -18,6 +18,7 @@ const handlers = {
   'staff': staffHandler,
   'staff-login': staffLoginHandler,
   'csv-import': csvImportHandler,
+  'roster': rosterHandler,
 };
 
 module.exports = async (req, res) => {

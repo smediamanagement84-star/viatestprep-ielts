@@ -1,11 +1,19 @@
 // Staff management + staff login (RBAC) + deduplicated CSV import endpoints.
 const crypto = require('crypto');
-const { restRequest } = require('../_lib/supabaseAdmin');
+const {
+  restRequest,
+  insertStudentAdmin,
+  updateStudentAdmin,
+  deleteStudentAdmin,
+  insertSpeakingGradeAdmin,
+  updateWritingGradeAdmin,
+} = require('../_lib/supabaseAdmin');
 const { signSession } = require('../_lib/sessionToken');
 const { getPlanCapacity } = require('../_lib/plans');
 const {
   STAFF_ROLES,
   requireConsultancyCaller,
+  verifyStudentOwnership,
   normalizePhone10,
   hashPassword,
   verifyPassword,
@@ -269,4 +277,148 @@ async function csvImportHandler(req, res) {
   }
 }
 
-module.exports = { staffHandler, staffLoginHandler, csvImportHandler };
+const ALLOWED_STUDENT_PATCH_FIELDS = new Set([
+  'name', 'email', 'phone', 'target_band', 'status', 'stage',
+  'next_follow_up', 'notes', 'access_expires_at', 'access_token',
+  'access_level', 'target_track', 'inquiry_source', 'batch_id',
+  'tuition_fee', 'tuition_paid_amount', 'tuition_status',
+  'tuition_method', 'tuition_date', 'activity_log',
+]);
+
+async function rosterHandler(req, res) {
+  if (!dbReady()) return res.status(503).json({ ok: false, error: 'Database not configured.' });
+
+  if (req.method === 'GET') {
+    const auth = requireConsultancyCaller(req, res);
+    if (!auth) return;
+    if (!auth.isOwner && !auth.consultancyId) {
+      return res.status(400).json({ ok: false, error: 'consultancyId is required.' });
+    }
+    try {
+      const studentQuery = auth.consultancyId
+        ? `?consultancy_id=eq.${encodeURIComponent(auth.consultancyId)}&order=created_at.desc`
+        : '?order=created_at.desc';
+      const students = (await restRequest('students', { method: 'GET', query: studentQuery })) || [];
+      const ids = students.map(s => s && s.id).filter(Boolean);
+
+      let mockHistory = [];
+      let speakingGrades = [];
+      for (let i = 0; i < ids.length; i += 80) {
+        const chunk = ids.slice(i, i + 80).map(id => encodeURIComponent(String(id))).join(',');
+        if (!chunk) continue;
+        const [mhChunk, sgChunk] = await Promise.all([
+          restRequest('mock_history', { method: 'GET', query: `?student_id=in.(${chunk})` }),
+          restRequest('speaking_grades', { method: 'GET', query: `?student_id=in.(${chunk})` }),
+        ]);
+        if (Array.isArray(mhChunk)) mockHistory = mockHistory.concat(mhChunk);
+        if (Array.isArray(sgChunk)) speakingGrades = speakingGrades.concat(sgChunk);
+      }
+
+      return res.status(200).json({ ok: true, students, mockHistory, speakingGrades });
+    } catch (err) {
+      return sendError(res, err, 'Could not load roster.');
+    }
+  }
+
+  if (req.method === 'POST') {
+    const auth = requireConsultancyCaller(req, res, 'notes:write');
+    if (!auth) return;
+    const body = req.body || {};
+    const action = clip(body.action, 40);
+
+    try {
+      if (action === 'create_student') {
+        if (!auth.consultancyId && !auth.isOwner) {
+          return res.status(400).json({ ok: false, error: 'consultancyId is required.' });
+        }
+        const rawFields = (body.fields && typeof body.fields === 'object') ? body.fields : {};
+        const safeFields = {};
+        Object.keys(rawFields).forEach(k => {
+          if (ALLOWED_STUDENT_PATCH_FIELDS.has(k) || k === 'id' || k === 'student_id') {
+            safeFields[k] = rawFields[k];
+          }
+        });
+        if (!auth.isOwner) {
+          safeFields.consultancy_id = auth.consultancyId;
+        } else if (rawFields.consultancy_id) {
+          safeFields.consultancy_id = rawFields.consultancy_id;
+        }
+        const row = await insertStudentAdmin(safeFields);
+        return res.status(200).json({ ok: true, row });
+      }
+
+      if (action === 'update_student') {
+        const id = clip(body.id, 120);
+        if (!id) return res.status(400).json({ ok: false, error: 'Missing student id.' });
+        const st = await verifyStudentOwnership(id, auth.consultancyId, auth.isOwner);
+        if (st === 'forbidden') return res.status(403).json({ ok: false, error: 'Access denied for this student.' });
+        if (!st) return res.status(404).json({ ok: false, error: 'Student not found.' });
+
+        const rawFields = (body.fields && typeof body.fields === 'object') ? body.fields : {};
+        const safeFields = {};
+        Object.keys(rawFields).forEach(k => {
+          if (ALLOWED_STUDENT_PATCH_FIELDS.has(k)) safeFields[k] = rawFields[k];
+        });
+        const row = await updateStudentAdmin(id, safeFields);
+        return res.status(200).json({ ok: true, row });
+      }
+
+      if (action === 'delete_student') {
+        if (!auth.isOwner && auth.role !== 'admin' && auth.role !== 'counsellor') {
+          return res.status(403).json({ ok: false, error: `Your role (${auth.role}) does not have permission to delete students.` });
+        }
+        const id = clip(body.id, 120);
+        if (!id) return res.status(400).json({ ok: false, error: 'Missing student id.' });
+        const st = await verifyStudentOwnership(id, auth.consultancyId, auth.isOwner);
+        if (st === 'forbidden') return res.status(403).json({ ok: false, error: 'Access denied for this student.' });
+        if (!st) return res.status(404).json({ ok: false, error: 'Student not found.' });
+        await deleteStudentAdmin(id);
+        return res.status(200).json({ ok: true });
+      }
+
+      if (action === 'speaking_grade') {
+        const fields = (body.fields && typeof body.fields === 'object') ? body.fields : {};
+        const studentId = clip(fields.student_id, 120);
+        const st = await verifyStudentOwnership(studentId, auth.consultancyId, auth.isOwner);
+        if (st === 'forbidden') return res.status(403).json({ ok: false, error: 'Access denied for this student.' });
+        if (!st) return res.status(404).json({ ok: false, error: 'Student not found.' });
+        const row = await insertSpeakingGradeAdmin({
+          student_id: studentId,
+          cue_card_title: clip(fields.cue_card_title, 240),
+          fluency_score: Number(fields.fluency_score) || 0,
+          vocab_score: Number(fields.vocab_score) || 0,
+          grammar_score: Number(fields.grammar_score) || 0,
+          pronunciation_score: Number(fields.pronunciation_score) || 0,
+          overall_band: Number(fields.overall_band) || 0,
+          feedback: clip(fields.feedback, 2000),
+        });
+        return res.status(200).json({ ok: true, row });
+      }
+
+      if (action === 'writing_grade') {
+        const studentId = clip(body.studentId, 120);
+        const testName = clip(body.testName, 200);
+        if (!studentId || !testName) return res.status(400).json({ ok: false, error: 'Missing studentId or testName.' });
+        const st = await verifyStudentOwnership(studentId, auth.consultancyId, auth.isOwner);
+        if (st === 'forbidden') return res.status(403).json({ ok: false, error: 'Access denied for this student.' });
+        if (!st) return res.status(404).json({ ok: false, error: 'Student not found.' });
+        const fields = (body.fields && typeof body.fields === 'object') ? body.fields : {};
+        const row = await updateWritingGradeAdmin(studentId, testName, {
+          writing_band: fields.writing_band != null ? Number(fields.writing_band) : null,
+          writing_task1_band: fields.writing_task1_band != null ? Number(fields.writing_task1_band) : null,
+          writing_task2_band: fields.writing_task2_band != null ? Number(fields.writing_task2_band) : null,
+          writing_auto_graded: Boolean(fields.writing_auto_graded),
+        });
+        return res.status(200).json({ ok: true, row });
+      }
+
+      return res.status(400).json({ ok: false, error: 'Invalid action' });
+    } catch (err) {
+      return sendError(res, err, 'Could not save roster update.');
+    }
+  }
+
+  return res.status(405).json({ ok: false, error: 'Method not allowed' });
+}
+
+module.exports = { staffHandler, staffLoginHandler, csvImportHandler, rosterHandler };

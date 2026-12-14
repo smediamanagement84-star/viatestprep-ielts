@@ -119,6 +119,31 @@ async function batchesHandler(req, res) {
     }
   }
 
+  if (req.method === 'DELETE') {
+    const auth = requireConsultancyCaller(req, res, 'batches:write');
+    if (!auth) return;
+    const batchId = clip((req.query && req.query.batchId) || (req.body && req.body.batchId), 80);
+    if (!batchId) return res.status(400).json({ ok: false, error: 'batchId is required.' });
+    try {
+      const batch = await verifyBatchOwnership(batchId, auth.consultancyId, auth.isOwner);
+      if (batch === 'forbidden') return res.status(403).json({ ok: false, error: 'Access denied for this batch.' });
+      if (!batch) return res.status(404).json({ ok: false, error: 'Batch not found.' });
+
+      await restRequest('students', {
+        method: 'PATCH',
+        query: `?batch_id=eq.${encodeURIComponent(batchId)}`,
+        body: { batch_id: null },
+      });
+      await restRequest('batches', {
+        method: 'DELETE',
+        query: `?id=eq.${encodeURIComponent(batchId)}`,
+      });
+      return res.status(200).json({ ok: true });
+    } catch (err) {
+      return sendError(res, err, 'Could not delete batch.');
+    }
+  }
+
   return res.status(405).json({ ok: false, error: 'Method not allowed' });
 }
 
