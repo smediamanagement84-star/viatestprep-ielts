@@ -106,6 +106,11 @@ app.use((req, res, next) => {
 app.use(express.static(ROOT_DIR, {
   extensions: ['html'],
   index: 'index.html',
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    }
+  },
 }));
 
 app.use((err, req, res, next) => {

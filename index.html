@@ -2418,7 +2418,6 @@
     #view-owner,
     #crmAddStudentModal,
     #crm-book-date-modal,
-    #crm-manage-batches-modal,
     #crmRecordFeeModal,
     #crmManageTeamModal,
     body
@@ -2650,8 +2649,8 @@
   }
 
   /* Discipline overly-round pill buttons inside CRM & modals */
-  :is(#view-consultancy, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal) :is(button, a, input, select).rounded-2xl,
-  :is(#view-consultancy, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal) :is(button, a, input, select).rounded-xl {
+  :is(#view-consultancy, #crm-book-date-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal) :is(button, a, input, select).rounded-2xl,
+  :is(#view-consultancy, #crm-book-date-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal) :is(button, a, input, select).rounded-xl {
     border-radius: 9px !important;
   }
 
@@ -2677,7 +2676,7 @@
   /* =========================================================================
      EXECUTIVE CUSTOM CHECKBOXES (Linear / Radix aesthetic)
      ========================================================================= */
-  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"] {
+  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"] {
     -webkit-appearance: none !important;
     appearance: none !important;
     width: 16px !important;
@@ -2698,22 +2697,22 @@
     padding: 0 !important;
     transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease !important;
   }
-  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:hover {
+  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:hover {
     border-color: #64748B !important;
   }
-  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:active {
+  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:active {
     transform: scale(0.9) !important;
   }
-  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:focus-visible {
+  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:focus-visible {
     outline: none !important;
     box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #2563EB !important;
   }
-  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:checked {
+  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:checked {
     background-color: #2563EB !important;
     border-color: #2563EB !important;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M2.75 7.25L5.75 10.25L11.25 3.75' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
   }
-  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crm-manage-batches-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:indeterminate {
+  :is(#view-consultancy, #view-student, #view-owner, #crm-book-date-modal, #crmAddStudentModal, #crmRecordFeeModal, #crmManageTeamModal, #crmProfileDrawer) input[type="checkbox"]:indeterminate {
     background-color: #2563EB !important;
     border-color: #2563EB !important;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3.25 7H10.75' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E") !important;
@@ -4939,8 +4938,8 @@
               <!-- Left column: Create batch + batch list -->
               <div class="bg-white border border-[#E5E7EB] rounded-2xl p-5 space-y-4">
                 <div>
-                  <h3 class="text-sm font-extrabold text-[#111827]">Class Batches</h3>
-                  <p class="text-xs text-[#6B7280] mt-0.5">Group students by timing, take daily attendance, and broadcast batch updates.</p>
+                  <h3 class="text-sm font-extrabold text-[#111827]">Manage Class Batches</h3>
+                  <p class="text-xs text-[#6B7280] mt-0.5">Create or delete batches, shift students between classes, take daily attendance, and broadcast updates.</p>
                 </div>
                 <form id="crmNewBatchForm" onsubmit="createNewBatch(event)" class="space-y-2.5 p-3.5 bg-[#FAFAFA] border border-[#E5E7EB] rounded-xl">
                   <span class="text-[10px] font-black uppercase tracking-wider text-[#6B7280] block">+ New Batch</span>
@@ -14691,7 +14690,7 @@
 
       let created = null;
       const cid = localStorage.getItem('viatestprep_consultancy_id');
-      if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__') {
+      if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__' && cid !== 'demo-sandbox') {
         try {
           const res = await fetch('/api/crm/batches', {
             method: 'POST',
@@ -16567,58 +16566,11 @@
       setCRMViewMode('batches');
     }
 
-    function closeManageBatchesModal() {
-      document.getElementById('crm-manage-batches-modal')?.classList.add('hidden');
-    }
+    function closeManageBatchesModal() {}
 
     function setManageBatchFilter(filterVal) {
       manageBatchFilter = filterVal;
       renderBatchesView();
-    }
-
-    async function createBatchFromModal(e) {
-      e.preventDefault();
-      const nameEl = document.getElementById('mbNewBatchName');
-      const schedEl = document.getElementById('mbNewBatchSchedule');
-      const instEl = document.getElementById('mbNewBatchInstructor');
-      const name = (nameEl?.value || '').trim();
-      const schedule = (schedEl?.value || '').trim() || 'Sun–Fri';
-      const instructor = (instEl?.value || '').trim() || 'Instructor';
-      if (!name) {
-        vtpToast('Enter a batch name (e.g. Morning IELTS 7–9 AM).', 'warning');
-        return;
-      }
-
-      let created = null;
-      const cid = localStorage.getItem('viatestprep_consultancy_id');
-      if ((localStorage.getItem('viatestprep_session_token') || getOwnerKey()) && cid !== '__owner__' && cid !== 'demo-sandbox') {
-        try {
-          const res = await fetch('/api/crm/batches', {
-            method: 'POST',
-            headers: apiAuthHeaders({ 'Content-Type': 'application/json' }),
-            body: JSON.stringify({ name, schedule, instructor }),
-          });
-          const data = await res.json();
-          if (res.ok && data.ok && data.batch) created = data.batch;
-        } catch (err) {}
-      }
-      if (!created) {
-        created = {
-          id: 'batch-' + Date.now(),
-          name, schedule, instructor, status: 'active',
-          created_at: new Date().toISOString(),
-        };
-      }
-      crmBatches.unshift(created);
-      if (!crmSelectedBatchId) crmSelectedBatchId = created.id;
-      localStorage.setItem(getBatchesLocalKey(), JSON.stringify(crmBatches));
-      if (nameEl) nameEl.value = '';
-      if (schedEl) schedEl.value = '';
-      if (instEl) instEl.value = '';
-      populateBatchSelectOptions();
-      renderManageBatchesModal();
-      if (crmViewMode === 'batches') renderBatchesView();
-      vtpToast(`✓ Batch "${created.name}" created.`, 'success');
     }
 
     function shiftStudentBatch(studentId, newBatchId) {
