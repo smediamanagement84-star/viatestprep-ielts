@@ -321,23 +321,178 @@
       border-radius: 2px;
       cursor: pointer;
     }
-    .heading-chip {
-      user-select: none;
-      transition: transform 0.15s, box-shadow 0.15s;
+    .heading-chips-pool {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+      margin: 14px 0 18px;
+      padding: 13px;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
     }
-    .heading-chip:active {
+    .heading-pool-hdr {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-family: "Inter", sans-serif;
+    }
+    .heading-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--paper);
+      border: 1.5px solid var(--accent-border);
+      border-radius: 8px;
+      cursor: grab;
+      color: var(--ink);
+      font-family: "Lora", serif;
+      font-size: 12.5px;
+      line-height: 1.35;
+      user-select: none;
+      -webkit-user-drag: element;
+      transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s, background-color 0.14s, opacity 0.14s;
+    }
+    .heading-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+    }
+    .heading-chip:active, .heading-chip.is-dragging {
       cursor: grabbing;
-      transform: scale(0.96);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transform: scale(0.98);
+      opacity: 0.65;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+    .heading-chip.used {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #64748b;
+    }
+    .heading-chip.tap-selected {
+      background: #fef9c3;
+      border-color: #eab308;
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.28);
+      color: #111827;
+    }
+    .heading-chip-num {
+      font-family: "Inter", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .heading-chip.used .heading-chip-num {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+    .heading-chip.tap-selected .heading-chip-num {
+      background: #facc15;
+      border-color: #eab308;
+      color: #111827;
+    }
+    .heading-chip-txt { flex: 1; }
+    .heading-chip-used-tag {
+      font-family: "Inter", sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      background: #e2e8f0;
+      padding: 2px 5px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      align-self: center;
     }
     .heading-drop-slot {
-      transition: background-color 0.2s, border-color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 210px;
+      max-width: 100%;
+      min-height: 36px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      background: #fffdf5;
+      color: #64748b;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 5px 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.16s, border-color 0.16s, box-shadow 0.16s, transform 0.12s;
+    }
+    .heading-drop-slot.has-value {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      cursor: grab;
+      -webkit-user-drag: element;
+    }
+    .heading-drop-slot.tap-armed {
+      border-color: #eab308;
+      background: #fefce8;
+      color: #854d0e;
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.22);
     }
     .heading-drop-slot.drag-over {
       background-color: #fef9c3 !important;
       border-color: #eab308 !important;
+      border-style: dashed !important;
       color: #111827 !important;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.28);
+      transform: scale(1.01);
     }
+    .heading-slot-preview {
+      font-family: "Lora", serif;
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 240px;
+    }
+    .heading-slot-clear {
+      cursor: pointer;
+      font-weight: 800;
+      color: #64748b;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+    .heading-slot-clear:hover { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
 
     .mcq-options { display: flex; flex-direction: column; gap: 7px; }
     .mcq-option { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 8px; border: 1.5px solid var(--rule); cursor: pointer; font-size: 13px; color: var(--ink-soft); font-family: "Lora", serif; transition: all .15s; }
@@ -359,9 +514,17 @@
     }
     .r-match-opt-item {
       display: flex; align-items: flex-start; gap: 7px;
-      padding: 6px 10px; background: var(--paper);
-      border: 1px solid var(--rule-soft); border-radius: 6px;
+      padding: 7px 10px; background: var(--paper);
+      border: 1.5px solid var(--rule-soft); border-radius: 7px;
       font-family: "Lora", serif; font-size: 13px; line-height: 1.38; color: var(--ink);
+      cursor: grab; user-select: none; -webkit-user-drag: element;
+      transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s, transform 0.12s;
+    }
+    .r-match-opt-item:hover { border-color: #eab308; background: #fefce8; }
+    .r-match-opt-item.is-dragging { opacity: 0.6; cursor: grabbing; transform: scale(0.98); }
+    .r-match-opt-item.tap-selected {
+      border-color: #eab308; background: #fef9c3;
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25);
     }
     .r-match-opt-letter {
       font-family: "Inter", sans-serif; font-size: 11.5px; font-weight: 800;
@@ -377,10 +540,17 @@
     .r-match-row {
       display: flex; flex-direction: column; gap: 8px;
       padding: 11px 14px; border-bottom: 1px solid var(--rule-soft);
+      transition: background-color 0.15s, box-shadow 0.15s;
     }
     .r-match-row:last-child { border-bottom: none; }
     .r-match-row.flagged { background: #fefce8; }
     .r-match-row.answered { border-left: 3px solid #eab308; padding-left: 11px; }
+    .r-match-row.tap-target { cursor: pointer; }
+    .r-match-row.tap-target:hover { background: #fffbeb; }
+    .r-match-row.drag-over {
+      background: #fef9c3 !important;
+      box-shadow: inset 0 0 0 2px #eab308;
+    }
     .r-match-row-top {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
     }
@@ -395,7 +565,12 @@
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .r-match-letters {
-      display: flex; flex-wrap: wrap; gap: 5px; padding-left: 31px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding-left: 31px;
+    }
+    .r-match-assigned-pill {
+      font-family: "Lora", serif; font-size: 12px; color: var(--accent-text);
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      border-radius: 6px; padding: 2px 8px; margin-left: 4px;
     }
     .r-letter-btn {
       min-width: 28px; height: 28px; padding: 0 7px; border-radius: 6px;
@@ -1446,6 +1621,8 @@
 
     function switchPassage(idx, btnEl, opts = {}) {
       currentPassageIdx = idx;
+      if (typeof selectedHeadingVal !== 'undefined') selectedHeadingVal = null;
+      if (typeof selectedMatchOpt !== 'undefined') selectedMatchOpt = null;
       document.querySelectorAll('.passage-tab').forEach((b, i) => {
         b.classList.toggle('active', i === idx);
       });
@@ -1725,33 +1902,219 @@
       renderQuestionsAndNav();
     }
 
-    // Drag-and-Drop Matching Headings helpers
-    function dragHeading(ev) {
-      ev.dataTransfer.setData("text/plain", ev.target.getAttribute("data-val"));
+    // Drag-and-Drop + Tap-to-Assign Matching Headings helpers
+    let draggedHeadingVal = null;
+    let draggedHeadingFromQ = null;
+    let selectedHeadingVal = null;
+    let draggedMatchOpt = null; // { groupKey, letter }
+    let selectedMatchOpt = null; // { groupKey, letter }
+
+    function parseHeadingLabels(instructionHtml) {
+      const map = {};
+      if (!instructionHtml) return map;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = String(instructionHtml)
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/(?:div|p|li|tr)>/gi, '\n');
+      const lines = (tmp.textContent || '').split(/\n+/);
+      lines.forEach(line => {
+        const clean = line.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+        const m = clean.match(/^(x|ix|viii|vii|vi|iv|v|iii|ii|i)\.\s+(.+)$/i);
+        if (m) {
+          map[m[1].toLowerCase()] = m[2].trim();
+        }
+      });
+      return map;
     }
-    
+
+    function parseMatchOptDescriptions(instructionHtml, letters) {
+      const map = {};
+      if (!instructionHtml || !Array.isArray(letters) || !letters.length) return map;
+      const letterSet = new Set(letters.map(l => String(l).trim().toUpperCase()));
+      const tmp = document.createElement('div');
+      tmp.innerHTML = String(instructionHtml)
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/(?:div|p|li|tr)>/gi, '\n');
+      const lines = (tmp.textContent || '').split(/\n+/);
+      lines.forEach(line => {
+        const clean = line.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+        const m = clean.match(/^([A-Z])(?:\s*[\.\):]|\s+)\s*(.+)$/);
+        if (m && letterSet.has(m[1].toUpperCase())) {
+          const ltr = m[1].toUpperCase();
+          const desc = m[2].trim();
+          if (desc && !/^(Paragraph|Section)\s+[A-Z]$/i.test(desc)) {
+            map[ltr] = desc;
+          }
+        }
+      });
+      return map;
+    }
+
+    function stripEmbeddedMatchList(instructionHtml, mode) {
+      if (!instructionHtml) return '';
+      let html = String(instructionHtml);
+      if (mode === 'HEADING') {
+        html = html.replace(/(?:<br\s*\/?>|\s)*(?:<div[^>]*>\s*(?:<div[^>]*>)?\s*List of Headings:?[\s\S]*$|<b>\s*List of Headings:?[\s\S]*$)/i, '');
+      } else {
+        html = html.replace(/(?:<br\s*\/?>|\s)*(?:<b>\s*List of [^<]+<\/b>[\s\S]*$|<div[^>]*>\s*(?:<div[^>]*>)?\s*(?:List of |Options|Comments|Sentence Endings)[\s\S]*$)/i, '');
+        html = html.replace(/(?:<br\s*\/?>|\s)*(?:<b>\s*A\s*<\/b>[\s\S]*$)/i, '');
+      }
+      return html.replace(/(?:<br\s*\/?>|\s)+$/i, '');
+    }
+
+    function dragHeading(ev, val, fromQNum) {
+      const target = ev.currentTarget || ev.target;
+      const resolvedVal = val || (target && target.getAttribute ? target.getAttribute('data-val') : '') || '';
+      draggedHeadingVal = resolvedVal;
+      draggedHeadingFromQ = (typeof fromQNum === 'number' && !isNaN(fromQNum)) ? fromQNum : null;
+      selectedHeadingVal = null;
+      if (target && target.classList) target.classList.add('is-dragging');
+      if (ev.dataTransfer) {
+        try {
+          ev.dataTransfer.effectAllowed = 'move';
+          ev.dataTransfer.setData('text/plain', resolvedVal);
+        } catch (e) {}
+      }
+    }
+
+    function dragHeadingEnd(ev) {
+      if (ev && ev.currentTarget && ev.currentTarget.classList) {
+        ev.currentTarget.classList.remove('is-dragging');
+      }
+      document.querySelectorAll('.heading-drop-slot.drag-over').forEach(el => el.classList.remove('drag-over'));
+      draggedHeadingVal = null;
+      draggedHeadingFromQ = null;
+    }
+
     function allowDropHeading(ev) {
       ev.preventDefault();
-      ev.target.classList.add('drag-over');
+      if (ev.dataTransfer) {
+        try { ev.dataTransfer.dropEffect = 'move'; } catch (e) {}
+      }
+      const slot = ev.currentTarget || ev.target;
+      if (slot && slot.classList) slot.classList.add('drag-over');
     }
 
     function leaveDropHeading(ev) {
-      ev.target.classList.remove('drag-over');
+      const slot = ev.currentTarget || ev.target;
+      if (!slot || !slot.classList) return;
+      if (ev.relatedTarget && slot.contains(ev.relatedTarget)) return;
+      slot.classList.remove('drag-over');
     }
-    
+
     function dropHeading(ev, qNum) {
       ev.preventDefault();
-      ev.target.classList.remove('drag-over');
-      const val = ev.dataTransfer.getData("text/plain");
+      const slot = ev.currentTarget || ev.target;
+      if (slot && slot.classList) slot.classList.remove('drag-over');
+      let val = '';
+      if (ev.dataTransfer) {
+        try { val = ev.dataTransfer.getData('text/plain') || ''; } catch (e) {}
+      }
+      if (!val) val = draggedHeadingVal || '';
+      const fromQ = draggedHeadingFromQ;
+      draggedHeadingVal = null;
+      draggedHeadingFromQ = null;
+      selectedHeadingVal = null;
       if (val) {
+        if (fromQ && fromQ !== qNum) {
+          const targetExisting = userAnswers[qNum];
+          if (targetExisting) {
+            userAnswers[fromQ] = targetExisting;
+          } else {
+            delete userAnswers[fromQ];
+          }
+        }
         selectOption(qNum, val);
       }
     }
-    
-    function clearHeadingSelection(qNum) {
+
+    function toggleSelectHeadingChip(val) {
+      selectedHeadingVal = (selectedHeadingVal === val) ? null : val;
+      renderQuestionsAndNav();
+    }
+
+    function clickHeadingSlot(qNum) {
+      if (!selectedHeadingVal) return;
+      const val = selectedHeadingVal;
+      selectedHeadingVal = null;
+      selectOption(qNum, val);
+    }
+
+    function clearHeadingSelection(qNum, ev) {
+      if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+      selectedHeadingVal = null;
       selectOption(qNum, '');
     }
-    
+
+    // Drag-and-Drop + Tap-to-Assign Matching Group helpers
+    function dragMatchOpt(ev, groupKey, letter) {
+      draggedMatchOpt = { groupKey, letter };
+      selectedMatchOpt = null;
+      if (ev.currentTarget && ev.currentTarget.classList) ev.currentTarget.classList.add('is-dragging');
+      if (ev.dataTransfer) {
+        try {
+          ev.dataTransfer.effectAllowed = 'copyMove';
+          ev.dataTransfer.setData('text/plain', letter);
+        } catch (e) {}
+      }
+    }
+
+    function dragMatchEnd(ev) {
+      if (ev && ev.currentTarget && ev.currentTarget.classList) ev.currentTarget.classList.remove('is-dragging');
+      document.querySelectorAll('.r-match-row.drag-over').forEach(el => el.classList.remove('drag-over'));
+      draggedMatchOpt = null;
+    }
+
+    function allowDropMatch(ev) {
+      ev.preventDefault();
+      if (ev.dataTransfer) {
+        try { ev.dataTransfer.dropEffect = 'copy'; } catch (e) {}
+      }
+      const row = ev.currentTarget || ev.target;
+      if (row && row.classList) row.classList.add('drag-over');
+    }
+
+    function leaveDropMatch(ev) {
+      const row = ev.currentTarget || ev.target;
+      if (!row || !row.classList) return;
+      if (ev.relatedTarget && row.contains(ev.relatedTarget)) return;
+      row.classList.remove('drag-over');
+    }
+
+    function dropMatchOpt(ev, qNum, groupKey, allowedLetters) {
+      ev.preventDefault();
+      const row = ev.currentTarget || ev.target;
+      if (row && row.classList) row.classList.remove('drag-over');
+      let letter = '';
+      if (draggedMatchOpt && draggedMatchOpt.groupKey === groupKey) {
+        letter = draggedMatchOpt.letter;
+      } else if (ev.dataTransfer) {
+        try { letter = (ev.dataTransfer.getData('text/plain') || '').trim().toUpperCase(); } catch (e) {}
+      }
+      draggedMatchOpt = null;
+      selectedMatchOpt = null;
+      if (letter && Array.isArray(allowedLetters) && allowedLetters.includes(letter)) {
+        selectOption(qNum, letter);
+      }
+    }
+
+    function toggleSelectMatchOpt(groupKey, letter) {
+      if (selectedMatchOpt && selectedMatchOpt.groupKey === groupKey && selectedMatchOpt.letter === letter) {
+        selectedMatchOpt = null;
+      } else {
+        selectedMatchOpt = { groupKey, letter };
+      }
+      renderQuestionsAndNav();
+    }
+
+    function clickMatchRow(qNum, groupKey, ev) {
+      if (!selectedMatchOpt || selectedMatchOpt.groupKey !== groupKey) return;
+      if (ev && ev.target && ev.target.closest('button, label, input')) return;
+      const letter = selectedMatchOpt.letter;
+      selectedMatchOpt = null;
+      selectOption(qNum, letter);
+    }
+
     // ── FILL_GROUP: detect if a FILL question's instruction contains a
     // static summary/table preview (has dots or underscores as placeholders)
     // and group all FILL questions sharing that instruction together.
@@ -1761,6 +2124,8 @@
     }
 
     function renderQuestionsAndNav() {
+      const qPane = document.querySelector('.questions-pane');
+      const prevScrollTop = qPane ? qPane.scrollTop : 0;
       const passage = testData.reading.passages[currentPassageIdx];
       const qContainer = document.getElementById('questionsContainer');
       qContainer.innerHTML = '';
@@ -1852,7 +2217,7 @@
               mGroup.push(rawQuestions[mj]);
               mj++;
             }
-            const minGroupLen = q.options.length >= 4 ? 2 : 3;
+            const minGroupLen = (q.type === 'MCQ') ? (q.options.length >= 4 ? 2 : 3) : 2;
             if (mGroup.length >= minGroupLen) {
               displayQuestions.push({
                 isMatchingGroup: true,
@@ -2085,12 +2450,45 @@
           return;
         }
 
+        // Prepare parsed MATCHING_GROUP options early so we know if instBox embeds a duplicate list
+        let mgParsedOpts = null;
+        let mgHasDescriptive = false;
+        if (q.type === 'MATCHING_GROUP') {
+          const rawOpts = q.options.map(opt => {
+            const s = String(opt).trim();
+            const m = s.match(/^([A-Z])\s*\.\s*(.+)$/i);
+            if (m) return { letter: m[1].toUpperCase(), text: m[2].trim(), raw: s };
+            return { letter: s.toUpperCase(), text: '', raw: s };
+          });
+          const embeddedMap = parseMatchOptDescriptions(q.instruction, rawOpts.map(o => o.letter));
+          mgParsedOpts = rawOpts.map(o => {
+            if (!o.text && embeddedMap[o.letter]) {
+              return { letter: o.letter, text: embeddedMap[o.letter], raw: `${o.letter}. ${embeddedMap[o.letter]}` };
+            }
+            return o;
+          });
+          mgHasDescriptive = mgParsedOpts.some(o =>
+            o.text.length > 1 && !/^(Paragraph|Section)\s+[A-Z]$/i.test(o.text)
+          );
+        }
+
         // ── All other question types ──
         if (q.instruction && q.instruction.trim()) {
           if (q.instruction !== lastInstruction) {
+            let instHtml = q.instruction;
+            if (q.type === 'HEADING') {
+              const hLabels = parseHeadingLabels(instHtml);
+              if (Object.keys(hLabels).length >= (q.options || []).length) {
+                const stripped = stripEmbeddedMatchList(instHtml, 'HEADING');
+                if (stripped) instHtml = stripped;
+              }
+            } else if (q.type === 'MATCHING_GROUP' && mgHasDescriptive && !/_{3,}|\.{4,}/.test(instHtml)) {
+              const stripped = stripEmbeddedMatchList(instHtml, 'MATCHING');
+              if (stripped) instHtml = stripped;
+            }
             const instBox = document.createElement('div');
             instBox.className = 'instruction-box';
-            instBox.innerHTML = q.instruction;
+            instBox.innerHTML = instHtml;
             qContainer.appendChild(instBox);
             lastInstruction = q.instruction;
           }
@@ -2099,49 +2497,54 @@
         }
 
         if (q.type === 'MATCHING_GROUP') {
-          const parsedOpts = q.options.map(opt => {
-            const s = String(opt).trim();
-            const m = s.match(/^([A-Z])\s*\.\s*(.+)$/i);
-            if (m) return { letter: m[1].toUpperCase(), text: m[2].trim(), raw: s };
-            return { letter: s, text: '', raw: s };
-          });
+          const parsedOpts = mgParsedOpts;
+          const allowedLetters = parsedOpts.map(o => o.letter);
+          const groupKey = `mg-${q.num}-${q.numEnd}`;
+          const optTextMap = {};
+          parsedOpts.forEach(o => { if (o.text) optTextMap[o.letter] = o.text; });
 
-          const hasDescriptiveOpts = parsedOpts.some(o =>
-            o.text.length > 1 && !/^(Paragraph|Section)\s+[A-Z]$/i.test(o.text)
-          );
-          const instRaw = q.instruction || '';
-          const instPlain = instRaw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-          const instAlreadyListsOpts = hasDescriptiveOpts && parsedOpts.every(o =>
-            !o.text || instPlain.toLowerCase().includes(o.text.slice(0, Math.min(14, o.text.length)).toLowerCase())
-          );
+          const hasDescriptiveOpts = mgHasDescriptive;
+          const instPlain = (q.instruction || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
-          if (hasDescriptiveOpts && !instAlreadyListsOpts) {
+          if (hasDescriptiveOpts) {
             const instLow = instPlain.toLowerCase();
             let boxTitle = 'Options';
             if (instLow.includes('researcher') || instLow.includes('people') || instLow.includes('writer') || instLow.includes('person')) boxTitle = 'List of People';
             else if (instLow.includes('ending')) boxTitle = 'Sentence Endings';
             else if (instLow.includes('summary') || instLow.includes('word') || instLow.includes('phrase')) boxTitle = 'List of Words / Phrases';
-            else if (instLow.includes('feature')) boxTitle = 'List of Features';
+            else if (instLow.includes('feature') || q.origType === 'MATCHING_FEATURES') boxTitle = 'List of Options';
 
             const optBox = document.createElement('div');
             optBox.className = 'r-match-box';
             optBox.innerHTML = `
-              <div class="r-match-box-title">${boxTitle} (${escapeHtml(parsedOpts[0].letter)}–${escapeHtml(parsedOpts[parsedOpts.length - 1].letter)}) — Select one letter per question</div>
+              <div class="r-match-box-title">${boxTitle} (${escapeHtml(parsedOpts[0].letter)}–${escapeHtml(parsedOpts[parsedOpts.length - 1].letter)}) — Drag an option onto a question, tap to assign, or click a letter</div>
               <div class="r-match-box-grid">
-                ${parsedOpts.map(o => `<div class="r-match-opt-item"><span class="r-match-opt-letter">${escapeHtml(o.letter)}</span><span>${escapeHtml(o.text)}</span></div>`).join('')}
+                ${parsedOpts.map(o => {
+                  const isTapSel = selectedMatchOpt && selectedMatchOpt.groupKey === groupKey && selectedMatchOpt.letter === o.letter;
+                  return `<div class="r-match-opt-item${isTapSel ? ' tap-selected' : ''}" draggable="true" data-letter="${escapeHtml(o.letter)}" ondragstart="dragMatchOpt(event, '${groupKey}', '${escapeHtml(o.letter)}')" ondragend="dragMatchEnd(event)" onclick="toggleSelectMatchOpt('${groupKey}', '${escapeHtml(o.letter)}')"><span class="r-match-opt-letter">${escapeHtml(o.letter)}</span><span>${escapeHtml(o.text)}</span></div>`;
+                }).join('')}
               </div>
             `;
             qContainer.appendChild(optBox);
           }
 
+          const isGroupTapArmed = !!(selectedMatchOpt && selectedMatchOpt.groupKey === groupKey);
           const panel = document.createElement('div');
           panel.className = 'r-match-panel';
           q.questions.forEach(gq => {
             const sel = userAnswers[gq.num] || '';
             const row = document.createElement('div');
-            row.className = 'r-match-row' + (flaggedQuestions[gq.num] ? ' flagged' : '') + (sel ? ' answered' : '');
+            row.className = 'r-match-row' + (flaggedQuestions[gq.num] ? ' flagged' : '') + (sel ? ' answered' : '') + (isGroupTapArmed ? ' tap-target' : '');
             row.id = `qbox-${gq.num}`;
+            row.ondragover = allowDropMatch;
+            row.ondragenter = allowDropMatch;
+            row.ondragleave = leaveDropMatch;
+            row.ondrop = (ev) => dropMatchOpt(ev, gq.num, groupKey, allowedLetters);
+            if (isGroupTapArmed) {
+              row.onclick = (ev) => clickMatchRow(gq.num, groupKey, ev);
+            }
             const safeTitle = escapeHtml((testData && testData.title) || '').replace(/'/g, "\\'");
+            const selDesc = (sel && optTextMap[sel] && hasDescriptiveOpts) ? `<span class="r-match-assigned-pill">${escapeHtml(optTextMap[sel])}</span>` : '';
             row.innerHTML = `
               <div class="r-match-row-top">
                 <div class="r-match-row-label">
@@ -2157,6 +2560,7 @@
                 ${parsedOpts.map(o => `
                   <button type="button" onclick="selectOption(${gq.num}, '${escapeHtml(o.letter)}')" class="r-letter-btn ${sel === o.letter ? 'selected' : ''}" title="${escapeHtml(o.raw)}" aria-label="Question ${gq.num} option ${escapeHtml(o.raw)}">${escapeHtml(o.letter)}</button>
                 `).join('')}
+                ${selDesc}
               </div>
             `;
             panel.appendChild(row);
@@ -2289,31 +2693,63 @@
           const val = userAnswers[q.num] || '';
           answerHtml = `<input type="text" oninput="handleInput(${q.num}, this.value)" class="input-fill" value="${escapeHtml(val)}" placeholder="Type your answer here..." />`;
         } else if (q.type === 'HEADING') {
+          const headingLabels = parseHeadingLabels(q.instruction);
           if (!headingPoolRendered) {
+            const usedHeadings = new Set();
+            rawQuestions.forEach(hq => {
+              if (hq.type === 'HEADING' && userAnswers[hq.num]) {
+                usedHeadings.add(String(userAnswers[hq.num]).toLowerCase());
+              }
+            });
             const poolEl = document.createElement('div');
             poolEl.className = 'heading-chips-pool';
-            poolEl.style.cssText = 'display:flex; flex-wrap:wrap; gap:8px; margin:15px 0; padding:12px; border:2px dashed var(--rule); border-radius:8px; background:#fbfaf7;';
-            poolEl.innerHTML = `<div style="width:100%; font-size:11px; font-weight:700; color:var(--ink-soft); margin-bottom:6px; text-transform:uppercase; font-family:'Inter';">Headings Pool (Drag numbers below):</div>`;
+            const hdrHint = selectedHeadingVal
+              ? `Selected <strong>${escapeHtml(selectedHeadingVal)}</strong> — now click a paragraph slot below`
+              : `Drag a heading onto a paragraph slot below (or click to select &amp; place)`;
+            poolEl.innerHTML = `<div class="heading-pool-hdr"><span>Headings Pool</span><span style="font-weight:500;text-transform:none;letter-spacing:0;color:#64748b;">${hdrHint}</span></div>`;
             q.options.forEach(opt => {
-              poolEl.innerHTML += `
-                <div draggable="true" ondragstart="dragHeading(event)" class="heading-chip" data-val="${opt}"
-                  style="padding:6px 12px; background:var(--paper); border:1.5px solid var(--accent); border-radius:6px; font-weight:800; cursor:grab; color:var(--accent); font-family:'Inter', sans-serif; font-size:12px;">
-                  ${opt}
-                </div>
+              const normOpt = String(opt).trim().toLowerCase();
+              const labelTxt = headingLabels[normOpt] || '';
+              const isUsed = usedHeadings.has(normOpt);
+              const isTapSel = selectedHeadingVal && selectedHeadingVal.toLowerCase() === normOpt;
+              const chip = document.createElement('div');
+              chip.className = 'heading-chip' + (isUsed ? ' used' : '') + (isTapSel ? ' tap-selected' : '');
+              chip.setAttribute('draggable', 'true');
+              chip.setAttribute('data-val', opt);
+              chip.ondragstart = (ev) => dragHeading(ev, opt, null);
+              chip.ondragend = dragHeadingEnd;
+              chip.onclick = () => toggleSelectHeadingChip(opt);
+              chip.innerHTML = `
+                <span class="heading-chip-num">${escapeHtml(opt)}</span>
+                ${labelTxt ? `<span class="heading-chip-txt">${escapeHtml(labelTxt)}</span>` : ''}
+                ${isUsed ? `<span class="heading-chip-used-tag">Placed</span>` : ''}
               `;
+              poolEl.appendChild(chip);
             });
             qContainer.appendChild(poolEl);
             headingPoolRendered = true;
           }
 
           const val = userAnswers[q.num] || '';
+          const placedLabel = val ? (headingLabels[String(val).toLowerCase()] || '') : '';
+          const slotClasses = ['heading-drop-slot'];
+          if (val) slotClasses.push('has-value');
+          if (selectedHeadingVal) slotClasses.push('tap-armed');
+          const safeVal = escapeHtml(val);
+          const dragSlotAttrs = val
+            ? `draggable="true" ondragstart="dragHeading(event, '${safeVal}', ${q.num})" ondragend="dragHeadingEnd(event)"`
+            : '';
           answerHtml = `
-            <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
-              <span class="q-text" style="margin:0;">Paragraph ${q.text.replace(/Paragraph\s+/i, '')}</span>
-              <div class="heading-drop-slot" ondragover="allowDropHeading(event)" ondragleave="leaveDropHeading(event)" ondrop="dropHeading(event, ${q.num})"
-                style="display:inline-flex; align-items:center; gap:6px; min-width:130px; height:32px; border:2px dashed ${val ? 'var(--accent)' : 'var(--gold)'}; border-radius:6px; background:${val ? 'var(--accent-soft)' : '#fffdf5'}; color:${val ? 'var(--accent)' : 'var(--gold)'}; font-weight:800; font-size:13px; padding:0 10px;">
-                ${val || '[ Drop Heading ]'}
-                ${val ? `<span onclick="clearHeadingSelection(${q.num})" style="cursor:pointer; font-weight:800; color:#888; margin-left:6px; font-size:14px; font-family:'Inter';">&times;</span>` : ''}
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:8px;">
+              <span class="q-text" style="margin:0;">Paragraph ${escapeHtml(q.text.replace(/Paragraph\s+/i, ''))}</span>
+              <div class="${slotClasses.join(' ')}" ${dragSlotAttrs}
+                ondragenter="allowDropHeading(event)" ondragover="allowDropHeading(event)" ondragleave="leaveDropHeading(event)" ondrop="dropHeading(event, ${q.num})"
+                onclick="clickHeadingSlot(${q.num})">
+                ${val
+                  ? `<span style="display:inline-flex;align-items:center;gap:7px;min-width:0;"><span class="heading-chip-num">${safeVal}</span>${placedLabel ? `<span class="heading-slot-preview" title="${escapeHtml(placedLabel)}">${escapeHtml(placedLabel)}</span>` : ''}</span>`
+                  : `<span>${selectedHeadingVal ? `Click to place "${escapeHtml(selectedHeadingVal)}"` : 'Drop Heading Here'}</span>`
+                }
+                ${val ? `<span class="heading-slot-clear" onclick="clearHeadingSelection(${q.num}, event)" title="Clear heading">&times;</span>` : ''}
               </div>
             </div>
           `;
@@ -2388,6 +2824,7 @@
           tray.appendChild(btn);
         });
       });
+      if (qPane) qPane.scrollTop = prevScrollTop;
     }
 
     function selectOption(qNum, val) {

@@ -19,7 +19,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph A",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cheaper way to build on existing infrastructure<br/>ii.&nbsp; An idea with surprisingly old origins<br/>iii.&nbsp; Why chemical storage alone cannot meet demand<br/>iv.&nbsp; The basic mechanics of turning weight into power<br/>v.&nbsp; The practical benefits of storing energy mechanically<br/>vi.&nbsp; Obstacles that limit wider adoption<br/>vii.&nbsp; A shared vision for the technology's future role<br/>viii.&nbsp; The environmental cost of battery manufacturing<br/>ix.&nbsp; Government subsidies for renewable energy",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; The practical benefits of storing energy mechanically<br/>ii.&nbsp; The environmental cost of battery manufacturing<br/>iii.&nbsp; A cheaper way to build on existing infrastructure<br/>iv.&nbsp; Why chemical storage alone cannot meet demand<br/>v.&nbsp; The basic mechanics of turning weight into power<br/>vi.&nbsp; Government subsidies for renewable energy<br/>vii.&nbsp; Obstacles that limit wider adoption<br/>viii.&nbsp; A shared vision for the technology's future role<br/>ix.&nbsp; An idea with surprisingly old origins",
        "options": [
         "i",
         "ii",
@@ -37,7 +37,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph B",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cheaper way to build on existing infrastructure<br/>ii.&nbsp; An idea with surprisingly old origins<br/>iii.&nbsp; Why chemical storage alone cannot meet demand<br/>iv.&nbsp; The basic mechanics of turning weight into power<br/>v.&nbsp; The practical benefits of storing energy mechanically<br/>vi.&nbsp; Obstacles that limit wider adoption<br/>vii.&nbsp; A shared vision for the technology's future role<br/>viii.&nbsp; The environmental cost of battery manufacturing<br/>ix.&nbsp; Government subsidies for renewable energy",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; The practical benefits of storing energy mechanically<br/>ii.&nbsp; The environmental cost of battery manufacturing<br/>iii.&nbsp; A cheaper way to build on existing infrastructure<br/>iv.&nbsp; Why chemical storage alone cannot meet demand<br/>v.&nbsp; The basic mechanics of turning weight into power<br/>vi.&nbsp; Government subsidies for renewable energy<br/>vii.&nbsp; Obstacles that limit wider adoption<br/>viii.&nbsp; A shared vision for the technology's future role<br/>ix.&nbsp; An idea with surprisingly old origins",
        "options": [
         "i",
         "ii",
@@ -55,7 +55,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph C",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cheaper way to build on existing infrastructure<br/>ii.&nbsp; An idea with surprisingly old origins<br/>iii.&nbsp; Why chemical storage alone cannot meet demand<br/>iv.&nbsp; The basic mechanics of turning weight into power<br/>v.&nbsp; The practical benefits of storing energy mechanically<br/>vi.&nbsp; Obstacles that limit wider adoption<br/>vii.&nbsp; A shared vision for the technology's future role<br/>viii.&nbsp; The environmental cost of battery manufacturing<br/>ix.&nbsp; Government subsidies for renewable energy",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; The practical benefits of storing energy mechanically<br/>ii.&nbsp; The environmental cost of battery manufacturing<br/>iii.&nbsp; A cheaper way to build on existing infrastructure<br/>iv.&nbsp; Why chemical storage alone cannot meet demand<br/>v.&nbsp; The basic mechanics of turning weight into power<br/>vi.&nbsp; Government subsidies for renewable energy<br/>vii.&nbsp; Obstacles that limit wider adoption<br/>viii.&nbsp; A shared vision for the technology's future role<br/>ix.&nbsp; An idea with surprisingly old origins",
        "options": [
         "i",
         "ii",
@@ -73,7 +73,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph D",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cheaper way to build on existing infrastructure<br/>ii.&nbsp; An idea with surprisingly old origins<br/>iii.&nbsp; Why chemical storage alone cannot meet demand<br/>iv.&nbsp; The basic mechanics of turning weight into power<br/>v.&nbsp; The practical benefits of storing energy mechanically<br/>vi.&nbsp; Obstacles that limit wider adoption<br/>vii.&nbsp; A shared vision for the technology's future role<br/>viii.&nbsp; The environmental cost of battery manufacturing<br/>ix.&nbsp; Government subsidies for renewable energy",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; The practical benefits of storing energy mechanically<br/>ii.&nbsp; The environmental cost of battery manufacturing<br/>iii.&nbsp; A cheaper way to build on existing infrastructure<br/>iv.&nbsp; Why chemical storage alone cannot meet demand<br/>v.&nbsp; The basic mechanics of turning weight into power<br/>vi.&nbsp; Government subsidies for renewable energy<br/>vii.&nbsp; Obstacles that limit wider adoption<br/>viii.&nbsp; A shared vision for the technology's future role<br/>ix.&nbsp; An idea with surprisingly old origins",
        "options": [
         "i",
         "ii",
@@ -91,7 +91,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph E",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cheaper way to build on existing infrastructure<br/>ii.&nbsp; An idea with surprisingly old origins<br/>iii.&nbsp; Why chemical storage alone cannot meet demand<br/>iv.&nbsp; The basic mechanics of turning weight into power<br/>v.&nbsp; The practical benefits of storing energy mechanically<br/>vi.&nbsp; Obstacles that limit wider adoption<br/>vii.&nbsp; A shared vision for the technology's future role<br/>viii.&nbsp; The environmental cost of battery manufacturing<br/>ix.&nbsp; Government subsidies for renewable energy",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; The practical benefits of storing energy mechanically<br/>ii.&nbsp; The environmental cost of battery manufacturing<br/>iii.&nbsp; A cheaper way to build on existing infrastructure<br/>iv.&nbsp; Why chemical storage alone cannot meet demand<br/>v.&nbsp; The basic mechanics of turning weight into power<br/>vi.&nbsp; Government subsidies for renewable energy<br/>vii.&nbsp; Obstacles that limit wider adoption<br/>viii.&nbsp; A shared vision for the technology's future role<br/>ix.&nbsp; An idea with surprisingly old origins",
        "options": [
         "i",
         "ii",
@@ -109,7 +109,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph F",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cheaper way to build on existing infrastructure<br/>ii.&nbsp; An idea with surprisingly old origins<br/>iii.&nbsp; Why chemical storage alone cannot meet demand<br/>iv.&nbsp; The basic mechanics of turning weight into power<br/>v.&nbsp; The practical benefits of storing energy mechanically<br/>vi.&nbsp; Obstacles that limit wider adoption<br/>vii.&nbsp; A shared vision for the technology's future role<br/>viii.&nbsp; The environmental cost of battery manufacturing<br/>ix.&nbsp; Government subsidies for renewable energy",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; The practical benefits of storing energy mechanically<br/>ii.&nbsp; The environmental cost of battery manufacturing<br/>iii.&nbsp; A cheaper way to build on existing infrastructure<br/>iv.&nbsp; Why chemical storage alone cannot meet demand<br/>v.&nbsp; The basic mechanics of turning weight into power<br/>vi.&nbsp; Government subsidies for renewable energy<br/>vii.&nbsp; Obstacles that limit wider adoption<br/>viii.&nbsp; A shared vision for the technology's future role<br/>ix.&nbsp; An idea with surprisingly old origins",
        "options": [
         "i",
         "ii",
@@ -127,7 +127,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph G",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cheaper way to build on existing infrastructure<br/>ii.&nbsp; An idea with surprisingly old origins<br/>iii.&nbsp; Why chemical storage alone cannot meet demand<br/>iv.&nbsp; The basic mechanics of turning weight into power<br/>v.&nbsp; The practical benefits of storing energy mechanically<br/>vi.&nbsp; Obstacles that limit wider adoption<br/>vii.&nbsp; A shared vision for the technology's future role<br/>viii.&nbsp; The environmental cost of battery manufacturing<br/>ix.&nbsp; Government subsidies for renewable energy",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; The practical benefits of storing energy mechanically<br/>ii.&nbsp; The environmental cost of battery manufacturing<br/>iii.&nbsp; A cheaper way to build on existing infrastructure<br/>iv.&nbsp; Why chemical storage alone cannot meet demand<br/>v.&nbsp; The basic mechanics of turning weight into power<br/>vi.&nbsp; Government subsidies for renewable energy<br/>vii.&nbsp; Obstacles that limit wider adoption<br/>viii.&nbsp; A shared vision for the technology's future role<br/>ix.&nbsp; An idea with surprisingly old origins",
        "options": [
         "i",
         "ii",
@@ -143,9 +143,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 8,
        "type": "TFNG",
-       "text": "Lithium-ion batteries typically last longer than the mechanical components of a gravity battery.",
+       "text": "Gravity batteries avoid the fire hazards linked with large chemical battery facilities.",
        "location": "Passage 1",
-       "instruction": "Questions 8-9<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 8-9<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -157,7 +157,7 @@ const UNIQUE_TEST_DATA = {
        "type": "TFNG",
        "text": "Gravity battery technology is already used widely across the world in commercial power grids.",
        "location": "Passage 1",
-       "instruction": "Questions 8-9<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 8-9<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -167,28 +167,30 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 10,
        "type": "FILL",
-       "text": "The heavy weights used in mine-shaft systems can be built from crushed rock or ground-up material from old wind turbine _________.",
+       "text": "In mine-shaft installations, the suspended masses may be formed from crushed rock or shredded composite salvaged from decommissioned wind turbine _________.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 11,
        "type": "FILL",
-       "text": "A gravity battery can begin releasing power within a few _________ of being needed.",
+       "text": "Once power is requested by the grid, a gravity battery can start discharging within a matter of _________.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 12,
        "type": "MCQ",
-       "text": "According to the passage, why do gravity batteries need a large mass or tall structure?",
+       "text": "According to the passage, why do gravity batteries require an enormous mass or a very tall drop?",
        "location": "Passage 1",
-       "instruction": "Question 12<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Question 12<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. To reduce the cost of construction.",
-        "B. Because they store less energy per unit of size than chemical batteries.",
-        "C. Because tall structures are cheaper to build than mine shafts.",
-        "D. To prevent fire risk."
+        "A. Lowering ongoing crane maintenance expenses across mines.",
+        "B. Storing less energy per unit volume than lithium cells.",
+        "C. Reducing the high excavation cost of deep mine shafts.",
+        "D. Eliminating electrical fire risks during rapid evening discharge."
        ]
       },
       {
@@ -216,9 +218,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 14,
        "type": "TFNG",
-       "text": "For most of the twentieth century, ecologists generally believed that forest trees competed independently rather than cooperating.",
+       "text": "Throughout most of the twentieth century, ecologists tended to assume that forest trees competed with one another independently.",
        "location": "Passage 2",
-       "instruction": "Questions 14-16<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -228,9 +230,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 15,
        "type": "TFNG",
-       "text": "Mycorrhizal fungi take sugars from tree roots without providing anything in return.",
+       "text": "Mycorrhizal fungi extract sugars from tree roots without offering any biological benefit in exchange.",
        "location": "Passage 2",
-       "instruction": "Questions 14-16<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -240,9 +242,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 16,
        "type": "TFNG",
-       "text": "A single fungal network can connect trees of different species to one another.",
+       "text": "A single underground fungal web is able to link trees belonging to completely separate species.",
        "location": "Passage 2",
-       "instruction": "Questions 14-16<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -251,85 +253,10 @@ const UNIQUE_TEST_DATA = {
       },
       {
        "num": 17,
-       "type": "FILL",
-       "text": "Large, well-connected old trees within these networks are informally referred to as _________ trees.",
-       "location": "Passage 2",
-       "instruction": "Questions 17-20<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
-      },
-      {
-       "num": 18,
-       "type": "FILL",
-       "text": "Researchers traced movement of carbon between trees by using carbon dioxide labelled with a traceable _________.",
-       "location": "Passage 2",
-       "instruction": "Questions 17-20<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
-      },
-      {
-       "num": 19,
-       "type": "FILL",
-       "text": "The transferred carbon was later found inside the tissues of a shaded _________ connected only through the fungal web.",
-       "location": "Passage 2",
-       "instruction": "Questions 17-20<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
-      },
-      {
-       "num": 20,
-       "type": "FILL",
-       "text": "When attacked by insects, a tree may produce defensive _________ as a response.",
-       "location": "Passage 2",
-       "instruction": "Questions 17-20<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
-      },
-      {
-       "num": 21,
-       "type": "MATCHING_FEATURES",
-       "text": "Receives a share of carbon from its neighbour during the summer months.",
-       "location": "Passage 2",
-       "instruction": "Questions 21-22<br/>Look at the following statements and the list of entities below.<br/>Match each statement with the correct entity, A or B.<br/><br/><b>List of Entities</b><br/>A.&nbsp; Douglas fir seedling<br/>B.&nbsp; Paper birch tree",
-       "options": [
-        "A",
-        "B"
-       ]
-      },
-      {
-       "num": 22,
-       "type": "MATCHING_FEATURES",
-       "text": "Receives carbon from its neighbour in autumn, once its own leaves have been shed.",
-       "location": "Passage 2",
-       "instruction": "Questions 21-22<br/>Look at the following statements and the list of entities below.<br/>Match each statement with the correct entity, A or B.<br/><br/><b>List of Entities</b><br/>A.&nbsp; Douglas fir seedling<br/>B.&nbsp; Paper birch tree",
-       "options": [
-        "A",
-        "B"
-       ]
-      },
-      {
-       "num": 23,
-       "type": "MCQ",
-       "text": "What is the main concern some scientists raise about current research into these networks?",
-       "location": "Passage 2",
-       "instruction": "Question 23<br/>Choose the correct letter, A, B, C or D.",
-       "options": [
-        "A. That the fungal connections themselves do not really exist.",
-        "B. That most experiments have involved only a small number of trees.",
-        "C. That trees cannot be shown to exchange chemicals at all.",
-        "D. That hub trees are being studied too rarely to matter."
-       ]
-      },
-      {
-       "num": 24,
-       "type": "YNNG",
-       "text": "Some scientists dispute whether underground fungal connections between trees actually exist.",
-       "location": "Passage 2",
-       "instruction": "Question 24<br/>Does the following statement agree with the claims of the writer?<br/>Write<br/>YES if the statement agrees with the claims of the writer<br/>NO if the statement contradicts the claims of the writer<br/>NOT GIVEN if there is no information on this",
-       "options": [
-        "YES",
-        "NO",
-        "NOT GIVEN"
-       ]
-      },
-      {
-       "num": 25,
        "type": "TFNG",
-       "text": "Mycorrhizal fungi are particularly effective at helping trees absorb phosphorus and nitrogen.",
+       "text": "Evergreen conifers transfer greater total quantities of carbon underground each year than broadleaf deciduous trees do.",
        "location": "Passage 2",
-       "instruction": "Question 25<br/>Does the following statement agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -337,11 +264,98 @@ const UNIQUE_TEST_DATA = {
        ]
       },
       {
-       "num": 26,
-       "type": "FILL",
-       "text": "Some forestry programmes now recommend leaving a proportion of large, well-connected trees standing to help preserve part of the _________ for future growth.",
+       "num": 18,
+       "type": "TFNG",
+       "text": "A significant number of scientists remain unconvinced that underground fungal networks exist at all.",
        "location": "Passage 2",
-       "instruction": "Question 26<br/>Complete the sentence below.<br/>Choose NO MORE THAN TWO WORDS from the passage for the answer."
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
+       "options": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ]
+      },
+      {
+       "num": 19,
+       "type": "FILL",
+       "text": "Older trees connected to dozens of smaller neighbours are sometimes known informally as \"mother\" or _________ trees.",
+       "location": "Passage 2",
+       "instruction": "Questions 19-22<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
+      },
+      {
+       "num": 20,
+       "type": "FILL",
+       "text": "Scientists monitored carbon transfers between trees by supplying one tree with carbon dioxide tagged using a detectable _________.",
+       "location": "Passage 2",
+       "instruction": "Questions 19-22<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
+      },
+      {
+       "num": 21,
+       "type": "FILL",
+       "text": "Within days, the marked carbon turned up inside a light-starved _________ linked solely by the underground fungal filaments.",
+       "location": "Passage 2",
+       "instruction": "Questions 19-22<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
+      },
+      {
+       "num": 22,
+       "type": "FILL",
+       "text": "Certain timber programmes now advise retaining a share of large trees during logging to keep part of the _________ intact for younger growth.",
+       "location": "Passage 2",
+       "instruction": "Questions 19-22<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
+      },
+      {
+       "num": 23,
+       "type": "MATCHING_FEATURES",
+       "text": "Supplies carbon to an adjacent evergreen partner during summer before receiving carbon back once its own foliage drops.",
+       "location": "Passage 2",
+       "instruction": "Questions 23-24<br/>Look at the following statements and the list of tree types below.<br/>Match each statement with the correct tree type, <b>A-C</b>.<br/><br/><b>List of Tree Types</b><br/>A.&nbsp; Young Douglas fir trees<br/>B.&nbsp; Mature paper birch trees<br/>C.&nbsp; Clear-cut conifer plantations",
+       "options": [
+        "A",
+        "B",
+        "C"
+       ]
+      },
+      {
+       "num": 24,
+       "type": "MATCHING_FEATURES",
+       "text": "Gains carbon from a nearby broadleaf neighbour in summer and becomes the main photosynthesising contributor in autumn.",
+       "location": "Passage 2",
+       "instruction": "Questions 23-24<br/>Look at the following statements and the list of tree types below.<br/>Match each statement with the correct tree type, <b>A-C</b>.<br/><br/><b>List of Tree Types</b><br/>A.&nbsp; Young Douglas fir trees<br/>B.&nbsp; Mature paper birch trees<br/>C.&nbsp; Clear-cut conifer plantations",
+       "options": [
+        "A",
+        "B",
+        "C"
+       ]
+      },
+      {
+       "num": 25,
+       "type": "MCQ",
+       "text": "What happens to neighbouring trees linked to the same fungal web when one tree experiences insect attack?",
+       "location": "Passage 2",
+       "instruction": "Questions 25-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
+       "options": [
+        "A. They begin shedding their foliage to deter insects.",
+        "B. They start generating defensive compounds before insects reach them.",
+        "C. They temporarily halt carbon exchange with the damaged tree.",
+        "D. They absorb phosphorus more slowly from surrounding soil."
+       ]
+      },
+      {
+       "num": 26,
+       "type": "MCQ",
+       "text": "What main reservation do sceptical researchers express about current findings on mycorrhizal networks?",
+       "location": "Passage 2",
+       "instruction": "Questions 25-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
+       "options": [
+        "A. The fungal filaments have only been observed in conifer forests.",
+        "B. Carbon transfer occurs only between trees of the same species.",
+        "C. Field trials have mostly studied small numbers of trees.",
+        "D. Logging has already destroyed most mature hub trees."
+       ]
       }
      ]
     },
@@ -352,9 +366,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 27,
        "type": "YNNG",
-       "text": "The writer believes traffic congestion has no real economic cost.",
+       "text": "The writer regards traffic congestion as a minor inconvenience with little financial impact on large economies.",
        "location": "Passage 3",
-       "instruction": "Questions 27-29<br/>Do the following statements agree with the claims of the writer?<br/>Write<br/>YES if the statement agrees with the claims of the writer<br/>NO if the statement contradicts the claims of the writer<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-32<br/>Do the following statements agree with the claims of the writer?<br/><br/>Write<br/><b>YES</b> if the statement agrees with the claims of the writer<br/><b>NO</b> if the statement contradicts the claims of the writer<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "YES",
         "NO",
@@ -364,9 +378,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 28,
        "type": "YNNG",
-       "text": "According to the passage, congestion pricing has been shown to reduce traffic volumes in cities that use it.",
+       "text": "Reinvesting congestion charges in transport allows advocates to present the scheme as more than just a penalty.",
        "location": "Passage 3",
-       "instruction": "Questions 27-29<br/>Do the following statements agree with the claims of the writer?<br/>Write<br/>YES if the statement agrees with the claims of the writer<br/>NO if the statement contradicts the claims of the writer<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-32<br/>Do the following statements agree with the claims of the writer?<br/><br/>Write<br/><b>YES</b> if the statement agrees with the claims of the writer<br/><b>NO</b> if the statement contradicts the claims of the writer<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "YES",
         "NO",
@@ -376,9 +390,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 29,
        "type": "YNNG",
-       "text": "The writer suggests that revenue from congestion charges is mainly kept as general government income rather than reinvested.",
+       "text": "Cities operating congestion zones generally fold all collected fees into general government budgets rather than transport spending.",
        "location": "Passage 3",
-       "instruction": "Questions 27-29<br/>Do the following statements agree with the claims of the writer?<br/>Write<br/>YES if the statement agrees with the claims of the writer<br/>NO if the statement contradicts the claims of the writer<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-32<br/>Do the following statements agree with the claims of the writer?<br/><br/>Write<br/><b>YES</b> if the statement agrees with the claims of the writer<br/><b>NO</b> if the statement contradicts the claims of the writer<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "YES",
         "NO",
@@ -387,117 +401,122 @@ const UNIQUE_TEST_DATA = {
       },
       {
        "num": 30,
-       "type": "FILL",
-       "text": "Critics argue that without safeguards such as discounts for lower-income residents or exemptions for essential _________, the policy may unfairly exclude poorer residents.",
+       "type": "YNNG",
+       "text": "Number-plate recognition data collected by congestion cameras is deleted automatically after thirty days.",
        "location": "Passage 3",
-       "instruction": "Questions 30-31<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 27-32<br/>Do the following statements agree with the claims of the writer?<br/><br/>Write<br/><b>YES</b> if the statement agrees with the claims of the writer<br/><b>NO</b> if the statement contradicts the claims of the writer<br/><b>NOT GIVEN</b> if there is no information on this",
+       "options": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ]
       },
       {
        "num": 31,
-       "type": "FILL",
-       "text": "Some studies have found that traffic can simply relocate to roads just outside the charging _________.",
+       "type": "YNNG",
+       "text": "Existing evidence largely confirms that congestion pricing reduces the volume of vehicles entering charged districts.",
        "location": "Passage 3",
-       "instruction": "Questions 30-31<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 27-32<br/>Do the following statements agree with the claims of the writer?<br/><br/>Write<br/><b>YES</b> if the statement agrees with the claims of the writer<br/><b>NO</b> if the statement contradicts the claims of the writer<br/><b>NOT GIVEN</b> if there is no information on this",
+       "options": [
+        "YES",
+        "NO",
+        "NOT GIVEN"
+       ]
       },
       {
        "num": 32,
-       "type": "MCQ",
-       "text": "According to the passage, what is one criticism of congestion pricing's geographic limits?",
+       "type": "YNNG",
+       "text": "Drivers in Stockholm have adapted to congestion pricing faster than drivers in London or Singapore.",
        "location": "Passage 3",
-       "instruction": "Questions 32-33<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 27-32<br/>Do the following statements agree with the claims of the writer?<br/><br/>Write<br/><b>YES</b> if the statement agrees with the claims of the writer<br/><b>NO</b> if the statement contradicts the claims of the writer<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
-        "A. It applies to too many zones within a city.",
-        "B. Traffic may shift to areas just outside the charging zone.",
-        "C. It only affects buses and delivery vehicles.",
-        "D. It has no effect on neighbouring districts at all."
+        "YES",
+        "NO",
+        "NOT GIVEN"
        ]
       },
       {
        "num": 33,
-       "type": "MCQ",
-       "text": "What have independent assessments found regarding air quality improvements from congestion pricing?",
+       "type": "FILL",
+       "text": "Automated camera enforcement avoids physical toll booths or _________, which would slow traffic near zone entry points.",
        "location": "Passage 3",
-       "instruction": "Questions 32-33<br/>Choose the correct letter, A, B, C or D.",
-       "options": [
-        "A. Air quality improvements have always exceeded predictions.",
-        "B. Air quality improvements have sometimes been smaller than predicted.",
-        "C. Air quality has worsened in every city that introduced the policy.",
-        "D. Air quality cannot be measured accurately in city centres."
-       ]
+       "instruction": "Questions 33-36<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 34,
-       "type": "YNNG",
-       "text": "Delivery vehicles and buses are always charged the full congestion fee in every scheme discussed.",
+       "type": "FILL",
+       "text": "Opponents warn that unless schemes include lower-income discounts or carve-outs for essential _________, poorer commuters may be priced out.",
        "location": "Passage 3",
-       "instruction": "Questions 34-35<br/>Do the following statements agree with the claims of the writer?<br/>Write<br/>YES if the statement agrees with the claims of the writer<br/>NO if the statement contradicts the claims of the writer<br/>NOT GIVEN if there is no information on this",
-       "options": [
-        "YES",
-        "NO",
-        "NOT GIVEN"
-       ]
+       "instruction": "Questions 33-36<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 35,
-       "type": "YNNG",
-       "text": "The writer believes a single city's congestion pricing results can be reliably applied to predict outcomes in any other city.",
+       "type": "FILL",
+       "text": "Permits granted to commercial tradespeople are viewed by opponents as full of _________ that weaken the policy's original intent.",
        "location": "Passage 3",
-       "instruction": "Questions 34-35<br/>Do the following statements agree with the claims of the writer?<br/>Write<br/>YES if the statement agrees with the claims of the writer<br/>NO if the statement contradicts the claims of the writer<br/>NOT GIVEN if there is no information on this",
-       "options": [
-        "YES",
-        "NO",
-        "NOT GIVEN"
-       ]
+       "instruction": "Questions 33-36<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 36,
        "type": "FILL",
-       "text": "Researchers note that the quality of existing _________ strongly influences how effective congestion pricing is in a given city.",
+       "text": "Evaluating local results requires caution because street layout and available _________ heavily shape how well a scheme performs.",
        "location": "Passage 3",
-       "instruction": "Question 36<br/>Complete the sentence below.<br/>Choose NO MORE THAN TWO WORDS from the passage for the answer."
+       "instruction": "Questions 33-36<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 37,
        "type": "MCQ",
-       "text": "What does the final paragraph suggest is now the central focus of debate about congestion pricing?",
+       "text": "What unintended spatial effect have some studies observed near congestion charging zones?",
        "location": "Passage 3",
-       "instruction": "Question 37<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 37-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Whether it can reduce traffic at all.",
-        "B. Whether it can be designed to share costs and benefits fairly.",
-        "C. Whether more cities should abandon the policy entirely.",
-        "D. Whether public transport should be free instead."
+        "A. Traffic volume drops sharply across the entire metropolitan area.",
+        "B. Vehicles divert onto streets immediately bordering the charged zone.",
+        "C. Commercial deliveries shift exclusively to overnight hours.",
+        "D. Residents within the zone sell their private vehicles."
        ]
       },
       {
        "num": 38,
-       "type": "YNNG",
-       "text": "The passage indicates that interest in congestion pricing is decreasing as more evidence becomes available.",
+       "type": "MCQ",
+       "text": "Why have local air quality gains inside charging zones sometimes fallen short of forecasts?",
        "location": "Passage 3",
-       "instruction": "Question 38<br/>Do the following statement agree with the claims of the writer?<br/>Write<br/>YES if the statement agrees with the claims of the writer<br/>NO if the statement contradicts the claims of the writer<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 37-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "YES",
-        "NO",
-        "NOT GIVEN"
+        "A. Private car traffic within the zone quickly returned to previous levels.",
+        "B. Buses and delivery trucks often remain exempt or pay reduced rates.",
+        "C. Recognition cameras failed to detect higher-emission vehicles.",
+        "D. Weather conditions trapped exhaust fumes along central avenues."
        ]
       },
       {
        "num": 39,
-       "type": "FILL",
-       "text": "Congestion pricing charges vehicles for entering designated zones during _________ periods.",
+       "type": "MCQ",
+       "text": "Why do critics argue a flat daily entry charge raises fairness concerns?",
        "location": "Passage 3",
-       "instruction": "Question 39<br/>Complete the sentence below.<br/>Choose NO MORE THAN TWO WORDS from the passage for the answer."
+       "instruction": "Questions 37-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
+       "options": [
+        "A. Wealthy drivers rarely commute into central business districts.",
+        "B. It takes a much larger share of a lower-paid driver's earnings.",
+        "C. Small business owners are completely banned from central roads.",
+        "D. Public transport fares rise automatically alongside the charge."
+       ]
       },
       {
        "num": 40,
-       "type": "YNNG",
-       "text": "There is now reasonably strong evidence that congestion pricing can reduce traffic.",
+       "type": "MCQ",
+       "text": "According to the final paragraph, what is now the primary focus of discussion surrounding congestion pricing?",
        "location": "Passage 3",
-       "instruction": "Question 40<br/>Do the following statement agree with the claims of the writer?<br/>Write<br/>YES if the statement agrees with the claims of the writer<br/>NO if the statement contradicts the claims of the writer<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 37-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "YES",
-        "NO",
-        "NOT GIVEN"
+        "A. Whether camera enforcement violates driver privacy laws.",
+        "B. Whether the policy can measurably lower central traffic volumes.",
+        "C. Whether its costs and advantages can be distributed equitably.",
+        "D. Whether London and Stockholm should abolish their existing zones."
        ]
       }
      ]
@@ -877,7 +896,7 @@ const UNIQUE_TEST_DATA = {
   "writing": {
    "task1": {
     "prompt": "The chart below shows the percentage of total electricity generated from renewable sources in three countries between 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
-    "image": "<img src=\"images/writing_unique1_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Chart\" />",
+    "image": "<svg viewBox='0 0 620 340' style='width:100%;height:auto;display:block;background:#fff;border:1px solid #cbd5e1;border-radius:10px;font-family:Inter,Arial,sans-serif;' role='img' aria-label='Renewable Electricity Generation Share (2000–2020)'><rect x='0' y='0' width='620' height='340' rx='10' fill='#ffffff'/><text x='310' y='24' text-anchor='middle' font-size='13.5' font-weight='800' fill='#0f172a'>Renewable Electricity Generation Share (2000–2020)</text><line x1='92.5' y1='44' x2='112.5' y2='44' stroke='#1d4ed8' stroke-width='2.6' stroke-dasharray='6 3'/><rect x='99' y='40.5' width='7' height='7' fill='#1d4ed8'/><text x='118.5' y='48' font-size='11' font-weight='700' fill='#1e293b'>Brazil</text><line x1='237.5' y1='44' x2='257.5' y2='44' stroke='#dc2626' stroke-width='2.6'/><circle cx='247.5' cy='44' r='4' fill='#dc2626'/><text x='263.5' y='48' font-size='11' font-weight='700' fill='#1e293b'>Germany</text><line x1='382.5' y1='44' x2='402.5' y2='44' stroke='#7c3aed' stroke-width='2.6' stroke-dasharray='2 3'/><polygon points='392.5,39 397.5,44 392.5,49 387.5,44' fill='#7c3aed'/><text x='408.5' y='48' font-size='11' font-weight='700' fill='#1e293b'>South Korea</text><line x1='62' y1='292.0' x2='594' y2='292.0' stroke='#334155' stroke-width='1.4'/><text x='54' y='295.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>0%</text><line x1='62' y1='254.3' x2='594' y2='254.3' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='257.8' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>10%</text><line x1='62' y1='216.7' x2='594' y2='216.7' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='220.2' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>20%</text><line x1='62' y1='179.0' x2='594' y2='179.0' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='182.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>30%</text><line x1='62' y1='141.3' x2='594' y2='141.3' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='144.8' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>40%</text><line x1='62' y1='103.7' x2='594' y2='103.7' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='107.2' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>50%</text><line x1='62' y1='66.0' x2='594' y2='66.0' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='69.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>60%</text><line x1='62' y1='66' x2='62' y2='292.0' stroke='#334155' stroke-width='1.4'/><text x='16' y='179.0' text-anchor='middle' font-size='10.5' font-weight='700' fill='#475569' transform='rotate(-90 16 179.0)'>Percentage (%)</text><line x1='62.0' y1='66' x2='62.0' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='62.0' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2000</text><line x1='195.0' y1='66' x2='195.0' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='195.0' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2005</text><line x1='328.0' y1='66' x2='328.0' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='328.0' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2010</text><line x1='461.0' y1='66' x2='461.0' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='461.0' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2015</text><line x1='594.0' y1='66' x2='594.0' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='594.0' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2020</text><polyline points='62.0,141.3 195.0,133.8 328.0,122.5 461.0,111.2 594.0,96.1' fill='none' stroke='#1d4ed8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='6 3'/><rect x='58.0' y='137.3' width='8' height='8' fill='#1d4ed8' stroke='#fff' stroke-width='1.2'/><text x='62.0' y='132.3' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1d4ed8'>40%</text><rect x='191.0' y='129.8' width='8' height='8' fill='#1d4ed8' stroke='#fff' stroke-width='1.2'/><text x='195.0' y='124.8' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1d4ed8'>42%</text><rect x='324.0' y='118.5' width='8' height='8' fill='#1d4ed8' stroke='#fff' stroke-width='1.2'/><text x='328.0' y='113.5' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1d4ed8'>45%</text><rect x='457.0' y='107.2' width='8' height='8' fill='#1d4ed8' stroke='#fff' stroke-width='1.2'/><text x='461.0' y='102.2' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1d4ed8'>48%</text><rect x='590.0' y='92.1' width='8' height='8' fill='#1d4ed8' stroke='#fff' stroke-width='1.2'/><text x='594.0' y='87.1' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1d4ed8'>52%</text><polyline points='62.0,261.9 195.0,246.8 328.0,216.7 461.0,179.0 594.0,122.5' fill='none' stroke='#dc2626' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='62.0' cy='261.9' r='4.2' fill='#dc2626' stroke='#fff' stroke-width='1.3'/><text x='62.0' y='252.9' text-anchor='middle' font-size='9.5' font-weight='700' fill='#dc2626'>8%</text><circle cx='195.0' cy='246.8' r='4.2' fill='#dc2626' stroke='#fff' stroke-width='1.3'/><text x='195.0' y='237.8' text-anchor='middle' font-size='9.5' font-weight='700' fill='#dc2626'>12%</text><circle cx='328.0' cy='216.7' r='4.2' fill='#dc2626' stroke='#fff' stroke-width='1.3'/><text x='328.0' y='207.7' text-anchor='middle' font-size='9.5' font-weight='700' fill='#dc2626'>20%</text><circle cx='461.0' cy='179.0' r='4.2' fill='#dc2626' stroke='#fff' stroke-width='1.3'/><text x='461.0' y='170.0' text-anchor='middle' font-size='9.5' font-weight='700' fill='#dc2626'>30%</text><circle cx='594.0' cy='122.5' r='4.2' fill='#dc2626' stroke='#fff' stroke-width='1.3'/><text x='594.0' y='136.5' text-anchor='middle' font-size='9.5' font-weight='700' fill='#dc2626'>45%</text><polyline points='62.0,284.5 195.0,280.7 328.0,273.2 461.0,261.9 594.0,246.8' fill='none' stroke='#7c3aed' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='2 3'/><polygon points='62.0,279.5 67.0,284.5 62.0,289.5 57.0,284.5' fill='#7c3aed' stroke='#fff' stroke-width='1.2'/><text x='62.0' y='297.5' text-anchor='middle' font-size='9.5' font-weight='700' fill='#7c3aed'>2%</text><polygon points='195.0,275.7 200.0,280.7 195.0,285.7 190.0,280.7' fill='#7c3aed' stroke='#fff' stroke-width='1.2'/><text x='195.0' y='293.7' text-anchor='middle' font-size='9.5' font-weight='700' fill='#7c3aed'>3%</text><polygon points='328.0,268.2 333.0,273.2 328.0,278.2 323.0,273.2' fill='#7c3aed' stroke='#fff' stroke-width='1.2'/><text x='328.0' y='286.2' text-anchor='middle' font-size='9.5' font-weight='700' fill='#7c3aed'>5%</text><polygon points='461.0,256.9 466.0,261.9 461.0,266.9 456.0,261.9' fill='#7c3aed' stroke='#fff' stroke-width='1.2'/><text x='461.0' y='274.9' text-anchor='middle' font-size='9.5' font-weight='700' fill='#7c3aed'>8%</text><polygon points='594.0,241.8 599.0,246.8 594.0,251.8 589.0,246.8' fill='#7c3aed' stroke='#fff' stroke-width='1.2'/><text x='594.0' y='259.8' text-anchor='middle' font-size='9.5' font-weight='700' fill='#7c3aed'>12%</text></svg>",
     "modelAnswer": "The line graph illustrates changes in the share of electricity produced from renewable sources in Germany, Brazil, and South Korea over a twenty-year period from 2000 to 2020.\n\nOverall, all three countries saw an increase in renewable electricity generation, although the extent and pattern of growth varied considerably. Brazil consistently generated the highest proportion of its electricity from renewable sources throughout the period, starting at 40% in 2000 and reaching 52% by 2020, a relatively steady and gradual rise.\n\nGermany, by contrast, began the period with a much lower share, at just 8% in 2000, but experienced the most dramatic growth of the three countries. Its renewable share more than doubled between 2010 and 2020, climbing from 20% to 45%, nearly matching Brazil's figure by the end of the period.\n\nSouth Korea started from the lowest base of all three countries, at only 2% in 2000, and its growth remained comparatively modest throughout, reaching just 12% by 2020, less than a quarter of Brazil's figure in the same year.\n\nIn summary, while Brazil maintained the highest overall share, Germany showed the fastest rate of improvement, and South Korea lagged behind both countries throughout the period."
    },
    "task2": {
@@ -900,7 +919,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph A",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Confirming the theory with an artificial performer<br/>ii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>iii.&nbsp; Encoding two kinds of information in a single movement<br/>iv.&nbsp; Senses beyond sight that help newcomers find their way<br/>v.&nbsp; A rival theory based on smell alone<br/>vi.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>vii.&nbsp; The naturalist who first cracked the code<br/>viii.&nbsp; Government support for pollinator conservation<br/>ix.&nbsp; Adapting the message as circumstances change",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Government support for pollinator conservation<br/>ii.&nbsp; Encoding two kinds of information in a single movement<br/>iii.&nbsp; Confirming the theory with an artificial performer<br/>iv.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>v.&nbsp; Adapting the message as circumstances change<br/>vi.&nbsp; Senses beyond sight that help newcomers find their way<br/>vii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>viii.&nbsp; The naturalist who first cracked the code<br/>ix.&nbsp; A rival theory based on smell alone",
        "options": [
         "i",
         "ii",
@@ -918,7 +937,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph B",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Confirming the theory with an artificial performer<br/>ii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>iii.&nbsp; Encoding two kinds of information in a single movement<br/>iv.&nbsp; Senses beyond sight that help newcomers find their way<br/>v.&nbsp; A rival theory based on smell alone<br/>vi.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>vii.&nbsp; The naturalist who first cracked the code<br/>viii.&nbsp; Government support for pollinator conservation<br/>ix.&nbsp; Adapting the message as circumstances change",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Government support for pollinator conservation<br/>ii.&nbsp; Encoding two kinds of information in a single movement<br/>iii.&nbsp; Confirming the theory with an artificial performer<br/>iv.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>v.&nbsp; Adapting the message as circumstances change<br/>vi.&nbsp; Senses beyond sight that help newcomers find their way<br/>vii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>viii.&nbsp; The naturalist who first cracked the code<br/>ix.&nbsp; A rival theory based on smell alone",
        "options": [
         "i",
         "ii",
@@ -936,7 +955,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph C",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Confirming the theory with an artificial performer<br/>ii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>iii.&nbsp; Encoding two kinds of information in a single movement<br/>iv.&nbsp; Senses beyond sight that help newcomers find their way<br/>v.&nbsp; A rival theory based on smell alone<br/>vi.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>vii.&nbsp; The naturalist who first cracked the code<br/>viii.&nbsp; Government support for pollinator conservation<br/>ix.&nbsp; Adapting the message as circumstances change",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Government support for pollinator conservation<br/>ii.&nbsp; Encoding two kinds of information in a single movement<br/>iii.&nbsp; Confirming the theory with an artificial performer<br/>iv.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>v.&nbsp; Adapting the message as circumstances change<br/>vi.&nbsp; Senses beyond sight that help newcomers find their way<br/>vii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>viii.&nbsp; The naturalist who first cracked the code<br/>ix.&nbsp; A rival theory based on smell alone",
        "options": [
         "i",
         "ii",
@@ -954,7 +973,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph D",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Confirming the theory with an artificial performer<br/>ii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>iii.&nbsp; Encoding two kinds of information in a single movement<br/>iv.&nbsp; Senses beyond sight that help newcomers find their way<br/>v.&nbsp; A rival theory based on smell alone<br/>vi.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>vii.&nbsp; The naturalist who first cracked the code<br/>viii.&nbsp; Government support for pollinator conservation<br/>ix.&nbsp; Adapting the message as circumstances change",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Government support for pollinator conservation<br/>ii.&nbsp; Encoding two kinds of information in a single movement<br/>iii.&nbsp; Confirming the theory with an artificial performer<br/>iv.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>v.&nbsp; Adapting the message as circumstances change<br/>vi.&nbsp; Senses beyond sight that help newcomers find their way<br/>vii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>viii.&nbsp; The naturalist who first cracked the code<br/>ix.&nbsp; A rival theory based on smell alone",
        "options": [
         "i",
         "ii",
@@ -972,7 +991,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph E",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Confirming the theory with an artificial performer<br/>ii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>iii.&nbsp; Encoding two kinds of information in a single movement<br/>iv.&nbsp; Senses beyond sight that help newcomers find their way<br/>v.&nbsp; A rival theory based on smell alone<br/>vi.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>vii.&nbsp; The naturalist who first cracked the code<br/>viii.&nbsp; Government support for pollinator conservation<br/>ix.&nbsp; Adapting the message as circumstances change",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Government support for pollinator conservation<br/>ii.&nbsp; Encoding two kinds of information in a single movement<br/>iii.&nbsp; Confirming the theory with an artificial performer<br/>iv.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>v.&nbsp; Adapting the message as circumstances change<br/>vi.&nbsp; Senses beyond sight that help newcomers find their way<br/>vii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>viii.&nbsp; The naturalist who first cracked the code<br/>ix.&nbsp; A rival theory based on smell alone",
        "options": [
         "i",
         "ii",
@@ -990,7 +1009,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph F",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Confirming the theory with an artificial performer<br/>ii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>iii.&nbsp; Encoding two kinds of information in a single movement<br/>iv.&nbsp; Senses beyond sight that help newcomers find their way<br/>v.&nbsp; A rival theory based on smell alone<br/>vi.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>vii.&nbsp; The naturalist who first cracked the code<br/>viii.&nbsp; Government support for pollinator conservation<br/>ix.&nbsp; Adapting the message as circumstances change",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Government support for pollinator conservation<br/>ii.&nbsp; Encoding two kinds of information in a single movement<br/>iii.&nbsp; Confirming the theory with an artificial performer<br/>iv.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>v.&nbsp; Adapting the message as circumstances change<br/>vi.&nbsp; Senses beyond sight that help newcomers find their way<br/>vii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>viii.&nbsp; The naturalist who first cracked the code<br/>ix.&nbsp; A rival theory based on smell alone",
        "options": [
         "i",
         "ii",
@@ -1008,7 +1027,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph G",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Confirming the theory with an artificial performer<br/>ii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>iii.&nbsp; Encoding two kinds of information in a single movement<br/>iv.&nbsp; Senses beyond sight that help newcomers find their way<br/>v.&nbsp; A rival theory based on smell alone<br/>vi.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>vii.&nbsp; The naturalist who first cracked the code<br/>viii.&nbsp; Government support for pollinator conservation<br/>ix.&nbsp; Adapting the message as circumstances change",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Government support for pollinator conservation<br/>ii.&nbsp; Encoding two kinds of information in a single movement<br/>iii.&nbsp; Confirming the theory with an artificial performer<br/>iv.&nbsp; A dance judged among the most advanced non-human signalling systems<br/>v.&nbsp; Adapting the message as circumstances change<br/>vi.&nbsp; Senses beyond sight that help newcomers find their way<br/>vii.&nbsp; A century-old puzzle of unlabelled recruitment<br/>viii.&nbsp; The naturalist who first cracked the code<br/>ix.&nbsp; A rival theory based on smell alone",
        "options": [
         "i",
         "ii",
@@ -1048,16 +1067,17 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 10,
        "type": "FILL",
-       "text": "The vibrations produced during the waggle dance are detected by sensory hairs on the antennae and _________ of nearby bees.",
+       "text": "Nearby hive-mates perceive a dancer's vibrations in the dark via fine hairs along their antennae and _________.",
        "location": "Passage 1",
        "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
       },
       {
        "num": 11,
        "type": "FILL",
-       "text": "Adrian Wenner argued that recruits were guided to food sources by _________ alone.",
+       "text": "Adrian Wenner contended that fellow bees located nectar using _________ rather than interpreting dance geometry.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+       "options": []
       },
       {
        "num": 12,
@@ -1066,10 +1086,10 @@ const UNIQUE_TEST_DATA = {
        "location": "Passage 1",
        "instruction": "Question 12<br/>Choose the correct letter, A, B, C or D.",
        "options": [
-        "A. It could produce scent cues but not perform accurate dances.",
-        "B. It could perform a dance of a set angle and duration but produced no scent.",
-        "C. It was covered in real beeswax taken from a hive.",
-        "D. It was controlled remotely by von Frisch himself."
+        "A. It emitted floral scents while remaining physically motionless.",
+        "B. It traced angled dance paths without releasing any scent.",
+        "C. It relied on living worker bees captured from local hives.",
+        "D. It was guided manually by von Frisch outside the hive."
        ]
       },
       {
@@ -1121,7 +1141,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 16,
        "type": "TFNG",
-       "text": "Vertical farms generally use more water per kilogram of produce than conventional farms.",
+       "text": "All vertical farms operate exclusively on electricity generated from wind or solar power.",
        "location": "Passage 2",
        "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -1157,57 +1177,60 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 19,
        "type": "MATCHING_FEATURES",
-       "text": "Roots are suspended in a thin film of circulating liquid.",
+       "text": "Plants receive nutrients through periodic bursts of mist rather than continuous immersion.",
        "location": "Passage 2",
-       "instruction": "Questions 19-20<br/>Look at the following statements and the list of growing methods below.<br/>Match each statement with the correct method, A or B.<br/><br/><b>List of Methods</b><br/>A.&nbsp; Hydroponics<br/>B.&nbsp; Aeroponics",
+       "instruction": "Questions 19-20<br/>Look at the following statements and the list of farming methods below.<br/>Match each statement with the correct farming method, <b>A-C</b>.<br/><br/><b>List of Farming Methods</b><br/>A.&nbsp; Hydroponics<br/>B.&nbsp; Aeroponics<br/>C.&nbsp; Conventional open-field farming",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 20,
        "type": "MATCHING_FEATURES",
-       "text": "Roots are periodically misted rather than kept immersed in liquid.",
+       "text": "Roots remain suspended in a shallow stream of circulating nutrient liquid.",
        "location": "Passage 2",
-       "instruction": "Questions 19-20<br/>Look at the following statements and the list of growing methods below.<br/>Match each statement with the correct method, A or B.<br/><br/><b>List of Methods</b><br/>A.&nbsp; Hydroponics<br/>B.&nbsp; Aeroponics",
+       "instruction": "Questions 19-20<br/>Look at the following statements and the list of farming methods below.<br/>Match each statement with the correct farming method, <b>A-C</b>.<br/><br/><b>List of Farming Methods</b><br/>A.&nbsp; Hydroponics<br/>B.&nbsp; Aeroponics<br/>C.&nbsp; Conventional open-field farming",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 21,
        "type": "FILL",
-       "text": "The complete absence of soil largely eliminates the need for _________.",
+       "text": "Growing crops indoors without soil removes almost any requirement for chemical _________.",
        "location": "Passage 2",
-       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 22,
        "type": "FILL",
        "text": "Singapore imports over _________ percent of its food.",
        "location": "Passage 2",
-       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer."
       },
       {
        "num": 23,
        "type": "FILL",
        "text": "Some vertical farm operators supply pesticide-free greens to high-end _________.",
        "location": "Passage 2",
-       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer."
       },
       {
        "num": 24,
        "type": "MCQ",
-       "text": "According to the passage, why is energy identified as the most significant obstacle for vertical farms?",
+       "text": "According to the passage, why does energy remain the main barrier for vertical farming?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Renewable electricity is not yet available in most countries.",
-        "B. LED lights are prohibitively expensive to manufacture.",
-        "C. The electricity needed for grow lights can make produce far more expensive than conventionally grown crops.",
-        "D. Energy regulations prevent farms from operating at night."
+        "A. Clean power grids remain unavailable in major cities.",
+        "B. LED lighting hardware is prohibitively costly to replace.",
+        "C. Running grow lights raises prices far above field crops.",
+        "D. Local planning rules limit electricity use after sunset."
        ]
       },
       {
@@ -1215,12 +1238,12 @@ const UNIQUE_TEST_DATA = {
        "type": "MCQ",
        "text": "Which crops does the passage suggest are best suited to vertical farming?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Staple grains such as wheat and rice.",
-        "B. Fast-growing, high-value crops such as lettuce and herbs.",
-        "C. Root vegetables such as potatoes.",
-        "D. Fruit trees."
+        "A. Staple grain harvests such as wheat and rice.",
+        "B. Fast-growing, high-margin crops like lettuce and herbs.",
+        "C. Underground root staples including potatoes and carrots.",
+        "D. Orchard fruit trees requiring seasonal pollination."
        ]
       },
       {
@@ -1228,7 +1251,7 @@ const UNIQUE_TEST_DATA = {
        "type": "MCQ",
        "text": "What does the passage suggest about the future of vertical farming?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
         "A. It will completely replace traditional agriculture within a decade.",
         "B. Its future role depends on further improvements in LED efficiency and electricity costs.",
@@ -1281,7 +1304,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 30,
        "type": "TFNG",
-       "text": "The Kenyan trial has run for a shorter period than the Finnish trial.",
+       "text": "A subset of participants in the Kenyan trial have been promised cash transfers spanning twelve years.",
        "location": "Passage 3",
        "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -1329,76 +1352,80 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 34,
        "type": "MATCHING_FEATURES",
-       "text": "Recipients kept receiving payments even after finding work.",
+       "text": "Tracked thousands of rural participants, some guaranteed payments for twelve years, and found funds went toward small enterprises and schooling.",
        "location": "Passage 3",
-       "instruction": "Questions 34-35<br/>Look at the following statements and the list of trials below.<br/>Match each statement with the correct trial, A or B.<br/><br/><b>List of Trials</b><br/>A.&nbsp; The Finland trial<br/>B.&nbsp; The Kenya trial",
+       "instruction": "Questions 34-35<br/>Look at the following statements and the list of programmes below.<br/>Match each statement with the correct programme, <b>A-C</b>.<br/><br/><b>List of Programmes</b><br/>A.&nbsp; The Finland trial<br/>B.&nbsp; The Kenya trial<br/>C.&nbsp; A permanent nationwide basic income",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 35,
        "type": "MATCHING_FEATURES",
-       "text": "Recipients used the money mainly for starting small businesses and repairing homes.",
+       "text": "Paid two thousand unemployed citizens unconditionally for two years and allowed them to retain payments upon finding jobs.",
        "location": "Passage 3",
-       "instruction": "Questions 34-35<br/>Look at the following statements and the list of trials below.<br/>Match each statement with the correct trial, A or B.<br/><br/><b>List of Trials</b><br/>A.&nbsp; The Finland trial<br/>B.&nbsp; The Kenya trial",
+       "instruction": "Questions 34-35<br/>Look at the following statements and the list of programmes below.<br/>Match each statement with the correct programme, <b>A-C</b>.<br/><br/><b>List of Programmes</b><br/>A.&nbsp; The Finland trial<br/>B.&nbsp; The Kenya trial<br/>C.&nbsp; A permanent nationwide basic income",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 36,
        "type": "FILL",
-       "text": "Supporters argue some cost could be offset by reduced spending on the administrative _________ needed to run means-tested systems.",
+       "text": "Advocates maintain that savings from trimming the costly _________ behind means-tested welfare would partly finance a basic income.",
        "location": "Passage 3",
-       "instruction": "Questions 36-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 36-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 37,
        "type": "FILL",
-       "text": "Some economists warn the price of essential goods, particularly _________ in areas with fixed supply, could rise in response to a basic income.",
+       "text": "Economists caution that supply-constrained necessities such as _________ could become costlier if low-income demand rises all at once.",
        "location": "Passage 3",
-       "instruction": "Questions 36-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 36-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 38,
        "type": "MCQ",
        "text": "How did Finnish researchers evaluate the effect of the basic income payments?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. By comparing recipients before and after the trial only.",
-        "B. By comparing outcomes with a similarly sized control group on standard unemployment benefits.",
-        "C. By surveying employers about hiring patterns.",
-        "D. By tracking national unemployment statistics only."
+        "A. By comparing participants solely against their own pre-trial records.",
+        "B. By measuring outcomes against a matched group on regular benefits.",
+        "C. By interviewing local employers about changes in hiring patterns.",
+        "D. By examining aggregate nationwide employment figures over ten years."
        ]
       },
       {
        "num": 39,
        "type": "MCQ",
-       "text": "According to the passage, what is the main methodological objection critics raise about pilot programmes?",
+       "text": "According to critics, what methodological flaw limits what pilot trials can reveal?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. They are too expensive to conduct.",
-        "B. They rely on unreliable self-reported data.",
-        "C. Recipients' knowledge that payments are temporary may affect their behaviour.",
-        "D. They only include participants from wealthy backgrounds."
+        "A. Pilot schemes cost too much to manage properly.",
+        "B. Participants rarely report stress levels accurately in surveys.",
+        "C. Knowing payments will end alters how recipients use them.",
+        "D. Pilot studies recruit only wealthier urban volunteers."
        ]
       },
       {
        "num": 40,
        "type": "MCQ",
-       "text": "What does the passage suggest has changed most significantly as a result of the trials?",
+       "text": "What does the passage conclude has shifted most clearly as a result of recent pilots?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. The cost of running a basic income has fallen dramatically.",
-        "B. The kind of evidence available to policymakers has shifted from theoretical modelling to real data.",
-        "C. All countries have now adopted a universal basic income.",
-        "D. Economists have reached full agreement on the policy."
+        "A. Total programme costs have dropped sharply across trials.",
+        "B. Policy debates now draw on empirical data rather than theory.",
+        "C. Most European governments have adopted universal basic payments.",
+        "D. Economists now agree on how unconditional cash affects inflation."
        ]
       }
      ]
@@ -1408,7 +1435,7 @@ const UNIQUE_TEST_DATA = {
   "writing": {
    "task1": {
     "prompt": "The line graph below shows the percentage of households with access to the internet in four countries between 2005 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
-    "image": "<img src=\"images/writing_unique2_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Chart\" />",
+    "image": "<svg viewBox='0 0 620 340' style='width:100%;height:auto;display:block;background:#fff;border:1px solid #cbd5e1;border-radius:10px;font-family:Inter,Arial,sans-serif;' role='img' aria-label='Households with Internet Access (2005–2020)'><rect x='0' y='0' width='620' height='340' rx='10' fill='#ffffff'/><text x='310' y='24' text-anchor='middle' font-size='13.5' font-weight='800' fill='#0f172a'>Households with Internet Access (2005–2020)</text><line x1='20' y1='44' x2='40' y2='44' stroke='#1d4ed8' stroke-width='2.6'/><circle cx='30' cy='44' r='4' fill='#1d4ed8'/><text x='46' y='48' font-size='11' font-weight='700' fill='#1e293b'>Norway</text><line x1='165' y1='44' x2='185' y2='44' stroke='#b45309' stroke-width='2.6'/><rect x='171.5' y='40.5' width='7' height='7' fill='#b45309'/><text x='191' y='48' font-size='11' font-weight='700' fill='#1e293b'>Brazil</text><line x1='310' y1='44' x2='330' y2='44' stroke='#0f766e' stroke-width='2.6'/><polygon points='320,39 325,44 320,49 315,44' fill='#0f766e'/><text x='336' y='48' font-size='11' font-weight='700' fill='#1e293b'>India</text><line x1='455' y1='44' x2='475' y2='44' stroke='#15803d' stroke-width='2.6' stroke-dasharray='5 3'/><circle cx='465' cy='44' r='4' fill='#15803d'/><text x='481' y='48' font-size='11' font-weight='700' fill='#1e293b'>Kenya</text><line x1='62' y1='292.0' x2='594' y2='292.0' stroke='#334155' stroke-width='1.4'/><text x='54' y='295.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>0%</text><line x1='62' y1='246.8' x2='594' y2='246.8' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='250.3' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>20%</text><line x1='62' y1='201.6' x2='594' y2='201.6' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='205.1' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>40%</text><line x1='62' y1='156.4' x2='594' y2='156.4' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='159.9' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>60%</text><line x1='62' y1='111.2' x2='594' y2='111.2' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='114.7' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>80%</text><line x1='62' y1='66.0' x2='594' y2='66.0' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='69.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>100%</text><line x1='62' y1='66' x2='62' y2='292.0' stroke='#334155' stroke-width='1.4'/><text x='16' y='179.0' text-anchor='middle' font-size='10.5' font-weight='700' fill='#475569' transform='rotate(-90 16 179.0)'>% of households</text><line x1='62.0' y1='66' x2='62.0' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='62.0' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2005</text><line x1='239.3' y1='66' x2='239.3' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='239.3' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2010</text><line x1='416.7' y1='66' x2='416.7' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='416.7' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2015</text><line x1='594.0' y1='66' x2='594.0' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='594.0' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2020</text><polyline points='62.0,156.4 239.3,111.2 416.7,84.1 594.0,72.8' fill='none' stroke='#1d4ed8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='62.0' cy='156.4' r='4.2' fill='#1d4ed8' stroke='#fff' stroke-width='1.3'/><text x='62.0' y='147.4' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1d4ed8'>60%</text><circle cx='239.3' cy='111.2' r='4.2' fill='#1d4ed8' stroke='#fff' stroke-width='1.3'/><text x='239.3' y='102.2' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1d4ed8'>80%</text><circle cx='416.7' cy='84.1' r='4.2' fill='#1d4ed8' stroke='#fff' stroke-width='1.3'/><text x='416.7' y='75.1' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1d4ed8'>92%</text><circle cx='594.0' cy='72.8' r='4.2' fill='#1d4ed8' stroke='#fff' stroke-width='1.3'/><text x='594.0' y='63.8' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1d4ed8'>97%</text><polyline points='62.0,258.1 239.3,212.9 416.7,167.7 594.0,133.8' fill='none' stroke='#b45309' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><rect x='58.0' y='254.1' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><text x='62.0' y='249.1' text-anchor='middle' font-size='9.5' font-weight='700' fill='#b45309'>15%</text><rect x='235.3' y='208.9' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><text x='239.3' y='203.9' text-anchor='middle' font-size='9.5' font-weight='700' fill='#b45309'>35%</text><rect x='412.7' y='163.7' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><text x='416.7' y='158.7' text-anchor='middle' font-size='9.5' font-weight='700' fill='#b45309'>55%</text><rect x='590.0' y='129.8' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><text x='594.0' y='124.8' text-anchor='middle' font-size='9.5' font-weight='700' fill='#b45309'>70%</text><polyline points='62.0,287.5 239.3,273.9 416.7,246.8 594.0,190.3' fill='none' stroke='#0f766e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><polygon points='62.0,282.5 67.0,287.5 62.0,292.5 57.0,287.5' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><text x='77.0' y='271.5' text-anchor='middle' font-size='9.5' font-weight='700' fill='#0f766e'>2%</text><polygon points='239.3,268.9 244.3,273.9 239.3,278.9 234.3,273.9' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><text x='239.3' y='287.9' text-anchor='middle' font-size='9.5' font-weight='700' fill='#0f766e'>8%</text><polygon points='416.7,241.8 421.7,246.8 416.7,251.8 411.7,246.8' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><text x='416.7' y='260.8' text-anchor='middle' font-size='9.5' font-weight='700' fill='#0f766e'>20%</text><polygon points='594.0,185.3 599.0,190.3 594.0,195.3 589.0,190.3' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><text x='594.0' y='181.3' text-anchor='middle' font-size='9.5' font-weight='700' fill='#0f766e'>45%</text><polyline points='62.0,289.7 239.3,269.4 416.7,235.5 594.0,201.6' fill='none' stroke='#15803d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' stroke-dasharray='5 3'/><circle cx='62.0' cy='289.7' r='4.2' fill='#15803d' stroke='#fff' stroke-width='1.3'/><text x='77.0' y='286.0' text-anchor='middle' font-size='9.5' font-weight='700' fill='#15803d'>1%</text><circle cx='239.3' cy='269.4' r='4.2' fill='#15803d' stroke='#fff' stroke-width='1.3'/><text x='239.3' y='260.4' text-anchor='middle' font-size='9.5' font-weight='700' fill='#15803d'>10%</text><circle cx='416.7' cy='235.5' r='4.2' fill='#15803d' stroke='#fff' stroke-width='1.3'/><text x='416.7' y='226.5' text-anchor='middle' font-size='9.5' font-weight='700' fill='#15803d'>25%</text><circle cx='594.0' cy='201.6' r='4.2' fill='#15803d' stroke='#fff' stroke-width='1.3'/><text x='594.0' y='215.6' text-anchor='middle' font-size='9.5' font-weight='700' fill='#15803d'>40%</text></svg>",
     "modelAnswer": "The line graph illustrates the percentage of households with access to the internet in four countries, Norway, Brazil, India, and Kenya, between 2005 and 2020.\n\nOverall, all four countries saw a rise in household internet access over the period, although Norway maintained a clear lead throughout while the other three countries started from a much lower base. In 2005, only Norway had widespread access, at 60%, compared with just 15% in Brazil and 1-2% in India and Kenya.\n\nNorway's internet access grew steadily throughout the period, rising to 80% by 2010 and reaching a near-universal 97% by 2020. Brazil followed a broadly similar upward trajectory, though starting and finishing at consistently lower levels, climbing from 15% in 2005 to 70% in 2020.\n\nIndia and Kenya began the period almost identically, with negligible access in 2005 and only modest growth by 2010. Kenya's access rose slightly faster than India's for the first decade, reaching 25% by 2015 compared with India's 20%, but this pattern reversed in the final five years: India's figure nearly doubled to 45% by 2020, overtaking Kenya, which reached 40% in the same year.\n\nIn summary, while Norway remained far ahead of the other three countries throughout, India recorded the sharpest rate of improvement in the final period, ultimately closing much of the historic access gap with both Brazil and Kenya."
    },
    "task2": {
@@ -1424,14 +1451,14 @@ const UNIQUE_TEST_DATA = {
    "passages": [
     {
      "title": "The Octopus: Intelligence Without a Central Brain",
-     "text": "<h1>The Octopus: Intelligence Without a Central Brain</h1>\n<p><b>A</b>&nbsp; Among the animal kingdom's most puzzling problem-solvers is a creature with no bones, a lifespan often shorter than two years, and a nervous system that barely resembles that of any other intelligent species. The octopus can navigate mazes, recognise individual human faces, unscrew jar lids from the inside, and appears capable of a kind of observational learning, yet it achieves all this without anything resembling the centralised, densely folded brain found in primates, dolphins, or even crows. Understanding how is forcing biologists to reconsider what intelligence actually requires, and whether a single, centralised brain is really a prerequisite for the kind of flexible problem-solving once assumed to be the preserve of vertebrates alone.</p>\n<p><b>B</b>&nbsp; The most striking anomaly lies in the distribution of the octopus's neurons. Roughly two-thirds of its five hundred million neurons are not located in the central brain at all, but distributed along the length of its eight arms, each of which contains a substantial cluster of nerve cells capable of processing information with only loose oversight from the centre. In effect, an octopus's arms behave less like the limbs of a puppet controlled entirely from above and more like semi-autonomous agents that can sense, decide, and act with a considerable degree of independence.</p>\n<p><b>C</b>&nbsp; This decentralised arrangement has been demonstrated in striking experiments. A severed octopus arm, disconnected from the central brain entirely, will still recoil from a painful stimulus and can even continue reaching toward a food reward for some time, behaviour that would be impossible for a severed human limb, which has no local capacity for decision-making once cut off from the spinal cord. Researchers studying intact animals have found that arms sometimes appear to explore a crevice or manipulate an object seemingly independently of what the rest of the animal, including its eyes, is attending to at that moment.</p>\n<p><b>D</b>&nbsp; The octopus's skin adds a further layer of decentralised processing. Specialised pigment cells called chromatophores allow the animal to change colour and pattern within a fraction of a second, blending almost seamlessly into surrounding rock, sand, or coral. Remarkably, the skin itself contains light-sensitive proteins similar to those found in eyes, leading some researchers to suggest that an octopus may be able to detect changes in ambient light directly through its skin, quite apart from the visual information gathered by its actual eyes.</p>\n<p><b>E</b>&nbsp; This distributed anatomy has not prevented octopuses from displaying behaviour that looks unmistakably intelligent by conventional standards. Captive individuals have repeatedly been observed unscrewing the lids of jars to reach food sealed inside, squeezing their soft, boneless bodies through gaps barely wider than their eyeballs to escape enclosures, and in a few well-documented aquarium cases, appearing to recognise and behave differently toward specific human keepers who had treated them well or poorly in the past, at times even directing jets of water at keepers they seemed to particularly dislike.</p>\n<p><b>F</b>&nbsp; What makes this intelligence particularly puzzling is the octopus's short and solitary life history. Most species live for only one or two years, and in the vast majority of species the mother dies shortly after her eggs hatch, meaning young octopuses never encounter a parent from whom they might learn survival skills. Other famously intelligent animals, chimpanzees, elephants, and crows among them, tend to live for decades in social groups, acquiring much of their behavioural sophistication gradually through observation of relatives. An octopus, by contrast, must apparently arrive at hatching already equipped with most of the cognitive tools it will ever need, hatching directly into open water with no parent nearby to guide it through the dangers of its first weeks of life.</p>\n<p><b>G</b>&nbsp; Taken together, these findings suggest that sophisticated problem-solving does not require a single, centralised seat of intelligence, nor does it require the extended social learning that produces intelligence in many vertebrates. The octopus appears to have arrived at cognitive sophistication by an entirely different evolutionary route from the one that produced primate or corvid intelligence, a reminder that the underlying biological architecture of a mind can vary far more radically than the impressive behaviour it ultimately produces, and that nature appears to have discovered more than one workable blueprint for producing a capable mind.</p>",
+     "text": "<h1>The Octopus: Intelligence Without a Central Brain</h1>\n<p><b>A</b>&nbsp; Among the animal kingdom's most puzzling problem-solvers is a creature with no bones, a lifespan often shorter than two years, and a nervous system that barely resembles that of any other intelligent species. The octopus can navigate mazes, recognise individual human faces, unscrew jar lids from the inside, and appears capable of a kind of observational learning, yet it achieves all this without anything resembling the centralised, densely folded brain found in primates, dolphins, or even crows. Understanding how is forcing biologists to reconsider what intelligence actually requires, and whether a single, centralised brain is really a prerequisite for the kind of flexible problem-solving once assumed to be the preserve of vertebrates alone.</p>\n<p><b>B</b>&nbsp; The most striking anomaly lies in the distribution of the octopus's neurons. Roughly two-thirds of its five hundred million neurons are not located in the central brain at all, but distributed along the length of its eight arms, each of which contains a substantial cluster of nerve cells capable of processing information with only loose oversight from the centre. In effect, an octopus's arms behave less like the limbs of a puppet controlled entirely from above and more like semi-autonomous agents that can sense, decide, and act with a considerable degree of independence.</p>\n<p><b>C</b>&nbsp; This decentralised arrangement has been demonstrated in striking experiments. A severed octopus arm, disconnected from the central brain entirely, will still recoil from a painful stimulus and can even continue reaching toward a food reward for some time, behaviour that would be impossible for a severed human limb, which has no local capacity for decision-making once cut off from the spinal cord. Researchers studying intact animals have found that arms sometimes appear to explore a crevice or manipulate an object seemingly independently of what the rest of the animal, including its eyes, is attending to at that moment.</p>\n<p><b>D</b>&nbsp; The octopus's skin adds a further layer of decentralised processing. Specialised pigment cells called chromatophores allow the animal to change colour and pattern within a fraction of a second, blending almost seamlessly into surrounding rock, sand, or coral. Remarkably, the skin itself contains light-sensitive proteins similar to those found in eyes, leading some researchers to suggest that an octopus may be able to detect changes in ambient light directly through its skin, quite apart from the visual information gathered by its actual eyes.</p>\n<p><b>E</b>&nbsp; This distributed anatomy has not prevented octopuses from displaying behaviour that looks unmistakably intelligent by conventional standards. Captive individuals have repeatedly been observed unscrewing the lids of jars to reach food sealed inside, squeezing their soft, boneless bodies through gaps barely wider than their eyeballs to escape enclosures, and in a few well-documented aquarium cases, appearing to recognise and behave differently toward specific human keepers who had treated them well or poorly in the past, at times even directing jets of water at keepers they seemed to particularly dislike.</p>\n<p><b>F</b>&nbsp; What makes this intelligence particularly puzzling is the octopus's short and solitary life history. Most species live for only one or two years, and in the vast majority of species the mother dies shortly after her eggs hatch, meaning young octopuses never encounter a parent from whom they might learn survival skills. Other famously intelligent animals, chimpanzees, elephants, and crows among them, tend to live for decades in social groups, acquiring much of their behavioural sophistication gradually through observation of relatives. An octopus, by contrast, must apparently arrive at hatching already equipped with most of the cognitive tools it will ever need, hatching directly into open water with no parent nearby to guide it through the dangers of its first weeks of life.</p>\n<p><b>G</b>&nbsp; Taken together, these findings suggest that complex problem-solving does not require a single, centralised seat of intelligence, nor does it require the extended social learning that produces intelligence in many vertebrates. The octopus appears to have arrived at cognitive sophistication by an entirely different evolutionary route from the one that produced primate or corvid intelligence, a reminder that the underlying biological architecture of a mind can vary far more radically than the impressive behaviour it ultimately produces, and that nature appears to have discovered more than one workable blueprint for producing a capable mind.</p>",
      "questions": [
       {
        "num": 1,
        "type": "HEADING",
        "text": "Paragraph A",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>ii.&nbsp; A skin that may sense light independently of the eyes<br/>iii.&nbsp; Why intelligence without long life or social learning is puzzling<br/>iv.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>v.&nbsp; Neurons distributed far beyond the central brain<br/>vi.&nbsp; Evidence that isolated limbs can act without central instruction<br/>vii.&nbsp; A different evolutionary path to a capable mind<br/>viii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>ix.&nbsp; Efforts to breed longer-lived octopuses in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Evidence that isolated limbs can act without central instruction<br/>ii.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>iii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>iv.&nbsp; A different evolutionary path to a capable mind<br/>v.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>vi.&nbsp; A skin that may sense light independently of the eyes<br/>vii.&nbsp; Neurons distributed far beyond the central brain<br/>viii.&nbsp; Efforts to breed longer-lived octopuses in captivity<br/>ix.&nbsp; Why intelligence without long life or social learning is puzzling",
        "options": [
         "i",
         "ii",
@@ -1449,7 +1476,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph B",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>ii.&nbsp; A skin that may sense light independently of the eyes<br/>iii.&nbsp; Why intelligence without long life or social learning is puzzling<br/>iv.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>v.&nbsp; Neurons distributed far beyond the central brain<br/>vi.&nbsp; Evidence that isolated limbs can act without central instruction<br/>vii.&nbsp; A different evolutionary path to a capable mind<br/>viii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>ix.&nbsp; Efforts to breed longer-lived octopuses in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Evidence that isolated limbs can act without central instruction<br/>ii.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>iii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>iv.&nbsp; A different evolutionary path to a capable mind<br/>v.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>vi.&nbsp; A skin that may sense light independently of the eyes<br/>vii.&nbsp; Neurons distributed far beyond the central brain<br/>viii.&nbsp; Efforts to breed longer-lived octopuses in captivity<br/>ix.&nbsp; Why intelligence without long life or social learning is puzzling",
        "options": [
         "i",
         "ii",
@@ -1467,7 +1494,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph C",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>ii.&nbsp; A skin that may sense light independently of the eyes<br/>iii.&nbsp; Why intelligence without long life or social learning is puzzling<br/>iv.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>v.&nbsp; Neurons distributed far beyond the central brain<br/>vi.&nbsp; Evidence that isolated limbs can act without central instruction<br/>vii.&nbsp; A different evolutionary path to a capable mind<br/>viii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>ix.&nbsp; Efforts to breed longer-lived octopuses in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Evidence that isolated limbs can act without central instruction<br/>ii.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>iii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>iv.&nbsp; A different evolutionary path to a capable mind<br/>v.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>vi.&nbsp; A skin that may sense light independently of the eyes<br/>vii.&nbsp; Neurons distributed far beyond the central brain<br/>viii.&nbsp; Efforts to breed longer-lived octopuses in captivity<br/>ix.&nbsp; Why intelligence without long life or social learning is puzzling",
        "options": [
         "i",
         "ii",
@@ -1485,7 +1512,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph D",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>ii.&nbsp; A skin that may sense light independently of the eyes<br/>iii.&nbsp; Why intelligence without long life or social learning is puzzling<br/>iv.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>v.&nbsp; Neurons distributed far beyond the central brain<br/>vi.&nbsp; Evidence that isolated limbs can act without central instruction<br/>vii.&nbsp; A different evolutionary path to a capable mind<br/>viii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>ix.&nbsp; Efforts to breed longer-lived octopuses in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Evidence that isolated limbs can act without central instruction<br/>ii.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>iii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>iv.&nbsp; A different evolutionary path to a capable mind<br/>v.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>vi.&nbsp; A skin that may sense light independently of the eyes<br/>vii.&nbsp; Neurons distributed far beyond the central brain<br/>viii.&nbsp; Efforts to breed longer-lived octopuses in captivity<br/>ix.&nbsp; Why intelligence without long life or social learning is puzzling",
        "options": [
         "i",
         "ii",
@@ -1503,7 +1530,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph E",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>ii.&nbsp; A skin that may sense light independently of the eyes<br/>iii.&nbsp; Why intelligence without long life or social learning is puzzling<br/>iv.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>v.&nbsp; Neurons distributed far beyond the central brain<br/>vi.&nbsp; Evidence that isolated limbs can act without central instruction<br/>vii.&nbsp; A different evolutionary path to a capable mind<br/>viii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>ix.&nbsp; Efforts to breed longer-lived octopuses in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Evidence that isolated limbs can act without central instruction<br/>ii.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>iii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>iv.&nbsp; A different evolutionary path to a capable mind<br/>v.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>vi.&nbsp; A skin that may sense light independently of the eyes<br/>vii.&nbsp; Neurons distributed far beyond the central brain<br/>viii.&nbsp; Efforts to breed longer-lived octopuses in captivity<br/>ix.&nbsp; Why intelligence without long life or social learning is puzzling",
        "options": [
         "i",
         "ii",
@@ -1521,7 +1548,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph F",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>ii.&nbsp; A skin that may sense light independently of the eyes<br/>iii.&nbsp; Why intelligence without long life or social learning is puzzling<br/>iv.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>v.&nbsp; Neurons distributed far beyond the central brain<br/>vi.&nbsp; Evidence that isolated limbs can act without central instruction<br/>vii.&nbsp; A different evolutionary path to a capable mind<br/>viii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>ix.&nbsp; Efforts to breed longer-lived octopuses in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Evidence that isolated limbs can act without central instruction<br/>ii.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>iii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>iv.&nbsp; A different evolutionary path to a capable mind<br/>v.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>vi.&nbsp; A skin that may sense light independently of the eyes<br/>vii.&nbsp; Neurons distributed far beyond the central brain<br/>viii.&nbsp; Efforts to breed longer-lived octopuses in captivity<br/>ix.&nbsp; Why intelligence without long life or social learning is puzzling",
        "options": [
         "i",
         "ii",
@@ -1539,7 +1566,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph G",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>ii.&nbsp; A skin that may sense light independently of the eyes<br/>iii.&nbsp; Why intelligence without long life or social learning is puzzling<br/>iv.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>v.&nbsp; Neurons distributed far beyond the central brain<br/>vi.&nbsp; Evidence that isolated limbs can act without central instruction<br/>vii.&nbsp; A different evolutionary path to a capable mind<br/>viii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>ix.&nbsp; Efforts to breed longer-lived octopuses in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Evidence that isolated limbs can act without central instruction<br/>ii.&nbsp; Behaviour that would be impossible without genuine problem-solving ability<br/>iii.&nbsp; Comparing octopus intelligence with that of dolphins<br/>iv.&nbsp; A different evolutionary path to a capable mind<br/>v.&nbsp; A creature that undermines assumptions about what intelligence requires<br/>vi.&nbsp; A skin that may sense light independently of the eyes<br/>vii.&nbsp; Neurons distributed far beyond the central brain<br/>viii.&nbsp; Efforts to breed longer-lived octopuses in captivity<br/>ix.&nbsp; Why intelligence without long life or social learning is puzzling",
        "options": [
         "i",
         "ii",
@@ -1586,9 +1613,10 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 11,
        "type": "FILL",
-       "text": "Chromatophores allow an octopus to change colour and pattern within a fraction of a _________.",
+       "text": "Specialised skin cells called chromatophores let an octopus shift hue almost instantaneously, in under a _________.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+       "options": []
       },
       {
        "num": 12,
@@ -1652,7 +1680,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 16,
        "type": "TFNG",
-       "text": "The Rana Plaza factory collapse occurred in Vietnam.",
+       "text": "Over eleven hundred garment workers died in the 2013 Rana Plaza factory collapse in Bangladesh.",
        "location": "Passage 2",
        "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -1664,7 +1692,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 17,
        "type": "TFNG",
-       "text": "All fast fashion retailers have consistently enforced the safety agreements signed after the Rana Plaza collapse.",
+       "text": "Most fast fashion companies have moved their factories out of Bangladesh since the 2013 Rana Plaza disaster.",
        "location": "Passage 2",
        "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -1688,9 +1716,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 19,
        "type": "ENDINGS",
-       "text": "Low prices in fast fashion are achieved primarily by minimising",
+       "text": "Fast fashion's ability to sell garments at remarkably low real prices",
        "location": "Passage 2",
-       "instruction": "Questions 19-20<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; labour costs in the countries where the clothes are manufactured<br/>B.&nbsp; in landfill or incinerated rather than recycled<br/>C.&nbsp; the price of raw cotton on international markets<br/>D.&nbsp; government subsidies for textile exporters<br/>E.&nbsp; the cost of retail packaging and store displays<br/>F.&nbsp; international shipping and customs fees",
+       "instruction": "Questions 19-20<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; has shrunk from several months to only a few days.<br/>B.&nbsp; is frequently cited as proof that safety agreements work everywhere.<br/>C.&nbsp; tends to concentrate among the highest-paid retail managers.<br/>D.&nbsp; relies heavily on keeping manufacturing wages low in producer nations.<br/>E.&nbsp; has eliminated consumer demand for second-hand resale platforms.<br/>F.&nbsp; often concludes in landfill or incineration because blended fabrics are hard to separate.",
        "options": [
         "A",
         "B",
@@ -1703,9 +1731,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 20,
        "type": "ENDINGS",
-       "text": "The vast majority of discarded fast fashion clothing ends up",
+       "text": "The overwhelming majority of thrown-away fast fashion garments",
        "location": "Passage 2",
-       "instruction": "Questions 19-20<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; labour costs in the countries where the clothes are manufactured<br/>B.&nbsp; in landfill or incinerated rather than recycled<br/>C.&nbsp; the price of raw cotton on international markets<br/>D.&nbsp; government subsidies for textile exporters<br/>E.&nbsp; the cost of retail packaging and store displays<br/>F.&nbsp; international shipping and customs fees",
+       "instruction": "Questions 19-20<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; has shrunk from several months to only a few days.<br/>B.&nbsp; is frequently cited as proof that safety agreements work everywhere.<br/>C.&nbsp; tends to concentrate among the highest-paid retail managers.<br/>D.&nbsp; relies heavily on keeping manufacturing wages low in producer nations.<br/>E.&nbsp; has eliminated consumer demand for second-hand resale platforms.<br/>F.&nbsp; often concludes in landfill or incineration because blended fabrics are hard to separate.",
        "options": [
         "A",
         "B",
@@ -1725,16 +1753,18 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 22,
        "type": "FILL",
-       "text": "Smartphone apps have made buying and reselling used clothing far more _________.",
+       "text": "Digital resale platforms have made trading pre-owned garments vastly more _________ for everyday buyers and sellers.",
        "location": "Passage 2",
-       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+       "options": []
       },
       {
        "num": 23,
        "type": "FILL",
-       "text": "A growing segment of shoppers now seeks out brands that emphasise durability and ethical manufacturing, sometimes described as _________ fashion.",
+       "text": "A modest but expanding share of buyers now favours durable, ethically made clothing often labelled _________ fashion.",
        "location": "Passage 2",
-       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+       "options": []
       },
       {
        "num": 24,
@@ -1765,14 +1795,14 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 26,
        "type": "MCQ",
-       "text": "What does the passage suggest about the future of consumer attitudes toward fast fashion?",
+       "text": "What does the passage suggest about changing consumer attitudes toward fast fashion?",
        "location": "Passage 2",
        "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
        "options": [
-        "A. Fast fashion will be completely replaced by second-hand clothing within a decade.",
-        "B. Consumer attitudes have already fully shifted toward sustainability.",
-        "C. Second-hand marketplaces will soon be banned.",
-        "D. It is currently difficult to determine whether the shift is a lasting mainstream change."
+        "A. Second-hand clothing will largely replace new garments within ten years.",
+        "B. Most mainstream shoppers now prioritise durability over low prices.",
+        "C. Global garment output has started falling as resale apps expand.",
+        "D. It remains unclear whether ethical buying is becoming mainstream."
        ]
       }
      ]
@@ -1868,37 +1898,41 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 34,
        "type": "FILL",
-       "text": "Short naps as brief as _________ minutes have been shown to produce temporary improvements in alertness.",
+       "text": "Brief tactical naps lasting only _________ minutes can temporarily restore alertness and reaction speed.",
        "location": "Passage 3",
-       "instruction": "Questions 34-35<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-35<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 35,
        "type": "FILL",
-       "text": "Some airlines permit pilots to take supervised \"controlled rest\" naps provided at least one pilot remains awake and at the _________ at all times.",
+       "text": "Controlled-rest naps in the cockpit are allowed only when another pilot stays alert at the _________ throughout.",
        "location": "Passage 3",
-       "instruction": "Questions 34-35<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-35<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 36,
        "type": "MATCHING_FEATURES",
-       "text": "Mandatory rest periods are calculated according to the time of day a shift begins.",
+       "text": "Are required to take rest intervals scaled to the departure hour of a flight.",
        "location": "Passage 3",
-       "instruction": "Questions 36-37<br/>Look at the following statements and the list of professions below.<br/>Match each statement with the correct profession, A or B.<br/><br/><b>List of Professions</b><br/>A.&nbsp; Junior doctors<br/>B.&nbsp; Airline pilots",
+       "instruction": "Questions 36-37<br/>Look at the following statements and the list of medical and aviation groups below.<br/>Match each statement with the correct medical and aviation group, <b>A-C</b>.<br/><br/><b>List of Medical And Aviation Groups</b><br/>A.&nbsp; Junior doctors<br/>B.&nbsp; Airline pilots<br/>C.&nbsp; Senior physicians",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 37,
        "type": "MATCHING_FEATURES",
-       "text": "Continuous duty is capped at somewhere between sixteen and twenty-four hours.",
+       "text": "Warning that shorter hospital shifts multiply handovers and may cause patient information to be missed.",
        "location": "Passage 3",
-       "instruction": "Questions 36-37<br/>Look at the following statements and the list of professions below.<br/>Match each statement with the correct profession, A or B.<br/><br/><b>List of Professions</b><br/>A.&nbsp; Junior doctors<br/>B.&nbsp; Airline pilots",
+       "instruction": "Questions 36-37<br/>Look at the following statements and the list of medical and aviation groups below.<br/>Match each statement with the correct medical and aviation group, <b>A-C</b>.<br/><br/><b>List of Medical And Aviation Groups</b><br/>A.&nbsp; Junior doctors<br/>B.&nbsp; Airline pilots<br/>C.&nbsp; Senior physicians",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
@@ -1947,7 +1981,7 @@ const UNIQUE_TEST_DATA = {
   "writing": {
    "task1": {
     "prompt": "The bar chart below shows the average number of hours per week that men and women spent on domestic chores in three countries in 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
-    "image": "<img src=\"images/writing_unique3_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Chart\" />",
+    "image": "<svg viewBox='0 0 620 345' style='width:100%;height:auto;display:block;background:#fff;border:1px solid #cbd5e1;border-radius:10px;font-family:Inter,Arial,sans-serif;' role='img' aria-label='Average weekly hours spent on domestic chores by gender in UK, Japan, and Sweden in 2000 and 2020'><rect x='0' y='0' width='620' height='345' rx='10' fill='#ffffff'/><text x='310' y='24' text-anchor='middle' font-size='13.5' font-weight='800' fill='#0f172a'>Average Weekly Hours on Domestic Chores (2000 vs 2020)</text><rect x='232' y='38' width='12' height='12' rx='2' fill='#1e3a8a'/><text x='249' y='48' font-size='11' font-weight='700' fill='#1e293b'>Men</text><rect x='314' y='38' width='12' height='12' rx='2' fill='#d97706'/><text x='331' y='48' font-size='11' font-weight='700' fill='#1e293b'>Women</text><line x1='54' y1='291.0' x2='596' y2='291.0' stroke='#334155' stroke-width='1.4'/><text x='46' y='294.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>0h</text><line x1='54' y1='253.5' x2='596' y2='253.5' stroke='#e2e8f0' stroke-width='1'/><text x='46' y='257.0' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>4h</text><line x1='54' y1='216.0' x2='596' y2='216.0' stroke='#e2e8f0' stroke-width='1'/><text x='46' y='219.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>8h</text><line x1='54' y1='178.5' x2='596' y2='178.5' stroke='#e2e8f0' stroke-width='1'/><text x='46' y='182.0' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>12h</text><line x1='54' y1='141.0' x2='596' y2='141.0' stroke='#e2e8f0' stroke-width='1'/><text x='46' y='144.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>16h</text><line x1='54' y1='103.5' x2='596' y2='103.5' stroke='#e2e8f0' stroke-width='1'/><text x='46' y='107.0' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>20h</text><line x1='54' y1='66.0' x2='596' y2='66.0' stroke='#e2e8f0' stroke-width='1'/><text x='46' y='69.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>24h</text><line x1='54' y1='66' x2='54' y2='291' stroke='#334155' stroke-width='1.4'/><text x='16' y='178.5' text-anchor='middle' font-size='10.5' font-weight='700' fill='#475569' transform='rotate(-90 16 178.5)'>Hours per week</text><rect x='72.7' y='234.8' width='24' height='56.3' rx='3' fill='#1e3a8a'/><text x='84.7' y='229.8' text-anchor='middle' font-size='10' font-weight='800' fill='#1e3a8a'>6h</text><rect x='101.7' y='141.0' width='24' height='150.0' rx='3' fill='#d97706'/><text x='113.7' y='136.0' text-anchor='middle' font-size='10' font-weight='800' fill='#b45309'>16h</text><text x='99.2' y='308' text-anchor='middle' font-size='10.5' font-weight='700' fill='#1e293b'>UK 2000</text><rect x='163.0' y='197.3' width='24' height='93.8' rx='3' fill='#1e3a8a'/><text x='175.0' y='192.3' text-anchor='middle' font-size='10' font-weight='800' fill='#1e3a8a'>10h</text><rect x='192.0' y='169.1' width='24' height='121.9' rx='3' fill='#d97706'/><text x='204.0' y='164.1' text-anchor='middle' font-size='10' font-weight='800' fill='#b45309'>13h</text><text x='189.5' y='308' text-anchor='middle' font-size='10.5' font-weight='700' fill='#1e293b'>UK 2020</text><rect x='253.3' y='272.3' width='24' height='18.8' rx='3' fill='#1e3a8a'/><text x='265.3' y='267.3' text-anchor='middle' font-size='10' font-weight='800' fill='#1e3a8a'>2h</text><rect x='282.3' y='103.5' width='24' height='187.5' rx='3' fill='#d97706'/><text x='294.3' y='98.5' text-anchor='middle' font-size='10' font-weight='800' fill='#b45309'>20h</text><text x='279.8' y='308' text-anchor='middle' font-size='10.5' font-weight='700' fill='#1e293b'>Japan 2000</text><rect x='343.7' y='253.5' width='24' height='37.5' rx='3' fill='#1e3a8a'/><text x='355.7' y='248.5' text-anchor='middle' font-size='10' font-weight='800' fill='#1e3a8a'>4h</text><rect x='372.7' y='131.6' width='24' height='159.4' rx='3' fill='#d97706'/><text x='384.7' y='126.6' text-anchor='middle' font-size='10' font-weight='800' fill='#b45309'>17h</text><text x='370.2' y='308' text-anchor='middle' font-size='10.5' font-weight='700' fill='#1e293b'>Japan 2020</text><rect x='434.0' y='206.6' width='24' height='84.4' rx='3' fill='#1e3a8a'/><text x='446.0' y='201.6' text-anchor='middle' font-size='10' font-weight='800' fill='#1e3a8a'>9h</text><rect x='463.0' y='159.8' width='24' height='131.3' rx='3' fill='#d97706'/><text x='475.0' y='154.8' text-anchor='middle' font-size='10' font-weight='800' fill='#b45309'>14h</text><text x='460.5' y='308' text-anchor='middle' font-size='10.5' font-weight='700' fill='#1e293b'>Sweden 2000</text><rect x='524.3' y='178.5' width='24' height='112.5' rx='3' fill='#1e3a8a'/><text x='536.3' y='173.5' text-anchor='middle' font-size='10' font-weight='800' fill='#1e3a8a'>12h</text><rect x='553.3' y='169.1' width='24' height='121.9' rx='3' fill='#d97706'/><text x='565.3' y='164.1' text-anchor='middle' font-size='10' font-weight='800' fill='#b45309'>13h</text><text x='550.8' y='308' text-anchor='middle' font-size='10.5' font-weight='700' fill='#1e293b'>Sweden 2020</text></svg>",
     "modelAnswer": "The bar chart illustrates the average number of hours per week that men and women spent on domestic chores in the UK, Japan, and Sweden in 2000 and 2020.\n\nOverall, women consistently did more housework than men in all three countries across both years, although the size of this gap narrowed considerably by 2020, particularly in the UK and Sweden.\n\nIn the UK, men's weekly hours on chores rose from 6 in 2000 to 10 in 2020, while women's fell from 16 to 13, narrowing the gap from 10 hours to just 3 hours. Sweden showed a broadly similar pattern, with men's hours rising from 9 to 12 and women's easing slightly from 14 to 13, leaving the smallest gender gap of the three countries by 2020, at only one hour.\n\nJapan displayed by far the largest and most persistent gap. In 2000, Japanese women spent 20 hours a week on chores compared with just 2 hours for men, a gap of 18 hours. Although this narrowed somewhat by 2020, with men's hours rising to 4 and women's falling to 17, a substantial 13-hour gap remained, far exceeding the gap recorded in either the UK or Sweden in the same year.\n\nIn summary, while all three countries moved toward a more even division of domestic labour between 2000 and 2020, Japan retained a markedly larger gender gap than the UK or Sweden throughout."
    },
    "task2": {
@@ -1970,7 +2004,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph A",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Farming practices that predate human agriculture<br/>ii.&nbsp; A building material that outlasts many human structures<br/>iii.&nbsp; A cooling system that requires no external power source<br/>iv.&nbsp; Complex structures without any single directing mind<br/>v.&nbsp; Human engineers borrowing solutions from nature<br/>vi.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vii.&nbsp; Lessons for understanding decentralised systems in general<br/>viii.&nbsp; Termite species that have gone extinct<br/>ix.&nbsp; Comparing termite and ant colony structures",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cooling system that requires no external power source<br/>ii.&nbsp; Human engineers borrowing solutions from nature<br/>iii.&nbsp; Farming practices that predate human agriculture<br/>iv.&nbsp; Termite species that have gone extinct<br/>v.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vi.&nbsp; A building material that outlasts many human structures<br/>vii.&nbsp; Comparing termite and ant colony structures<br/>viii.&nbsp; Complex structures without any single directing mind<br/>ix.&nbsp; Lessons for understanding decentralised systems in general",
        "options": [
         "i",
         "ii",
@@ -1988,7 +2022,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph B",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Farming practices that predate human agriculture<br/>ii.&nbsp; A building material that outlasts many human structures<br/>iii.&nbsp; A cooling system that requires no external power source<br/>iv.&nbsp; Complex structures without any single directing mind<br/>v.&nbsp; Human engineers borrowing solutions from nature<br/>vi.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vii.&nbsp; Lessons for understanding decentralised systems in general<br/>viii.&nbsp; Termite species that have gone extinct<br/>ix.&nbsp; Comparing termite and ant colony structures",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cooling system that requires no external power source<br/>ii.&nbsp; Human engineers borrowing solutions from nature<br/>iii.&nbsp; Farming practices that predate human agriculture<br/>iv.&nbsp; Termite species that have gone extinct<br/>v.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vi.&nbsp; A building material that outlasts many human structures<br/>vii.&nbsp; Comparing termite and ant colony structures<br/>viii.&nbsp; Complex structures without any single directing mind<br/>ix.&nbsp; Lessons for understanding decentralised systems in general",
        "options": [
         "i",
         "ii",
@@ -2006,7 +2040,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph C",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Farming practices that predate human agriculture<br/>ii.&nbsp; A building material that outlasts many human structures<br/>iii.&nbsp; A cooling system that requires no external power source<br/>iv.&nbsp; Complex structures without any single directing mind<br/>v.&nbsp; Human engineers borrowing solutions from nature<br/>vi.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vii.&nbsp; Lessons for understanding decentralised systems in general<br/>viii.&nbsp; Termite species that have gone extinct<br/>ix.&nbsp; Comparing termite and ant colony structures",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cooling system that requires no external power source<br/>ii.&nbsp; Human engineers borrowing solutions from nature<br/>iii.&nbsp; Farming practices that predate human agriculture<br/>iv.&nbsp; Termite species that have gone extinct<br/>v.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vi.&nbsp; A building material that outlasts many human structures<br/>vii.&nbsp; Comparing termite and ant colony structures<br/>viii.&nbsp; Complex structures without any single directing mind<br/>ix.&nbsp; Lessons for understanding decentralised systems in general",
        "options": [
         "i",
         "ii",
@@ -2024,7 +2058,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph D",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Farming practices that predate human agriculture<br/>ii.&nbsp; A building material that outlasts many human structures<br/>iii.&nbsp; A cooling system that requires no external power source<br/>iv.&nbsp; Complex structures without any single directing mind<br/>v.&nbsp; Human engineers borrowing solutions from nature<br/>vi.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vii.&nbsp; Lessons for understanding decentralised systems in general<br/>viii.&nbsp; Termite species that have gone extinct<br/>ix.&nbsp; Comparing termite and ant colony structures",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cooling system that requires no external power source<br/>ii.&nbsp; Human engineers borrowing solutions from nature<br/>iii.&nbsp; Farming practices that predate human agriculture<br/>iv.&nbsp; Termite species that have gone extinct<br/>v.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vi.&nbsp; A building material that outlasts many human structures<br/>vii.&nbsp; Comparing termite and ant colony structures<br/>viii.&nbsp; Complex structures without any single directing mind<br/>ix.&nbsp; Lessons for understanding decentralised systems in general",
        "options": [
         "i",
         "ii",
@@ -2042,7 +2076,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph E",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Farming practices that predate human agriculture<br/>ii.&nbsp; A building material that outlasts many human structures<br/>iii.&nbsp; A cooling system that requires no external power source<br/>iv.&nbsp; Complex structures without any single directing mind<br/>v.&nbsp; Human engineers borrowing solutions from nature<br/>vi.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vii.&nbsp; Lessons for understanding decentralised systems in general<br/>viii.&nbsp; Termite species that have gone extinct<br/>ix.&nbsp; Comparing termite and ant colony structures",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cooling system that requires no external power source<br/>ii.&nbsp; Human engineers borrowing solutions from nature<br/>iii.&nbsp; Farming practices that predate human agriculture<br/>iv.&nbsp; Termite species that have gone extinct<br/>v.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vi.&nbsp; A building material that outlasts many human structures<br/>vii.&nbsp; Comparing termite and ant colony structures<br/>viii.&nbsp; Complex structures without any single directing mind<br/>ix.&nbsp; Lessons for understanding decentralised systems in general",
        "options": [
         "i",
         "ii",
@@ -2060,7 +2094,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph F",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Farming practices that predate human agriculture<br/>ii.&nbsp; A building material that outlasts many human structures<br/>iii.&nbsp; A cooling system that requires no external power source<br/>iv.&nbsp; Complex structures without any single directing mind<br/>v.&nbsp; Human engineers borrowing solutions from nature<br/>vi.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vii.&nbsp; Lessons for understanding decentralised systems in general<br/>viii.&nbsp; Termite species that have gone extinct<br/>ix.&nbsp; Comparing termite and ant colony structures",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cooling system that requires no external power source<br/>ii.&nbsp; Human engineers borrowing solutions from nature<br/>iii.&nbsp; Farming practices that predate human agriculture<br/>iv.&nbsp; Termite species that have gone extinct<br/>v.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vi.&nbsp; A building material that outlasts many human structures<br/>vii.&nbsp; Comparing termite and ant colony structures<br/>viii.&nbsp; Complex structures without any single directing mind<br/>ix.&nbsp; Lessons for understanding decentralised systems in general",
        "options": [
         "i",
         "ii",
@@ -2078,7 +2112,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph G",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Farming practices that predate human agriculture<br/>ii.&nbsp; A building material that outlasts many human structures<br/>iii.&nbsp; A cooling system that requires no external power source<br/>iv.&nbsp; Complex structures without any single directing mind<br/>v.&nbsp; Human engineers borrowing solutions from nature<br/>vi.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vii.&nbsp; Lessons for understanding decentralised systems in general<br/>viii.&nbsp; Termite species that have gone extinct<br/>ix.&nbsp; Comparing termite and ant colony structures",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A cooling system that requires no external power source<br/>ii.&nbsp; Human engineers borrowing solutions from nature<br/>iii.&nbsp; Farming practices that predate human agriculture<br/>iv.&nbsp; Termite species that have gone extinct<br/>v.&nbsp; A scale of construction remarkable relative to the builder's size<br/>vi.&nbsp; A building material that outlasts many human structures<br/>vii.&nbsp; Comparing termite and ant colony structures<br/>viii.&nbsp; Complex structures without any single directing mind<br/>ix.&nbsp; Lessons for understanding decentralised systems in general",
        "options": [
         "i",
         "ii",
@@ -2136,10 +2170,10 @@ const UNIQUE_TEST_DATA = {
        "location": "Passage 1",
        "instruction": "Question 12<br/>Choose the correct letter, A, B, C or D.",
        "options": [
-        "A. A queen termite issues instructions to all workers.",
-        "B. Termites follow a shared mental blueprint of the mound.",
-        "C. Termites respond to chemical cues left by earlier deposits, a process called stigmergy.",
-        "D. Termites communicate directly through sound signals."
+        "A. A queen termite broadcasts architectural orders to builders.",
+        "B. Individual workers follow a shared inherited visual map.",
+        "C. Builders respond to chemical traces left by prior deposits.",
+        "D. Scouts signal exact wall heights using acoustic vibrations."
        ]
       },
       {
@@ -2191,7 +2225,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 16,
        "type": "TFNG",
-       "text": "A language with a large number of speakers is always safe from decline.",
+       "text": "A language spoken by hundreds of thousands of people can still decline sharply within one or two generations.",
        "location": "Passage 2",
        "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -2227,9 +2261,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 19,
        "type": "ENDINGS",
-       "text": "By some counts, nearly half of the world's languages are likely to",
+       "text": "According to some linguistic estimates, roughly half of the languages spoken today",
        "location": "Passage 2",
-       "instruction": "Questions 19-20<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; fall out of use by the end of this century<br/>B.&nbsp; diminish sharply as families move to cities<br/>C.&nbsp; be officially banned by national governments<br/>D.&nbsp; increase in use due to internet access<br/>E.&nbsp; remain exactly as widely spoken as before<br/>F.&nbsp; be studied more closely by linguists",
+       "instruction": "Questions 19-20<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; have vanished within the past two decades.<br/>B.&nbsp; benefit from the exact state backing seen in Hebrew.<br/>C.&nbsp; could drop out of active use before 2100.<br/>D.&nbsp; depend solely on written dictionaries to survive.<br/>E.&nbsp; shrink dramatically once families relocate to urban centres.<br/>F.&nbsp; always expand rapidly when total speaker numbers exceed ten thousand.",
        "options": [
         "A",
         "B",
@@ -2242,9 +2276,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 20,
        "type": "ENDINGS",
-       "text": "As younger generations move to cities, opportunities to use a smaller language in daily life",
+       "text": "Daily chances to speak a minority tongue in ordinary settings",
        "location": "Passage 2",
-       "instruction": "Questions 19-20<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; fall out of use by the end of this century<br/>B.&nbsp; diminish sharply as families move to cities<br/>C.&nbsp; be officially banned by national governments<br/>D.&nbsp; increase in use due to internet access<br/>E.&nbsp; remain exactly as widely spoken as before<br/>F.&nbsp; be studied more closely by linguists",
+       "instruction": "Questions 19-20<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; have vanished within the past two decades.<br/>B.&nbsp; benefit from the exact state backing seen in Hebrew.<br/>C.&nbsp; could drop out of active use before 2100.<br/>D.&nbsp; depend solely on written dictionaries to survive.<br/>E.&nbsp; shrink dramatically once families relocate to urban centres.<br/>F.&nbsp; always expand rapidly when total speaker numbers exceed ten thousand.",
        "options": [
         "A",
         "B",
@@ -2257,23 +2291,25 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 21,
        "type": "FILL",
-       "text": "Some communities have established _________ schools intended to raise a new generation of fluent child speakers.",
+       "text": "To nurture new fluent speakers from childhood, certain indigenous groups have opened _________ schools.",
        "location": "Passage 2",
-       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 22,
        "type": "FILL",
        "text": "Linguists have worked with elderly remaining speakers to produce dictionaries, grammars, and audio _________.",
        "location": "Passage 2",
-       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer."
       },
       {
        "num": 23,
        "type": "FILL",
-       "text": "Hebrew was restored from a language used mainly for religious and scholarly purposes over the course of roughly a _________.",
+       "text": "Modern Hebrew moved from liturgical and academic settings into widespread daily speech within about a _________.",
        "location": "Passage 2",
-       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 24,
@@ -2291,14 +2327,14 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 25,
        "type": "MCQ",
-       "text": "What does the passage suggest is a poor predictor of a language's long-term survival?",
+       "text": "What does the passage suggest is an unreliable indicator of whether a language will survive?",
        "location": "Passage 2",
        "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
        "options": [
-        "A. Geographic isolation.",
-        "B. The size of the speaker population.",
-        "C. Government policy.",
-        "D. Community identity."
+        "A. How geographically isolated its speakers remain.",
+        "B. Total number of people speaking it.",
+        "C. Whether classrooms forbid its daily use.",
+        "D. The strength of shared community identity."
        ]
       },
       {
@@ -2318,14 +2354,14 @@ const UNIQUE_TEST_DATA = {
     },
     {
      "title": "The Placebo Effect: What Modern Medicine Still Doesn't Understand",
-     "text": "<h1>The Placebo Effect: What Modern Medicine Still Doesn't Understand</h1>\n<p>In clinical trials for new medications, researchers routinely give one group of participants the actual drug being tested and another group an inert substance, commonly a sugar pill, that has no active pharmacological ingredient at all. What continues to puzzle medical researchers is that participants given the inert substance frequently report genuine improvements in their symptoms, a phenomenon known as the placebo effect, and this improvement can sometimes be substantial enough to complicate the interpretation of trial results.</p>\n<p>The placebo effect is not simply a matter of patients imagining relief that is not really there or exaggerating their symptoms out of politeness toward researchers. Brain imaging studies have documented measurable physiological changes in placebo responders, including the release of the body's own natural pain-relieving chemicals in patients given a placebo for pain relief, changes that closely mirror, though rarely fully match, those produced by actual painkilling medication. In other words, the expectation of relief appears capable of triggering at least some of the same biological mechanisms that an active drug would trigger directly.</p>\n<p>Several factors appear to influence how strong a given placebo response will be. The method of administration matters considerably: a placebo injection typically produces a stronger response than a placebo pill, and a more expensive-looking placebo pill has, in several studies, produced a stronger response than an identical but cheaper-looking one, suggesting that a patient's expectations about a treatment's likely effectiveness, shaped partly by superficial cues, play a meaningful role in the size of the resulting effect. The relationship between a patient and their treating clinician appears to matter as well; a warm, attentive, and confident clinical manner has been shown in multiple studies to produce a stronger placebo response than a rushed or indifferent one, even when the treatment being administered is identical in both cases.</p>\n<p>Perhaps the most puzzling recent finding is that placebos can, under certain conditions, still produce a measurable effect even when patients are explicitly told they are receiving an inactive substance, a phenomenon researchers have termed the \"open-label placebo effect.\" In several trials involving conditions such as chronic lower back pain and irritable bowel syndrome, participants who were informed clearly and repeatedly that the pills they were taking contained no active medication nonetheless reported meaningfully greater symptom relief than a comparable group given no treatment at all, suggesting that the ritual of treatment itself, rather than any active deception about its contents, may account for at least part of the effect.</p>\n<p>This poses a considerable practical dilemma for medical researchers. On one hand, some clinicians have suggested that carefully designed placebo treatments might have a legitimate, if limited, role in managing certain conditions, particularly where conventional treatments carry significant side effects or have proven only partially effective. On the other hand, prescribing a treatment understood by the clinician to have no direct pharmacological effect raises significant ethical questions about patient consent and professional honesty, questions that the open-label placebo research has only partially addressed, since even fully informed patients still appear to derive some benefit under specific conditions.</p>\n<p>The existence of a robust placebo effect also complicates the design and interpretation of clinical trials themselves. Because any new drug must demonstrate a benefit meaningfully greater than what a placebo alone would produce, a particularly strong placebo response within a trial's control group can make it considerably harder to demonstrate that an experimental drug's effects exceed what expectation and ritual alone might achieve, a challenge that has reportedly complicated the development of new treatments for several conditions, depression among them, where placebo response rates in clinical trials have been unusually high in recent decades.</p>\n<p>Ultimately, the placebo effect stands as a reminder that the boundary between psychological expectation and measurable physiological change is far blurrier than a simple mind-body distinction might suggest, and that modern medicine, for all its sophistication, still has much to learn about precisely how belief and expectation translate into the biological processes that determine whether a patient actually gets better.</p>",
+     "text": "<h1>The Placebo Effect: What Modern Medicine Still Doesn't Understand</h1>\n<p>In clinical trials for new medications, researchers routinely give one group of participants the actual drug being tested and another group an inert substance, commonly a sugar pill, that has no active pharmacological ingredient at all. What continues to puzzle medical researchers is that participants given the inert substance frequently report genuine improvements in their symptoms, a phenomenon known as the placebo effect, and this improvement can sometimes be substantial enough to complicate the interpretation of trial results.</p>\n<p>The placebo effect is not simply a matter of patients imagining relief that is not really there or exaggerating their symptoms out of politeness toward researchers. Brain imaging studies have documented measurable physiological changes in placebo responders, including the release of the body's own natural pain-relieving chemicals in patients given a placebo for pain relief, changes that closely mirror, though rarely fully match, those produced by actual painkilling medication. In other words, the expectation of relief appears capable of triggering at least some of the same biological mechanisms that an active drug would trigger directly.</p>\n<p>Several factors appear to influence how strong a given placebo response will be. The method of administration matters considerably: a placebo injection typically produces a stronger response than a placebo pill, and a more expensive-looking placebo pill has, in several studies, produced a stronger response than an identical but cheaper-looking one, suggesting that a patient's expectations about a treatment's likely effectiveness, shaped partly by superficial cues, play a meaningful role in the size of the resulting effect. The relationship between a patient and their treating clinician appears to matter as well; a warm, attentive, and confident clinical manner has been shown in multiple studies to produce a stronger placebo response than a rushed or indifferent one, even when the treatment being administered is identical in both cases.</p>\n<p>Perhaps the most puzzling recent finding is that placebos can, under certain conditions, still produce a measurable effect even when patients are explicitly told they are receiving an inactive substance, a phenomenon researchers have termed the \"open-label placebo effect.\" In several trials involving conditions such as chronic lower back pain and irritable bowel syndrome, participants who were informed clearly and repeatedly that the pills they were taking contained no active medication nonetheless reported meaningfully greater symptom relief than a comparable group given no treatment at all, suggesting that the ritual of treatment itself, rather than any active deception about its contents, may account for at least part of the effect.</p>\n<p>This poses a considerable practical dilemma for medical researchers. On one hand, some clinicians have suggested that carefully designed placebo treatments might have a legitimate, if limited, role in managing certain conditions, particularly where conventional treatments carry significant side effects or have proven only partially effective. On the other hand, prescribing a treatment understood by the clinician to have no direct pharmacological effect raises significant ethical questions about patient consent and professional honesty, questions that the open-label placebo research has only partially addressed, since even fully informed patients still appear to derive some benefit under specific conditions.</p>\n<p>The existence of a robust placebo effect also complicates the design and interpretation of clinical trials themselves. Because any new drug must demonstrate a benefit meaningfully greater than what a placebo alone would produce, a particularly strong placebo response within a trial's control group can make it substantially harder to demonstrate that an experimental drug's effects exceed what expectation and ritual alone might achieve, a challenge that has reportedly complicated the development of new treatments for several conditions, depression among them, where placebo response rates in clinical trials have been unusually high in recent decades.</p>\n<p>Ultimately, the placebo effect stands as a reminder that the boundary between psychological expectation and measurable physiological change is far blurrier than a simple mind-body distinction might suggest, and that modern medicine, for all its sophistication, still has much to learn about precisely how belief and expectation translate into the biological processes that determine whether a patient actually gets better.</p>",
      "questions": [
       {
        "num": 27,
        "type": "TFNG",
-       "text": "Patients who respond to a placebo are simply imagining relief that does not really exist.",
+       "text": "Placebo responders simply imagine improvements or overstate their recovery to please researchers.",
        "location": "Passage 3",
-       "instruction": "Questions 27-28<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -2335,9 +2371,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 28,
        "type": "TFNG",
-       "text": "Brain imaging has shown that placebo responders release the body's own natural pain-relieving chemicals.",
+       "text": "Neuroimaging shows that patients given a placebo for pain release natural internal painkillers.",
        "location": "Passage 3",
-       "instruction": "Questions 27-28<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -2346,32 +2382,34 @@ const UNIQUE_TEST_DATA = {
       },
       {
        "num": 29,
-       "type": "MATCHING_FEATURES",
-       "text": "Typically produces a weaker placebo response than the other method of administration.",
+       "type": "TFNG",
+       "text": "Superficial features such as a pill's apparent price can influence the strength of a patient's placebo reaction.",
        "location": "Passage 3",
-       "instruction": "Questions 29-30<br/>Look at the following statements and the list of placebo forms below.<br/>Match each statement with the correct form, A or B.<br/><br/><b>List of Placebo Forms</b><br/>A.&nbsp; Placebo pill<br/>B.&nbsp; Placebo injection",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
-        "A",
-        "B"
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
        ]
       },
       {
        "num": 30,
-       "type": "MATCHING_FEATURES",
-       "text": "Typically produces a stronger placebo response than the other method of administration.",
+       "type": "TFNG",
+       "text": "In depression trials over recent decades, control groups have shown unusually weak placebo responses.",
        "location": "Passage 3",
-       "instruction": "Questions 29-30<br/>Look at the following statements and the list of placebo forms below.<br/>Match each statement with the correct form, A or B.<br/><br/><b>List of Placebo Forms</b><br/>A.&nbsp; Placebo pill<br/>B.&nbsp; Placebo injection",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
-        "A",
-        "B"
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
        ]
       },
       {
        "num": 31,
        "type": "TFNG",
-       "text": "Open-label placebos have been shown to have no effect at all once patients know the pills are inactive.",
+       "text": "Most clinicians believe prescribing inactive treatments is ethically straightforward once patients benefit.",
        "location": "Passage 3",
-       "instruction": "Questions 31-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -2380,80 +2418,84 @@ const UNIQUE_TEST_DATA = {
       },
       {
        "num": 32,
-       "type": "TFNG",
-       "text": "Placebo response rates in clinical trials for depression have been unusually low in recent decades.",
+       "type": "MATCHING_FEATURES",
+       "text": "Produced noticeable relief in chronic pain and bowel trials despite patients knowing it held no active drug.",
        "location": "Passage 3",
-       "instruction": "Questions 31-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 32-33<br/>Look at the following statements and the list of placebo interventions below.<br/>Match each statement with the correct placebo intervention, <b>A-C</b>.<br/><br/><b>List of Placebo Interventions</b><br/>A.&nbsp; A standard placebo pill<br/>B.&nbsp; A placebo injection<br/>C.&nbsp; An open-label placebo",
        "options": [
-        "TRUE",
-        "FALSE",
-        "NOT GIVEN"
+        "A",
+        "B",
+        "C"
        ]
       },
       {
        "num": 33,
-       "type": "TFNG",
-       "text": "All clinicians agree that prescribing placebo treatments is ethically acceptable.",
+       "type": "MATCHING_FEATURES",
+       "text": "Generally triggers a stronger therapeutic response than an equivalent pill form.",
        "location": "Passage 3",
-       "instruction": "Questions 31-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 32-33<br/>Look at the following statements and the list of placebo interventions below.<br/>Match each statement with the correct placebo intervention, <b>A-C</b>.<br/><br/><b>List of Placebo Interventions</b><br/>A.&nbsp; A standard placebo pill<br/>B.&nbsp; A placebo injection<br/>C.&nbsp; An open-label placebo",
        "options": [
-        "TRUE",
-        "FALSE",
-        "NOT GIVEN"
+        "A",
+        "B",
+        "C"
        ]
       },
       {
        "num": 34,
        "type": "FILL",
-       "text": "A warm, attentive, and confident clinical manner produces a stronger placebo response than a rushed or _________ one.",
+       "text": "Clinicians who appear rushed or _________ elicit weaker placebo responses than warm, attentive practitioners.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 35,
        "type": "FILL",
-       "text": "Researchers have termed the effect of placebos working even when patients know they are inactive the \"open-label placebo _________.\"",
+       "text": "When patients knowingly receive an inactive pill yet still feel better, scientists call this the \"open-label placebo _________.\"",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 36,
        "type": "FILL",
-       "text": "Open-label placebo trials have involved conditions such as chronic lower back pain and irritable bowel _________.",
+       "text": "Participants suffering from persistent back pain or irritable bowel _________ took part in studies of open-label placebos.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 37,
        "type": "FILL",
-       "text": "A strong placebo response in a trial's control group can make it harder to demonstrate a new drug's effects exceed what expectation and _________ alone might achieve.",
+       "text": "High placebo improvement in control arms makes it harder to prove a drug adds benefit beyond expectation and treatment _________.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 38,
        "type": "MCQ",
-       "text": "According to the passage, what does the open-label placebo research suggest?",
+       "text": "According to the passage, what do open-label placebo studies indicate?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Placebos only work when patients are deceived.",
-        "B. The ritual of treatment itself may account for part of the placebo effect.",
-        "C. Placebos have no measurable physiological basis.",
-        "D. Open-label placebos are illegal in most countries."
+        "A. Placebos fail unless patients remain unaware of their contents.",
+        "B. The ritual of care itself contributes to symptom improvement.",
+        "C. Inactive treatments act through purely imaginary psychological pathways.",
+        "D. Deceptive prescriptions are banned in clinical trials worldwide."
        ]
       },
       {
        "num": 39,
        "type": "MCQ",
-       "text": "Why does a strong placebo response complicate clinical trial design, according to the passage?",
+       "text": "Why can a robust placebo response complicate testing of a new medication?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. It becomes harder to show a drug's effect exceeds the placebo response.",
-        "B. It makes placebos illegal to use in trials.",
-        "C. It eliminates the need for control groups.",
-        "D. It automatically disqualifies a drug from approval."
+        "A. It makes proving added pharmacological benefit much harder.",
+        "B. It disqualifies control groups from regulatory trial review.",
+        "C. It forces developers to remove inactive pills from studies.",
+        "D. It increases chemical side effects among trial volunteers."
        ]
       },
       {
@@ -2461,12 +2503,12 @@ const UNIQUE_TEST_DATA = {
        "type": "MCQ",
        "text": "What is the passage's overall conclusion about the placebo effect?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. It has been fully explained by modern neuroscience.",
-        "B. It proves that most illnesses are psychological in origin.",
-        "C. Medicine still has much to learn about how belief affects biological processes.",
-        "D. It should be banned from use in clinical trials."
+        "A. Brain scans have completely explained how expectation relieves pain.",
+        "B. Most physical ailments originate purely from patient beliefs.",
+        "C. Medicine still poorly understands how belief alters bodily biology.",
+        "D. Placebo controls should be dropped from modern drug evaluation."
        ]
       }
      ]
@@ -2476,7 +2518,7 @@ const UNIQUE_TEST_DATA = {
   "writing": {
    "task1": {
     "prompt": "The line graph below shows annual sales of electric vehicles in three countries between 2015 and 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
-    "image": "<img src=\"images/writing_unique4_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Chart\" />",
+    "image": "<svg viewBox='0 0 620 375' style='width:100%;height:auto;display:block;background:#fff;border:1px solid #cbd5e1;border-radius:10px;font-family:Inter,Arial,sans-serif;' role='img' aria-label='Annual Electric Vehicle Sales in Three Countries (2015–2023)'><rect x='0' y='0' width='620' height='375' rx='10' fill='#ffffff'/><text x='310' y='24' text-anchor='middle' font-size='13.5' font-weight='800' fill='#0f172a'>Annual Electric Vehicle Sales in Three Countries (2015–2023)</text><line x1='92.5' y1='44' x2='112.5' y2='44' stroke='#be123c' stroke-width='2.6'/><circle cx='102.5' cy='44' r='4' fill='#be123c'/><text x='118.5' y='48' font-size='11' font-weight='700' fill='#1e293b'>China</text><line x1='237.5' y1='44' x2='257.5' y2='44' stroke='#b45309' stroke-width='2.6'/><rect x='244' y='40.5' width='7' height='7' fill='#b45309'/><text x='263.5' y='48' font-size='11' font-weight='700' fill='#1e293b'>United States</text><line x1='382.5' y1='44' x2='402.5' y2='44' stroke='#0f766e' stroke-width='2.6'/><polygon points='392.5,39 397.5,44 392.5,49 387.5,44' fill='#0f766e'/><text x='408.5' y='48' font-size='11' font-weight='700' fill='#1e293b'>Germany</text><line x1='62' y1='299.0' x2='594' y2='299.0' stroke='#334155' stroke-width='1.4'/><text x='54' y='302.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>0</text><line x1='62' y1='265.7' x2='594' y2='265.7' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='269.2' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>1M</text><line x1='62' y1='232.4' x2='594' y2='232.4' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='235.9' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>2M</text><line x1='62' y1='199.1' x2='594' y2='199.1' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='202.6' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>3M</text><line x1='62' y1='165.9' x2='594' y2='165.9' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='169.4' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>4M</text><line x1='62' y1='132.6' x2='594' y2='132.6' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='136.1' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>5M</text><line x1='62' y1='99.3' x2='594' y2='99.3' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='102.8' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>6M</text><line x1='62' y1='66.0' x2='594' y2='66.0' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='69.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>7M</text><line x1='62' y1='66' x2='62' y2='299.0' stroke='#334155' stroke-width='1.4'/><text x='16' y='182.5' text-anchor='middle' font-size='10.5' font-weight='700' fill='#475569' transform='rotate(-90 16 182.5)'>Vehicles sold</text><line x1='62.0' y1='66' x2='62.0' y2='299.0' stroke='#f1f5f9' stroke-width='1'/><text x='62.0' y='316.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2015</text><line x1='195.0' y1='66' x2='195.0' y2='299.0' stroke='#f1f5f9' stroke-width='1'/><text x='195.0' y='316.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2017</text><line x1='328.0' y1='66' x2='328.0' y2='299.0' stroke='#f1f5f9' stroke-width='1'/><text x='328.0' y='316.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2019</text><line x1='461.0' y1='66' x2='461.0' y2='299.0' stroke='#f1f5f9' stroke-width='1'/><text x='461.0' y='316.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2021</text><line x1='594.0' y1='66' x2='594.0' y2='299.0' stroke='#f1f5f9' stroke-width='1'/><text x='594.0' y='316.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2023</text><polyline points='62.0,292.3 195.0,279.0 328.0,263.7 461.0,189.2 594.0,72.7' fill='none' stroke='#be123c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='62.0' cy='292.3' r='4.2' fill='#be123c' stroke='#fff' stroke-width='1.3'/><text x='62.0' y='282.3' text-anchor='middle' font-size='9.5' font-weight='700' fill='#be123c'>200k</text><circle cx='195.0' cy='279.0' r='4.2' fill='#be123c' stroke='#fff' stroke-width='1.3'/><text x='195.0' y='269.0' text-anchor='middle' font-size='9.5' font-weight='700' fill='#be123c'>600k</text><circle cx='328.0' cy='263.7' r='4.2' fill='#be123c' stroke='#fff' stroke-width='1.3'/><text x='328.0' y='253.7' text-anchor='middle' font-size='9.5' font-weight='700' fill='#be123c'>1.06M</text><circle cx='461.0' cy='189.2' r='4.2' fill='#be123c' stroke='#fff' stroke-width='1.3'/><text x='447.0' y='179.2' text-anchor='middle' font-size='9.5' font-weight='700' fill='#be123c'>3.3M</text><circle cx='594.0' cy='72.7' r='4.2' fill='#be123c' stroke='#fff' stroke-width='1.3'/><text x='590.0' y='62.7' text-anchor='middle' font-size='9.5' font-weight='700' fill='#be123c'>6.8M</text><polyline points='62.0,295.2 195.0,292.0 328.0,288.0 461.0,278.0 594.0,252.4' fill='none' stroke='#b45309' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><rect x='58.0' y='291.2' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><rect x='191.0' y='288.0' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><rect x='324.0' y='284.0' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><rect x='457.0' y='274.0' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><text x='461.0' y='269.0' text-anchor='middle' font-size='9.5' font-weight='700' fill='#b45309'>630k</text><rect x='590.0' y='248.4' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><text x='588.0' y='243.4' text-anchor='middle' font-size='9.5' font-weight='700' fill='#b45309'>1.4M</text><polyline points='62.0,298.2 195.0,297.0 328.0,295.0 461.0,287.4 594.0,275.7' fill='none' stroke='#0f766e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><polygon points='62.0,293.2 67.0,298.2 62.0,303.2 57.0,298.2' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><polygon points='195.0,292.0 200.0,297.0 195.0,302.0 190.0,297.0' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><polygon points='328.0,290.0 333.0,295.0 328.0,300.0 323.0,295.0' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><polygon points='461.0,282.4 466.0,287.4 461.0,292.4 456.0,287.4' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><text x='461.0' y='301.4' text-anchor='middle' font-size='9.5' font-weight='700' fill='#0f766e'>350k</text><polygon points='594.0,270.7 599.0,275.7 594.0,280.7 589.0,275.7' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><text x='588.0' y='289.7' text-anchor='middle' font-size='9.5' font-weight='700' fill='#0f766e'>700k</text>\n    <rect x='36' y='324' width='558' height='36' rx='6' fill='#f8fafc' stroke='#e2e8f0' stroke-width='1'/>\n    <text x='315' y='339' text-anchor='middle' font-size='9.5' font-weight='700' fill='#334155'>Exact Figures (2015–2023):  2015: CN 200k, US 115k, DE 25k  |  2017: CN 600k, US 210k, DE 60k</text>\n    <text x='315' y='353' text-anchor='middle' font-size='9.5' font-weight='700' fill='#334155'>2019: CN 1.06M, US 330k, DE 120k  |  2021: CN 3.3M, US 630k, DE 350k  |  2023: CN 6.8M, US 1.4M, DE 700k</text>\n  </svg>",
     "modelAnswer": "The line graph illustrates annual sales of electric vehicles in China, the United States, and Germany between 2015 and 2023.\n\nOverall, all three countries recorded substantial growth in electric vehicle sales over the period, but China's growth was by far the most dramatic, resulting in a much larger market than either of the other two countries by the end of the period.\n\nIn 2015, sales were relatively modest across all three countries, with China at 200,000 vehicles, the United States at 115,000, and Germany at just 25,000. Growth in the United States and Germany remained comparatively steady over the following years, with the United States reaching 630,000 vehicles by 2021 and Germany reaching 350,000 in the same year.\n\nChina's sales, by contrast, grew only modestly until 2019, reaching just over 1 million vehicles, before rising extremely sharply in the final years of the period. By 2021, Chinese sales had reached 3.3 million vehicles, more than five times the American figure, and by 2023 this figure had climbed further still to 6.8 million, nearly five times the combined total of the United States and Germany that year.\n\nIn summary, while all three countries saw electric vehicle sales rise substantially between 2015 and 2023, China's growth accelerated dramatically after 2019, leaving it far ahead of both the United States and Germany by the end of the period."
    },
    "task2": {
@@ -2499,7 +2541,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph A",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>ii.&nbsp; A single technology's most significant limitation<br/>iii.&nbsp; Combining data sources through global cooperation<br/>iv.&nbsp; Extreme conditions that complicate data collection<br/>v.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>vi.&nbsp; A surprising comparison with other planetary bodies<br/>vii.&nbsp; New urgency created by interest in seabed resources<br/>viii.&nbsp; National governments competing to claim seabed territory<br/>ix.&nbsp; The invention of sonar technology during wartime",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Extreme conditions that complicate data collection<br/>ii.&nbsp; National governments competing to claim seabed territory<br/>iii.&nbsp; A surprising comparison with other planetary bodies<br/>iv.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>v.&nbsp; New urgency created by interest in seabed resources<br/>vi.&nbsp; A single technology's most significant limitation<br/>vii.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>viii.&nbsp; Combining data sources through global cooperation<br/>ix.&nbsp; The invention of sonar technology during wartime",
        "options": [
         "i",
         "ii",
@@ -2517,7 +2559,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph B",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>ii.&nbsp; A single technology's most significant limitation<br/>iii.&nbsp; Combining data sources through global cooperation<br/>iv.&nbsp; Extreme conditions that complicate data collection<br/>v.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>vi.&nbsp; A surprising comparison with other planetary bodies<br/>vii.&nbsp; New urgency created by interest in seabed resources<br/>viii.&nbsp; National governments competing to claim seabed territory<br/>ix.&nbsp; The invention of sonar technology during wartime",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Extreme conditions that complicate data collection<br/>ii.&nbsp; National governments competing to claim seabed territory<br/>iii.&nbsp; A surprising comparison with other planetary bodies<br/>iv.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>v.&nbsp; New urgency created by interest in seabed resources<br/>vi.&nbsp; A single technology's most significant limitation<br/>vii.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>viii.&nbsp; Combining data sources through global cooperation<br/>ix.&nbsp; The invention of sonar technology during wartime",
        "options": [
         "i",
         "ii",
@@ -2535,7 +2577,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph C",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>ii.&nbsp; A single technology's most significant limitation<br/>iii.&nbsp; Combining data sources through global cooperation<br/>iv.&nbsp; Extreme conditions that complicate data collection<br/>v.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>vi.&nbsp; A surprising comparison with other planetary bodies<br/>vii.&nbsp; New urgency created by interest in seabed resources<br/>viii.&nbsp; National governments competing to claim seabed territory<br/>ix.&nbsp; The invention of sonar technology during wartime",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Extreme conditions that complicate data collection<br/>ii.&nbsp; National governments competing to claim seabed territory<br/>iii.&nbsp; A surprising comparison with other planetary bodies<br/>iv.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>v.&nbsp; New urgency created by interest in seabed resources<br/>vi.&nbsp; A single technology's most significant limitation<br/>vii.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>viii.&nbsp; Combining data sources through global cooperation<br/>ix.&nbsp; The invention of sonar technology during wartime",
        "options": [
         "i",
         "ii",
@@ -2553,7 +2595,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph D",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>ii.&nbsp; A single technology's most significant limitation<br/>iii.&nbsp; Combining data sources through global cooperation<br/>iv.&nbsp; Extreme conditions that complicate data collection<br/>v.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>vi.&nbsp; A surprising comparison with other planetary bodies<br/>vii.&nbsp; New urgency created by interest in seabed resources<br/>viii.&nbsp; National governments competing to claim seabed territory<br/>ix.&nbsp; The invention of sonar technology during wartime",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Extreme conditions that complicate data collection<br/>ii.&nbsp; National governments competing to claim seabed territory<br/>iii.&nbsp; A surprising comparison with other planetary bodies<br/>iv.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>v.&nbsp; New urgency created by interest in seabed resources<br/>vi.&nbsp; A single technology's most significant limitation<br/>vii.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>viii.&nbsp; Combining data sources through global cooperation<br/>ix.&nbsp; The invention of sonar technology during wartime",
        "options": [
         "i",
         "ii",
@@ -2571,7 +2613,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph E",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>ii.&nbsp; A single technology's most significant limitation<br/>iii.&nbsp; Combining data sources through global cooperation<br/>iv.&nbsp; Extreme conditions that complicate data collection<br/>v.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>vi.&nbsp; A surprising comparison with other planetary bodies<br/>vii.&nbsp; New urgency created by interest in seabed resources<br/>viii.&nbsp; National governments competing to claim seabed territory<br/>ix.&nbsp; The invention of sonar technology during wartime",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Extreme conditions that complicate data collection<br/>ii.&nbsp; National governments competing to claim seabed territory<br/>iii.&nbsp; A surprising comparison with other planetary bodies<br/>iv.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>v.&nbsp; New urgency created by interest in seabed resources<br/>vi.&nbsp; A single technology's most significant limitation<br/>vii.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>viii.&nbsp; Combining data sources through global cooperation<br/>ix.&nbsp; The invention of sonar technology during wartime",
        "options": [
         "i",
         "ii",
@@ -2589,7 +2631,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph F",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>ii.&nbsp; A single technology's most significant limitation<br/>iii.&nbsp; Combining data sources through global cooperation<br/>iv.&nbsp; Extreme conditions that complicate data collection<br/>v.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>vi.&nbsp; A surprising comparison with other planetary bodies<br/>vii.&nbsp; New urgency created by interest in seabed resources<br/>viii.&nbsp; National governments competing to claim seabed territory<br/>ix.&nbsp; The invention of sonar technology during wartime",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Extreme conditions that complicate data collection<br/>ii.&nbsp; National governments competing to claim seabed territory<br/>iii.&nbsp; A surprising comparison with other planetary bodies<br/>iv.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>v.&nbsp; New urgency created by interest in seabed resources<br/>vi.&nbsp; A single technology's most significant limitation<br/>vii.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>viii.&nbsp; Combining data sources through global cooperation<br/>ix.&nbsp; The invention of sonar technology during wartime",
        "options": [
         "i",
         "ii",
@@ -2607,7 +2649,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph G",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>ii.&nbsp; A single technology's most significant limitation<br/>iii.&nbsp; Combining data sources through global cooperation<br/>iv.&nbsp; Extreme conditions that complicate data collection<br/>v.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>vi.&nbsp; A surprising comparison with other planetary bodies<br/>vii.&nbsp; New urgency created by interest in seabed resources<br/>viii.&nbsp; National governments competing to claim seabed territory<br/>ix.&nbsp; The invention of sonar technology during wartime",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Extreme conditions that complicate data collection<br/>ii.&nbsp; National governments competing to claim seabed territory<br/>iii.&nbsp; A surprising comparison with other planetary bodies<br/>iv.&nbsp; Discoveries that have revealed previously unknown undersea terrain<br/>v.&nbsp; New urgency created by interest in seabed resources<br/>vi.&nbsp; A single technology's most significant limitation<br/>vii.&nbsp; Practical reasons an accurate seafloor map is valuable<br/>viii.&nbsp; Combining data sources through global cooperation<br/>ix.&nbsp; The invention of sonar technology during wartime",
        "options": [
         "i",
         "ii",
@@ -2635,7 +2677,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 9,
        "type": "TFNG",
-       "text": "The global mapping initiative only uses data collected by dedicated research vessels.",
+       "text": "The international seafloor mapping effort launched in 2017 combines readings from commercial vessels and smaller boats as well as naval and research ships.",
        "location": "Passage 1",
        "instruction": "Questions 8-9<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -2661,14 +2703,14 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 12,
        "type": "MCQ",
-       "text": "According to the passage, why has persuading governments and companies to share data been necessary?",
+       "text": "Why did organisers have to convince governments and private firms to share survey records?",
        "location": "Passage 1",
-       "instruction": "Question 12<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Question 12<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Because most survey data had never been collected before 2017.",
-        "B. Because decades of previously unshared survey data needed to be contributed to the shared dataset.",
-        "C. Because international law required it.",
-        "D. Because satellite data alone was considered sufficient."
+        "A. Almost no seabed surveys existed prior to 2017.",
+        "B. Decades of historical survey archives remained unshared.",
+        "C. Maritime treaties banned commercial ships from collecting sonar data.",
+        "D. Deep trenches could already be mapped clearly from space."
        ]
       },
       {
@@ -2720,7 +2762,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 16,
        "type": "TFNG",
-       "text": "Participants who engaged in nostalgic reflection reported lower self-esteem than control groups.",
+       "text": "Elderly dementia patients who undergo nostalgia-based therapy typically regain lost short-term memories.",
        "location": "Passage 2",
        "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -2756,9 +2798,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 19,
        "type": "ENDINGS",
-       "text": "The term nostalgia was coined in the seventeenth century by a Swiss",
+       "text": "The Swiss doctor who introduced the word \"nostalgia\" in the seventeenth century",
        "location": "Passage 2",
-       "instruction": "Questions 19-20<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; physician describing homesickness in soldiers<br/>B.&nbsp; increase the frequency of spontaneous nostalgic reflection<br/>C.&nbsp; philosopher studying memory and imagination<br/>D.&nbsp; reduce a person's overall life satisfaction<br/>E.&nbsp; composer inspired by folk music traditions<br/>F.&nbsp; eliminate the need for further psychological research",
+       "instruction": "Questions 19-20<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; originally studied nostalgia as a way to boost consumer advertising.<br/>B.&nbsp; always leads dementia patients to withdraw from current relationships.<br/>C.&nbsp; identified homesickness among displaced soldiers as a medical disorder.<br/>D.&nbsp; has been shown to lower self-esteem during stressful life transitions.<br/>E.&nbsp; often trigger spontaneous nostalgic memories when people feel uncomfortable.<br/>F.&nbsp; eliminates all unpleasant details from a person's clinical case notes.",
        "options": [
         "A",
         "B",
@@ -2771,9 +2813,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 20,
        "type": "ENDINGS",
-       "text": "Cold physical environments, social exclusion, and life uncertainty have all been shown to",
+       "text": "Experiencing cold surroundings, social rejection, or uncertain circumstances can",
        "location": "Passage 2",
-       "instruction": "Questions 19-20<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; physician describing homesickness in soldiers<br/>B.&nbsp; increase the frequency of spontaneous nostalgic reflection<br/>C.&nbsp; philosopher studying memory and imagination<br/>D.&nbsp; reduce a person's overall life satisfaction<br/>E.&nbsp; composer inspired by folk music traditions<br/>F.&nbsp; eliminate the need for further psychological research",
+       "instruction": "Questions 19-20<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; originally studied nostalgia as a way to boost consumer advertising.<br/>B.&nbsp; always leads dementia patients to withdraw from current relationships.<br/>C.&nbsp; identified homesickness among displaced soldiers as a medical disorder.<br/>D.&nbsp; has been shown to lower self-esteem during stressful life transitions.<br/>E.&nbsp; often trigger spontaneous nostalgic memories when people feel uncomfortable.<br/>F.&nbsp; eliminates all unpleasant details from a person's clinical case notes.",
        "options": [
         "A",
         "B",
@@ -2786,23 +2828,25 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 21,
        "type": "FILL",
-       "text": "Nostalgia may function as a kind of built-in psychological coping _________.",
+       "text": "Because discomfort reliably triggers nostalgic memories, psychologists suggest nostalgia acts as an automatic emotional coping _________.",
        "location": "Passage 2",
-       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 22,
        "type": "FILL",
-       "text": "For elderly patients with dementia, long-term autobiographical memories often remain more _________ than more recent ones.",
+       "text": "Reminiscence therapy benefits people with early-stage dementia because distant personal recollections stay more _________ than recent events.",
        "location": "Passage 2",
-       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 23,
        "type": "FILL",
        "text": "Marketing researchers have long recognised nostalgia's commercial _________.",
        "location": "Passage 2",
-       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer."
       },
       {
        "num": 24,
@@ -2820,14 +2864,14 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 25,
        "type": "MCQ",
-       "text": "According to the passage, why does nostalgic marketing work, according to psychologists?",
+       "text": "Why do psychologists think nostalgic advertising campaigns succeed with consumers?",
        "location": "Passage 2",
        "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
        "options": [
-        "A. It relies purely on visual novelty.",
-        "B. It taps into the same feelings of connectedness and meaning found in laboratory studies.",
-        "C. It only works on elderly consumers.",
-        "D. It has no measurable effect on consumer behaviour."
+        "A. Retro visuals grab attention mainly through bright novelty.",
+        "B. Evoking shared memories builds feelings of connection and meaning.",
+        "C. Older shoppers respond solely to products from their youth.",
+        "D. Remade media products cost less to promote than new brands."
        ]
       },
       {
@@ -2852,9 +2896,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 27,
        "type": "TFNG",
-       "text": "Research suggests automation affects all levels of the job market equally.",
+       "text": "Labour economics research indicates that automation hollows out middle-tier work while sparing the highest and lowest tiers.",
        "location": "Passage 3",
-       "instruction": "Question 27<br/>Does the following statement agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -2863,32 +2907,34 @@ const UNIQUE_TEST_DATA = {
       },
       {
        "num": 28,
-       "type": "MATCHING_FEATURES",
-       "text": "Have generally seen employment prospects and relative wages hold steady or improve.",
+       "type": "TFNG",
+       "text": "Middle-skill employment began shrinking only after recent breakthroughs in artificial intelligence.",
        "location": "Passage 3",
-       "instruction": "Questions 28-29<br/>Look at the following statements and the list of worker groups below.<br/>Match each statement with the correct group, A or B.<br/><br/><b>List of Worker Groups</b><br/>A.&nbsp; Highly educated professionals<br/>B.&nbsp; Lower-paid service workers",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
-        "A",
-        "B"
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
        ]
       },
       {
        "num": 29,
-       "type": "MATCHING_FEATURES",
-       "text": "Have proven resistant to automation partly because their work requires physical dexterity and adaptability.",
+       "type": "TFNG",
+       "text": "Wage subsidies for transitioning workers have proven more cost-effective than vocational retraining.",
        "location": "Passage 3",
-       "instruction": "Questions 28-29<br/>Look at the following statements and the list of worker groups below.<br/>Match each statement with the correct group, A or B.<br/><br/><b>List of Worker Groups</b><br/>A.&nbsp; Highly educated professionals<br/>B.&nbsp; Lower-paid service workers",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
-        "A",
-        "B"
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
        ]
       },
       {
        "num": 30,
        "type": "TFNG",
-       "text": "The decline in middle-skill employment began only after the recent surge of interest in artificial intelligence.",
+       "text": "In manufacturing-dependent towns, factory job losses can shrink local spending and drag down the wider service sector.",
        "location": "Passage 3",
-       "instruction": "Questions 30-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -2898,9 +2944,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 31,
        "type": "TFNG",
-       "text": "Workers displaced from middle-skill jobs generally move easily into high-skill occupations.",
+       "text": "Universal basic income has already been trialled nationwide on a scale sufficient to prove its long-term impact.",
        "location": "Passage 3",
-       "instruction": "Questions 30-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -2909,93 +2955,97 @@ const UNIQUE_TEST_DATA = {
       },
       {
        "num": 32,
-       "type": "TFNG",
-       "text": "National unemployment statistics always clearly reveal the local economic decline caused by factory automation.",
+       "type": "MATCHING_FEATURES",
+       "text": "Perform predictable, repetitive duties that have declined steadily over the past thirty years.",
        "location": "Passage 3",
-       "instruction": "Questions 30-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 32-33<br/>Look at the following statements and the list of worker groups below.<br/>Match each statement with the correct worker group, <b>A-C</b>.<br/><br/><b>List of Worker Groups</b><br/>A.&nbsp; Highly educated professionals<br/>B.&nbsp; Lower-paid service workers<br/>C.&nbsp; Middle-skill clerical and factory workers",
        "options": [
-        "TRUE",
-        "FALSE",
-        "NOT GIVEN"
+        "A",
+        "B",
+        "C"
        ]
       },
       {
        "num": 33,
-       "type": "TFNG",
-       "text": "A universal basic income has already been tested at a national scale large enough to confirm its long-term effectiveness.",
+       "type": "MATCHING_FEATURES",
+       "text": "Remain shielded from automation partly because their low wages fail to justify high equipment costs.",
        "location": "Passage 3",
-       "instruction": "Questions 30-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 32-33<br/>Look at the following statements and the list of worker groups below.<br/>Match each statement with the correct worker group, <b>A-C</b>.<br/><br/><b>List of Worker Groups</b><br/>A.&nbsp; Highly educated professionals<br/>B.&nbsp; Lower-paid service workers<br/>C.&nbsp; Middle-skill clerical and factory workers",
        "options": [
-        "TRUE",
-        "FALSE",
-        "NOT GIVEN"
+        "A",
+        "B",
+        "C"
        ]
       },
       {
        "num": 34,
        "type": "FILL",
-       "text": "Economists term the division of the labour market into two growing groups job _________.",
+       "text": "Labour researchers call the widening split between high-skill and low-wage employment job _________.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 35,
        "type": "FILL",
-       "text": "Middle-skill tasks are often repetitive and follow predictable, well-defined _________.",
+       "text": "Displaced factory workers sometimes shift into lower-paid service jobs, exacerbating income _________.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 36,
        "type": "FILL",
-       "text": "Displaced workers moving into lower-paid service roles contribute directly to widening income _________.",
+       "text": "Single-industry factory towns have suffered persistent local decline driven by both automation and _________.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 37,
        "type": "FILL",
-       "text": "Manufacturing-dependent towns have experienced a self-reinforcing cycle of local _________.",
+       "text": "Governments might cushion career shifts via retraining or temporary wage _________ paid while workers move roles.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 38,
        "type": "MCQ",
-       "text": "According to the passage, why have middle-skill jobs proven especially vulnerable to automation?",
+       "text": "According to the passage, what makes many middle-skill occupations especially exposed to automation?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Their tasks are repetitive and follow predictable, well-defined rules.",
-        "B. They pay significantly higher wages than other jobs.",
-        "C. They require extensive formal education.",
-        "D. They are located mainly in rural areas."
+        "A. Their routines follow consistent, clearly defined rules.",
+        "B. Employers pay higher wages to factory workers than managers.",
+        "C. Workers in those roles lack formal secondary schooling.",
+        "D. Rural factories face higher energy costs than urban offices."
        ]
       },
       {
        "num": 39,
        "type": "MCQ",
-       "text": "What challenge do displaced middle-skill workers frequently face, according to the passage?",
+       "text": "What obstacle frequently prevents displaced middle-skill workers from entering high-skill professions?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. A complete absence of any alternative jobs.",
-        "B. The cost and time required for further formal education.",
-        "C. A legal requirement to remain in their original industry.",
-        "D. A shortage of universal basic income programmes."
+        "A. Hiring freezes across law, medicine, and engineering.",
+        "B. The expense and years required for additional formal study.",
+        "C. Geographic rules barring older staff from relocating.",
+        "D. Government policies restricting mid-career retraining."
        ]
       },
       {
        "num": 40,
        "type": "MCQ",
-       "text": "What is the passage's overall conclusion about the future of middle-skill jobs?",
+       "text": "What does the passage conclude about the outlook for routine middle-skill work?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Middle-skill jobs will fully recover once policy catches up.",
-        "B. Automation will soon slow down and reverse job polarisation.",
-        "C. Continued pressure on routine, rule-based middle-skill work is likely to persist.",
-        "D. Universal basic income has already solved the problem."
+        "A. Retraining programmes will restore factory jobs within a decade.",
+        "B. Machine learning will soon focus mainly on automating care work.",
+        "C. Advancing technology will keep pressuring rule-based middle-tier roles.",
+        "D. Universal basic income has already halted job polarisation."
        ]
       }
      ]
@@ -3005,7 +3055,7 @@ const UNIQUE_TEST_DATA = {
   "writing": {
    "task1": {
     "prompt": "The pie charts below show the sources of electricity generation in Country X in 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
-    "image": "<img src=\"images/writing_unique5_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Chart\" />",
+    "image": "<svg viewBox='0 0 620 320' style='width:100%;height:auto;display:block;background:#fff;border:1px solid #cbd5e1;border-radius:10px;font-family:Inter,Arial,sans-serif;' role='img' aria-label='Sources of Electricity Generation in Country X (2000 vs 2020)'><rect x='0' y='0' width='620' height='320' rx='10' fill='#ffffff'/><text x='310' y='24' text-anchor='middle' font-size='13.5' font-weight='800' fill='#0f172a'>Sources of Electricity Generation in Country X (2000 vs 2020)</text><text x='175' y='46' text-anchor='middle' font-size='13' font-weight='800' fill='#1e293b'>2000</text><path d='M 175 168 L 175.00 84.00 A 84 84 0 1 1 149.04 247.89 Z' fill='#881337' stroke='#ffffff' stroke-width='2'/><text x='226.4' y='179.9' text-anchor='middle' font-size='11.5' font-weight='800' fill='#ffffff'>55%</text><path d='M 175 168 L 149.04 247.89 A 84 84 0 0 1 95.11 142.04 Z' fill='#b45309' stroke='#ffffff' stroke-width='2'/><text x='128.6' y='195.5' text-anchor='middle' font-size='11.5' font-weight='800' fill='#ffffff'>25%</text><path d='M 175 168 L 95.11 142.04 A 84 84 0 0 1 134.53 94.40 Z' fill='#0f766e' stroke='#ffffff' stroke-width='2'/><text x='134.9' y='138.6' text-anchor='middle' font-size='11.5' font-weight='800' fill='#ffffff'>12%</text><path d='M 175 168 L 134.53 94.40 A 84 84 0 0 1 149.04 88.11 Z' fill='#15803d' stroke='#ffffff' stroke-width='2'/><polyline points='145.6,96.0 120.0,73.0' fill='none' stroke='#15803d' stroke-width='1.5'/><text x='109.0' y='72.0' text-anchor='end' font-size='10.5' font-weight='800' fill='#15803d'>3%</text><path d='M 175 168 L 149.04 88.11 A 84 84 0 0 1 175.00 84.00 Z' fill='#6d28d9' stroke='#ffffff' stroke-width='2'/><polyline points='163.5,91.0 144.0,65.0' fill='none' stroke='#6d28d9' stroke-width='1.5'/><text x='141.0' y='62.0' text-anchor='end' font-size='10.5' font-weight='800' fill='#6d28d9'>5%</text><text x='445' y='46' text-anchor='middle' font-size='13' font-weight='800' fill='#1e293b'>2020</text><path d='M 445 168 L 445.00 84.00 A 84 84 0 0 1 524.89 142.04 Z' fill='#881337' stroke='#ffffff' stroke-width='2'/><text x='475.6' y='129.7' text-anchor='middle' font-size='11.5' font-weight='800' fill='#ffffff'>20%</text><path d='M 445 168 L 524.89 142.04 A 84 84 0 0 1 445.00 252.00 Z' fill='#b45309' stroke='#ffffff' stroke-width='2'/><text x='487.1' y='202.5' text-anchor='middle' font-size='11.5' font-weight='800' fill='#ffffff'>30%</text><path d='M 445 168 L 445.00 252.00 A 84 84 0 0 1 377.04 217.37 Z' fill='#0f766e' stroke='#ffffff' stroke-width='2'/><text x='421.4' y='218.2' text-anchor='middle' font-size='11.5' font-weight='800' fill='#ffffff'>15%</text><path d='M 445 168 L 377.04 217.37 A 84 84 0 0 1 419.04 88.11 Z' fill='#15803d' stroke='#ffffff' stroke-width='2'/><text x='395.5' y='155.7' text-anchor='middle' font-size='11.5' font-weight='800' fill='#ffffff'>30%</text><path d='M 445 168 L 419.04 88.11 A 84 84 0 0 1 445.00 84.00 Z' fill='#6d28d9' stroke='#ffffff' stroke-width='2'/><polyline points='433.5,91.0 414.0,65.0' fill='none' stroke='#6d28d9' stroke-width='1.5'/><text x='411.0' y='62.0' text-anchor='end' font-size='10.5' font-weight='800' fill='#6d28d9'>5%</text><rect x='30' y='288' width='12' height='12' rx='2' fill='#881337'/><text x='47' y='298' font-size='10.5' font-weight='700' fill='#1e293b'>Coal</text><rect x='146' y='288' width='12' height='12' rx='2' fill='#b45309'/><text x='163' y='298' font-size='10.5' font-weight='700' fill='#1e293b'>Natural Gas</text><rect x='262' y='288' width='12' height='12' rx='2' fill='#0f766e'/><text x='279' y='298' font-size='10.5' font-weight='700' fill='#1e293b'>Hydropower</text><rect x='378' y='288' width='12' height='12' rx='2' fill='#15803d'/><text x='395' y='298' font-size='10.5' font-weight='700' fill='#1e293b'>Wind & Solar</text><rect x='494' y='288' width='12' height='12' rx='2' fill='#6d28d9'/><text x='511' y='298' font-size='10.5' font-weight='700' fill='#1e293b'>Nuclear</text></svg>",
     "modelAnswer": "The pie charts compare the sources of electricity generation in Country X in 2000 and 2020.\n\nOverall, the country's electricity mix shifted substantially away from coal and toward renewable sources over the twenty-year period, while natural gas increased only moderately and nuclear power remained unchanged.\n\nIn 2000, coal was overwhelmingly the dominant source, accounting for 55% of electricity generation, more than double the combined share of hydropower and wind and solar, which stood at 12% and 3% respectively. Natural gas contributed a further 25%, while nuclear power made up the remaining 5%.\n\nBy 2020, the picture had changed dramatically. Coal's share had fallen to just 20%, while wind and solar had expanded tenfold, from 3% to 30%, becoming joint-largest source alongside natural gas, which itself rose modestly to 30%. Hydropower's share also increased slightly, from 12% to 15%, while nuclear power's contribution remained unchanged at 5% across both years.\n\nIn summary, Country X's electricity generation moved away from coal toward a more balanced mix dominated by natural gas and wind and solar power, with renewable sources collectively accounting for a much larger share of generation by 2020 than they had in 2000."
    },
    "task2": {
@@ -3021,14 +3071,14 @@ const UNIQUE_TEST_DATA = {
    "passages": [
     {
      "title": "The Domestication of the Cat: An Unusual History",
-     "text": "<h1>The Domestication of the Cat: An Unusual History</h1>\n<p><b>A</b>&nbsp; Of all the animals that share our homes today, the domestic cat has arguably the strangest history of domestication. Unlike dogs, which were selectively bred by humans over thousands of years for specific traits and tasks such as hunting, herding, or guarding, cats appear to have domesticated themselves, gradually adapting to life alongside humans with remarkably little deliberate human intervention for most of that history, a process quite unlike the story of almost any other animal now living closely alongside people.</p>\n<p><b>B</b>&nbsp; The story begins roughly ten thousand years ago in the Fertile Crescent, a region spanning parts of the modern Middle East, at around the same time that humans in the area were transitioning from nomadic hunting and gathering to settled agriculture. This shift proved unexpectedly significant for the ancestors of the modern house cat. Newly established grain stores, essential for surviving the period between harvests, attracted large populations of rodents drawn to the stockpiled food, and those rodent populations in turn attracted the attention of wildcats living in the surrounding area.</p>\n<p><b>C</b>&nbsp; What followed was less a deliberate act of domestication than a gradual, mutually beneficial arrangement. Wildcats that were more tolerant of proximity to humans could exploit this abundant, concentrated food source without needing to compete over larger hunting territories, while the humans benefited from having fewer rodents destroying their vital grain reserves. Over many generations, natural selection appears to have favoured individual wildcats with a genetic predisposition toward calmer, less fearful temperaments around human settlements, without any person ever deliberately selecting or breeding cats for this trait, at least not during the earliest phases of this relationship.</p>\n<p><b>D</b>&nbsp; Genetic research comparing modern domestic cats with their closest wild relative, a subspecies of wildcat still found across parts of Africa and the Middle East, has revealed a level of genetic similarity far closer than that between domestic dogs and wolves. Where thousands of years of deliberate selective breeding have produced dramatic physical and behavioural differences between wolves and, say, a sheepdog or a chihuahua, the genetic gap between a wildcat and a typical house cat remains comparatively narrow, reflecting a domestication process driven mainly by natural selection for tameness rather than intensive human-directed breeding for specific tasks or appearances.</p>\n<p><b>E</b>&nbsp; This more limited domestication process left cats considerably less physically and behaviourally altered from their wild ancestors than most other domesticated species. While selective breeding in more recent centuries has produced a wide range of coat colours, patterns, and body types among modern cat breeds, the fundamental hunting behaviour, independence, and territorial instincts of the domestic cat remain remarkably close to those observed in wild cat species, a fact immediately apparent to anyone who has watched a well-fed house cat stalk and pounce on a toy with the same intensity a wild predator might direct at genuine prey.</p>\n<p><b>F</b>&nbsp; The cat's usefulness as a rodent-control specialist ensured its spread far beyond its original Middle Eastern range. Ancient Egyptian civilisation held cats in particularly high regard, with archaeological and artistic evidence suggesting cats were widely valued, sometimes even venerated, for their pest-control abilities and general presence within households. From there, cats travelled aboard trading and, later, exploratory sailing ships as valuable pest controllers, protecting stored food supplies from rodents during long ocean voyages, gradually spreading the domestic cat to virtually every inhabited continent over the following centuries.</p>\n<p><b>G</b>&nbsp; This unusual domestication history has practical implications for how modern cat behaviour and welfare are understood today. Unlike dogs, which have been bred over millennia to read human social cues, cooperate closely with human handlers, and often actively seek human approval, cats retain considerably more behavioural independence and self-sufficiency, a trait some owners mistake for aloofness or a lack of genuine attachment. Animal behaviourists increasingly argue that understanding cats requires accounting for this genetic and behavioural legacy directly, recognising that the modern house cat, however comfortably it may curl up on a sofa each evening, remains considerably closer to its wild ancestor, genetically and behaviourally, than almost any other animal living so intimately within human homes, a legacy of self-domestication rather than deliberate human design.</p>",
+     "text": "<h1>The Domestication of the Cat: An Unusual History</h1>\n<p><b>A</b>&nbsp; Of all the animals that share our homes today, the domestic cat has arguably the strangest history of domestication. Unlike dogs, which were selectively bred by humans over thousands of years for specific traits and tasks such as hunting, herding, or guarding, cats appear to have domesticated themselves, gradually adapting to life alongside humans with remarkably little deliberate human intervention for most of that history, a process quite unlike the story of almost any other animal now living closely alongside people.</p>\n<p><b>B</b>&nbsp; The story begins roughly ten thousand years ago in the Fertile Crescent, a region spanning parts of the modern Middle East, at around the same time that humans in the area were transitioning from nomadic hunting and gathering to settled agriculture. This shift proved unexpectedly significant for the ancestors of the modern house cat. Newly established grain stores, essential for surviving the period between harvests, attracted large populations of rodents drawn to the stockpiled food, and those rodent populations in turn attracted the attention of wildcats living in the surrounding area.</p>\n<p><b>C</b>&nbsp; What followed was less a deliberate act of domestication than a gradual, mutually beneficial arrangement. Wildcats that were more tolerant of proximity to humans could exploit this abundant, concentrated food source without needing to compete over larger hunting territories, while the humans benefited from having fewer rodents destroying their vital grain reserves. Over many generations, natural selection appears to have favoured individual wildcats with a genetic predisposition toward calmer, less fearful temperaments around human settlements, without any person ever deliberately selecting or breeding cats for this trait, at least not during the earliest phases of this relationship.</p>\n<p><b>D</b>&nbsp; Genetic research comparing modern domestic cats with their closest wild relative, a subspecies of wildcat still found across parts of Africa and the Middle East, has revealed a level of genetic similarity far closer than that between domestic dogs and wolves. Where thousands of years of deliberate selective breeding have produced dramatic physical and behavioural differences between wolves and, say, a sheepdog or a chihuahua, the genetic gap between a wildcat and a typical house cat remains comparatively narrow, reflecting a domestication process driven mainly by natural selection for tameness rather than intensive human-directed breeding for specific tasks or appearances.</p>\n<p><b>E</b>&nbsp; This more limited domestication process left cats considerably less physically and behaviourally altered from their wild ancestors than most other domesticated species. While selective breeding in more recent centuries has produced a wide range of coat colours, patterns, and body types among modern cat breeds, the fundamental hunting behaviour, independence, and territorial instincts of the domestic cat remain remarkably close to those observed in wild cat species, a fact immediately apparent to anyone who has watched a well-fed house cat stalk and pounce on a toy with the same intensity a wild predator might direct at genuine prey.</p>\n<p><b>F</b>&nbsp; The cat's usefulness as a rodent-control specialist ensured its spread far beyond its original Middle Eastern range. Ancient Egyptian civilisation held cats in particularly high regard, with archaeological and artistic evidence suggesting cats were widely valued, sometimes even venerated, for their pest-control abilities and general presence within households. From there, cats travelled aboard trading and, later, exploratory sailing ships as valuable pest controllers, protecting stored food supplies from rodents during long ocean voyages, gradually spreading the domestic cat to virtually every inhabited continent over the following centuries.</p>\n<p><b>G</b>&nbsp; This unusual domestication history has practical implications for how modern cat behaviour and welfare are understood today. Unlike dogs, which have been bred over millennia to read human social cues, cooperate closely with human handlers, and often actively seek human approval, cats retain markedly greater behavioural independence and self-sufficiency, a trait some owners mistake for aloofness or a lack of genuine attachment. Animal behaviourists increasingly argue that understanding cats requires accounting for this genetic and behavioural legacy directly, recognising that the modern house cat, however comfortably it may curl up on a sofa each evening, remains much closer to its wild ancestor, genetically and behaviourally, than almost any other animal living so intimately within human homes, a legacy of self-domestication rather than deliberate human design.</p>",
      "questions": [
       {
        "num": 1,
        "type": "HEADING",
        "text": "Paragraph A",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A domestication process driven by natural selection rather than breeding<br/>ii.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>iii.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>iv.&nbsp; Spreading around the world as valued pest controllers<br/>v.&nbsp; An animal that tamed itself rather than being deliberately bred<br/>vi.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>vii.&nbsp; Rethinking cat behaviour in light of this history<br/>viii.&nbsp; Comparing the intelligence of cats and dogs<br/>ix.&nbsp; Attempts to breed a fully wild-free domestic cat",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Attempts to breed a fully wild-free domestic cat<br/>ii.&nbsp; Spreading around the world as valued pest controllers<br/>iii.&nbsp; A domestication process driven by natural selection rather than breeding<br/>iv.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>v.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>vi.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>vii.&nbsp; Comparing the intelligence of cats and dogs<br/>viii.&nbsp; Rethinking cat behaviour in light of this history<br/>ix.&nbsp; An animal that tamed itself rather than being deliberately bred",
        "options": [
         "i",
         "ii",
@@ -3046,7 +3096,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph B",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A domestication process driven by natural selection rather than breeding<br/>ii.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>iii.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>iv.&nbsp; Spreading around the world as valued pest controllers<br/>v.&nbsp; An animal that tamed itself rather than being deliberately bred<br/>vi.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>vii.&nbsp; Rethinking cat behaviour in light of this history<br/>viii.&nbsp; Comparing the intelligence of cats and dogs<br/>ix.&nbsp; Attempts to breed a fully wild-free domestic cat",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Attempts to breed a fully wild-free domestic cat<br/>ii.&nbsp; Spreading around the world as valued pest controllers<br/>iii.&nbsp; A domestication process driven by natural selection rather than breeding<br/>iv.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>v.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>vi.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>vii.&nbsp; Comparing the intelligence of cats and dogs<br/>viii.&nbsp; Rethinking cat behaviour in light of this history<br/>ix.&nbsp; An animal that tamed itself rather than being deliberately bred",
        "options": [
         "i",
         "ii",
@@ -3064,7 +3114,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph C",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A domestication process driven by natural selection rather than breeding<br/>ii.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>iii.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>iv.&nbsp; Spreading around the world as valued pest controllers<br/>v.&nbsp; An animal that tamed itself rather than being deliberately bred<br/>vi.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>vii.&nbsp; Rethinking cat behaviour in light of this history<br/>viii.&nbsp; Comparing the intelligence of cats and dogs<br/>ix.&nbsp; Attempts to breed a fully wild-free domestic cat",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Attempts to breed a fully wild-free domestic cat<br/>ii.&nbsp; Spreading around the world as valued pest controllers<br/>iii.&nbsp; A domestication process driven by natural selection rather than breeding<br/>iv.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>v.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>vi.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>vii.&nbsp; Comparing the intelligence of cats and dogs<br/>viii.&nbsp; Rethinking cat behaviour in light of this history<br/>ix.&nbsp; An animal that tamed itself rather than being deliberately bred",
        "options": [
         "i",
         "ii",
@@ -3082,7 +3132,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph D",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A domestication process driven by natural selection rather than breeding<br/>ii.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>iii.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>iv.&nbsp; Spreading around the world as valued pest controllers<br/>v.&nbsp; An animal that tamed itself rather than being deliberately bred<br/>vi.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>vii.&nbsp; Rethinking cat behaviour in light of this history<br/>viii.&nbsp; Comparing the intelligence of cats and dogs<br/>ix.&nbsp; Attempts to breed a fully wild-free domestic cat",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Attempts to breed a fully wild-free domestic cat<br/>ii.&nbsp; Spreading around the world as valued pest controllers<br/>iii.&nbsp; A domestication process driven by natural selection rather than breeding<br/>iv.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>v.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>vi.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>vii.&nbsp; Comparing the intelligence of cats and dogs<br/>viii.&nbsp; Rethinking cat behaviour in light of this history<br/>ix.&nbsp; An animal that tamed itself rather than being deliberately bred",
        "options": [
         "i",
         "ii",
@@ -3100,7 +3150,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph E",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A domestication process driven by natural selection rather than breeding<br/>ii.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>iii.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>iv.&nbsp; Spreading around the world as valued pest controllers<br/>v.&nbsp; An animal that tamed itself rather than being deliberately bred<br/>vi.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>vii.&nbsp; Rethinking cat behaviour in light of this history<br/>viii.&nbsp; Comparing the intelligence of cats and dogs<br/>ix.&nbsp; Attempts to breed a fully wild-free domestic cat",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Attempts to breed a fully wild-free domestic cat<br/>ii.&nbsp; Spreading around the world as valued pest controllers<br/>iii.&nbsp; A domestication process driven by natural selection rather than breeding<br/>iv.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>v.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>vi.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>vii.&nbsp; Comparing the intelligence of cats and dogs<br/>viii.&nbsp; Rethinking cat behaviour in light of this history<br/>ix.&nbsp; An animal that tamed itself rather than being deliberately bred",
        "options": [
         "i",
         "ii",
@@ -3118,7 +3168,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph F",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A domestication process driven by natural selection rather than breeding<br/>ii.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>iii.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>iv.&nbsp; Spreading around the world as valued pest controllers<br/>v.&nbsp; An animal that tamed itself rather than being deliberately bred<br/>vi.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>vii.&nbsp; Rethinking cat behaviour in light of this history<br/>viii.&nbsp; Comparing the intelligence of cats and dogs<br/>ix.&nbsp; Attempts to breed a fully wild-free domestic cat",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Attempts to breed a fully wild-free domestic cat<br/>ii.&nbsp; Spreading around the world as valued pest controllers<br/>iii.&nbsp; A domestication process driven by natural selection rather than breeding<br/>iv.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>v.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>vi.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>vii.&nbsp; Comparing the intelligence of cats and dogs<br/>viii.&nbsp; Rethinking cat behaviour in light of this history<br/>ix.&nbsp; An animal that tamed itself rather than being deliberately bred",
        "options": [
         "i",
         "ii",
@@ -3136,7 +3186,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph G",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A domestication process driven by natural selection rather than breeding<br/>ii.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>iii.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>iv.&nbsp; Spreading around the world as valued pest controllers<br/>v.&nbsp; An animal that tamed itself rather than being deliberately bred<br/>vi.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>vii.&nbsp; Rethinking cat behaviour in light of this history<br/>viii.&nbsp; Comparing the intelligence of cats and dogs<br/>ix.&nbsp; Attempts to breed a fully wild-free domestic cat",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Attempts to breed a fully wild-free domestic cat<br/>ii.&nbsp; Spreading around the world as valued pest controllers<br/>iii.&nbsp; A domestication process driven by natural selection rather than breeding<br/>iv.&nbsp; Genetic evidence of a comparatively light touch of domestication<br/>v.&nbsp; Why cats retain much of their wild ancestor's behaviour<br/>vi.&nbsp; A rodent problem that drew wild animals toward human settlements<br/>vii.&nbsp; Comparing the intelligence of cats and dogs<br/>viii.&nbsp; Rethinking cat behaviour in light of this history<br/>ix.&nbsp; An animal that tamed itself rather than being deliberately bred",
        "options": [
         "i",
         "ii",
@@ -3164,7 +3214,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 9,
        "type": "TFNG",
-       "text": "The genetic difference between wolves and modern dogs is smaller than that between wildcats and modern house cats.",
+       "text": "House cats retain hunting instincts and territorial behaviour very similar to those of wild cats.",
        "location": "Passage 1",
        "instruction": "Questions 8-9<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -3176,28 +3226,30 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 10,
        "type": "FILL",
-       "text": "Ancient Egyptian civilisation held cats in particularly high regard, sometimes even _________ them.",
+       "text": "In ancient Egypt, cats enjoyed deep cultural respect and were at times _________ for controlling household pests.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 11,
        "type": "FILL",
-       "text": "Cats travelled aboard trading and sailing ships as valuable pest controllers, protecting stored food supplies from _________ during long ocean voyages.",
+       "text": "Merchant vessels carried cats across oceans to keep food supplies safe from _________ at sea.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 12,
        "type": "MCQ",
-       "text": "According to the passage, what initially attracted wildcats to human settlements?",
+       "text": "According to the passage, what first drew wildcats toward early farming villages?",
        "location": "Passage 1",
-       "instruction": "Question 12<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Question 12<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Deliberate feeding by early farmers.",
-        "B. Rodents drawn to newly established grain stores.",
-        "C. Warmth from human dwellings.",
-        "D. Domesticated dogs living alongside humans."
+        "A. Food scraps deliberately set outside by villagers.",
+        "B. Dense rodent populations feeding on stored grain.",
+        "C. Warm shelters built alongside early human dwellings.",
+        "D. Fewer wild predators living near settled farmland."
        ]
       },
       {
@@ -3220,14 +3272,14 @@ const UNIQUE_TEST_DATA = {
     },
     {
      "title": "Urban Heat Islands and How Cities Are Fighting Back",
-     "text": "<h1>Urban Heat Islands and How Cities Are Fighting Back</h1>\n<p>Step off a train in the centre of a large city on a summer afternoon and the air often feels noticeably hotter than it did in the surrounding countryside just an hour earlier. This is not merely a subjective impression: densely built urban areas can register temperatures several degrees higher than nearby rural areas experiencing identical weather conditions, a well-documented phenomenon known as the urban heat island effect, one that is becoming increasingly relevant as more of the world's population moves into cities.</p>\n<p>Several interacting factors combine to produce this effect. Concrete, asphalt, and other common building materials absorb and retain considerably more solar heat during the day than natural vegetation and soil do, releasing that stored heat slowly back into the surrounding air well after sunset, a process that keeps city centres considerably warmer overnight than the countryside. The sheer density of buildings in a typical city centre also reduces airflow at street level, trapping warm air between structures rather than allowing it to disperse naturally, while the near-total replacement of vegetation with hard, impermeable surfaces eliminates the natural cooling effect that plants provide through evaporation and transpiration of water from soil and leaves.</p>\n<p>Waste heat generated directly by human activity compounds the problem further still. Vehicle engines, industrial processes, and, somewhat ironically, the millions of air conditioning units that city residents rely on to cope with high indoor temperatures, all release additional heat directly into the urban environment, meaning that measures individuals take to cool their own immediate surroundings can incrementally worsen conditions for the wider neighbourhood.</p>\n<p>The consequences extend well beyond simple discomfort. Elevated urban temperatures have been directly linked to increased rates of heat-related illness and mortality during periods of extreme heat, with the effect falling disproportionately on elderly residents, those with limited access to air conditioning, and people in poorly ventilated, lower-income housing, groups already more vulnerable to a range of other health and economic pressures. Higher urban temperatures have also been shown to increase overall electricity demand for cooling, placing additional strain on power grids at precisely the moments they are already under the greatest pressure, occasionally contributing to cascading power outages during severe heatwaves.</p>\n<p>In response, a growing number of cities have introduced deliberate design measures intended to counteract the urban heat island effect directly. Reflective or \"cool\" roofing materials, engineered to reflect rather than absorb sunlight, have been mandated or incentivised in several major cities, reducing the amount of solar heat individual buildings absorb during daylight hours without requiring any change to a building's underlying structure. Expanding urban tree cover has proven similarly effective, since trees provide direct shade over streets and buildings while also cooling surrounding air through the evaporation of water from their leaves, and several cities have set ambitious municipal tree-planting targets specifically to combat rising urban temperatures.</p>\n<p>Green roofs, in which a layer of soil and vegetation is deliberately installed atop a building rather than conventional roofing material, represent a more architecturally involved intervention, but have been shown in several studies to meaningfully reduce both a building's internal temperature and its immediate surrounding air temperature, while offering the additional benefit of absorbing rainwater that would otherwise overwhelm urban drainage systems during heavy storms. Some cities have gone further still, redesigning street layouts specifically to preserve corridors that channel cooling breezes through dense urban areas, an approach that requires careful, long-term urban planning rather than a single, quickly implemented technical fix.</p>\n<p>No single intervention fully eliminates the urban heat island effect on its own, and researchers generally agree that a combination of reflective surfaces, expanded vegetation, and thoughtful urban design offers the most effective overall strategy. As global temperatures continue to rise and an increasing proportion of the world's population comes to live in dense urban environments, addressing this compounding, self-reinforcing effect is likely to become an increasingly urgent priority for city planners rather than the largely optional consideration it has often been treated as in the past, particularly in cities where extreme heat was historically a rare event rather than a routine summer occurrence.</p>",
+     "text": "<h1>Urban Heat Islands and How Cities Are Fighting Back</h1>\n<p>Step off a train in the centre of a large city on a summer afternoon and the air often feels noticeably hotter than it did in the surrounding countryside just an hour earlier. This is not merely a subjective impression: densely built urban areas can register temperatures several degrees higher than nearby rural areas experiencing identical weather conditions, a well-documented phenomenon known as the urban heat island effect, one that is becoming increasingly relevant as more of the world's population moves into cities.</p>\n<p>Several interacting factors combine to produce this effect. Concrete, asphalt, and other common building materials absorb and retain far more solar heat during the day than natural vegetation and soil do, releasing that stored heat slowly back into the surrounding air well after sunset, a process that keeps city centres noticeably warmer overnight than the countryside. The sheer density of buildings in a typical city centre also reduces airflow at street level, trapping warm air between structures rather than allowing it to disperse naturally, while the near-total replacement of vegetation with hard, impermeable surfaces eliminates the natural cooling effect that plants provide through evaporation and transpiration of water from soil and leaves.</p>\n<p>Waste heat generated directly by human activity compounds the problem further still. Vehicle engines, industrial processes, and, somewhat ironically, the millions of air conditioning units that city residents rely on to cope with high indoor temperatures, all release additional heat directly into the urban environment, meaning that measures individuals take to cool their own immediate surroundings can incrementally worsen conditions for the wider neighbourhood.</p>\n<p>The consequences extend well beyond simple discomfort. Elevated urban temperatures have been directly linked to increased rates of heat-related illness and mortality during periods of extreme heat, with the effect falling disproportionately on elderly residents, those with limited access to air conditioning, and people in poorly ventilated, lower-income housing, groups already more vulnerable to a range of other health and economic pressures. Higher urban temperatures have also been shown to increase overall electricity demand for cooling, placing additional strain on power grids at precisely the moments they are already under the greatest pressure, occasionally contributing to cascading power outages during severe heatwaves.</p>\n<p>In response, a growing number of cities have introduced deliberate design measures intended to counteract the urban heat island effect directly. Reflective or \"cool\" roofing materials, engineered to reflect rather than absorb sunlight, have been mandated or incentivised in several major cities, reducing the amount of solar heat individual buildings absorb during daylight hours without requiring any change to a building's underlying structure. Expanding urban tree cover has proven similarly effective, since trees provide direct shade over streets and buildings while also cooling surrounding air through the evaporation of water from their leaves, and several cities have set ambitious municipal tree-planting targets specifically to combat rising urban temperatures.</p>\n<p>Green roofs, in which a layer of soil and vegetation is deliberately installed atop a building rather than conventional roofing material, represent a more architecturally involved intervention, but have been shown in several studies to meaningfully reduce both a building's internal temperature and its immediate surrounding air temperature, while offering the additional benefit of absorbing rainwater that would otherwise overwhelm urban drainage systems during heavy storms. Some cities have gone further still, redesigning street layouts specifically to preserve corridors that channel cooling breezes through dense urban areas, an approach that requires careful, long-term urban planning rather than a single, quickly implemented technical fix.</p>\n<p>No single intervention fully eliminates the urban heat island effect on its own, and researchers generally agree that a combination of reflective surfaces, expanded vegetation, and thoughtful urban design offers the most effective overall strategy. As global temperatures continue to rise and an increasing proportion of the world's population comes to live in dense urban environments, addressing this compounding, self-reinforcing effect is likely to become an increasingly urgent priority for city planners rather than the largely optional consideration it has often been treated as in the past, particularly in cities where extreme heat was historically a rare event rather than a routine summer occurrence.</p>",
      "questions": [
       {
        "num": 14,
        "type": "TFNG",
-       "text": "Building materials such as concrete release stored heat quickly after sunset.",
+       "text": "Cities built near coastal ports experience milder urban heat island effects than inland cities.",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -3237,9 +3289,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 15,
        "type": "TFNG",
-       "text": "Dense building layouts help warm air disperse more quickly at street level.",
+       "text": "Narrow streets between high-rise buildings cool faster after sunset than open rural fields.",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -3251,7 +3303,7 @@ const UNIQUE_TEST_DATA = {
        "type": "TFNG",
        "text": "Air conditioning units release heat directly into the urban environment.",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -3263,7 +3315,7 @@ const UNIQUE_TEST_DATA = {
        "type": "TFNG",
        "text": "Elderly residents are less affected by elevated urban temperatures than younger residents.",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -3275,7 +3327,7 @@ const UNIQUE_TEST_DATA = {
        "type": "TFNG",
        "text": "Green roofs can help absorb rainwater during heavy storms.",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -3285,23 +3337,25 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 19,
        "type": "MATCHING_FEATURES",
-       "text": "Reflect rather than absorb sunlight, without requiring any change to a building's structure.",
+       "text": "Lowers city temperatures by casting direct shade over pavements and releasing moisture through leaves.",
        "location": "Passage 2",
-       "instruction": "Questions 19-20<br/>Look at the following statements and the list of interventions below.<br/>Match each statement with the correct intervention, A or B.<br/><br/><b>List of Interventions</b><br/>A.&nbsp; Reflective \"cool\" roofs<br/>B.&nbsp; Green roofs",
+       "instruction": "Questions 19-20<br/>Look at the following statements and the list of cooling measures below.<br/>Match each statement with the correct cooling measure, <b>A-C</b>.<br/><br/><b>List of Cooling Measures</b><br/>A.&nbsp; Reflective \"cool\" roofs<br/>B.&nbsp; Green roofs<br/>C.&nbsp; Urban tree planting",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 20,
        "type": "MATCHING_FEATURES",
-       "text": "Help absorb rainwater that would otherwise overwhelm urban drainage systems during heavy storms.",
+       "text": "Requires placing vegetation and soil atop buildings, cutting indoor heat while capturing stormwater.",
        "location": "Passage 2",
-       "instruction": "Questions 19-20<br/>Look at the following statements and the list of interventions below.<br/>Match each statement with the correct intervention, A or B.<br/><br/><b>List of Interventions</b><br/>A.&nbsp; Reflective \"cool\" roofs<br/>B.&nbsp; Green roofs",
+       "instruction": "Questions 19-20<br/>Look at the following statements and the list of cooling measures below.<br/>Match each statement with the correct cooling measure, <b>A-C</b>.<br/><br/><b>List of Cooling Measures</b><br/>A.&nbsp; Reflective \"cool\" roofs<br/>B.&nbsp; Green roofs<br/>C.&nbsp; Urban tree planting",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
@@ -3314,9 +3368,10 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 22,
        "type": "FILL",
-       "text": "Some cities have redesigned street layouts to preserve corridors that channel cooling _________ through dense urban areas.",
+       "text": "Urban planners in some municipalities have adjusted road orientations to maintain corridors guiding cooling _________ into crowded districts.",
        "location": "Passage 2",
-       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 21-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+       "options": []
       },
       {
        "num": 23,
@@ -3328,27 +3383,27 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 24,
        "type": "MCQ",
-       "text": "According to the passage, what is somewhat ironic about air conditioning use in cities?",
+       "text": "According to the passage, what irony surrounds the widespread use of urban air conditioning?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. It is banned in most major cities.",
-        "B. It has no effect on urban temperatures.",
-        "C. It can worsen the very heat problem it is meant to solve.",
-        "D. It only affects rural areas."
+        "A. It frequently trips fuses during overcast summer afternoons.",
+        "B. It cools buildings while driving down outdoor humidity levels.",
+        "C. Cooling indoor rooms pumps extra heat into surrounding streets.",
+        "D. Lower-income neighbourhoods consume far more electricity per household."
        ]
       },
       {
        "num": 25,
        "type": "MCQ",
-       "text": "According to the passage, how do trees help cool the surrounding air?",
+       "text": "How do urban trees help lower high city temperatures, according to the passage?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. By absorbing carbon dioxide from passing vehicles.",
-        "B. Through the evaporation of water from their leaves, as well as providing shade.",
-        "C. By reflecting sunlight away from nearby buildings.",
-        "D. By reducing the number of vehicles on nearby streets."
+        "A. By capturing warm exhaust emitted by passing vehicles.",
+        "B. By shading streets and releasing moisture from their leaves.",
+        "C. By bouncing solar radiation back off glass towers.",
+        "D. By reducing daytime traffic congestion along main avenues."
        ]
       },
       {
@@ -3356,7 +3411,7 @@ const UNIQUE_TEST_DATA = {
        "type": "MCQ",
        "text": "What is the passage's overall conclusion about tackling the urban heat island effect?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
         "A. A combination of several different measures is likely to be most effective.",
         "B. A single technical fix will fully resolve the problem.",
@@ -3368,14 +3423,14 @@ const UNIQUE_TEST_DATA = {
     },
     {
      "title": "The Reproducibility Crisis in Psychological Research",
-     "text": "<h1>The Reproducibility Crisis in Psychological Research</h1>\n<p>In 2015, a large international team of researchers set out to test something psychology as a discipline had rarely examined rigorously about itself: whether its own published findings could actually be reproduced. The team selected one hundred studies published in top psychology journals and attempted to repeat each experiment as closely as the original methodology allowed, comparing the new results against the original findings. The outcome, published to considerable unease within the discipline, was that fewer than half of the studies produced a statistically significant result matching the original finding, despite using the same procedures and considerably larger sample sizes than many of the original studies had employed.</p>\n<p>This finding, now widely referred to as psychology's reproducibility crisis, prompted intense debate about why so many published findings failed to replicate. Several contributing factors have since been identified, and most researchers agree that outright fraud, while it does occur occasionally and has been documented in a small number of high-profile cases, accounts for only a small fraction of the problem. Far more significant, according to most analyses, are subtler and more widespread issues in how research is conducted, analysed, and published.</p>\n<p>One major contributing factor is a practice researchers have termed \"p-hacking,\" in which a researcher, often without any deliberate intention to deceive, tries multiple different ways of analysing a dataset, perhaps testing several different statistical models or excluding certain data points under various justifications, until one particular approach happens to produce a statistically significant result, which is then reported as though it had been the single planned analysis all along. Because chance alone will occasionally produce a significant-looking result if enough different analyses are attempted, this practice can generate published findings that reflect essentially random statistical noise rather than any genuine underlying effect.</p>\n<p>A second, closely related problem is what researchers call publication bias. Academic journals have historically shown a strong preference for publishing studies that report positive, statistically significant findings over studies that find no effect at all, even when a null result is scientifically just as informative and legitimate. This creates a powerful incentive for researchers, whose career advancement often depends heavily on a strong publication record, to actively pursue and report positive findings while abandoning or shelving studies that fail to find the effect a researcher was originally hoping to detect, distorting the overall published scientific record in ways that are difficult to detect from outside a particular research group.</p>\n<p>Sample size has also emerged as a persistent and underappreciated issue. Many older psychology studies relied on comparatively small samples, sometimes fewer than thirty participants, which can produce results that appear statistically significant purely by chance far more often than researchers at the time generally appreciated. Combined with the fact that researchers were, until recently, rarely required to publish their full raw datasets or detailed analysis code alongside a paper, independent verification of a specific finding's statistical robustness was often simply impossible for other researchers to attempt without first quietly relying on the original researcher's word.</p>\n<p>In response to these accumulating concerns, the discipline has begun implementing several concrete structural reforms. Many journals now strongly encourage or explicitly require \"pre-registration,\" in which researchers publicly specify their hypotheses and precise planned analysis methods before actually collecting any data, directly closing off the option to quietly try multiple analyses after the fact and report only the most favourable result. Requirements to share raw data and full analysis code alongside published papers have also become considerably more common, allowing independent researchers to directly check a given analysis rather than relying on trust in the original research team's own reported figures.</p>\n<p>These reforms have not been universally welcomed within the field, with some established researchers arguing that pre-registration in particular can unduly constrain legitimate exploratory research, in which genuinely interesting and unexpected patterns are sometimes discovered only after data has already been collected and examined from multiple angles. Even prominent critics of these specific concerns, however, tend to agree that psychology as a discipline emerged from its reproducibility crisis considerably more methodologically rigorous, and arguably more scientifically credible, than it had been beforehand, even if the process of confronting the problem proved genuinely uncomfortable for a great many individual researchers along the way.</p>",
+     "text": "<h1>The Reproducibility Crisis in Psychological Research</h1>\n<p>In 2015, a large international team of researchers set out to test something psychology as a discipline had rarely examined rigorously about itself: whether its own published findings could actually be reproduced. The team selected one hundred studies published in top psychology journals and attempted to repeat each experiment as closely as the original methodology allowed, comparing the new results against the original findings. The outcome, published to widespread unease within the discipline, was that fewer than half of the studies produced a statistically significant result matching the original finding, despite using the same procedures and far larger sample sizes than many of the original studies had employed.</p>\n<p>This finding, now widely referred to as psychology's reproducibility crisis, prompted intense debate about why so many published findings failed to replicate. Several contributing factors have since been identified, and most researchers agree that outright fraud, while it does occur occasionally and has been documented in a small number of high-profile cases, accounts for only a small fraction of the problem. Far more significant, according to most analyses, are subtler and more widespread issues in how research is conducted, analysed, and published.</p>\n<p>One major contributing factor is a practice researchers have termed \"p-hacking,\" in which a researcher, often without any deliberate intention to deceive, tries multiple different ways of analysing a dataset, perhaps testing several different statistical models or excluding certain data points under various justifications, until one particular approach happens to produce a statistically significant result, which is then reported as though it had been the single planned analysis all along. Because chance alone will occasionally produce a significant-looking result if enough different analyses are attempted, this practice can generate published findings that reflect essentially random statistical noise rather than any genuine underlying effect.</p>\n<p>A second, closely related problem is what researchers call publication bias. Academic journals have historically shown a strong preference for publishing studies that report positive, statistically significant findings over studies that find no effect at all, even when a null result is scientifically just as informative and legitimate. This creates a powerful incentive for researchers, whose career advancement often depends heavily on a strong publication record, to actively pursue and report positive findings while abandoning or shelving studies that fail to find the effect a researcher was originally hoping to detect, distorting the overall published scientific record in ways that are difficult to detect from outside a particular research group.</p>\n<p>Sample size has also emerged as a persistent and underappreciated issue. Many older psychology studies relied on comparatively small samples, sometimes fewer than thirty participants, which can produce results that appear statistically significant purely by chance far more often than researchers at the time generally appreciated. Combined with the fact that researchers were, until recently, rarely required to publish their full raw datasets or detailed analysis code alongside a paper, independent verification of a specific finding's statistical robustness was often simply impossible for other researchers to attempt without first quietly relying on the original researcher's word.</p>\n<p>In response to these accumulating concerns, the discipline has begun implementing several concrete structural reforms. Many journals now strongly encourage or explicitly require \"pre-registration,\" in which researchers publicly specify their hypotheses and precise planned analysis methods before actually collecting any data, directly closing off the option to quietly try multiple analyses after the fact and report only the most favourable result. Requirements to share raw data and full analysis code alongside published papers have also become far more common, allowing independent researchers to directly check a given analysis rather than relying on trust in the original research team's own reported figures.</p>\n<p>These reforms have not been universally welcomed within the field, with some established researchers arguing that pre-registration in particular can unduly constrain legitimate exploratory research, in which unexpected and informative patterns are sometimes discovered only after data has already been collected and examined from multiple angles. Even prominent critics of these specific concerns, however, tend to agree that psychology as a discipline emerged from its reproducibility crisis markedly more methodologically rigorous, and arguably more scientifically credible, than it had been beforehand, even if the process of confronting the problem proved deeply uncomfortable for a great many individual researchers along the way.</p>",
      "questions": [
       {
        "num": 27,
        "type": "TFNG",
-       "text": "More than half of the studies in the 2015 replication project produced a result matching the original finding.",
+       "text": "Over half of the hundred psychology experiments tested in 2015 successfully reproduced the original findings.",
        "location": "Passage 3",
-       "instruction": "Questions 27-29<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -3385,9 +3440,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 28,
        "type": "TFNG",
-       "text": "The replication studies generally used smaller sample sizes than the original studies.",
+       "text": "Most commentators think deliberate fabrication explains only a minor share of failed replications.",
        "location": "Passage 3",
-       "instruction": "Questions 27-29<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -3397,9 +3452,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 29,
        "type": "TFNG",
-       "text": "Most researchers believe outright fraud accounts for the majority of failed replications.",
+       "text": "Psychology journals now reject every manuscript submitted without full raw datasets.",
        "location": "Passage 3",
-       "instruction": "Questions 27-29<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -3408,115 +3463,121 @@ const UNIQUE_TEST_DATA = {
       },
       {
        "num": 30,
-       "type": "MATCHING_FEATURES",
-       "text": "Involves trying multiple different analyses until one happens to produce a significant result.",
+       "type": "TFNG",
+       "text": "Studies with fewer than thirty participants are unusually prone to turning up significant results purely by chance.",
        "location": "Passage 3",
-       "instruction": "Questions 30-31<br/>Look at the following statements and the list of problems below.<br/>Match each statement with the correct problem, A or B.<br/><br/><b>List of Problems</b><br/>A.&nbsp; P-hacking<br/>B.&nbsp; Publication bias",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
-        "A",
-        "B"
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
        ]
       },
       {
        "num": 31,
-       "type": "MATCHING_FEATURES",
-       "text": "Involves journals showing a strong historical preference for publishing statistically significant findings.",
+       "type": "TFNG",
+       "text": "Every established psychologist has endorsed pre-registration as an unalloyed benefit to research.",
        "location": "Passage 3",
-       "instruction": "Questions 30-31<br/>Look at the following statements and the list of problems below.<br/>Match each statement with the correct problem, A or B.<br/><br/><b>List of Problems</b><br/>A.&nbsp; P-hacking<br/>B.&nbsp; Publication bias",
+       "instruction": "Questions 27-31<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
-        "A",
-        "B"
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
        ]
       },
       {
        "num": 32,
-       "type": "TFNG",
-       "text": "Pre-registration has been universally welcomed by all researchers in the field.",
+       "type": "MATCHING_FEATURES",
+       "text": "Discourages researchers from publishing studies that find no statistical effect, skewing the scientific literature.",
        "location": "Passage 3",
-       "instruction": "Questions 32-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 32-33<br/>Look at the following statements and the list of research practices below.<br/>Match each statement with the correct research practice, <b>A-C</b>.<br/><br/><b>List of Research Practices</b><br/>A.&nbsp; P-hacking<br/>B.&nbsp; Publication bias<br/>C.&nbsp; Pre-registration",
        "options": [
-        "TRUE",
-        "FALSE",
-        "NOT GIVEN"
+        "A",
+        "B",
+        "C"
        ]
       },
       {
        "num": 33,
-       "type": "TFNG",
-       "text": "A majority of psychology journals have been shut down as a result of the reproducibility crisis.",
+       "type": "MATCHING_FEATURES",
+       "text": "Commits investigators to an analysis plan in advance, though critics warn it may hamper exploratory work.",
        "location": "Passage 3",
-       "instruction": "Questions 32-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 32-33<br/>Look at the following statements and the list of research practices below.<br/>Match each statement with the correct research practice, <b>A-C</b>.<br/><br/><b>List of Research Practices</b><br/>A.&nbsp; P-hacking<br/>B.&nbsp; Publication bias<br/>C.&nbsp; Pre-registration",
        "options": [
-        "TRUE",
-        "FALSE",
-        "NOT GIVEN"
+        "A",
+        "B",
+        "C"
        ]
       },
       {
        "num": 34,
        "type": "FILL",
-       "text": "The 2015 replication project selected one hundred studies published in top psychology _________.",
+       "text": "In 2015, researchers attempted to repeat one hundred experiments originally printed in leading psychology _________.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 35,
        "type": "FILL",
-       "text": "Many older psychology studies relied on comparatively small _________, sometimes fewer than thirty participants.",
+       "text": "Older psychological research often depended on tiny participant _________, occasionally under thirty individuals.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 36,
        "type": "FILL",
-       "text": "In pre-registration, researchers publicly specify their hypotheses and planned analysis methods before collecting any _________.",
+       "text": "Pre-registration requires teams to declare hypotheses and statistical plans prior to gathering any _________.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 37,
        "type": "FILL",
-       "text": "Some researchers argue pre-registration can unduly constrain legitimate _________ research.",
+       "text": "Sceptics warn that strict pre-registration may restrict valuable _________ research.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 38,
        "type": "MCQ",
-       "text": "What is \"p-hacking,\" according to the passage?",
+       "text": "What does the passage mean by \"p-hacking\"?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Deliberately fabricating an entire dataset.",
-        "B. Trying multiple analyses until one produces a significant result, then reporting only that one.",
-        "C. Refusing to publish any study with a null result.",
-        "D. Increasing a study's sample size before analysis."
+        "A. Inventing survey responses without recruiting real participants.",
+        "B. Testing varied analyses and reporting only a significant one.",
+        "C. Declining to publish replications that overturn earlier claims.",
+        "D. Expanding participant numbers midway through an ongoing experiment."
        ]
       },
       {
        "num": 39,
        "type": "MCQ",
-       "text": "According to the passage, what does publication bias create an incentive for?",
+       "text": "According to the passage, how does publication bias distort researchers' behaviour?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Pursuing and reporting positive findings while abandoning null results.",
-        "B. Publishing only studies with small sample sizes.",
-        "C. Requiring all studies to be pre-registered.",
-        "D. Reducing the number of journals in the field."
+        "A. It rewards positive results while leaving null findings unpublished.",
+        "B. It encourages teams to favour studies under thirty participants.",
+        "C. It forces journals to mandate open data sharing upfront.",
+        "D. It drives established researchers out of peer-reviewed journals."
        ]
       },
       {
        "num": 40,
        "type": "MCQ",
-       "text": "What is the passage's overall conclusion about psychology following the reproducibility crisis?",
+       "text": "What is the passage's overall assessment of psychology after the reproducibility crisis?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. The discipline has abandoned empirical research entirely.",
-        "B. The crisis revealed psychology to be entirely fraudulent.",
-        "C. The discipline emerged more methodologically rigorous as a result.",
-        "D. The reforms have had no lasting effect on research practice."
+        "A. The discipline largely gave up laboratory experimentation.",
+        "B. Replication tests showed most earlier studies were fraudulent.",
+        "C. The field became stronger and more methodologically rigorous.",
+        "D. Structural reforms had little lasting impact on published papers."
        ]
       }
      ]
@@ -3526,7 +3587,7 @@ const UNIQUE_TEST_DATA = {
   "writing": {
    "task1": {
     "prompt": "The table below shows average monthly household spending by category in three countries. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
-    "image": "<img src=\"images/writing_unique6_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Table\" />",
+    "image": "<div style='text-align:left;font-family:Inter,Arial,sans-serif;font-size:12.5px;color:#0f172a;background:#fff;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;'><div style='background:#f1f5f9;padding:11px 16px;font-weight:800;font-size:13.5px;border-bottom:1px solid #cbd5e1;text-align:center;color:#0f172a;'>Average Monthly Household Spending by Category (US Dollars)</div><table style='width:100%;border-collapse:collapse;'><thead><tr style='background:#f8fafc;border-bottom:1.5px solid #cbd5e1;'><th style='padding:10px 16px;text-align:left;font-size:11.5px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.04em;'>Category</th><th style='padding:10px 16px;text-align:right;font-size:11.5px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.04em;'>United States</th><th style='padding:10px 16px;text-align:right;font-size:11.5px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.04em;'>Germany</th><th style='padding:10px 16px;text-align:right;font-size:11.5px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.04em;'>India</th></tr></thead><tbody><tr style='border-bottom:1px solid #e2e8f0;'><td style='padding:9px 16px;font-weight:700;'>Housing</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$1,450</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$980</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$210</td></tr><tr style='border-bottom:1px solid #e2e8f0;background:#fcfcfd;'><td style='padding:9px 16px;font-weight:700;'>Food</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$640</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$520</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$180</td></tr><tr style='border-bottom:1px solid #e2e8f0;'><td style='padding:9px 16px;font-weight:700;'>Transport</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$510</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$340</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$90</td></tr><tr style='border-bottom:1px solid #e2e8f0;background:#fcfcfd;'><td style='padding:9px 16px;font-weight:700;'>Healthcare</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$430</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$150</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$60</td></tr><tr><td style='padding:9px 16px;font-weight:700;'>Leisure</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$310</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$280</td><td style='padding:9px 16px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;'>$50</td></tr></tbody></table></div>",
     "modelAnswer": "The table compares average monthly household spending across five categories in the United States, Germany, and India, expressed in US dollars.\n\nOverall, households in the United States spent considerably more than those in Germany or India across every single category, while Indian households recorded by far the lowest spending figures throughout.\n\nHousing represented the largest single expense in all three countries, but the gap between countries was striking: American households spent $1,450 per month on housing, compared with $980 in Germany and just $210 in India, meaning American housing costs were nearly seven times higher than Indian housing costs. A broadly similar pattern held for food spending, with the United States recording the highest figure at $640, Germany somewhat lower at $520, and India considerably lower still at $180.\n\nSpending on transport and healthcare followed the same general ranking, with the United States highest in both categories at $510 and $430 respectively, Germany in the middle, and India lowest. The gap between countries was especially pronounced for healthcare spending, where American households spent more than seven times as much as Indian households. Leisure spending showed the smallest relative gap between the United States and Germany, at $310 and $280 respectively, though India's figure of $50 remained far below both.\n\nIn summary, household spending was consistently highest in the United States and lowest in India across all five categories, with Germany occupying an intermediate position throughout, and the size of the gap between countries varied considerably depending on the specific spending category."
    },
    "task2": {
@@ -3542,14 +3603,14 @@ const UNIQUE_TEST_DATA = {
    "passages": [
     {
      "title": "Why Migratory Birds Rarely Get Lost",
-     "text": "<h1>Why Migratory Birds Rarely Get Lost</h1>\n<p><b>A</b>&nbsp; Every autumn, an Arctic tern departing its breeding grounds in the far north sets off on a journey that will eventually take it to the edge of Antarctica and back again, a round trip of well over seventy thousand kilometres, making it the longest annual migration of any animal on Earth. What has puzzled biologists for far longer than they have been able to answer it is not simply how the bird survives such an extraordinary distance, but how it manages, time after time, to navigate accurately across open ocean with no fixed landmarks whatsoever, arriving reliably at precisely the same nesting sites year after year, often to within a matter of metres of where it nested the previous season.</p>\n<p><b>B</b>&nbsp; Early theories assumed migratory birds relied primarily on visual landmarks, following coastlines, mountain ranges, or river systems much as a human traveller without modern instruments might. While visual cues undoubtedly play some role, particularly during the final stages of a journey when a bird approaches a familiar nesting site, this explanation alone cannot account for species that cross vast stretches of featureless open ocean, far from any coastline, and still arrive at the correct destination with remarkable precision.</p>\n<p><b>C</b>&nbsp; A more complete picture began to emerge once researchers established that many migratory birds can directly detect the Earth's magnetic field, a sense entirely absent in humans. Specialised proteins found in the retinas of certain migratory bird species appear to allow them to perceive subtle variations in magnetic field strength and angle, effectively providing something akin to a built-in compass that functions regardless of visibility, cloud cover, or time of day, a capability that would explain how birds maintain a consistent heading even over open water at night.</p>\n<p><b>D</b>&nbsp; Magnetic sensing alone, however, does not fully explain how birds pinpoint a specific nesting site rather than merely maintaining a rough compass direction. Experiments involving birds displaced artificially from their normal migratory route, sometimes transported hundreds of kilometres off course by researchers before release, have shown that many species can nonetheless correct their heading and still arrive at the intended destination, suggesting they possess something closer to an internal map, not merely a directional sense, allowing them to calculate their position relative to a known destination rather than simply following a fixed compass bearing regardless of circumstance.</p>\n<p><b>E</b>&nbsp; Researchers have proposed that this mapping ability may rely on a combination of magnetic field variation across different geographic regions, distinctive celestial patterns such as the position of stars at night or the sun's position during the day, and, in coastal or lake-adjacent species, distinctive smells carried on prevailing winds that birds appear able to associate with specific locations. No single explanation has been shown to account for the navigational precision observed across all migratory species, and different species likely rely on differing combinations of these cues depending on their typical migratory route and habitat.</p>\n<p><b>F</b>&nbsp; Young birds undertaking their very first migration present a particularly striking puzzle, since many species migrate alone rather than following experienced adults capable of showing them the correct route directly. Some studies suggest young birds of certain species are born with an innate, genetically inherited sense of the general compass direction and approximate distance required for their species' migration, essentially completing their first migratory journey correctly without ever having made the trip before or having any adult present to guide them, a genuinely remarkable feat for a young animal navigating entirely by inherited instinct alone.</p>\n<p><b>G</b>&nbsp; Modern tracking technology, including miniaturised satellite tags light enough to be carried by even fairly small birds without significantly hindering flight, has allowed researchers to record migratory routes in unprecedented detail over the past two decades, revealing individual variation in routes taken between different birds of the same species that earlier, less precise tracking methods could never have detected. This granular data continues to refine scientific understanding of exactly which navigational cues matter most at each specific stage of a migratory journey, even as the fundamental mystery of how birds combine several distinct senses into a single, remarkably reliable navigational system remains only partially resolved.</p>",
+     "text": "<h1>Why Migratory Birds Rarely Get Lost</h1>\n<p><b>A</b>&nbsp; Every autumn, an Arctic tern departing its breeding grounds in the far north sets off on a journey that will eventually take it to the edge of Antarctica and back again, a round trip of well over seventy thousand kilometres, making it the longest annual migration of any animal on Earth. What has puzzled biologists for far longer than they have been able to answer it is not simply how the bird survives such an extraordinary distance, but how it manages, time after time, to navigate accurately across open ocean with no fixed landmarks whatsoever, arriving reliably at precisely the same nesting sites year after year, often to within a matter of metres of where it nested the previous season.</p>\n<p><b>B</b>&nbsp; Early theories assumed migratory birds relied primarily on visual landmarks, following coastlines, mountain ranges, or river systems much as a human traveller without modern instruments might. While visual cues undoubtedly play some role, particularly during the final stages of a journey when a bird approaches a familiar nesting site, this explanation alone cannot account for species that cross vast stretches of featureless open ocean, far from any coastline, and still arrive at the correct destination with remarkable precision.</p>\n<p><b>C</b>&nbsp; A more complete picture began to emerge once researchers established that many migratory birds can directly detect the Earth's magnetic field, a sense entirely absent in humans. Specialised proteins found in the retinas of certain migratory bird species appear to allow them to perceive subtle variations in magnetic field strength and angle, effectively providing something akin to a built-in compass that functions regardless of visibility, cloud cover, or time of day, a capability that would explain how birds maintain a consistent heading even over open water at night.</p>\n<p><b>D</b>&nbsp; Magnetic sensing alone, however, does not fully explain how birds pinpoint a specific nesting site rather than merely maintaining a rough compass direction. Experiments involving birds displaced artificially from their normal migratory route, sometimes transported hundreds of kilometres off course by researchers before release, have shown that many species can nonetheless correct their heading and still arrive at the intended destination, suggesting they possess something closer to an internal map, not merely a directional sense, allowing them to calculate their position relative to a known destination rather than simply following a fixed compass bearing regardless of circumstance.</p>\n<p><b>E</b>&nbsp; Researchers have proposed that this mapping ability may rely on a combination of magnetic field variation across different geographic regions, distinctive celestial patterns such as the position of stars at night or the sun's position during the day, and, in coastal or lake-adjacent species, distinctive smells carried on prevailing winds that birds appear able to associate with specific locations. No single explanation has been shown to account for the navigational precision observed across all migratory species, and different species likely rely on differing combinations of these cues depending on their typical migratory route and habitat.</p>\n<p><b>F</b>&nbsp; Young birds undertaking their very first migration present a particularly striking puzzle, since many species migrate alone rather than following experienced adults capable of showing them the correct route directly. Some studies suggest young birds of certain species are born with an innate, genetically inherited sense of the general compass direction and approximate distance required for their species' migration, essentially completing their first migratory journey correctly without ever having made the trip before or having any adult present to guide them, a remarkable feat for a young animal navigating entirely by inherited instinct alone.</p>\n<p><b>G</b>&nbsp; Modern tracking technology, including miniaturised satellite tags light enough to be carried by even fairly small birds without significantly hindering flight, has allowed researchers to record migratory routes in unprecedented detail over the past two decades, revealing individual variation in routes taken between different birds of the same species that earlier, less precise tracking methods could never have detected. This granular data continues to refine scientific understanding of exactly which navigational cues matter most at each specific stage of a migratory journey, even as the fundamental mystery of how birds combine several distinct senses into a single, remarkably reliable navigational system remains only partially resolved.</p>",
      "questions": [
       {
        "num": 1,
        "type": "HEADING",
        "text": "Paragraph A",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An innate sense that guides birds on their very first journey<br/>ii.&nbsp; Technology revealing new detail about individual variation<br/>iii.&nbsp; A sense entirely absent in humans<br/>iv.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>v.&nbsp; An explanation that works only for part of the journey<br/>vi.&nbsp; Combining multiple cues to build an internal map<br/>vii.&nbsp; An extraordinary journey that raises a basic question<br/>viii.&nbsp; Comparing bird navigation with human seafaring traditions<br/>ix.&nbsp; Efforts to breed birds that no longer migrate",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An explanation that works only for part of the journey<br/>ii.&nbsp; An innate sense that guides birds on their very first journey<br/>iii.&nbsp; Efforts to breed birds that no longer migrate<br/>iv.&nbsp; An extraordinary journey that raises a basic question<br/>v.&nbsp; A sense entirely absent in humans<br/>vi.&nbsp; Comparing bird navigation with human seafaring traditions<br/>vii.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>viii.&nbsp; Combining multiple cues to build an internal map<br/>ix.&nbsp; Technology revealing new detail about individual variation",
        "options": [
         "i",
         "ii",
@@ -3567,7 +3628,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph B",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An innate sense that guides birds on their very first journey<br/>ii.&nbsp; Technology revealing new detail about individual variation<br/>iii.&nbsp; A sense entirely absent in humans<br/>iv.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>v.&nbsp; An explanation that works only for part of the journey<br/>vi.&nbsp; Combining multiple cues to build an internal map<br/>vii.&nbsp; An extraordinary journey that raises a basic question<br/>viii.&nbsp; Comparing bird navigation with human seafaring traditions<br/>ix.&nbsp; Efforts to breed birds that no longer migrate",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An explanation that works only for part of the journey<br/>ii.&nbsp; An innate sense that guides birds on their very first journey<br/>iii.&nbsp; Efforts to breed birds that no longer migrate<br/>iv.&nbsp; An extraordinary journey that raises a basic question<br/>v.&nbsp; A sense entirely absent in humans<br/>vi.&nbsp; Comparing bird navigation with human seafaring traditions<br/>vii.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>viii.&nbsp; Combining multiple cues to build an internal map<br/>ix.&nbsp; Technology revealing new detail about individual variation",
        "options": [
         "i",
         "ii",
@@ -3585,7 +3646,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph C",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An innate sense that guides birds on their very first journey<br/>ii.&nbsp; Technology revealing new detail about individual variation<br/>iii.&nbsp; A sense entirely absent in humans<br/>iv.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>v.&nbsp; An explanation that works only for part of the journey<br/>vi.&nbsp; Combining multiple cues to build an internal map<br/>vii.&nbsp; An extraordinary journey that raises a basic question<br/>viii.&nbsp; Comparing bird navigation with human seafaring traditions<br/>ix.&nbsp; Efforts to breed birds that no longer migrate",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An explanation that works only for part of the journey<br/>ii.&nbsp; An innate sense that guides birds on their very first journey<br/>iii.&nbsp; Efforts to breed birds that no longer migrate<br/>iv.&nbsp; An extraordinary journey that raises a basic question<br/>v.&nbsp; A sense entirely absent in humans<br/>vi.&nbsp; Comparing bird navigation with human seafaring traditions<br/>vii.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>viii.&nbsp; Combining multiple cues to build an internal map<br/>ix.&nbsp; Technology revealing new detail about individual variation",
        "options": [
         "i",
         "ii",
@@ -3603,7 +3664,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph D",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An innate sense that guides birds on their very first journey<br/>ii.&nbsp; Technology revealing new detail about individual variation<br/>iii.&nbsp; A sense entirely absent in humans<br/>iv.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>v.&nbsp; An explanation that works only for part of the journey<br/>vi.&nbsp; Combining multiple cues to build an internal map<br/>vii.&nbsp; An extraordinary journey that raises a basic question<br/>viii.&nbsp; Comparing bird navigation with human seafaring traditions<br/>ix.&nbsp; Efforts to breed birds that no longer migrate",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An explanation that works only for part of the journey<br/>ii.&nbsp; An innate sense that guides birds on their very first journey<br/>iii.&nbsp; Efforts to breed birds that no longer migrate<br/>iv.&nbsp; An extraordinary journey that raises a basic question<br/>v.&nbsp; A sense entirely absent in humans<br/>vi.&nbsp; Comparing bird navigation with human seafaring traditions<br/>vii.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>viii.&nbsp; Combining multiple cues to build an internal map<br/>ix.&nbsp; Technology revealing new detail about individual variation",
        "options": [
         "i",
         "ii",
@@ -3621,7 +3682,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph E",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An innate sense that guides birds on their very first journey<br/>ii.&nbsp; Technology revealing new detail about individual variation<br/>iii.&nbsp; A sense entirely absent in humans<br/>iv.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>v.&nbsp; An explanation that works only for part of the journey<br/>vi.&nbsp; Combining multiple cues to build an internal map<br/>vii.&nbsp; An extraordinary journey that raises a basic question<br/>viii.&nbsp; Comparing bird navigation with human seafaring traditions<br/>ix.&nbsp; Efforts to breed birds that no longer migrate",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An explanation that works only for part of the journey<br/>ii.&nbsp; An innate sense that guides birds on their very first journey<br/>iii.&nbsp; Efforts to breed birds that no longer migrate<br/>iv.&nbsp; An extraordinary journey that raises a basic question<br/>v.&nbsp; A sense entirely absent in humans<br/>vi.&nbsp; Comparing bird navigation with human seafaring traditions<br/>vii.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>viii.&nbsp; Combining multiple cues to build an internal map<br/>ix.&nbsp; Technology revealing new detail about individual variation",
        "options": [
         "i",
         "ii",
@@ -3639,7 +3700,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph F",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An innate sense that guides birds on their very first journey<br/>ii.&nbsp; Technology revealing new detail about individual variation<br/>iii.&nbsp; A sense entirely absent in humans<br/>iv.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>v.&nbsp; An explanation that works only for part of the journey<br/>vi.&nbsp; Combining multiple cues to build an internal map<br/>vii.&nbsp; An extraordinary journey that raises a basic question<br/>viii.&nbsp; Comparing bird navigation with human seafaring traditions<br/>ix.&nbsp; Efforts to breed birds that no longer migrate",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An explanation that works only for part of the journey<br/>ii.&nbsp; An innate sense that guides birds on their very first journey<br/>iii.&nbsp; Efforts to breed birds that no longer migrate<br/>iv.&nbsp; An extraordinary journey that raises a basic question<br/>v.&nbsp; A sense entirely absent in humans<br/>vi.&nbsp; Comparing bird navigation with human seafaring traditions<br/>vii.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>viii.&nbsp; Combining multiple cues to build an internal map<br/>ix.&nbsp; Technology revealing new detail about individual variation",
        "options": [
         "i",
         "ii",
@@ -3657,7 +3718,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph G",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An innate sense that guides birds on their very first journey<br/>ii.&nbsp; Technology revealing new detail about individual variation<br/>iii.&nbsp; A sense entirely absent in humans<br/>iv.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>v.&nbsp; An explanation that works only for part of the journey<br/>vi.&nbsp; Combining multiple cues to build an internal map<br/>vii.&nbsp; An extraordinary journey that raises a basic question<br/>viii.&nbsp; Comparing bird navigation with human seafaring traditions<br/>ix.&nbsp; Efforts to breed birds that no longer migrate",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; An explanation that works only for part of the journey<br/>ii.&nbsp; An innate sense that guides birds on their very first journey<br/>iii.&nbsp; Efforts to breed birds that no longer migrate<br/>iv.&nbsp; An extraordinary journey that raises a basic question<br/>v.&nbsp; A sense entirely absent in humans<br/>vi.&nbsp; Comparing bird navigation with human seafaring traditions<br/>vii.&nbsp; Evidence that birds calculate position rather than follow a fixed direction<br/>viii.&nbsp; Combining multiple cues to build an internal map<br/>ix.&nbsp; Technology revealing new detail about individual variation",
        "options": [
         "i",
         "ii",
@@ -3685,7 +3746,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 9,
        "type": "TFNG",
-       "text": "Birds displaced hundreds of kilometres off course by researchers were unable to correct their heading.",
+       "text": "Even young birds migrating alone for the first time appear able to follow the right general direction.",
        "location": "Passage 1",
        "instruction": "Questions 8-9<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -3697,36 +3758,38 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 10,
        "type": "FILL",
-       "text": "Specialised proteins found in the retinas of certain migratory birds allow them to perceive variations in magnetic field strength and _________.",
+       "text": "Retinal proteins let migratory birds sense Earth's magnetic field, acting like an internal _________ regardless of cloud cover.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 11,
        "type": "FILL",
-       "text": "Modern tracking uses miniaturised _________ tags light enough to be carried by even fairly small birds.",
+       "text": "Researchers now follow individual flight paths closely by attaching tiny _________ transmitters onto small songbirds.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 12,
        "type": "MCQ",
-       "text": "According to the passage, what do experiments with displaced birds suggest?",
+       "text": "What do experiments in which migratory birds were moved off course indicate?",
        "location": "Passage 1",
-       "instruction": "Question 12<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Question 12<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Birds rely solely on visual landmarks.",
-        "B. Birds possess something closer to an internal map rather than a fixed compass bearing.",
-        "C. Birds cannot navigate at all once displaced.",
-        "D. Birds abandon migration once displaced."
+        "A. Birds lose their directional bearings once carried over oceans.",
+        "B. They rely on a positional map rather than a fixed heading.",
+        "C. Experienced adults must guide displaced juveniles back home.",
+        "D. Familiar coastal landmarks remain their sole reliable cue."
        ]
       },
       {
        "num": 13,
        "type": "MATCHING_INFO",
-       "text": "a description of specialised retinal proteins that let birds perceive variations in magnetic field strength and angle",
+       "text": "an explanation of how coastal smells carried by winds may form part of a bird's navigation system",
        "location": "Passage 1",
-       "instruction": "Question 13<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, A-G.",
+       "instruction": "Question 13<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Which paragraph contains the following information?<br/>Write the correct letter, <b>A-G</b>.",
        "options": [
         "A",
         "B",
@@ -3741,7 +3804,7 @@ const UNIQUE_TEST_DATA = {
     },
     {
      "title": "The Global Trade in Second-Hand Clothing",
-     "text": "<h1>The Global Trade in Second-Hand Clothing</h1>\n<p>A garment discarded in a wealthy country rarely simply disappears. Instead, a vast proportion of used clothing donated to charity shops and collection bins embarks on a long international journey, passing through sorting facilities, wholesale traders, and shipping containers before frequently ending up for sale in open-air markets thousands of kilometres away, most commonly across parts of West and East Africa, where a thriving second-hand clothing trade has developed over several decades, employing large numbers of people at every stage from sorting to final resale.</p>\n<p>The scale of this trade is considerable. Wealthy countries collectively export millions of tonnes of used clothing annually, a figure that has grown substantially as fast fashion has increased the sheer volume of garments produced and subsequently discarded worldwide. Only a relatively small proportion of donated clothing is actually resold within the country where it was originally donated; the remainder is typically sorted by quality and fabric type, then exported in large compressed bales to importers overseas, who in turn sell the clothing on to local traders operating market stalls.</p>\n<p>For many communities in the receiving countries, this trade provides a genuinely important source of affordable clothing and local employment. Market traders, tailors who alter and repair imported garments for individual customers, and transport workers moving bales from ports to inland markets all derive a livelihood from this trade, and the low prices charged for good-quality second-hand clothing make it accessible to households that could not otherwise afford new garments at retail prices.</p>\n<p>This trade has, however, drawn increasingly vocal criticism from a range of directions. Some local textile manufacturers in receiving countries argue that the volume of cheap imported second-hand clothing has made it extremely difficult for domestic clothing manufacturing industries to compete on price, a factor several economists cite as one contributor, among several others, to the decline of local textile manufacturing across a number of African countries in recent decades. In response, a small number of governments in the region have proposed or implemented import restrictions and tariffs on second-hand clothing specifically intended to protect domestic manufacturing, though such measures remain contested and have faced resistance from traders whose livelihoods depend directly on the existing trade.</p>\n<p>A separate concern involves the sheer quality of what is actually being exported. Traders in several receiving countries report that a meaningful proportion of imported bales contain garments of such poor quality, damaged, heavily worn, or made from cheap synthetic fabric that rapidly degrades, that they cannot realistically be resold at all, leaving traders to dispose of unsellable garments themselves, often through informal burning or dumping, since receiving countries frequently lack the large-scale, formal waste management infrastructure needed to handle this discarded material responsibly. Environmental researchers have documented significant textile waste accumulating in and around several major second-hand clothing markets, raising serious concerns about the environmental toll ultimately borne by receiving countries for a waste problem originating almost entirely in wealthier exporting nations thousands of kilometres away.</p>\n<p>Reform proposals under discussion include stricter quality standards for exported clothing bales, intended to reduce the proportion of genuinely unsellable garments included, alongside increased investment in domestic textile recycling infrastructure within receiving countries themselves, reducing reliance on informal burning or open dumping as the only practical disposal method currently available to local traders. Some campaigners in wealthier exporting countries have also called for a broader reduction in fast fashion overproduction at its source, arguing that no amount of downstream reform in receiving countries can fully offset an ever-growing volume of low-quality garments entering the global second-hand trade each year.</p>\n<p>Ultimately, the global trade in second-hand clothing illustrates a familiar and recurring pattern in international commerce: a trade that provides genuine, tangible economic benefits to some participants along its supply chain while simultaneously generating serious environmental and economic costs for others, with the overall balance of costs and benefits often falling most heavily on precisely those countries with the least influence over how the trade itself is structured or ultimately regulated.</p>",
+     "text": "<h1>The Global Trade in Second-Hand Clothing</h1>\n<p>A garment discarded in a wealthy country rarely simply disappears. Instead, a vast proportion of used clothing donated to charity shops and collection bins embarks on a long international journey, passing through sorting facilities, wholesale traders, and shipping containers before frequently ending up for sale in open-air markets thousands of kilometres away, most commonly across parts of West and East Africa, where a thriving second-hand clothing trade has developed over several decades, employing large numbers of people at every stage from sorting to final resale.</p>\n<p>The scale of this trade is considerable. Wealthy countries collectively export millions of tonnes of used clothing annually, a figure that has grown substantially as fast fashion has increased the sheer volume of garments produced and subsequently discarded worldwide. Only a relatively small proportion of donated clothing is actually resold within the country where it was originally donated; the remainder is typically sorted by quality and fabric type, then exported in large compressed bales to importers overseas, who in turn sell the clothing on to local traders operating market stalls.</p>\n<p>For many communities in the receiving countries, this trade provides a vital source of affordable clothing and local employment. Market traders, tailors who alter and repair imported garments for individual customers, and transport workers moving bales from ports to inland markets all derive a livelihood from this trade, and the low prices charged for good-quality second-hand clothing make it accessible to households that could not otherwise afford new garments at retail prices.</p>\n<p>This trade has, however, drawn increasingly vocal criticism from a range of directions. Some local textile manufacturers in receiving countries argue that the volume of cheap imported second-hand clothing has made it extremely difficult for domestic clothing manufacturing industries to compete on price, a factor several economists cite as one contributor, among several others, to the decline of local textile manufacturing across a number of African countries in recent decades. In response, a small number of governments in the region have proposed or implemented import restrictions and tariffs on second-hand clothing specifically intended to protect domestic manufacturing, though such measures remain contested and have faced resistance from traders whose livelihoods depend directly on the existing trade.</p>\n<p>A separate concern involves the sheer quality of what is actually being exported. Traders in several receiving countries report that a meaningful proportion of imported bales contain garments of such poor quality, damaged, heavily worn, or made from cheap synthetic fabric that rapidly degrades, that they cannot realistically be resold at all, leaving traders to dispose of unsellable garments themselves, often through informal burning or dumping, since receiving countries frequently lack the large-scale, formal waste management infrastructure needed to handle this discarded material responsibly. Environmental researchers have documented significant textile waste accumulating in and around several major second-hand clothing markets, raising serious concerns about the environmental toll ultimately borne by receiving countries for a waste problem originating almost entirely in wealthier exporting nations thousands of kilometres away.</p>\n<p>Reform proposals under discussion include stricter quality standards for exported clothing bales, intended to reduce the proportion of unsellable garments included, alongside increased investment in domestic textile recycling infrastructure within receiving countries themselves, reducing reliance on informal burning or open dumping as the only practical disposal method currently available to local traders. Some campaigners in wealthier exporting countries have also called for a broader reduction in fast fashion overproduction at its source, arguing that no amount of downstream reform in receiving countries can fully offset an ever-growing volume of low-quality garments entering the global second-hand trade each year.</p>\n<p>Ultimately, this international commerce in used garments illustrates a familiar and recurring pattern in international commerce: a trade that provides genuine, tangible economic benefits to some participants along its supply chain while simultaneously generating serious environmental and economic costs for others, with the overall balance of costs and benefits often falling most heavily on precisely those countries with the least influence over how the trade itself is structured or ultimately regulated.</p>",
      "questions": [
       {
        "num": 14,
@@ -3770,7 +3833,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 16,
        "type": "TFNG",
-       "text": "All governments in receiving countries have banned second-hand clothing imports entirely.",
+       "text": "Most second-hand market traders in receiving countries prefer selling synthetic garments over cotton ones.",
        "location": "Passage 2",
        "instruction": "Questions 14-16<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -3782,59 +3845,63 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 17,
        "type": "MATCHING_FEATURES",
-       "text": "Collectively export millions of tonnes of used clothing annually.",
+       "text": "Contend that cheap imported clothing makes it very hard to compete on price.",
        "location": "Passage 2",
-       "instruction": "Questions 17-18<br/>Look at the following statements and the list of countries below.<br/>Match each statement with the correct group, A or B.<br/><br/><b>List of Countries</b><br/>A.&nbsp; Wealthy exporting countries<br/>B.&nbsp; Receiving countries",
+       "instruction": "Questions 17-18<br/>Look at the following statements and the list of groups below.<br/>Match each statement with the correct group, <b>A-C</b>.<br/><br/><b>List of Groups</b><br/>A.&nbsp; Wealthy exporting nations<br/>B.&nbsp; Receiving countries<br/>C.&nbsp; Domestic textile manufacturers",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 18,
        "type": "MATCHING_FEATURES",
-       "text": "Frequently lack the large-scale, formal waste management infrastructure needed to handle textile waste responsibly.",
+       "text": "Frequently lack formal recycling infrastructure, leaving local waste to be burned or dumped.",
        "location": "Passage 2",
-       "instruction": "Questions 17-18<br/>Look at the following statements and the list of countries below.<br/>Match each statement with the correct group, A or B.<br/><br/><b>List of Countries</b><br/>A.&nbsp; Wealthy exporting countries<br/>B.&nbsp; Receiving countries",
+       "instruction": "Questions 17-18<br/>Look at the following statements and the list of groups below.<br/>Match each statement with the correct group, <b>A-C</b>.<br/><br/><b>List of Groups</b><br/>A.&nbsp; Wealthy exporting nations<br/>B.&nbsp; Receiving countries<br/>C.&nbsp; Domestic textile manufacturers",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 19,
        "type": "FILL",
-       "text": "Donated clothing is typically sorted by quality and fabric type, then exported in large compressed _________.",
+       "text": "After grading by fabric and condition, surplus garments leave donor countries packed into dense _________ destined for overseas wholesalers.",
        "location": "Passage 2",
-       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 20,
        "type": "FILL",
        "text": "Some local textile manufacturers argue cheap imports have made it difficult for domestic manufacturing to _________ on price.",
        "location": "Passage 2",
-       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer."
       },
       {
        "num": 21,
        "type": "FILL",
        "text": "Unsellable garments are often disposed of through informal burning or _________.",
        "location": "Passage 2",
-       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer."
       },
       {
        "num": 22,
        "type": "FILL",
        "text": "Reform proposals include stricter _________ standards for exported clothing bales.",
        "location": "Passage 2",
-       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer."
       },
       {
        "num": 23,
        "type": "FILL",
-       "text": "Some campaigners have called for a broader reduction in fast fashion _________ at its source.",
+       "text": "Certain activists insist that lasting reform requires curbing fast fashion _________ within wealthier nations first.",
        "location": "Passage 2",
-       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 24,
@@ -3879,7 +3946,7 @@ const UNIQUE_TEST_DATA = {
     },
     {
      "title": "Can Personality Really Change? New Findings from Longitudinal Studies",
-     "text": "<h1>Can Personality Really Change? New Findings from Longitudinal Studies</h1>\n<p>For much of the twentieth century, a dominant assumption within personality psychology held that adult personality traits, such as how outgoing, anxious, or conscientious a person tends to be, were essentially fixed by early adulthood and remained largely stable for the rest of a person's life. This assumption shaped how psychologists studied personality for decades, and it fed into a wider cultural belief that a person's fundamental character, once formed, is essentially fixed. Longitudinal studies tracking the same individuals over many decades have since told a more complicated and, in some ways, more encouraging story, one with genuine practical implications for anyone hoping to change aspects of their own character later in life.</p>\n<p>Large-scale longitudinal research, in which the same groups of individuals are assessed repeatedly at intervals sometimes spanning fifty years or more, has consistently found that personality traits do continue to shift meaningfully across the entire adult lifespan, not just during adolescence and early adulthood as earlier researchers had generally assumed. These changes tend to follow broadly consistent patterns across large populations, even though the specific pace and direction of change for any single individual naturally varies considerably from person to person.</p>\n<p>One of the most robust findings to emerge from this research is a general pattern researchers term the maturity principle. On average, most people become somewhat more conscientious, more emotionally stable, and more agreeable as they move through adulthood, a pattern observed with reasonable consistency across multiple different countries and cultural contexts studied by researchers, suggesting the pattern reflects something more fundamental about typical human development than any single culture's particular expectations of how adults ought to behave.</p>\n<p>Researchers have proposed several possible explanations for why personality tends to shift in this particular direction. One prominent theory holds that taking on typical adult social roles, stable employment, long-term romantic partnerships, and, for many people, raising children, actively encourages the development of traits like conscientiousness and emotional stability, since each of these roles rewards dependability and self-control while actively penalising impulsive or highly volatile behaviour over time. Under this view, personality change results substantially from the cumulative practical demands of adult life rather than from any purely internal, independent process of psychological maturation occurring regardless of a person's particular life circumstances.</p>\n<p>Not all personality change follows this broadly positive average pattern, however. A meaningful minority of individuals show little change at all over many decades, while a smaller group show change in the opposite direction from the general average trend, becoming measurably less conscientious or less emotionally stable over time, patterns some researchers have linked to major disruptive life events, including significant unemployment, family breakdown, serious illness, or profound social isolation, that can measurably reverse an individual's typical developmental trajectory rather than simply pausing it temporarily.</p>\n<p>A further complicating factor is that the specific pace of change is not constant across a person's life. Several major longitudinal studies suggest personality tends to change more noticeably during major life transitions, entering the workforce for the first time, marriage, parenthood, or retirement, than during more settled, comparatively stable periods of adult life, indicating that significant change in circumstance, rather than the simple passage of chronological time alone, may be the more important underlying driver of measurable personality change throughout adulthood.</p>\n<p>These collective findings carry meaningful practical implications well beyond academic psychology, particularly for approaches to therapy and self-directed personal development. If personality genuinely remains changeable throughout adulthood rather than being essentially fixed after a certain age, this suggests that deliberate efforts to change specific problematic traits, whether through structured therapy, sustained behavioural practice, or significant changes in life circumstances, may have a genuinely realistic prospect of success at almost any life stage, challenging the older, more deterministic assumption that a person's fundamental character is effectively fixed by early adulthood and essentially immune to later, deliberate change, an assumption the accumulated longitudinal evidence no longer appears to support.</p>",
+     "text": "<h1>Can Personality Really Change? New Findings from Longitudinal Studies</h1>\n<p>For much of the twentieth century, a dominant assumption within personality psychology held that adult personality traits, such as how outgoing, anxious, or conscientious a person tends to be, were essentially fixed by early adulthood and remained largely stable for the rest of a person's life. This assumption shaped how psychologists studied personality for decades, and it fed into a wider cultural belief that a person's fundamental character, once formed, is essentially fixed. Longitudinal studies tracking the same individuals over many decades have since told a more complicated and, in some ways, more encouraging story, one with genuine practical implications for anyone hoping to change aspects of their own character later in life.</p>\n<p>Large-scale longitudinal research, in which the same groups of individuals are assessed repeatedly at intervals sometimes spanning fifty years or more, has consistently found that personality traits do continue to shift meaningfully across the entire adult lifespan, not just during adolescence and early adulthood as earlier researchers had generally assumed. These changes tend to follow broadly consistent patterns across large populations, even though the specific pace and direction of change for any single individual naturally varies considerably from person to person.</p>\n<p>One of the most robust findings to emerge from this research is a general pattern researchers term the maturity principle. On average, most people become somewhat more conscientious, more emotionally stable, and more agreeable as they move through adulthood, a pattern observed with reasonable consistency across multiple different countries and cultural contexts studied by researchers, suggesting the pattern reflects something more fundamental about typical human development than any single culture's particular expectations of how adults ought to behave.</p>\n<p>Researchers have proposed several possible explanations for why personality tends to shift in this particular direction. One prominent theory holds that taking on typical adult social roles, stable employment, long-term romantic partnerships, and, for many people, raising children, actively encourages the development of traits like conscientiousness and emotional stability, since each of these roles rewards dependability and self-control while actively penalising impulsive or highly volatile behaviour over time. Under this view, personality change results substantially from the cumulative practical demands of adult life rather than from any purely internal, independent process of psychological maturation occurring regardless of a person's particular life circumstances.</p>\n<p>Not all personality change follows this broadly positive average pattern, however. A meaningful minority of individuals show little change at all over many decades, while a smaller group show change in the opposite direction from the general average trend, becoming measurably less conscientious or less emotionally stable over time, patterns some researchers have linked to major disruptive life events, including significant unemployment, family breakdown, serious illness, or profound social isolation, that can measurably reverse an individual's typical developmental trajectory rather than simply pausing it temporarily.</p>\n<p>A further complicating factor is that the specific pace of change is not constant across a person's life. Several major longitudinal studies suggest personality tends to change more noticeably during major life transitions, entering the workforce for the first time, marriage, parenthood, or retirement, than during more settled, comparatively stable periods of adult life, indicating that significant change in circumstance, rather than the simple passage of chronological time alone, may be the more important underlying driver of measurable personality change throughout adulthood.</p>\n<p>These collective findings carry meaningful practical implications well beyond academic psychology, particularly for approaches to therapy and self-directed personal development. If personality truly remains changeable throughout adulthood rather than being essentially fixed after a certain age, this suggests that deliberate efforts to change specific problematic traits, whether through structured therapy, sustained behavioural practice, or significant changes in life circumstances, may have a realistic prospect of success at almost any life stage, challenging the older, more deterministic assumption that a person's fundamental character is effectively fixed by early adulthood and essentially immune to later, deliberate change, an assumption the accumulated longitudinal evidence no longer appears to support.</p>",
      "questions": [
       {
        "num": 27,
@@ -3920,7 +3987,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 30,
        "type": "TFNG",
-       "text": "The maturity principle has only been observed in a single country.",
+       "text": "Women show stronger maturity-principle increases in conscientiousness than men across all cultures studied.",
        "location": "Passage 3",
        "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -3932,7 +3999,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 31,
        "type": "TFNG",
-       "text": "All individuals show exactly the same pattern and pace of personality change.",
+       "text": "Starting a first job, marrying, and retiring are linked to faster personality shifts than quieter periods.",
        "location": "Passage 3",
        "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -3968,9 +4035,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 34,
        "type": "ENDINGS",
-       "text": "Large-scale longitudinal research assesses the same individuals repeatedly at intervals that can span",
+       "text": "Modern longitudinal personality research tracks changing traits over time and",
        "location": "Passage 3",
-       "instruction": "Questions 34-35<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; fifty years or more<br/>B.&nbsp; penalising impulsive or highly volatile behaviour<br/>C.&nbsp; relying primarily on genetic testing<br/>D.&nbsp; only measuring personality once in early adulthood<br/>E.&nbsp; eliminating the need for follow-up assessments<br/>F.&nbsp; rewarding impulsive and unpredictable decision-making",
+       "instruction": "Questions 34-35<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; always stops permanently once a person settles into retirement.<br/>B.&nbsp; depends exclusively on inherited genetic predispositions.<br/>C.&nbsp; eliminates any need for follow-up assessments after early adulthood.<br/>D.&nbsp; can follow the same group of people across five decades or longer.<br/>E.&nbsp; proves that every adult responds identically to workplace responsibility.<br/>F.&nbsp; tends to reward reliable habits while discouraging erratic behaviour.",
        "options": [
         "A",
         "B",
@@ -3983,9 +4050,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 35,
        "type": "ENDINGS",
-       "text": "Typical adult social roles reward dependability and self-control while",
+       "text": "According to one explanation, typical adult commitments such as careers and parenting",
        "location": "Passage 3",
-       "instruction": "Questions 34-35<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; fifty years or more<br/>B.&nbsp; penalising impulsive or highly volatile behaviour<br/>C.&nbsp; relying primarily on genetic testing<br/>D.&nbsp; only measuring personality once in early adulthood<br/>E.&nbsp; eliminating the need for follow-up assessments<br/>F.&nbsp; rewarding impulsive and unpredictable decision-making",
+       "instruction": "Questions 34-35<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; always stops permanently once a person settles into retirement.<br/>B.&nbsp; depends exclusively on inherited genetic predispositions.<br/>C.&nbsp; eliminates any need for follow-up assessments after early adulthood.<br/>D.&nbsp; can follow the same group of people across five decades or longer.<br/>E.&nbsp; proves that every adult responds identically to workplace responsibility.<br/>F.&nbsp; tends to reward reliable habits while discouraging erratic behaviour.",
        "options": [
         "A",
         "B",
@@ -3998,54 +4065,56 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 36,
        "type": "FILL",
-       "text": "Personality tends to change more noticeably during major life _________ than during stable periods.",
+       "text": "Traits appear to evolve faster amid pivotal _________ than during relatively calm stretches of adulthood.",
        "location": "Passage 3",
-       "instruction": "Questions 36-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 36-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 37,
        "type": "FILL",
-       "text": "These findings carry meaningful practical implications for approaches to therapy and self-directed personal _________.",
+       "text": "Because character remains malleable, adults pursuing psychotherapy or intentional _________ still stand a fair chance of altering unwanted habits.",
        "location": "Passage 3",
-       "instruction": "Questions 36-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 36-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 38,
        "type": "MCQ",
-       "text": "According to the passage, what is one proposed explanation for the maturity principle?",
+       "text": "What is one proposed reason behind the \"maturity principle\" described in the passage?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Adult social roles reward dependability and penalise impulsive behaviour.",
-        "B. Personality is entirely determined by genetics.",
-        "C. Personality change only occurs in a single culture.",
-        "D. Retirement has no effect on personality."
+        "A. Adult social roles reward reliability and self-discipline.",
+        "B. Inherited genetics gradually override early childhood habits.",
+        "C. Cultural expectations dictate uniform behaviour in one country.",
+        "D. Leaving work for retirement eliminates emotional instability."
        ]
       },
       {
        "num": 39,
        "type": "MCQ",
-       "text": "What does the passage suggest about individuals experiencing major disruptive life events?",
+       "text": "What can happen to people hit by severe disruptive events such as prolonged joblessness or isolation?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Their personality remains completely unaffected.",
-        "B. They always become more conscientious as a result.",
-        "C. Their personality trajectory can measurably reverse rather than merely pause.",
-        "D. They are excluded from longitudinal studies."
+        "A. Their core traits remain fixed until life settles down.",
+        "B. Adversity steadily pushes them toward greater conscientiousness.",
+        "C. Their typical personality path may reverse rather than pause.",
+        "D. Longitudinal researchers drop them from follow-up surveys."
        ]
       },
       {
        "num": 40,
        "type": "MCQ",
-       "text": "What is the passage's overall conclusion about the possibility of changing one's personality?",
+       "text": "What is the passage's main conclusion regarding intentional personality change?",
        "location": "Passage 3",
-       "instruction": "Questions 38-40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 38-40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Personality is fixed by early adulthood and cannot be changed.",
-        "B. Deliberate efforts to change personality may realistically succeed at almost any life stage.",
-        "C. Only therapy can produce any meaningful personality change.",
-        "D. Personality change is purely random and cannot be studied."
+        "A. Fundamental character is essentially locked by early adulthood.",
+        "B. Deliberate trait change remains realistic across adulthood.",
+        "C. Clinical therapy is the sole route to changing behaviour.",
+        "D. Trait development happens too erratically to study scientifically."
        ]
       }
      ]
@@ -4055,7 +4124,7 @@ const UNIQUE_TEST_DATA = {
   "writing": {
    "task1": {
     "prompt": "The bar chart below shows the percentage of the urban population using bicycles as their main method of commuting in four cities in 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
-    "image": "<img src=\"images/writing_unique7_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Chart\" />",
+    "image": "<svg viewBox='0 0 600 330' style='width:100%;height:auto;display:block;background:#fff;border:1px solid #cbd5e1;border-radius:10px;font-family:Inter,Arial,sans-serif;' role='img' aria-label='Percentage of urban commuters cycling in Amsterdam, Copenhagen, Tokyo, and Los Angeles in 2023'><rect x='0' y='0' width='600' height='330' rx='10' fill='#ffffff'/><text x='300' y='26' text-anchor='middle' font-size='13.5' font-weight='800' fill='#0f172a'>Urban Population Commuting Primarily by Bicycle (2023)</text><line x1='58' y1='284.0' x2='570' y2='284.0' stroke='#334155' stroke-width='1.4'/><text x='50' y='287.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>0%</text><line x1='58' y1='232.4' x2='570' y2='232.4' stroke='#e2e8f0' stroke-width='1'/><text x='50' y='235.9' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>10%</text><line x1='58' y1='180.9' x2='570' y2='180.9' stroke='#e2e8f0' stroke-width='1'/><text x='50' y='184.4' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>20%</text><line x1='58' y1='129.3' x2='570' y2='129.3' stroke='#e2e8f0' stroke-width='1'/><text x='50' y='132.8' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>30%</text><line x1='58' y1='77.8' x2='570' y2='77.8' stroke='#e2e8f0' stroke-width='1'/><text x='50' y='81.3' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>40%</text><line x1='58' y1='52' x2='58' y2='284' stroke='#334155' stroke-width='1.4'/><text x='18' y='168.0' text-anchor='middle' font-size='10.5' font-weight='700' fill='#475569' transform='rotate(-90 18 168.0)'>% of commuters</text><rect x='90.0' y='88.1' width='64' height='195.9' rx='4' fill='#1d4ed8'/><text x='122.0' y='81.1' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f172a'>38%</text><text x='122.0' y='303' text-anchor='middle' font-size='11.5' font-weight='700' fill='#1e293b'>Amsterdam</text><rect x='218.0' y='103.6' width='64' height='180.4' rx='4' fill='#2563eb'/><text x='250.0' y='96.6' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f172a'>35%</text><text x='250.0' y='303' text-anchor='middle' font-size='11.5' font-weight='700' fill='#1e293b'>Copenhagen</text><rect x='346.0' y='211.8' width='64' height='72.2' rx='4' fill='#0f766e'/><text x='378.0' y='204.8' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f172a'>14%</text><text x='378.0' y='303' text-anchor='middle' font-size='11.5' font-weight='700' fill='#1e293b'>Tokyo</text><rect x='474.0' y='273.7' width='64' height='10.3' rx='4' fill='#b45309'/><text x='506.0' y='266.7' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f172a'>2%</text><text x='506.0' y='303' text-anchor='middle' font-size='11.5' font-weight='700' fill='#1e293b'>Los Angeles</text></svg>",
     "modelAnswer": "The bar chart illustrates the percentage of the urban population using bicycles as their main method of commuting in four cities in 2023.\n\nOverall, cycling rates varied dramatically between the four cities, with the two European cities recording far higher rates of bicycle commuting than either Tokyo or Los Angeles.\n\nAmsterdam recorded the highest proportion of bicycle commuters, at 38%, closely followed by Copenhagen at 35%. These two cities were clearly in a category of their own, with more than a third of their urban populations relying on cycling as their main commute method, more than double the proportion recorded in any other city shown.\n\nTokyo recorded a considerably lower figure of 14%, still a meaningful proportion of commuters but far below the levels seen in Amsterdam and Copenhagen. Los Angeles recorded by far the lowest rate of bicycle commuting, at just 2%, a figure roughly nineteen times lower than Amsterdam's.\n\nIn summary, bicycle commuting rates were highest by a wide margin in the two European cities, considerably lower in Tokyo, and lowest of all in Los Angeles, illustrating substantial variation in cycling culture and infrastructure between the four cities compared."
    },
    "task2": {
@@ -4071,14 +4140,14 @@ const UNIQUE_TEST_DATA = {
    "passages": [
     {
      "title": "The Surprising Intelligence of Crows",
-     "text": "<h1>The Surprising Intelligence of Crows</h1>\n<p><b>A</b>&nbsp; A crow's brain weighs only a few grams, a tiny fraction of the mass of a chimpanzee's brain, and yet a growing body of research suggests that crows and their close relatives, collectively known as corvids, rival many primates in certain measures of cognitive ability. This finding has forced biologists to reconsider a long-standing assumption that sophisticated intelligence requires a large brain built along the same basic architecture found in humans and other primates.</p>\n<p><b>B</b>&nbsp; Perhaps the most celebrated evidence of corvid intelligence comes from the New Caledonian crow, a species found on islands in the South Pacific that has been observed manufacturing genuine tools from twigs and leaves in the wild. These crows strip leaves from twigs and bend them into hook shapes capable of extracting insect larvae from deep within tree bark, and in some documented cases, individual birds have been observed using one tool to retrieve a second, more useful tool from a location otherwise out of reach, a multi-step sequence requiring the bird to hold a future goal in mind while working through an intermediate step.</p>\n<p><b>C</b>&nbsp; Laboratory experiments have further probed the limits of corvid problem-solving ability. In one widely cited series of experiments, inspired directly by an ancient fable in which a thirsty crow drops stones into a narrow-necked pitcher to raise the water level within reach, researchers presented captive crows with a floating food reward in a tube of water alongside a supply of stones. Several crow species readily solved the puzzle, dropping stones into the water until the level rose enough to bring the food within reach, and in follow-up variations, crows consistently selected larger stones over smaller ones when both were available, suggesting the birds understood, rather than merely stumbled upon, the underlying physical principle involved.</p>\n<p><b>D</b>&nbsp; Corvids also display a striking degree of social sophistication. Multiple studies have documented that crows can recognise and remember individual human faces for years afterward, reacting with alarm to a person who had previously trapped or handled them roughly, even when that person is wearing different clothing or encountered in an unfamiliar location. In one particularly striking demonstration, researchers found that crows that had witnessed a specific individual mistreating another crow would subsequently scold or mob that same person on sight, and this apparent knowledge spread to other crows in the vicinity that had not directly witnessed the original incident, suggesting some capacity for social learning about specific individual threats.</p>\n<p><b>E</b>&nbsp; Corvids appear capable of a degree of future planning that was, until relatively recently, assumed to be a uniquely human cognitive achievement. Many corvid species cache food for later retrieval, hiding thousands of individual food items across a large territory and later recalling the specific locations with remarkable accuracy. More strikingly still, researchers have found that crows and ravens will actively re-hide a cached food item if they notice a rival bird watching them do it the first time, apparently anticipating that the rival will attempt to steal the food and adjusting their behaviour specifically to prevent this outcome, a behaviour that appears to require reasoning about what another individual has and has not observed.</p>\n<p><b>F</b>&nbsp; The neurological basis for these abilities differs markedly from that of primates. Corvid brains lack the layered, folded cortex characteristic of mammalian brains entirely, relying instead on a structure called the pallium, which achieves an extremely high density of neurons packed into a comparatively small volume through an entirely different underlying architecture. This suggests that the neural circuitry required for sophisticated cognition can apparently evolve along more than one distinct anatomical pathway, since birds and mammals diverged from a common ancestor roughly three hundred million years ago, long before either lineage had developed anything resembling advanced cognition.</p>\n<p><b>G</b>&nbsp; These findings collectively challenge any simple assumption that sophisticated cognition necessarily requires a large brain built along a single, particular structural blueprint. Corvid intelligence appears to be a clear case of convergent evolution, in which two very distantly related lineages arrived independently at broadly comparable cognitive capabilities via entirely different neurological routes, a finding that continues to reshape how biologists think about the relationship between brain structure, brain size, and the underlying nature of intelligence itself.</p>",
+     "text": "<h1>The Surprising Intelligence of Crows</h1>\n<p><b>A</b>&nbsp; A crow's brain weighs only a few grams, a tiny fraction of the mass of a chimpanzee's brain, and yet a growing body of research suggests that crows and their close relatives, collectively known as corvids, rival many primates in certain measures of cognitive ability. This finding has forced biologists to reconsider a long-standing assumption that sophisticated intelligence requires a large brain built along the same basic architecture found in humans and other primates.</p>\n<p><b>B</b>&nbsp; Perhaps the most celebrated evidence of corvid intelligence comes from the New Caledonian crow, a species found on islands in the South Pacific that has been observed manufacturing genuine tools from twigs and leaves in the wild. These crows strip leaves from twigs and bend them into hook shapes capable of extracting insect larvae from deep within tree bark, and in some documented cases, individual birds have been observed using one tool to retrieve a second, more useful tool from a location otherwise out of reach, a multi-step sequence requiring the bird to hold a future goal in mind while working through an intermediate step.</p>\n<p><b>C</b>&nbsp; Laboratory experiments have further probed the limits of corvid problem-solving ability. In one widely cited series of experiments, inspired directly by an ancient fable in which a thirsty crow drops stones into a narrow-necked pitcher to raise the water level within reach, researchers presented captive crows with a floating food reward in a tube of water alongside a supply of stones. Several crow species readily solved the puzzle, dropping stones into the water until the level rose enough to bring the food within reach, and in follow-up variations, crows consistently selected larger stones over smaller ones when both were available, suggesting the birds understood, rather than merely stumbled upon, the underlying physical principle involved.</p>\n<p><b>D</b>&nbsp; Corvids also display a striking degree of social sophistication. Multiple studies have documented that crows can recognise and remember individual human faces for years afterward, reacting with alarm to a person who had previously trapped or handled them roughly, even when that person is wearing different clothing or encountered in an unfamiliar location. In one particularly striking demonstration, researchers found that crows that had witnessed a specific individual mistreating another crow would subsequently scold or mob that same person on sight, and this apparent knowledge spread to other crows in the vicinity that had not directly witnessed the original incident, suggesting some capacity for social learning about specific individual threats.</p>\n<p><b>E</b>&nbsp; Corvids appear capable of a degree of future planning that was, until relatively recently, assumed to be a uniquely human cognitive achievement. Many corvid species cache food for later retrieval, hiding thousands of individual food items across a large territory and later recalling the specific locations with remarkable accuracy. More strikingly still, researchers have found that crows and ravens will actively re-hide a cached food item if they notice a rival bird watching them do it the first time, apparently anticipating that the rival will attempt to steal the food and adjusting their behaviour specifically to prevent this outcome, a behaviour that appears to require reasoning about what another individual has and has not observed.</p>\n<p><b>F</b>&nbsp; The neurological basis for these abilities differs markedly from that of primates. Corvid brains lack the layered, folded cortex characteristic of mammalian brains entirely, relying instead on a structure called the pallium, which achieves an extremely high density of neurons packed into a comparatively small volume through an entirely different underlying architecture. This suggests that the neural circuitry required for sophisticated cognition can apparently evolve along more than one distinct anatomical pathway, since birds and mammals diverged from a common ancestor roughly three hundred million years ago, long before either lineage had developed anything resembling advanced cognition.</p>\n<p><b>G</b>&nbsp; These findings collectively challenge any simple assumption that sophisticated cognition depends on a large brain built to a single anatomical blueprint. Corvid intelligence appears to be a clear case of convergent evolution, in which two very distantly related lineages arrived independently at broadly comparable cognitive capabilities via entirely different neurological routes, a finding that continues to reshape how biologists think about the relationship between brain structure, brain size, and the underlying nature of intelligence itself.</p>",
      "questions": [
       {
        "num": 1,
        "type": "HEADING",
        "text": "Paragraph A",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Learning about a specific threat without witnessing it directly<br/>ii.&nbsp; A different brain structure achieving comparable results<br/>iii.&nbsp; Solving a puzzle inspired by an ancient fable<br/>iv.&nbsp; A small brain that performs far above expectations<br/>v.&nbsp; Crafting and using tools with multiple steps<br/>vi.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>vii.&nbsp; Rethinking what intelligence requires across species<br/>viii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>ix.&nbsp; Training crows to perform in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>ii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>iii.&nbsp; A different brain structure achieving comparable results<br/>iv.&nbsp; Rethinking what intelligence requires across species<br/>v.&nbsp; Solving a puzzle inspired by an ancient fable<br/>vi.&nbsp; Learning about a specific threat without witnessing it directly<br/>vii.&nbsp; Crafting and using tools with multiple steps<br/>viii.&nbsp; Training crows to perform in captivity<br/>ix.&nbsp; A small brain that performs far above expectations",
        "options": [
         "i",
         "ii",
@@ -4096,7 +4165,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph B",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Learning about a specific threat without witnessing it directly<br/>ii.&nbsp; A different brain structure achieving comparable results<br/>iii.&nbsp; Solving a puzzle inspired by an ancient fable<br/>iv.&nbsp; A small brain that performs far above expectations<br/>v.&nbsp; Crafting and using tools with multiple steps<br/>vi.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>vii.&nbsp; Rethinking what intelligence requires across species<br/>viii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>ix.&nbsp; Training crows to perform in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>ii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>iii.&nbsp; A different brain structure achieving comparable results<br/>iv.&nbsp; Rethinking what intelligence requires across species<br/>v.&nbsp; Solving a puzzle inspired by an ancient fable<br/>vi.&nbsp; Learning about a specific threat without witnessing it directly<br/>vii.&nbsp; Crafting and using tools with multiple steps<br/>viii.&nbsp; Training crows to perform in captivity<br/>ix.&nbsp; A small brain that performs far above expectations",
        "options": [
         "i",
         "ii",
@@ -4114,7 +4183,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph C",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Learning about a specific threat without witnessing it directly<br/>ii.&nbsp; A different brain structure achieving comparable results<br/>iii.&nbsp; Solving a puzzle inspired by an ancient fable<br/>iv.&nbsp; A small brain that performs far above expectations<br/>v.&nbsp; Crafting and using tools with multiple steps<br/>vi.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>vii.&nbsp; Rethinking what intelligence requires across species<br/>viii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>ix.&nbsp; Training crows to perform in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>ii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>iii.&nbsp; A different brain structure achieving comparable results<br/>iv.&nbsp; Rethinking what intelligence requires across species<br/>v.&nbsp; Solving a puzzle inspired by an ancient fable<br/>vi.&nbsp; Learning about a specific threat without witnessing it directly<br/>vii.&nbsp; Crafting and using tools with multiple steps<br/>viii.&nbsp; Training crows to perform in captivity<br/>ix.&nbsp; A small brain that performs far above expectations",
        "options": [
         "i",
         "ii",
@@ -4132,7 +4201,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph D",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Learning about a specific threat without witnessing it directly<br/>ii.&nbsp; A different brain structure achieving comparable results<br/>iii.&nbsp; Solving a puzzle inspired by an ancient fable<br/>iv.&nbsp; A small brain that performs far above expectations<br/>v.&nbsp; Crafting and using tools with multiple steps<br/>vi.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>vii.&nbsp; Rethinking what intelligence requires across species<br/>viii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>ix.&nbsp; Training crows to perform in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>ii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>iii.&nbsp; A different brain structure achieving comparable results<br/>iv.&nbsp; Rethinking what intelligence requires across species<br/>v.&nbsp; Solving a puzzle inspired by an ancient fable<br/>vi.&nbsp; Learning about a specific threat without witnessing it directly<br/>vii.&nbsp; Crafting and using tools with multiple steps<br/>viii.&nbsp; Training crows to perform in captivity<br/>ix.&nbsp; A small brain that performs far above expectations",
        "options": [
         "i",
         "ii",
@@ -4150,7 +4219,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph E",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Learning about a specific threat without witnessing it directly<br/>ii.&nbsp; A different brain structure achieving comparable results<br/>iii.&nbsp; Solving a puzzle inspired by an ancient fable<br/>iv.&nbsp; A small brain that performs far above expectations<br/>v.&nbsp; Crafting and using tools with multiple steps<br/>vi.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>vii.&nbsp; Rethinking what intelligence requires across species<br/>viii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>ix.&nbsp; Training crows to perform in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>ii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>iii.&nbsp; A different brain structure achieving comparable results<br/>iv.&nbsp; Rethinking what intelligence requires across species<br/>v.&nbsp; Solving a puzzle inspired by an ancient fable<br/>vi.&nbsp; Learning about a specific threat without witnessing it directly<br/>vii.&nbsp; Crafting and using tools with multiple steps<br/>viii.&nbsp; Training crows to perform in captivity<br/>ix.&nbsp; A small brain that performs far above expectations",
        "options": [
         "i",
         "ii",
@@ -4168,7 +4237,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph F",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Learning about a specific threat without witnessing it directly<br/>ii.&nbsp; A different brain structure achieving comparable results<br/>iii.&nbsp; Solving a puzzle inspired by an ancient fable<br/>iv.&nbsp; A small brain that performs far above expectations<br/>v.&nbsp; Crafting and using tools with multiple steps<br/>vi.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>vii.&nbsp; Rethinking what intelligence requires across species<br/>viii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>ix.&nbsp; Training crows to perform in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>ii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>iii.&nbsp; A different brain structure achieving comparable results<br/>iv.&nbsp; Rethinking what intelligence requires across species<br/>v.&nbsp; Solving a puzzle inspired by an ancient fable<br/>vi.&nbsp; Learning about a specific threat without witnessing it directly<br/>vii.&nbsp; Crafting and using tools with multiple steps<br/>viii.&nbsp; Training crows to perform in captivity<br/>ix.&nbsp; A small brain that performs far above expectations",
        "options": [
         "i",
         "ii",
@@ -4186,7 +4255,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph G",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Learning about a specific threat without witnessing it directly<br/>ii.&nbsp; A different brain structure achieving comparable results<br/>iii.&nbsp; Solving a puzzle inspired by an ancient fable<br/>iv.&nbsp; A small brain that performs far above expectations<br/>v.&nbsp; Crafting and using tools with multiple steps<br/>vi.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>vii.&nbsp; Rethinking what intelligence requires across species<br/>viii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>ix.&nbsp; Training crows to perform in captivity",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Anticipating theft and adjusting behaviour accordingly<br/>ii.&nbsp; Comparing crow intelligence with dolphin intelligence<br/>iii.&nbsp; A different brain structure achieving comparable results<br/>iv.&nbsp; Rethinking what intelligence requires across species<br/>v.&nbsp; Solving a puzzle inspired by an ancient fable<br/>vi.&nbsp; Learning about a specific threat without witnessing it directly<br/>vii.&nbsp; Crafting and using tools with multiple steps<br/>viii.&nbsp; Training crows to perform in captivity<br/>ix.&nbsp; A small brain that performs far above expectations",
        "options": [
         "i",
         "ii",
@@ -4226,28 +4295,29 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 10,
        "type": "FILL",
-       "text": "Crows can recognise and remember individual human _________ for years afterward.",
+       "text": "Wild crows retain long-term memories of distinct human _________ even if someone later dresses differently.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 11,
        "type": "FILL",
        "text": "Corvid brains rely on a structure called the _________, which achieves a high density of neurons in a small volume.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer."
       },
       {
        "num": 12,
        "type": "MCQ",
-       "text": "According to the passage, what did researchers observe about crows and cached food?",
+       "text": "What did researchers observe regarding crows hiding food supplies?",
        "location": "Passage 1",
-       "instruction": "Question 12<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Question 12<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Crows never cache food for later use.",
-        "B. Crows will re-hide food if they notice a rival watching them cache it.",
-        "C. Crows always forget where they cached food.",
-        "D. Crows only cache food in captivity, not in the wild."
+        "A. Birds rarely return to retrieve items stored days earlier.",
+        "B. Crows relocate hidden food if another bird watched them hide it.",
+        "C. Only captive crows bother concealing food for later recovery.",
+        "D. Dominant birds force smaller crows to dig up stored caches."
        ]
       },
       {
@@ -4299,7 +4369,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 16,
        "type": "TFNG",
-       "text": "Diners in unfamiliar cities sometimes choose familiar chains because the experience is predictable.",
+       "text": "Travellers rely on international fast food chains primarily because they cost less than local restaurants.",
        "location": "Passage 2",
        "instruction": "Questions 14-16<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -4311,9 +4381,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 17,
        "type": "ENDINGS",
-       "text": "Nutritionists have linked the habitual overconsumption of salt, sugar, and refined fat to",
+       "text": "Heavy, long-term consumption of fast food high in salt, sugar, and refined fat",
        "location": "Passage 2",
-       "instruction": "Questions 17-18<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; incrementally and selectively rather than through wholesale change<br/>B.&nbsp; significantly elevated rates of obesity, heart disease, and type 2 diabetes<br/>C.&nbsp; a complete ban on salt and sugar in all recipes<br/>D.&nbsp; immediate global closure of underperforming outlets<br/>E.&nbsp; reduced ingredient sourcing costs across all suppliers<br/>F.&nbsp; a substantial increase in flagship item prices",
+       "instruction": "Questions 17-18<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; have eliminated regional cuisines across all major tourist cities.<br/>B.&nbsp; depend solely on natural seasonal variations in livestock feed.<br/>C.&nbsp; have been connected to higher risks of obesity, heart disease, and type 2 diabetes.<br/>D.&nbsp; are legally banned in several European restaurant chains.<br/>E.&nbsp; tend to leave core best-selling dishes essentially unchanged over decades.<br/>F.&nbsp; guarantee healthier dietary outcomes for international travellers.",
        "options": [
         "A",
         "B",
@@ -4326,9 +4396,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 18,
        "type": "ENDINGS",
-       "text": "Reformulation of flagship menu items has generally occurred",
+       "text": "Nutritional updates at leading fast food chains have occurred selectively and",
        "location": "Passage 2",
-       "instruction": "Questions 17-18<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; incrementally and selectively rather than through wholesale change<br/>B.&nbsp; significantly elevated rates of obesity, heart disease, and type 2 diabetes<br/>C.&nbsp; a complete ban on salt and sugar in all recipes<br/>D.&nbsp; immediate global closure of underperforming outlets<br/>E.&nbsp; reduced ingredient sourcing costs across all suppliers<br/>F.&nbsp; a substantial increase in flagship item prices",
+       "instruction": "Questions 17-18<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; have eliminated regional cuisines across all major tourist cities.<br/>B.&nbsp; depend solely on natural seasonal variations in livestock feed.<br/>C.&nbsp; have been connected to higher risks of obesity, heart disease, and type 2 diabetes.<br/>D.&nbsp; are legally banned in several European restaurant chains.<br/>E.&nbsp; tend to leave core best-selling dishes essentially unchanged over decades.<br/>F.&nbsp; guarantee healthier dietary outcomes for international travellers.",
        "options": [
         "A",
         "B",
@@ -4341,89 +4411,92 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 19,
        "type": "FILL",
-       "text": "Many familiar fast food flavours rely partly on carefully engineered flavour _________.",
+       "text": "Food chemists blend synthetic flavour _________ to keep signature tastes steady despite seasonal changes in raw ingredients.",
        "location": "Passage 2",
-       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 20,
        "type": "FILL",
-       "text": "Standardisation has drawn criticism from commentators who argue it erodes distinctive local and regional food _________.",
+       "text": "Food writers contend that spreading identical global menus slowly weakens traditional regional food _________.",
        "location": "Passage 2",
-       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 21,
        "type": "FILL",
        "text": "Salt, sugar, and refined fat are comparatively cheap and _________.",
        "location": "Passage 2",
-       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer."
       },
       {
        "num": 22,
        "type": "FILL",
-       "text": "Some chains have introduced reformulated menu items marketed specifically as healthier _________.",
+       "text": "Facing public pressure, several companies launched modified items advertised as healthier _________.",
        "location": "Passage 2",
-       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 23,
        "type": "FILL",
        "text": "Reformulation measures have included reduced sodium content and _________ rather than fried preparation methods.",
        "location": "Passage 2",
-       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-23<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer."
       },
       {
        "num": 24,
        "type": "MCQ",
-       "text": "According to the passage, why do international chains appeal to travellers in unfamiliar cities?",
+       "text": "Why do global fast food outlets attract visitors in unfamiliar cities?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Because they are always cheaper than local restaurants.",
-        "B. Because the experience is predictable, reducing the risk of a disappointing meal.",
-        "C. Because local restaurants are legally required to be more expensive.",
-        "D. Because international chains only operate in tourist areas."
+        "A. Standardised meals are cheaper than local street cafés.",
+        "B. Known menus remove the risk of an unwelcome surprise.",
+        "C. Local restaurants lack reliable food-hygiene regulations.",
+        "D. Global chains cluster exclusively inside major tourist hubs."
        ]
       },
       {
        "num": 25,
        "type": "MCQ",
-       "text": "What have nutrition researchers noted about menu reformulation efforts, according to the passage?",
+       "text": "What do nutrition researchers observe about healthier menu updates at major chains?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. They have completely transformed every chain's flagship products.",
-        "B. They have had no effect on any menu items at all.",
-        "C. They have occurred incrementally rather than through wholesale reformulation of flagship items.",
-        "D. They have been mandated by international law."
+        "A. Most chains have thoroughly redesigned their top-selling burgers.",
+        "B. Calorie and salt reductions have changed every core product.",
+        "C. Reforms remain limited while flagship items stay largely unchanged.",
+        "D. New nutrition laws forced uniform recipes across countries."
        ]
       },
       {
        "num": 26,
        "type": "MCQ",
-       "text": "What tension does the passage identify in fast food standardisation?",
+       "text": "What fundamental conflict does the passage highlight in fast food standardisation?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Consistency and quality-control processes favour flavours that are not well aligned with recommended diets.",
-        "B. Local and international restaurants have identical health outcomes.",
-        "C. Reformulation has fully resolved all nutritional concerns.",
-        "D. Consumers no longer value predictability in dining."
+        "A. Uniform low-cost flavour engineering conflicts with public health guidelines.",
+        "B. Independent cafés and global chains pose identical nutritional risks.",
+        "C. Gradual menu tweaks have solved most obesity concerns.",
+        "D. Modern travellers prefer unfamiliar dishes over predictable chain meals."
        ]
       }
      ]
     },
     {
      "title": "Why Expert Predictions Are Often Wrong",
-     "text": "<h1>Why Expert Predictions Are Often Wrong</h1>\n<p>In the late 1980s, a psychologist embarked on an ambitious two-decade research project that would ultimately upend how seriously the public, and many professionals, ought to regard confident-sounding expert predictions. Over roughly twenty years, the researcher collected some eighty thousand individual predictions from nearly three hundred professional experts, economists, political analysts, and journalists among them, about specific political and economic events, then patiently waited to compare those predictions against what actually happened, a methodology far more rigorous than anything previously attempted in this particular area of research.</p>\n<p>The results, published in a widely discussed book, were considerably less flattering to the assembled experts than most of the participants themselves would presumably have predicted. On average, the experts performed only marginally better than random chance would predict, and strikingly, experts who had the highest public profiles, appearing frequently on television and being quoted regularly in major newspapers, tended, on average, to perform somewhat worse than their far less famous, less frequently consulted academic colleagues working in the very same fields.</p>\n<p>A key factor distinguishing more accurate forecasters from less accurate ones turned out to have little to do with formal academic credentials, political ideology, or even specific subject-matter expertise as conventionally measured. Instead, the researcher found that a specific cognitive style predicted accuracy far more reliably than any other single factor identified in the entire dataset. Experts who approached questions by drawing on many different sources of evidence and analytical perspectives, adjusting their views incrementally as new evidence emerged, consistently outperformed experts who instead approached a question from a single overarching theoretical framework and interpreted essentially all new evidence primarily through the lens of that one dominant framework.</p>\n<p>The researcher termed these two contrasting styles \"foxes\" and \"hedgehogs,\" borrowing a distinction from an old and much-quoted essay describing foxes as creatures that know many different, often only loosely connected things, while a hedgehog knows one single big and powerful thing extremely well. Hedgehog-style experts, confident in a single unifying theory capable of explaining a huge range of events, tended to force complex, messy real-world developments into that one favoured explanatory framework regardless of genuine fit, while fox-style experts remained considerably more willing to say, in effect, \"I don't know\" or to substantially revise a previous confident prediction once new, genuinely contradictory evidence had clearly emerged.</p>\n<p>Several deeper psychological mechanisms appear to help explain why hedgehog-style experts, despite their frequently impressive academic credentials, performed comparatively poorly in this research. Confidence in a single unifying theoretical framework can make disconfirming evidence, information that runs directly counter to a favoured theory's clear predictions, considerably easier to dismiss, explain away, or simply reinterpret after the fact as somehow still consistent with the original theory, a pattern psychologists term motivated reasoning. Media appearances may compound this particular tendency further still, since television and print interviews typically reward experts for offering bold, simple, confidently stated predictions rather than the nuanced, appropriately hedged, probability-based assessments that the underlying research suggests are actually more likely to prove accurate over time.</p>\n<p>These findings carry significant practical implications for how forecasts of all kinds, not merely political or economic predictions specifically, ought to be evaluated by non-expert audiences going forward. Rather than placing excessive weight on a forecaster's confidence, credentials, or media prominence, considerable weight should arguably be placed instead on their demonstrated willingness to update specific predictions in light of genuinely new evidence, and on their measurable track record of appropriately calibrated accuracy over a meaningful and sufficiently large number of past predictions, factors that remain almost entirely invisible during a typical brief television or radio appearance.</p>\n<p>Perhaps the most genuinely useful and lasting practical lesson from this substantial body of research is deceptively simple: genuine predictive skill correlates only weakly with the confidence, certainty, and simple narrative clarity with which a given prediction happens to be delivered to any particular audience, and may in certain identifiable cases even correlate somewhat negatively with those same superficially persuasive qualities, a finding with obvious implications for how audiences might learn to evaluate confident-sounding experts more sceptically.</p>",
+     "text": "<h1>Why Expert Predictions Are Often Wrong</h1>\n<p>In the late 1980s, a psychologist embarked on an ambitious two-decade research project that would ultimately upend how seriously the public, and many professionals, ought to regard confident-sounding expert predictions. Over roughly twenty years, the researcher collected some eighty thousand individual predictions from nearly three hundred professional experts, economists, political analysts, and journalists among them, about specific political and economic events, then patiently waited to compare those predictions against what actually happened, a methodology far more rigorous than anything previously attempted in this particular area of research.</p>\n<p>The results, published in a widely discussed book, were far less flattering to the assembled experts than most of the participants themselves would presumably have predicted. On average, the experts performed only marginally better than random chance would predict, and strikingly, experts who had the highest public profiles, appearing frequently on television and being quoted regularly in major newspapers, tended, on average, to perform somewhat worse than their far less famous, less frequently consulted academic colleagues working in the very same fields.</p>\n<p>A key factor distinguishing more accurate forecasters from less accurate ones turned out to have little to do with formal academic credentials, political ideology, or even specific subject-matter expertise as conventionally measured. Instead, the researcher found that a specific cognitive style predicted accuracy far more reliably than any other single factor identified in the entire dataset. Experts who approached questions by drawing on many different sources of evidence and analytical perspectives, adjusting their views incrementally as new evidence emerged, consistently outperformed experts who instead approached a question from a single overarching theoretical framework and interpreted essentially all new evidence primarily through the lens of that one dominant framework.</p>\n<p>The researcher termed these two contrasting styles \"foxes\" and \"hedgehogs,\" borrowing a distinction from an old and much-quoted essay describing foxes as creatures that know many different, often only loosely connected things, while a hedgehog knows one single big and powerful thing extremely well. Hedgehog-style experts, confident in a single unifying theory capable of explaining a huge range of events, tended to force complex, messy real-world developments into that one favoured explanatory framework regardless of genuine fit, while fox-style experts remained far more willing to say, in effect, \"I don't know\" or to substantially revise a previous confident prediction once new, contradictory evidence had clearly emerged.</p>\n<p>Several deeper psychological mechanisms appear to help explain why hedgehog-style experts, despite their frequently impressive academic credentials, fared comparatively poorly in this research. Confidence in a single unifying theoretical framework can make disconfirming evidence, information that runs directly counter to a favoured theory's clear predictions, far easier to dismiss, explain away, or simply reinterpret after the fact as somehow still consistent with the original theory, a pattern psychologists term motivated reasoning. Media appearances may compound this particular tendency further still, since television and print interviews typically reward experts for offering bold, simple, confidently stated predictions rather than the nuanced, appropriately hedged, probability-based assessments that the underlying research suggests are actually more likely to prove accurate over time.</p>\n<p>These findings carry significant practical implications for how forecasts of all kinds, not merely political or economic predictions specifically, ought to be evaluated by non-expert audiences going forward. Rather than placing excessive weight on a forecaster's confidence, credentials, or media prominence, considerable weight should arguably be placed instead on their demonstrated willingness to update specific predictions in light of fresh evidence, and on their measurable track record of appropriately calibrated accuracy over a meaningful and sufficiently large number of past predictions, factors that remain almost entirely invisible during a typical brief television or radio appearance.</p>\n<p>Perhaps the most enduring practical lesson from this substantial body of research is deceptively simple: predictive skill correlates only weakly with the confidence, certainty, and simple narrative clarity with which a given prediction happens to be delivered to any particular audience, and may in certain identifiable cases even correlate somewhat negatively with those same superficially persuasive qualities, a finding with obvious implications for how audiences might learn to evaluate confident-sounding experts more sceptically.</p>",
      "questions": [
       {
        "num": 27,
        "type": "TFNG",
-       "text": "The research project collected predictions over a period of roughly twenty years.",
+       "text": "The forecasting study evaluated predictions gathered across roughly two decades.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -4433,9 +4506,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 28,
        "type": "TFNG",
-       "text": "Experts performed dramatically better than random chance overall.",
+       "text": "Taken as a whole, the assembled experts far outperformed random guesswork.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -4445,9 +4518,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 29,
        "type": "TFNG",
-       "text": "Experts with the highest public profiles tended to perform better than their less famous colleagues.",
+       "text": "Less famous academic specialists tended to forecast more accurately than frequent television commentators.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -4457,9 +4530,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 30,
        "type": "TFNG",
-       "text": "Forecasting accuracy was most strongly linked to formal academic credentials.",
+       "text": "Experts paid by private banks forecast more accurately than university researchers in the study.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -4469,9 +4542,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 31,
        "type": "TFNG",
-       "text": "\"Hedgehog\" experts were more willing than \"fox\" experts to substantially revise a prediction after contradictory evidence emerged.",
+       "text": "Brief broadcast interviews typically encourage analysts to express nuanced uncertainty rather than bold certainty.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -4481,9 +4554,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 32,
        "type": "TFNG",
-       "text": "Media appearances tend to reward nuanced, appropriately hedged predictions over bold, simple ones.",
+       "text": "Predictive accuracy depends more strongly on cognitive habits than on formal academic titles.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -4493,9 +4566,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 33,
        "type": "TFNG",
-       "text": "All three hundred experts in the study worked exclusively in economics.",
+       "text": "The psychologist who led the research later ran a follow-up study testing weather forecasters.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -4505,64 +4578,70 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 34,
        "type": "FILL",
-       "text": "The researcher collected some eighty thousand individual predictions from nearly three hundred professional _________.",
+       "text": "Roughly eighty thousand forecasts were gathered over twenty years from nearly three hundred salaried _________.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 35,
        "type": "FILL",
-       "text": "The researcher termed the two contrasting cognitive styles \"foxes\" and \"_________.\"",
+       "text": "Borrowing from an old essay, the study divided forecasters into adaptable \"foxes\" and single-theory \"_________.\"",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 36,
        "type": "FILL",
-       "text": "Confidence in a single theory can make disconfirming evidence easier to dismiss, a pattern psychologists term motivated _________.",
+       "text": "Deep attachment to one grand theory encourages motivated _________, leading thinkers to explain away contrary evidence.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 37,
        "type": "FILL",
-       "text": "Weight should be placed on a forecaster's demonstrated willingness to update predictions and their measurable track record of appropriately calibrated _________.",
+       "text": "Audiences should judge forecasters by how readily they revise claims and their past record of calibrated _________.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 38,
        "type": "MATCHING_FEATURES",
-       "text": "Draws on many different sources of evidence and analytical perspectives, adjusting views incrementally as new evidence emerges.",
+       "text": "Gain television and newspaper prominence despite posting slightly poorer average forecasting results.",
        "location": "Passage 3",
-       "instruction": "Questions 38-39<br/>Look at the following statements and the list of cognitive styles below.<br/>Match each statement with the correct style, A or B.<br/><br/><b>List of Cognitive Styles</b><br/>A.&nbsp; Fox-style experts<br/>B.&nbsp; Hedgehog-style experts",
+       "instruction": "Questions 38-39<br/>Look at the following statements and the list of forecaster types below.<br/>Match each statement with the correct forecaster type, <b>A-C</b>.<br/><br/><b>List of Forecaster Types</b><br/>A.&nbsp; Fox-style thinkers<br/>B.&nbsp; Hedgehog-style thinkers<br/>C.&nbsp; High-profile media commentators",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 39,
        "type": "MATCHING_FEATURES",
-       "text": "Tends to force complex, messy real-world developments into one single favoured explanatory framework regardless of genuine fit.",
+       "text": "Interpret complex real-world developments through one overarching theory regardless of fit.",
        "location": "Passage 3",
-       "instruction": "Questions 38-39<br/>Look at the following statements and the list of cognitive styles below.<br/>Match each statement with the correct style, A or B.<br/><br/><b>List of Cognitive Styles</b><br/>A.&nbsp; Fox-style experts<br/>B.&nbsp; Hedgehog-style experts",
+       "instruction": "Questions 38-39<br/>Look at the following statements and the list of forecaster types below.<br/>Match each statement with the correct forecaster type, <b>A-C</b>.<br/><br/><b>List of Forecaster Types</b><br/>A.&nbsp; Fox-style thinkers<br/>B.&nbsp; Hedgehog-style thinkers<br/>C.&nbsp; High-profile media commentators",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 40,
        "type": "MCQ",
-       "text": "What is the passage's overall conclusion about evaluating expert predictions?",
+       "text": "What is the passage's central takeaway for audiences evaluating predictions?",
        "location": "Passage 3",
-       "instruction": "Question 40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Question 40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Confidence is the best indicator of predictive accuracy.",
-        "B. Predictive skill correlates only weakly with a prediction's confidence and narrative clarity.",
-        "C. Only credentialed academics should be trusted to make predictions.",
-        "D. Television appearances improve the accuracy of expert predictions."
+        "A. Speaker confidence is a reliable signal of forecast quality.",
+        "B. Conviction and narrative polish correlate poorly with real accuracy.",
+        "C. Audiences should trust only analysts holding senior academic degrees.",
+        "D. Frequent media appearances sharpen an expert's analytical judgement."
        ]
       }
      ]
@@ -4572,7 +4651,7 @@ const UNIQUE_TEST_DATA = {
   "writing": {
    "task1": {
     "prompt": "The line graph below shows average life expectancy in three countries between 1950 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
-    "image": "<img src=\"images/writing_unique8_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Chart\" />",
+    "image": "<svg viewBox='0 0 620 340' style='width:100%;height:auto;display:block;background:#fff;border:1px solid #cbd5e1;border-radius:10px;font-family:Inter,Arial,sans-serif;' role='img' aria-label='Average Life Expectancy in Three Countries (1950–2020)'><rect x='0' y='0' width='620' height='340' rx='10' fill='#ffffff'/><text x='310' y='24' text-anchor='middle' font-size='13.5' font-weight='800' fill='#0f172a'>Average Life Expectancy in Three Countries (1950–2020)</text><line x1='92.5' y1='44' x2='112.5' y2='44' stroke='#881337' stroke-width='2.6'/><circle cx='102.5' cy='44' r='4' fill='#881337'/><text x='118.5' y='48' font-size='11' font-weight='700' fill='#1e293b'>Japan</text><line x1='237.5' y1='44' x2='257.5' y2='44' stroke='#b45309' stroke-width='2.6'/><rect x='244' y='40.5' width='7' height='7' fill='#b45309'/><text x='263.5' y='48' font-size='11' font-weight='700' fill='#1e293b'>Brazil</text><line x1='382.5' y1='44' x2='402.5' y2='44' stroke='#0f766e' stroke-width='2.6'/><polygon points='392.5,39 397.5,44 392.5,49 387.5,44' fill='#0f766e'/><text x='408.5' y='48' font-size='11' font-weight='700' fill='#1e293b'>Nigeria</text><line x1='62' y1='292.0' x2='594' y2='292.0' stroke='#334155' stroke-width='1.4'/><text x='54' y='295.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>0</text><line x1='62' y1='256.3' x2='594' y2='256.3' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='259.8' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>15</text><line x1='62' y1='220.6' x2='594' y2='220.6' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='224.1' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>30</text><line x1='62' y1='184.9' x2='594' y2='184.9' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='188.4' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>45</text><line x1='62' y1='149.3' x2='594' y2='149.3' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='152.8' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>60</text><line x1='62' y1='113.6' x2='594' y2='113.6' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='117.1' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>75</text><line x1='62' y1='77.9' x2='594' y2='77.9' stroke='#e2e8f0' stroke-width='1'/><text x='54' y='81.4' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>90</text><line x1='62' y1='66' x2='62' y2='292.0' stroke='#334155' stroke-width='1.4'/><text x='16' y='179.0' text-anchor='middle' font-size='10.5' font-weight='700' fill='#475569' transform='rotate(-90 16 179.0)'>Life expectancy (years)</text><line x1='62.0' y1='66' x2='62.0' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='62.0' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>1950</text><line x1='214.0' y1='66' x2='214.0' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='214.0' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>1970</text><line x1='366.0' y1='66' x2='366.0' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='366.0' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>1990</text><line x1='518.0' y1='66' x2='518.0' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='518.0' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2010</text><line x1='594.0' y1='66' x2='594.0' y2='292.0' stroke='#f1f5f9' stroke-width='1'/><text x='594.0' y='309.0' text-anchor='middle' font-size='11' font-weight='700' fill='#1e293b'>2020</text><polyline points='62.0,146.9 214.0,120.7 366.0,104.1 518.0,94.5 594.0,92.2' fill='none' stroke='#881337' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='62.0' cy='146.9' r='4.2' fill='#881337' stroke='#fff' stroke-width='1.3'/><text x='62.0' y='137.9' text-anchor='middle' font-size='9.5' font-weight='700' fill='#881337'>61</text><circle cx='214.0' cy='120.7' r='4.2' fill='#881337' stroke='#fff' stroke-width='1.3'/><text x='214.0' y='111.7' text-anchor='middle' font-size='9.5' font-weight='700' fill='#881337'>72</text><circle cx='366.0' cy='104.1' r='4.2' fill='#881337' stroke='#fff' stroke-width='1.3'/><text x='366.0' y='95.1' text-anchor='middle' font-size='9.5' font-weight='700' fill='#881337'>79</text><circle cx='518.0' cy='94.5' r='4.2' fill='#881337' stroke='#fff' stroke-width='1.3'/><text x='518.0' y='85.5' text-anchor='middle' font-size='9.5' font-weight='700' fill='#881337'>83</text><circle cx='594.0' cy='92.2' r='4.2' fill='#881337' stroke='#fff' stroke-width='1.3'/><text x='594.0' y='83.2' text-anchor='middle' font-size='9.5' font-weight='700' fill='#881337'>84</text><polyline points='62.0,184.9 214.0,151.6 366.0,135.0 518.0,118.3 594.0,113.6' fill='none' stroke='#b45309' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><rect x='58.0' y='180.9' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><text x='62.0' y='175.9' text-anchor='middle' font-size='9.5' font-weight='700' fill='#b45309'>45</text><rect x='210.0' y='147.6' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><text x='214.0' y='142.6' text-anchor='middle' font-size='9.5' font-weight='700' fill='#b45309'>59</text><rect x='362.0' y='131.0' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><text x='366.0' y='126.0' text-anchor='middle' font-size='9.5' font-weight='700' fill='#b45309'>66</text><rect x='514.0' y='114.3' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><text x='518.0' y='132.3' text-anchor='middle' font-size='9.5' font-weight='700' fill='#b45309'>73</text><rect x='590.0' y='109.6' width='8' height='8' fill='#b45309' stroke='#fff' stroke-width='1.2'/><text x='594.0' y='104.6' text-anchor='middle' font-size='9.5' font-weight='700' fill='#b45309'>75</text><polyline points='62.0,206.4 214.0,192.1 366.0,182.6 518.0,170.7 594.0,161.2' fill='none' stroke='#0f766e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><polygon points='62.0,201.4 67.0,206.4 62.0,211.4 57.0,206.4' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><text x='62.0' y='220.4' text-anchor='middle' font-size='9.5' font-weight='700' fill='#0f766e'>36</text><polygon points='214.0,187.1 219.0,192.1 214.0,197.1 209.0,192.1' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><text x='214.0' y='206.1' text-anchor='middle' font-size='9.5' font-weight='700' fill='#0f766e'>42</text><polygon points='366.0,177.6 371.0,182.6 366.0,187.6 361.0,182.6' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><text x='366.0' y='196.6' text-anchor='middle' font-size='9.5' font-weight='700' fill='#0f766e'>46</text><polygon points='518.0,165.7 523.0,170.7 518.0,175.7 513.0,170.7' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><text x='518.0' y='184.7' text-anchor='middle' font-size='9.5' font-weight='700' fill='#0f766e'>51</text><polygon points='594.0,156.2 599.0,161.2 594.0,166.2 589.0,161.2' fill='#0f766e' stroke='#fff' stroke-width='1.2'/><text x='594.0' y='175.2' text-anchor='middle' font-size='9.5' font-weight='700' fill='#0f766e'>55</text></svg>",
     "modelAnswer": "The line graph illustrates changes in average life expectancy in Japan, Brazil, and Nigeria between 1950 and 2020.\n\nOverall, life expectancy rose in all three countries over the seventy-year period, though Japan maintained the highest figure throughout while Nigeria consistently recorded the lowest, and the gap between the three countries narrowed only modestly over time.\n\nJapan started the period with a life expectancy of 61 years in 1950, already considerably higher than either Brazil or Nigeria, and rose steadily to 72 years by 1970 before growth slowed somewhat, eventually reaching 84 years by 2020. Brazil began at a much lower 45 years in 1950 but grew rapidly during the middle of the period, climbing to 66 years by 1990 and eventually reaching 75 years by 2020, narrowing its gap with Japan considerably compared to the start of the period.\n\nNigeria recorded the lowest life expectancy throughout the entire period, starting at just 36 years in 1950 and rising only gradually, reaching 55 years by 2020, an increase of 19 years but still 29 years behind Japan's figure in the same year, a considerably larger absolute gap than existed in 1950.\n\nIn summary, while all three countries saw life expectancy rise substantially between 1950 and 2020, Japan remained consistently ahead throughout, Brazil narrowed its gap with Japan considerably, and Nigeria's slower growth left it trailing further behind both other countries by the end of the period than proportionally it had been at the start."
    },
    "task2": {
@@ -4588,14 +4667,14 @@ const UNIQUE_TEST_DATA = {
    "passages": [
     {
      "title": "The Science of Muscle Memory",
-     "text": "<h1>The Science of Muscle Memory</h1>\n<p><b>A</b>&nbsp; Anyone who has ever climbed back onto a bicycle after years away from cycling, only to find the skill returns almost instantly, has experienced what is commonly called muscle memory. The term is a familiar one, used casually to describe how a well-practised physical skill seems to persist in the body long after conscious effort to maintain it has stopped. Strictly speaking, however, the phrase is something of a misnomer, since muscles themselves possess no capacity to store memories in any meaningful sense at all.</p>\n<p><b>B</b>&nbsp; What is actually happening during skill retention takes place primarily within the nervous system rather than within muscle tissue itself. Repeated practice of a physical movement, such as a tennis serve or a piano scale, gradually strengthens and refines specific neural pathways connecting the brain's motor cortex, a region primarily responsible for planning voluntary movement, with the cerebellum and basal ganglia, structures involved in fine motor coordination and the smooth, largely automatic execution of a well-learned physical sequence. Over the course of extended practice, this circuit becomes increasingly efficient, eventually allowing a complex movement to be executed rapidly and accurately with minimal ongoing conscious attention.</p>\n<p><b>C</b>&nbsp; This form of motor memory displays a genuinely striking degree of durability compared with other kinds of memory. Declarative memories, facts and specific events a person can consciously recall and describe in words, tend to fade relatively quickly without periodic reinforcement or review. Well-practised motor skills, by contrast, often persist for years or even decades with little or no active maintenance, a durability that has led some researchers to describe procedural motor memory as functioning through a fundamentally different neurological storage mechanism than the one underlying conscious, declarative recall.</p>\n<p><b>D</b>&nbsp; More recently, however, researchers studying muscle physiology directly have identified a separate mechanism that operates within the muscle tissue itself, giving the popular term \"muscle memory\" a genuine, literal biological basis after all, quite apart from anything happening in the nervous system. When a muscle undergoes sustained strength training, individual muscle fibres actually acquire additional cell nuclei, structures that direct a cell's protein production, allowing the muscle to grow larger and stronger over time. Remarkably, when that same muscle later shrinks due to prolonged inactivity, for instance following an injury or an extended period without training, these additional nuclei appear to persist within the muscle fibre for a surprisingly long period afterward, considerably longer than the muscle mass and strength they originally helped build.</p>\n<p><b>E</b>&nbsp; This retained cellular apparatus appears to provide a genuine physical advantage during retraining. Experiments comparing previously trained muscle that has since atrophied through disuse with muscle that has genuinely never been trained at all have found that the previously trained muscle regains its former strength considerably faster once training resumes, even after a substantial gap during which noticeable strength was completely lost in both cases. Researchers attribute this accelerated recovery directly to the retained additional nuclei, which appear to allow muscle fibres to resume efficient protein production and rebuild muscle mass more rapidly than fibres that must first acquire this additional cellular machinery for the very first time.</p>\n<p><b>F</b>&nbsp; These findings carry genuinely practical significance for athletes recovering from injury, individuals returning to structured exercise after a long absence, and older adults hoping to rebuild strength lost through age-related muscle decline. Rather than starting entirely from scratch, individuals with substantial prior training experience appear to retain a genuine physiological advantage at the cellular level, one that can meaningfully accelerate their return to a previous level of fitness compared with someone attempting the same movements and training regimen for the very first time.</p>\n<p><b>G</b>&nbsp; Taken together, contemporary research on so-called muscle memory reveals it to be considerably more complex and scientifically interesting than the everyday, casual use of the term might initially suggest. Two genuinely distinct biological mechanisms, refined neural pathways governing coordinated movement, and retained cellular machinery within muscle fibres themselves, both appear to contribute independently to the same familiar, everyday experience: a previously well-practised physical skill returning with unexpectedly little conscious effort, sometimes even after many years of complete inactivity.</p>",
+     "text": "<h1>The Science of Muscle Memory</h1>\n<p><b>A</b>&nbsp; Anyone who has ever climbed back onto a bicycle after years away from cycling, only to find the skill returns almost instantly, has experienced what is commonly called muscle memory. The term is a familiar one, used casually to describe how a well-practised physical skill seems to persist in the body long after conscious effort to maintain it has stopped. Strictly speaking, however, the phrase is something of a misnomer, since muscles themselves possess no capacity to store memories in any meaningful sense at all.</p>\n<p><b>B</b>&nbsp; What is actually happening during skill retention takes place primarily within the nervous system rather than within muscle tissue itself. Repeated practice of a physical movement, such as a tennis serve or a piano scale, gradually strengthens and refines specific neural pathways connecting the brain's motor cortex, a region primarily responsible for planning voluntary movement, with the cerebellum and basal ganglia, structures involved in fine motor coordination and the smooth, largely automatic execution of a well-learned physical sequence. Over the course of extended practice, this circuit becomes increasingly efficient, eventually allowing a complex movement to be executed rapidly and accurately with minimal ongoing conscious attention.</p>\n<p><b>C</b>&nbsp; This form of motor memory displays a remarkable degree of durability compared with other kinds of memory. Declarative memories, facts and specific events a person can consciously recall and describe in words, tend to fade relatively quickly without periodic reinforcement or review. Well-practised motor skills, by contrast, often persist for years or even decades with little or no active maintenance, a durability that has led some researchers to describe procedural motor memory as functioning through a fundamentally different neurological storage mechanism than the one underlying conscious, declarative recall.</p>\n<p><b>D</b>&nbsp; More recently, however, researchers studying muscle physiology directly have identified a separate mechanism that operates within the muscle tissue itself, giving the popular term \"muscle memory\" a literal biological basis after all, quite apart from anything happening in the nervous system. When a muscle undergoes sustained strength training, individual muscle fibres actually acquire additional cell nuclei, structures that direct a cell's protein production, allowing the muscle to grow larger and stronger over time. Remarkably, when that same muscle later shrinks due to prolonged inactivity, for instance following an injury or an extended period without training, these additional nuclei appear to persist within the muscle fibre for a surprisingly long period afterward, considerably longer than the muscle mass and strength they originally helped build.</p>\n<p><b>E</b>&nbsp; This retained cellular apparatus appears to provide a tangible physical advantage during retraining. Experiments comparing previously trained muscle that has since atrophied through disuse with muscle that has never been trained at all have found that the previously trained muscle regains its former strength markedly faster once training resumes, even after a substantial gap during which noticeable strength was completely lost in both cases. Researchers attribute this accelerated recovery directly to the retained additional nuclei, which appear to allow muscle fibres to resume efficient protein production and rebuild muscle mass more rapidly than fibres that must first acquire this additional cellular machinery for the very first time.</p>\n<p><b>F</b>&nbsp; These findings carry real practical significance for athletes recovering from injury, individuals returning to structured exercise after a long absence, and older adults hoping to rebuild strength lost through age-related muscle decline. Rather than starting entirely from scratch, individuals with substantial prior training experience appear to retain a measurable physiological advantage at the cellular level, one that can meaningfully accelerate their return to a previous level of fitness compared with someone attempting the same movements and training regimen for the very first time.</p>\n<p><b>G</b>&nbsp; Contemporary research on muscle memory reveals it to be far more intricate than common usage implies. Two distinct biological mechanisms, refined neural pathways governing coordinated movement, and retained cellular machinery within muscle fibres themselves, both appear to contribute independently to the same familiar, everyday experience: a previously well-practised physical skill returning with unexpectedly little conscious effort, sometimes even after many years of complete inactivity.</p>",
      "questions": [
       {
        "num": 1,
        "type": "HEADING",
        "text": "Paragraph A",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>ii.&nbsp; Strengthening pathways between brain regions through repetition<br/>iii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iv.&nbsp; A literal cellular explanation for a figurative phrase<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Practical value for recovery and rehabilitation<br/>vii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>viii.&nbsp; Comparing muscle memory across different animal species<br/>ix.&nbsp; Attempts to eliminate muscle memory in athletes",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Comparing muscle memory across different animal species<br/>ii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>iv.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Attempts to eliminate muscle memory in athletes<br/>vii.&nbsp; Practical value for recovery and rehabilitation<br/>viii.&nbsp; Strengthening pathways between brain regions through repetition<br/>ix.&nbsp; A literal cellular explanation for a figurative phrase",
        "options": [
         "i",
         "ii",
@@ -4613,7 +4692,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph B",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>ii.&nbsp; Strengthening pathways between brain regions through repetition<br/>iii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iv.&nbsp; A literal cellular explanation for a figurative phrase<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Practical value for recovery and rehabilitation<br/>vii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>viii.&nbsp; Comparing muscle memory across different animal species<br/>ix.&nbsp; Attempts to eliminate muscle memory in athletes",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Comparing muscle memory across different animal species<br/>ii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>iv.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Attempts to eliminate muscle memory in athletes<br/>vii.&nbsp; Practical value for recovery and rehabilitation<br/>viii.&nbsp; Strengthening pathways between brain regions through repetition<br/>ix.&nbsp; A literal cellular explanation for a figurative phrase",
        "options": [
         "i",
         "ii",
@@ -4631,7 +4710,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph C",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>ii.&nbsp; Strengthening pathways between brain regions through repetition<br/>iii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iv.&nbsp; A literal cellular explanation for a figurative phrase<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Practical value for recovery and rehabilitation<br/>vii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>viii.&nbsp; Comparing muscle memory across different animal species<br/>ix.&nbsp; Attempts to eliminate muscle memory in athletes",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Comparing muscle memory across different animal species<br/>ii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>iv.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Attempts to eliminate muscle memory in athletes<br/>vii.&nbsp; Practical value for recovery and rehabilitation<br/>viii.&nbsp; Strengthening pathways between brain regions through repetition<br/>ix.&nbsp; A literal cellular explanation for a figurative phrase",
        "options": [
         "i",
         "ii",
@@ -4649,7 +4728,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph D",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>ii.&nbsp; Strengthening pathways between brain regions through repetition<br/>iii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iv.&nbsp; A literal cellular explanation for a figurative phrase<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Practical value for recovery and rehabilitation<br/>vii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>viii.&nbsp; Comparing muscle memory across different animal species<br/>ix.&nbsp; Attempts to eliminate muscle memory in athletes",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Comparing muscle memory across different animal species<br/>ii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>iv.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Attempts to eliminate muscle memory in athletes<br/>vii.&nbsp; Practical value for recovery and rehabilitation<br/>viii.&nbsp; Strengthening pathways between brain regions through repetition<br/>ix.&nbsp; A literal cellular explanation for a figurative phrase",
        "options": [
         "i",
         "ii",
@@ -4667,7 +4746,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph E",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>ii.&nbsp; Strengthening pathways between brain regions through repetition<br/>iii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iv.&nbsp; A literal cellular explanation for a figurative phrase<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Practical value for recovery and rehabilitation<br/>vii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>viii.&nbsp; Comparing muscle memory across different animal species<br/>ix.&nbsp; Attempts to eliminate muscle memory in athletes",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Comparing muscle memory across different animal species<br/>ii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>iv.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Attempts to eliminate muscle memory in athletes<br/>vii.&nbsp; Practical value for recovery and rehabilitation<br/>viii.&nbsp; Strengthening pathways between brain regions through repetition<br/>ix.&nbsp; A literal cellular explanation for a figurative phrase",
        "options": [
         "i",
         "ii",
@@ -4685,7 +4764,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph F",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>ii.&nbsp; Strengthening pathways between brain regions through repetition<br/>iii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iv.&nbsp; A literal cellular explanation for a figurative phrase<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Practical value for recovery and rehabilitation<br/>vii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>viii.&nbsp; Comparing muscle memory across different animal species<br/>ix.&nbsp; Attempts to eliminate muscle memory in athletes",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Comparing muscle memory across different animal species<br/>ii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>iv.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Attempts to eliminate muscle memory in athletes<br/>vii.&nbsp; Practical value for recovery and rehabilitation<br/>viii.&nbsp; Strengthening pathways between brain regions through repetition<br/>ix.&nbsp; A literal cellular explanation for a figurative phrase",
        "options": [
         "i",
         "ii",
@@ -4703,7 +4782,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph G",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>ii.&nbsp; Strengthening pathways between brain regions through repetition<br/>iii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iv.&nbsp; A literal cellular explanation for a figurative phrase<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Practical value for recovery and rehabilitation<br/>vii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>viii.&nbsp; Comparing muscle memory across different animal species<br/>ix.&nbsp; Attempts to eliminate muscle memory in athletes",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; Comparing muscle memory across different animal species<br/>ii.&nbsp; Why practical skills tend to last longer than memorised facts<br/>iii.&nbsp; Two distinct mechanisms contributing to the same experience<br/>iv.&nbsp; A popular term that turns out to be scientifically inaccurate<br/>v.&nbsp; Evidence that previously trained muscle recovers strength faster<br/>vi.&nbsp; Attempts to eliminate muscle memory in athletes<br/>vii.&nbsp; Practical value for recovery and rehabilitation<br/>viii.&nbsp; Strengthening pathways between brain regions through repetition<br/>ix.&nbsp; A literal cellular explanation for a figurative phrase",
        "options": [
         "i",
         "ii",
@@ -4731,7 +4810,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 9,
        "type": "TFNG",
-       "text": "Additional muscle nuclei acquired during strength training disappear as soon as the muscle begins to shrink.",
+       "text": "Cell nuclei gained during strength training can remain inside muscle fibres long after muscle size declines.",
        "location": "Passage 1",
        "instruction": "Questions 8-9<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -4750,21 +4829,22 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 11,
        "type": "FILL",
-       "text": "Retained additional nuclei allow muscle fibres to resume efficient _________ production.",
+       "text": "Persisting nuclei help returning athletes restart swift _________ synthesis without building new cellular machinery from zero.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+       "options": []
       },
       {
        "num": 12,
        "type": "MCQ",
-       "text": "According to the passage, why is the phrase 'muscle memory' considered a misnomer?",
+       "text": "Why does the passage call \"muscle memory\" a slightly misleading term?",
        "location": "Passage 1",
-       "instruction": "Question 12<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Question 12<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Because muscles have no capacity to store memories in any meaningful sense.",
-        "B. Because muscles never grow larger through training.",
-        "C. Because the nervous system plays no role in motor skills.",
-        "D. Because motor skills cannot be relearned after a long absence."
+        "A. Muscle tissue itself does not store learned movement patterns.",
+        "B. Repeated physical habits fade as quickly as memorised facts.",
+        "C. Strength gains vanish permanently after prolonged rest.",
+        "D. Motor skills depend entirely on conscious verbal recall."
        ]
       },
       {
@@ -4787,7 +4867,7 @@ const UNIQUE_TEST_DATA = {
     },
     {
      "title": "How Coral Reefs Are Adapting to Warmer Oceans",
-     "text": "<h1>How Coral Reefs Are Adapting to Warmer Oceans</h1>\n<p>Coral reefs are frequently described as among the ecosystems most vulnerable to a warming climate, and the statistics documenting their global decline over recent decades are genuinely alarming. Rising ocean temperatures trigger a process called bleaching, in which corals expel the colourful, nutrient-providing algae living symbiotically within their tissue, leaving the coral colony pale and, if the stressful conditions persist for long enough, at serious risk of starving to death entirely. Yet amid this broadly troubling picture, marine biologists have identified a range of genuinely encouraging examples of coral populations adapting to warmer waters in ways that offer at least some cause for cautious optimism.</p>\n<p>One particularly striking example comes from reefs in the Persian Gulf, where corals routinely survive water temperatures that would trigger severe, often fatal bleaching in most other coral populations studied elsewhere in the world. Researchers studying these unusually heat-tolerant corals have found that they host a distinct variety of symbiotic algae, one specifically adapted to tolerate higher temperatures than the algae varieties more commonly found in cooler reef systems elsewhere, suggesting that at least some existing coral populations already possess considerably greater innate thermal tolerance than was previously assumed.</p>\n<p>Beyond simple existing variation between different coral populations, researchers have also documented corals apparently adapting to warming conditions in real time. Some coral colonies exposed repeatedly to sub-lethal heat stress, warming significant enough to trigger a mild, non-fatal bleaching response but not severe enough to kill the coral outright, appear to develop somewhat greater resilience to subsequent heat stress events, a phenomenon researchers have termed thermal priming, or occasionally coral \"training.\" The precise underlying mechanism responsible for this improved resilience remains only partially understood, though researchers suspect it may involve genuine physiological changes within the coral itself, potentially alongside shifts in the specific composition of its resident algal community toward more heat-tolerant algal strains.</p>\n<p>This emerging understanding has directly inspired several active conservation strategies. Some marine biologists have begun deliberately breeding corals sourced specifically from unusually heat-tolerant natural populations, such as those found in the Persian Gulf, with corals from more thermally sensitive populations elsewhere, hoping to produce offspring combining useful heat tolerance with broader genetic diversity better suited to a wider range of reef environments and conditions. Other research teams have experimented with deliberately exposing young coral colonies to carefully controlled, gradually increasing heat stress under laboratory conditions, hoping to condition greater resilience before ultimately transplanting these hardened corals onto degraded natural reef sites in need of active restoration.</p>\n<p>Not every marine biologist studying this field remains equally optimistic about how much these adaptive mechanisms can ultimately achieve, however. Critics of an overly optimistic framing point out that the pace of ongoing ocean warming may well be outstripping the rate at which natural coral adaptation, or even accelerated selective breeding programmes, can realistically keep pace, particularly if global greenhouse gas emissions continue rising largely unchecked in the coming decades. Even genuinely heat-tolerant coral populations, these researchers caution, still face a range of other serious threats entirely unrelated to temperature, including ocean acidification, coastal pollution, and physical damage from increasingly destructive storms, that heat tolerance alone does absolutely nothing to address.</p>\n<p>Consequently, most marine biologists working directly in this field now frame coral adaptation research as a genuinely valuable complement to, rather than any kind of realistic substitute for, the much broader and more fundamental global effort required to reduce greenhouse gas emissions and directly slow the pace of ocean warming itself. Assisted evolution and selective breeding programmes may meaningfully help buy coral reefs additional time to survive, researchers generally agree, but they cannot substitute entirely for addressing the fundamental underlying cause of reef decline in the first place.</p>\n<p>The story of coral adaptation therefore illustrates a recurring and genuinely important pattern increasingly observed across many different areas of climate science more broadly: genuine biological resilience, however remarkable and scientifically interesting it undoubtedly is, operates within real, finite limits, and depends heavily on the specific pace and ultimate scale of the environmental change organisms are actually being asked to adapt to and survive.</p>",
+     "text": "<h1>How Coral Reefs Are Adapting to Warmer Oceans</h1>\n<p>Coral reefs are frequently described as among the ecosystems most vulnerable to a warming climate, and the statistics documenting their global decline over recent decades are deeply alarming. Rising ocean temperatures trigger a process called bleaching, in which corals expel the colourful, nutrient-providing algae living symbiotically within their tissue, leaving the coral colony pale and, if the stressful conditions persist for long enough, at serious risk of starving to death entirely. Yet amid this broadly troubling picture, marine biologists have identified a range of encouraging examples of coral populations adapting to warmer waters in ways that offer at least some cause for cautious optimism.</p>\n<p>One particularly striking example comes from reefs in the Persian Gulf, where corals routinely survive water temperatures that would trigger severe, often fatal bleaching in most other coral populations studied elsewhere in the world. Researchers studying these unusually heat-tolerant corals have found that they host a distinct variety of symbiotic algae, one specifically adapted to tolerate higher temperatures than the algae varieties more commonly found in cooler reef systems elsewhere, suggesting that at least some existing coral populations already possess far greater innate thermal tolerance than was previously assumed.</p>\n<p>Beyond simple existing variation between different coral populations, researchers have also documented corals apparently adapting to warming conditions in real time. Some coral colonies exposed repeatedly to sub-lethal heat stress, warming significant enough to trigger a mild, non-fatal bleaching response but not severe enough to kill the coral outright, appear to develop somewhat greater resilience to subsequent heat stress events, a phenomenon researchers have termed thermal priming, or occasionally coral \"training.\" The precise underlying mechanism responsible for this improved resilience remains only partially understood, though researchers suspect it may involve genuine physiological changes within the coral itself, potentially alongside shifts in the specific composition of its resident algal community toward more heat-tolerant algal strains.</p>\n<p>This emerging understanding has directly inspired several active conservation strategies. Some marine biologists have begun deliberately breeding corals sourced specifically from unusually heat-tolerant natural populations, such as those found in the Persian Gulf, with corals from more thermally sensitive populations elsewhere, hoping to produce offspring combining useful heat tolerance with broader genetic diversity better suited to a wider range of reef environments and conditions. Other research teams have experimented with deliberately exposing young coral colonies to carefully controlled, gradually increasing heat stress under laboratory conditions, hoping to condition greater resilience before ultimately transplanting these hardened corals onto degraded natural reef sites in need of active restoration.</p>\n<p>Not every marine biologist studying this field remains equally optimistic about how much these adaptive mechanisms can ultimately achieve, however. Critics of an overly optimistic framing point out that the pace of ongoing ocean warming may well be outstripping the rate at which natural coral adaptation, or even accelerated selective breeding programmes, can realistically keep pace, particularly if global greenhouse gas emissions continue rising largely unchecked in the coming decades. Even genuinely heat-tolerant coral populations, these researchers caution, still face a range of other serious threats entirely unrelated to temperature, including ocean acidification, coastal pollution, and physical damage from increasingly destructive storms, that heat tolerance alone does absolutely nothing to address.</p>\n<p>Consequently, most marine biologists working directly in this field now frame coral adaptation research as a valuable complement to, rather than any kind of realistic substitute for, the much broader and more fundamental global effort required to reduce greenhouse gas emissions and directly slow the pace of ocean warming itself. Assisted evolution and selective breeding programmes may meaningfully help buy coral reefs additional time to survive, researchers generally agree, but they cannot substitute entirely for addressing the fundamental underlying cause of reef decline in the first place.</p>\n<p>The story of coral adaptation therefore illustrates a recurring and recurring pattern increasingly observed across many different areas of climate science more broadly: biological resilience, however remarkable and scientifically interesting it undoubtedly is, operates within real, finite limits, and depends heavily on the specific pace and ultimate scale of the environmental change organisms are actually being asked to adapt to and survive.</p>",
      "questions": [
       {
        "num": 14,
@@ -4816,7 +4896,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 16,
        "type": "TFNG",
-       "text": "The precise mechanism behind thermal priming is fully understood by researchers.",
+       "text": "Exposing corals repeatedly to mild, non-fatal warming can strengthen their resistance to later heat stress.",
        "location": "Passage 2",
        "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -4828,7 +4908,7 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 17,
        "type": "TFNG",
-       "text": "All marine biologists agree that coral adaptation research alone can fully solve the problem of reef decline.",
+       "text": "Heat-tolerant corals transplanted onto damaged reefs always survive longer than local corals do.",
        "location": "Passage 2",
        "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
        "options": [
@@ -4852,30 +4932,33 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 19,
        "type": "FILL",
-       "text": "Researchers have termed the phenomenon of improved resilience after mild heat stress thermal _________.",
+       "text": "Repeated mild heat exposure appears to toughen corals against later stress, an effect scientists call thermal _________.",
        "location": "Passage 2",
-       "instruction": "Questions 19-21<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-21<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 20,
        "type": "FILL",
-       "text": "Some marine biologists have begun deliberately breeding corals sourced from unusually heat-tolerant natural _________.",
+       "text": "Researchers crossbreed sensitive corals with colonies taken from naturally warm reef _________ like those in the Persian Gulf.",
        "location": "Passage 2",
-       "instruction": "Questions 19-21<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-21<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 21,
        "type": "FILL",
-       "text": "Some research teams expose young coral colonies to gradually increasing heat stress under controlled _________ conditions.",
+       "text": "Other teams condition juvenile corals under gradually rising warmth in a _________ setting prior to reef transplantation.",
        "location": "Passage 2",
-       "instruction": "Questions 19-21<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-21<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 22,
        "type": "ENDINGS",
-       "text": "Critics point out that the pace of ocean warming may be outstripping the rate of",
+       "text": "Critics caution that natural coral adaptation and selective breeding",
        "location": "Passage 2",
-       "instruction": "Questions 22-23<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; ocean acidification and coastal pollution alone<br/>B.&nbsp; global agreement on emissions targets<br/>C.&nbsp; natural coral adaptation or accelerated selective breeding programmes<br/>D.&nbsp; algae reproduction in cooler reef systems<br/>E.&nbsp; new marine protected area designations<br/>F.&nbsp; additional time to survive, though not a substitute for reducing emissions",
+       "instruction": "Questions 22-23<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; remains unaffected by coastal sewage or severe storms.<br/>B.&nbsp; can only slow decline temporarily rather than replace emission cuts.<br/>C.&nbsp; suggests marine protected areas are no longer needed.<br/>D.&nbsp; may struggle to keep pace if ocean temperatures keep rising unchecked.<br/>E.&nbsp; has already restored half of the Persian Gulf's reefs.<br/>F.&nbsp; operates solely within laboratory tanks without natural algae.",
        "options": [
         "A",
         "B",
@@ -4888,9 +4971,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 23,
        "type": "ENDINGS",
-       "text": "Assisted evolution and selective breeding programmes may meaningfully help buy coral reefs",
+       "text": "Most reef scientists conclude that assisted coral evolution",
        "location": "Passage 2",
-       "instruction": "Questions 22-23<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; ocean acidification and coastal pollution alone<br/>B.&nbsp; global agreement on emissions targets<br/>C.&nbsp; natural coral adaptation or accelerated selective breeding programmes<br/>D.&nbsp; algae reproduction in cooler reef systems<br/>E.&nbsp; new marine protected area designations<br/>F.&nbsp; additional time to survive, though not a substitute for reducing emissions",
+       "instruction": "Questions 22-23<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; remains unaffected by coastal sewage or severe storms.<br/>B.&nbsp; can only slow decline temporarily rather than replace emission cuts.<br/>C.&nbsp; suggests marine protected areas are no longer needed.<br/>D.&nbsp; may struggle to keep pace if ocean temperatures keep rising unchecked.<br/>E.&nbsp; has already restored half of the Persian Gulf's reefs.<br/>F.&nbsp; operates solely within laboratory tanks without natural algae.",
        "options": [
         "A",
         "B",
@@ -4903,27 +4986,27 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 24,
        "type": "MCQ",
-       "text": "According to the passage, what makes Persian Gulf corals unusual?",
+       "text": "What distinguishes coral colonies living in the Persian Gulf?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. They have no symbiotic algae at all.",
-        "B. They host a distinct, more heat-tolerant variety of symbiotic algae.",
-        "C. They are immune to all forms of environmental stress.",
-        "D. They are found only in laboratory conditions."
+        "A. They endure colder currents than most tropical corals.",
+        "B. They host heat-adapted algae able to handle warmer seas.",
+        "C. They grow much faster than corals bred inside tanks.",
+        "D. They survive without partnering with symbiotic reef algae."
        ]
       },
       {
        "num": 25,
        "type": "MCQ",
-       "text": "What concern do critics raise about coral adaptation research, according to the passage?",
+       "text": "What reservation do critics raise regarding coral adaptation and breeding efforts?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Ocean warming may be outpacing the rate of coral adaptation.",
-        "B. Coral adaptation has already fully solved reef decline.",
-        "C. Selective breeding programmes are illegal in most countries.",
-        "D. Heat-tolerant corals no longer exist in the wild."
+        "A. Warming seas may outrun the pace of coral adaptation.",
+        "B. Selective breeding already protects reefs from ocean acidification.",
+        "C. International treaties restrict moving heat-tolerant colonies abroad.",
+        "D. Warm-water algae lose tolerance once placed in cooler reefs."
        ]
       },
       {
@@ -4931,26 +5014,26 @@ const UNIQUE_TEST_DATA = {
        "type": "MCQ",
        "text": "What is the passage's overall conclusion about coral adaptation research?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. It has made reducing emissions unnecessary.",
-        "B. It has been entirely unsuccessful and should be abandoned.",
-        "C. It is a valuable complement to, not a substitute for, reducing emissions.",
-        "D. It only applies to corals in the Persian Gulf."
+        "A. Selective breeding makes global emission cuts largely unnecessary.",
+        "B. Lab conditioning has failed to improve juvenile coral survival.",
+        "C. Adaptation offers helpful time alongside cuts to carbon emissions.",
+        "D. Thermal resilience mainly benefits deep Persian Gulf reefs."
        ]
       }
      ]
     },
     {
      "title": "The Ethics of Gene Editing in Human Embryos",
-     "text": "<h1>The Ethics of Gene Editing in Human Embryos</h1>\n<p>In 2018, a Chinese researcher announced the birth of twin girls whose embryonic DNA he had directly edited using a gene-editing technique to disable a specific gene, intending to make the children resistant to HIV infection. The announcement was met with near-universal condemnation from the international scientific community, not primarily because the underlying editing technology itself was regarded as impossible or fundamentally unworkable, but because the vast majority of practising scientists believed such an experiment was being conducted recklessly, prematurely, and without anything resembling adequate prior safety testing or established ethical oversight.</p>\n<p>The core technology involved, a precise gene-editing tool that allows scientists to target and modify specific DNA sequences with considerably greater precision and dramatically lower cost than earlier genetic engineering methods, has legitimately transformed biomedical research since its widespread adoption roughly a decade ago. Editing genes within a fully developed adult patient's cells to treat an existing disease, so-called somatic gene editing, is now already relatively well established and increasingly accepted for a growing number of serious genetic conditions, since any resulting genetic changes affect only that individual patient and are not passed on to their own future children.</p>\n<p>Editing a human embryo's genes, however, raises an entirely distinct and considerably more serious set of ethical questions, since any genetic changes made at this extremely early developmental stage will be present in essentially every cell of the resulting individual's body, including their own reproductive cells, meaning any such edit would be passed down to all of that person's future descendants as well. This category of edit, known as germline editing, therefore affects not only the individual embryo being directly edited but every subsequent generation descended from that eventual person, a form of genetic change with consequences extending well beyond any single patient's own individual medical treatment.</p>\n<p>Advocates for permitting germline editing under carefully controlled and closely regulated circumstances argue that the technology could eventually eliminate devastating inherited genetic diseases entirely from a family line, potentially sparing many future generations from conditions that currently cause tremendous individual and family suffering. For genetic diseases caused by a single, well-understood, clearly identified gene, proponents argue, germline editing could in principle offer a permanent, one-time genetic solution considerably more effective than any treatment currently available to patients who inherit these serious conditions.</p>\n<p>Critics raise several serious and, so far, largely unresolved concerns. Technically, current gene-editing methods, however impressively precise compared with older techniques, still occasionally produce unintended \"off-target\" edits elsewhere in the genome, unwanted changes to genes other than the one specifically targeted for editing, and the full long-term consequences of such unintended edits, particularly effects that might only become apparent decades later or even in subsequent affected generations, remain very largely unknown and are, by their nature, extremely difficult to study safely in advance. Ethically, critics further argue that an embryo obviously cannot itself provide informed consent to a permanent genetic modification that will affect not only their own life but the lives of all their future descendants as well, a concern that applies with particular force to edits made for reasons of enhancement rather than for treating or preventing a clearly serious, well-defined disease.</p>\n<p>This last distinction, between using gene editing to treat or prevent serious disease versus using the same underlying technology to enhance normal, healthy human traits such as height, physical appearance, or general cognitive ability, has emerged as an especially contentious ethical fault line running through this entire debate. While a clear majority of scientists and prominent bioethicists surveyed on this question generally oppose enhancement-focused editing on ethical grounds, they remain considerably more divided over precisely where a clear, workable, and ethically defensible line separating legitimate disease treatment from illegitimate enhancement ought to be drawn in specific, real-world cases.</p>\n<p>In the years since the 2018 controversy, most countries with meaningful biomedical research capacity have moved to explicitly prohibit reproductive germline editing outright, while nonetheless generally continuing to permit editing of embryos for basic laboratory research purposes only, provided any edited embryo is never actually implanted to establish an ongoing pregnancy. Whether this current cautious regulatory consensus proves durable over time, or whether mounting public and scientific pressure eventually pushes toward permitting at least some tightly restricted therapeutic uses of germline editing, remains a genuinely open and actively contested question likely to occupy bioethicists, practising scientists, and national governments alike for a good many years still to come.</p>",
+     "text": "<h1>The Ethics of Gene Editing in Human Embryos</h1>\n<p>In 2018, a Chinese researcher announced the birth of twin girls whose embryonic DNA he had directly edited using a gene-editing technique to disable a specific gene, intending to make the children resistant to HIV infection. The announcement was met with near-universal condemnation from the international scientific community, not primarily because the underlying editing technology itself was regarded as impossible or fundamentally unworkable, but because the vast majority of practising scientists believed such an experiment was being conducted recklessly, prematurely, and without anything resembling adequate prior safety testing or established ethical oversight.</p>\n<p>The core technology involved, a precise gene-editing tool that allows scientists to target and modify specific DNA sequences with far greater precision and far lower cost than earlier genetic engineering methods, has legitimately transformed biomedical research since its widespread adoption roughly a decade ago. Editing genes within a fully developed adult patient's cells to treat an existing disease, so-called somatic gene editing, is now already relatively well established and increasingly accepted for a growing number of serious genetic conditions, since any resulting genetic changes affect only that individual patient and are not passed on to their own future children.</p>\n<p>Editing a human embryo's genes, however, raises an entirely distinct and far more serious set of ethical questions, since any genetic changes made at this extremely early developmental stage will be present in essentially every cell of the resulting individual's body, including their own reproductive cells, meaning any such edit would be passed down to all of that person's future descendants as well. This category of edit, known as germline editing, therefore affects not only the individual embryo being directly edited but every subsequent generation descended from that eventual person, a form of genetic change with consequences extending well beyond any single patient's own individual medical treatment.</p>\n<p>Advocates for permitting germline editing under carefully controlled and closely regulated circumstances argue that the technology could eventually eliminate devastating inherited genetic diseases entirely from a family line, potentially sparing many future generations from conditions that currently cause tremendous individual and family suffering. For genetic diseases caused by a single, well-understood, clearly identified gene, proponents argue, germline editing could in principle offer a permanent, one-time genetic solution far more effective than any treatment currently available to patients who inherit these serious conditions.</p>\n<p>Critics raise several serious and, so far, largely unresolved concerns. Technically, current gene-editing methods, however impressively precise compared with older techniques, still occasionally produce unintended \"off-target\" edits elsewhere in the genome, unwanted changes to genes other than the one specifically targeted for editing, and the full long-term consequences of such unintended edits, particularly effects that might only become apparent decades later or even in subsequent affected generations, remain very largely unknown and are, by their nature, extremely difficult to study safely in advance. Ethically, critics further argue that an embryo obviously cannot itself provide informed consent to a permanent genetic modification that will affect not only their own life but the lives of all their future descendants as well, a concern that applies with particular force to edits made for reasons of enhancement rather than for treating or preventing a clearly serious, well-defined disease.</p>\n<p>This last distinction, between using gene editing to treat or prevent serious disease versus using the same underlying technology to enhance normal, healthy human traits such as height, physical appearance, or general cognitive ability, has emerged as an especially contentious ethical fault line running through this entire debate. While a clear majority of scientists and prominent bioethicists surveyed on this question generally oppose enhancement-focused editing on ethical grounds, they remain sharply divided over precisely where a clear, workable, and ethically defensible line separating legitimate disease treatment from illegitimate enhancement ought to be drawn in specific, real-world cases.</p>\n<p>In the years since the 2018 controversy, most countries with meaningful biomedical research capacity have moved to explicitly prohibit reproductive germline editing outright, while nonetheless generally continuing to permit editing of embryos for basic laboratory research purposes only, provided any edited embryo is never actually implanted to establish an ongoing pregnancy. Whether this current cautious regulatory consensus proves durable over time, or whether mounting public and scientific pressure eventually pushes toward permitting at least some tightly restricted therapeutic uses of germline editing, remains a genuinely open and actively contested question likely to occupy bioethicists, practising scientists, and national governments alike for a good many years still to come.</p>",
      "questions": [
       {
        "num": 27,
        "type": "TFNG",
-       "text": "The 2018 announcement was condemned mainly because scientists believed the editing technology itself was impossible.",
+       "text": "Scientists condemned the 2018 experiment chiefly because they doubted the gene-editing tool could alter DNA at all.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -4960,9 +5043,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 28,
        "type": "TFNG",
-       "text": "Somatic gene editing changes are passed on to a patient's future children.",
+       "text": "Compared with earlier genetic methods, modern gene-editing tools target DNA sequences more accurately and cheaply.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -4972,9 +5055,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 29,
        "type": "TFNG",
-       "text": "Germline edits affect only the specific embryo being edited and no future generations.",
+       "text": "The twin girls born after the 2018 experiment have remained completely free of unintended health issues.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -4984,9 +5067,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 30,
        "type": "TFNG",
-       "text": "Current gene-editing methods can still occasionally produce unintended edits elsewhere in the genome.",
+       "text": "Current editing techniques occasionally cause unintended DNA changes outside the intended target site.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -4996,9 +5079,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 31,
        "type": "TFNG",
-       "text": "An embryo can provide informed consent to a permanent genetic modification.",
+       "text": "A clear majority of surveyed scientists and bioethicists oppose editing genes merely to enhance normal human traits.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5008,9 +5091,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 32,
        "type": "TFNG",
-       "text": "Scientists and bioethicists are in complete agreement about where to draw the line between disease treatment and enhancement.",
+       "text": "Experts largely agree on exactly where legitimate medical treatment ends and enhancement begins.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5020,9 +5103,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 33,
        "type": "TFNG",
-       "text": "Most countries with meaningful biomedical research capacity currently permit reproductive germline editing without restriction.",
+       "text": "Several countries have already scheduled votes to legalise reproductive embryo editing within five years.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5032,64 +5115,70 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 34,
        "type": "FILL",
-       "text": "The 2018 researcher intended to make the children resistant to _________ infection.",
+       "text": "The 2018 experiment aimed to give the twin babies genetic immunity against _________ transmission.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 35,
        "type": "FILL",
-       "text": "Editing a fully developed adult patient's cells to treat disease is known as _________ gene editing.",
+       "text": "Modifying non-reproductive cells in adult patients is termed _________ editing because descendants do not inherit those changes.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 36,
        "type": "FILL",
-       "text": "Editing that affects an embryo's reproductive cells and all future descendants is known as _________ editing.",
+       "text": "Altering DNA inside early embryos creates heritable _________ changes affecting every subsequent generation.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 37,
        "type": "FILL",
-       "text": "Most countries continue to permit editing of embryos for basic laboratory _________ purposes only.",
+       "text": "Most governments ban reproductive embryo implantation while still permitting non-clinical _________ on un-implanted embryos.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 38,
        "type": "MATCHING_FEATURES",
-       "text": "Argue that the technology could eventually eliminate devastating inherited genetic diseases entirely from a family line.",
+       "text": "Argue that permanent embryo edits could eradicate single-gene inherited disorders from family lines.",
        "location": "Passage 3",
-       "instruction": "Questions 38-39<br/>Look at the following statements and the list of groups below.<br/>Match each statement with the correct group, A or B.<br/><br/><b>List of Groups</b><br/>A.&nbsp; Advocates of germline editing<br/>B.&nbsp; Critics of germline editing",
+       "instruction": "Questions 38-39<br/>Look at the following statements and the list of perspectives below.<br/>Match each statement with the correct perspective, <b>A-C</b>.<br/><br/><b>List of Perspectives</b><br/>A.&nbsp; Advocates of germline editing<br/>B.&nbsp; Critics of germline editing<br/>C.&nbsp; National biomedical regulators",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 39,
        "type": "MATCHING_FEATURES",
-       "text": "Argue that an embryo cannot itself provide informed consent to a permanent genetic modification affecting future generations.",
+       "text": "Object that unborn embryos cannot give informed consent to permanent edits affecting all descendants.",
        "location": "Passage 3",
-       "instruction": "Questions 38-39<br/>Look at the following statements and the list of groups below.<br/>Match each statement with the correct group, A or B.<br/><br/><b>List of Groups</b><br/>A.&nbsp; Advocates of germline editing<br/>B.&nbsp; Critics of germline editing",
+       "instruction": "Questions 38-39<br/>Look at the following statements and the list of perspectives below.<br/>Match each statement with the correct perspective, <b>A-C</b>.<br/><br/><b>List of Perspectives</b><br/>A.&nbsp; Advocates of germline editing<br/>B.&nbsp; Critics of germline editing<br/>C.&nbsp; National biomedical regulators",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 40,
        "type": "MCQ",
-       "text": "What does the passage suggest about the current regulatory situation for germline editing?",
+       "text": "What does the passage indicate about current regulations governing germline editing?",
        "location": "Passage 3",
-       "instruction": "Question 40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Question 40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. It has been permanently and universally resolved in favour of permitting the practice.",
-        "B. Most countries prohibit reproductive use while the long-term regulatory consensus remains open to future change.",
-        "C. No country currently allows any form of embryo research whatsoever.",
-        "D. All countries have identical regulations on this issue."
+        "A. Most biomedical powers have permanently endorsed clinical embryo editing.",
+        "B. Reproductive use is widely banned, though future rules remain contested.",
+        "C. All laboratory work on human embryos is now prohibited worldwide.",
+        "D. Every research nation enforces identical penalties and oversight standards."
        ]
       }
      ]
@@ -5099,7 +5188,7 @@ const UNIQUE_TEST_DATA = {
   "writing": {
    "task1": {
     "prompt": "The pie chart below shows the breakdown of Country Y's municipal waste by disposal method in 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
-    "image": "<img src=\"images/writing_unique9_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Chart\" />",
+    "image": "<svg viewBox='0 0 600 310' style='width:100%;height:auto;display:block;background:#fff;border:1px solid #cbd5e1;border-radius:10px;font-family:Inter,Arial,sans-serif;' role='img' aria-label='Country Y's Municipal Waste by Disposal Method (2023)'><rect x='0' y='0' width='600' height='310' rx='10' fill='#ffffff'/><text x='300' y='25' text-anchor='middle' font-size='13.5' font-weight='800' fill='#0f172a'>Country Y's Municipal Waste by Disposal Method (2023)</text><text x='300' y='52' text-anchor='middle' font-size='13' font-weight='800' fill='#1e293b'></text><path d='M 300 154 L 300.00 58.00 A 96 96 0 0 1 329.67 245.30 Z' fill='#881337' stroke='#ffffff' stroke-width='2'/><text x='358.8' y='148.7' text-anchor='middle' font-size='11.5' font-weight='800' fill='#ffffff'>45%</text><path d='M 300 154 L 329.67 245.30 A 96 96 0 0 1 208.70 183.67 Z' fill='#b45309' stroke='#ffffff' stroke-width='2'/><text x='273.0' y='211.0' text-anchor='middle' font-size='11.5' font-weight='800' fill='#ffffff'>25%</text><path d='M 300 154 L 208.70 183.67 A 96 96 0 0 1 243.57 76.33 Z' fill='#0f766e' stroke='#ffffff' stroke-width='2'/><text x='243.4' y='139.6' text-anchor='middle' font-size='11.5' font-weight='800' fill='#ffffff'>20%</text><path d='M 300 154 L 243.57 76.33 A 96 96 0 0 1 300.00 58.00 Z' fill='#15803d' stroke='#ffffff' stroke-width='2'/><text x='281.6' y='101.4' text-anchor='middle' font-size='11.5' font-weight='800' fill='#ffffff'>10%</text><rect x='30' y='280' width='12' height='12' rx='2' fill='#881337'/><text x='47' y='290' font-size='10.5' font-weight='700' fill='#1e293b'>Landfill (45%)</text><rect x='170' y='280' width='12' height='12' rx='2' fill='#b45309'/><text x='187' y='290' font-size='10.5' font-weight='700' fill='#1e293b'>Recycling (25%)</text><rect x='310' y='280' width='12' height='12' rx='2' fill='#0f766e'/><text x='327' y='290' font-size='10.5' font-weight='700' fill='#1e293b'>Incineration (20%)</text><rect x='450' y='280' width='12' height='12' rx='2' fill='#15803d'/><text x='467' y='290' font-size='10.5' font-weight='700' fill='#1e293b'>Composting (10%)</text></svg>",
     "modelAnswer": "The pie chart shows how Country Y's municipal waste was disposed of across four different methods in 2023.\n\nOverall, landfill was by far the most common disposal method, accounting for nearly half of all waste, while composting represented the smallest proportion of the four methods shown.\n\nLandfill accounted for 45% of total waste disposal, almost double the proportion sent for recycling, which stood at 25%. Together, these two methods accounted for the significant majority of all waste generated in the country, some 70% of the total between them.\n\nIncineration accounted for a further 20% of waste disposal, roughly four-fifths of the proportion recycled, while composting made up the smallest share at just 10%, less than a quarter of the proportion sent to landfill.\n\nIn summary, landfill was clearly the dominant waste disposal method in Country Y in 2023, considerably ahead of recycling, incineration, and composting, which together accounted for just over half of total waste disposal between them."
    },
    "task2": {
@@ -5115,14 +5204,14 @@ const UNIQUE_TEST_DATA = {
    "passages": [
     {
      "title": "The Contagious Mystery of Yawning",
-     "text": "<h1>The Contagious Mystery of Yawning</h1>\n<p><b>A</b>&nbsp; Few human behaviours are as universally familiar, or as scientifically puzzling, as the yawn. Nearly every vertebrate species studied so far, from fish and reptiles to birds and every mammal examined, produces some recognisable version of the same distinctive open-mouthed, deep-inhalation gesture, and human infants have been observed yawning inside the womb weeks before birth, well before the lungs are ever actually used for breathing. Despite this remarkable universality across species and even before birth itself, scientists still do not fully agree on precisely why yawning happens at all, a genuine gap in understanding that seems almost surprising given how ordinary and unremarkable the behaviour feels in everyday life.</p>\n<p><b>B</b>&nbsp; For much of the twentieth century, the dominant explanation held that yawning serves a straightforward respiratory function, drawing in extra oxygen or expelling a build-up of carbon dioxide from the bloodstream. This tidy explanation, though intuitive, has not survived careful experimental testing particularly well. Researchers have found that having participants breathe pure, oxygen-enriched air does not reduce their subsequent yawning frequency, and conversely, exposing participants to air artificially enriched with additional carbon dioxide does not measurably increase how often they yawn either, findings that directly undermine the simple respiratory explanation that once seemed so intuitively obvious.</p>\n<p><b>C</b>&nbsp; An alternative theory that has gained considerable scientific support in recent decades proposes that yawning primarily functions to cool the brain. According to this view, the deep inhalation and pronounced jaw stretch involved in a yawn increases blood flow to the face and skull, while the intake of cooler ambient air helps lower the temperature of blood flowing directly to the brain, a genuinely useful function given that the human brain operates markedly less efficiently outside a fairly narrow optimal temperature range. Supporting this theory, one study found that participants yawned considerably less frequently in outdoor conditions where the air temperature exceeded their own body temperature, a scenario in which inhaling ambient air would provide no meaningful cooling benefit whatsoever, compared with milder conditions where inhaled air was genuinely cooler than the body.</p>\n<p><b>D</b>&nbsp; One of the most socially intriguing aspects of yawning is its contagious quality. Simply watching another person yawn, hearing a recorded yawning sound, or even just reading a written description of yawning, precisely as this passage is currently doing to at least some readers, reliably triggers yawning in a meaningful proportion of observers. This contagious effect is not limited to humans, either; several studies have documented dogs yawning in direct response to watching their own human owners yawn, and some researchers have proposed that contagious yawning may be linked to empathy and social bonding between individuals, though this particular connection remains genuinely debated within the field rather than firmly established.</p>\n<p><b>E</b>&nbsp; Evidence for a link between contagious yawning and empathy remains distinctly mixed. Some studies have reported that individuals scoring higher on standard measures of empathy show greater susceptibility to contagious yawning, while other, more recent and often larger studies attempting to replicate this specific finding have failed to reproduce it convincingly, leaving the precise relationship between yawning contagion and empathy as a genuinely open and actively contested question within the current research literature rather than a settled scientific fact.</p>\n<p><b>F</b>&nbsp; Yawning also reliably appears at specific, predictable transitional moments rather than being driven purely by simple tiredness alone. People yawn noticeably more often shortly after waking up and again shortly before falling asleep, moments precisely bracketing a transition between two very different states of alertness, and many people report yawning frequently before an unfamiliar stressful event, such as public speaking or, among some athletes, immediately before competing, moments not obviously associated with tiredness or tissue-level oxygen deprivation at all.</p>\n<p><b>G</b>&nbsp; Taken together, contemporary yawning research illustrates how an exceptionally common, seemingly trivial everyday behaviour can conceal genuinely unresolved scientific complexity beneath its deceptively simple surface. Despite yawning's universality across nearly the entire vertebrate lineage and its appearance even before birth, no single, fully agreed explanation yet accounts convincingly for every one of its several distinct triggers and apparent social functions, leaving yawning a strangely persistent scientific mystery hiding in plain sight within one of the most mundane behaviours human beings display.</p>",
+     "text": "<h1>The Contagious Mystery of Yawning</h1>\n<p><b>A</b>&nbsp; Few human behaviours are as universally familiar, or as scientifically puzzling, as the yawn. Nearly every vertebrate species studied so far, from fish and reptiles to birds and every mammal examined, produces some recognisable version of the same distinctive open-mouthed, deep-inhalation gesture, and human infants have been observed yawning inside the womb weeks before birth, well before the lungs are ever actually used for breathing. Despite this remarkable universality across species and even before birth itself, scientists still do not fully agree on precisely why yawning happens at all, a notable gap in understanding that seems almost surprising given how ordinary and unremarkable the behaviour feels in everyday life.</p>\n<p><b>B</b>&nbsp; For much of the twentieth century, the dominant explanation held that yawning serves a straightforward respiratory function, drawing in extra oxygen or expelling a build-up of carbon dioxide from the bloodstream. This tidy explanation, though intuitive, has not survived careful experimental testing particularly well. Researchers have found that having participants breathe pure, oxygen-enriched air does not reduce their subsequent yawning frequency, and conversely, exposing participants to air artificially enriched with additional carbon dioxide does not measurably increase how often they yawn either, findings that directly undermine the simple respiratory explanation that once seemed so intuitively obvious.</p>\n<p><b>C</b>&nbsp; An alternative theory that has gained considerable scientific support in recent decades proposes that yawning primarily functions to cool the brain. According to this view, the deep inhalation and pronounced jaw stretch involved in a yawn increases blood flow to the face and skull, while the intake of cooler ambient air helps lower the temperature of blood flowing directly to the brain, a vital function given that the human brain operates markedly less efficiently outside a fairly narrow optimal temperature range. Supporting this theory, one study found that participants yawned markedly less frequently in outdoor conditions where the air temperature exceeded their own body temperature, a scenario in which inhaling ambient air would provide no meaningful cooling benefit whatsoever, compared with milder conditions where inhaled air was cooler than the body.</p>\n<p><b>D</b>&nbsp; One of the most socially intriguing aspects of yawning is its contagious quality. Simply watching another person yawn, hearing a recorded yawning sound, or even just reading a written description of yawning, precisely as this passage is currently doing to at least some readers, reliably triggers yawning in a meaningful proportion of observers. This contagious effect is not limited to humans, either; several studies have documented dogs yawning in direct response to watching their own human owners yawn, and some researchers have proposed that contagious yawning may be linked to empathy and social bonding between individuals, though this particular connection remains actively debated within the field rather than firmly established.</p>\n<p><b>E</b>&nbsp; Evidence for a link between contagious yawning and empathy remains distinctly mixed. Some studies have reported that individuals scoring higher on standard measures of empathy show greater susceptibility to contagious yawning, while other, more recent and often larger studies attempting to replicate this specific finding have failed to reproduce it convincingly, leaving the precise relationship between yawning contagion and empathy as an open and contested question within the current research literature rather than a settled scientific fact.</p>\n<p><b>F</b>&nbsp; Yawning also reliably appears at specific, predictable transitional moments rather than being driven purely by simple tiredness alone. People yawn noticeably more often shortly after waking up and again shortly before falling asleep, moments precisely bracketing a transition between two very different states of alertness, and many people report yawning frequently before an unfamiliar stressful event, such as public speaking or, among some athletes, immediately before competing, moments not obviously associated with tiredness or tissue-level oxygen deprivation at all.</p>\n<p><b>G</b>&nbsp; Contemporary yawning research illustrates how an exceptionally common, seemingly trivial everyday behaviour can conceal unresolved scientific complexity beneath its deceptively simple surface. Despite yawning's universality across nearly the entire vertebrate lineage and its appearance even before birth, no single, fully agreed explanation yet accounts convincingly for every one of its several distinct triggers and apparent social functions, leaving yawning a strangely persistent scientific mystery hiding in plain sight within one of the most mundane behaviours human beings display.</p>",
      "questions": [
       {
        "num": 1,
        "type": "HEADING",
        "text": "Paragraph A",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A widely-held explanation that experiments failed to support<br/>ii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>iii.&nbsp; A behaviour observed even in other species watching humans<br/>iv.&nbsp; Conflicting evidence on a proposed link to empathy<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A universal, unresolved puzzle beginning before birth<br/>vii.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>viii.&nbsp; Cultural differences in attitudes toward yawning in public<br/>ix.&nbsp; Training methods used to suppress yawning in professional settings",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A behaviour observed even in other species watching humans<br/>ii.&nbsp; A universal, unresolved puzzle beginning before birth<br/>iii.&nbsp; A widely-held explanation that experiments failed to support<br/>iv.&nbsp; Cultural differences in attitudes toward yawning in public<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>vii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>viii.&nbsp; Training methods used to suppress yawning in professional settings<br/>ix.&nbsp; Conflicting evidence on a proposed link to empathy",
        "options": [
         "i",
         "ii",
@@ -5140,7 +5229,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph B",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A widely-held explanation that experiments failed to support<br/>ii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>iii.&nbsp; A behaviour observed even in other species watching humans<br/>iv.&nbsp; Conflicting evidence on a proposed link to empathy<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A universal, unresolved puzzle beginning before birth<br/>vii.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>viii.&nbsp; Cultural differences in attitudes toward yawning in public<br/>ix.&nbsp; Training methods used to suppress yawning in professional settings",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A behaviour observed even in other species watching humans<br/>ii.&nbsp; A universal, unresolved puzzle beginning before birth<br/>iii.&nbsp; A widely-held explanation that experiments failed to support<br/>iv.&nbsp; Cultural differences in attitudes toward yawning in public<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>vii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>viii.&nbsp; Training methods used to suppress yawning in professional settings<br/>ix.&nbsp; Conflicting evidence on a proposed link to empathy",
        "options": [
         "i",
         "ii",
@@ -5158,7 +5247,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph C",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A widely-held explanation that experiments failed to support<br/>ii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>iii.&nbsp; A behaviour observed even in other species watching humans<br/>iv.&nbsp; Conflicting evidence on a proposed link to empathy<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A universal, unresolved puzzle beginning before birth<br/>vii.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>viii.&nbsp; Cultural differences in attitudes toward yawning in public<br/>ix.&nbsp; Training methods used to suppress yawning in professional settings",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A behaviour observed even in other species watching humans<br/>ii.&nbsp; A universal, unresolved puzzle beginning before birth<br/>iii.&nbsp; A widely-held explanation that experiments failed to support<br/>iv.&nbsp; Cultural differences in attitudes toward yawning in public<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>vii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>viii.&nbsp; Training methods used to suppress yawning in professional settings<br/>ix.&nbsp; Conflicting evidence on a proposed link to empathy",
        "options": [
         "i",
         "ii",
@@ -5176,7 +5265,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph D",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A widely-held explanation that experiments failed to support<br/>ii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>iii.&nbsp; A behaviour observed even in other species watching humans<br/>iv.&nbsp; Conflicting evidence on a proposed link to empathy<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A universal, unresolved puzzle beginning before birth<br/>vii.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>viii.&nbsp; Cultural differences in attitudes toward yawning in public<br/>ix.&nbsp; Training methods used to suppress yawning in professional settings",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A behaviour observed even in other species watching humans<br/>ii.&nbsp; A universal, unresolved puzzle beginning before birth<br/>iii.&nbsp; A widely-held explanation that experiments failed to support<br/>iv.&nbsp; Cultural differences in attitudes toward yawning in public<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>vii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>viii.&nbsp; Training methods used to suppress yawning in professional settings<br/>ix.&nbsp; Conflicting evidence on a proposed link to empathy",
        "options": [
         "i",
         "ii",
@@ -5194,7 +5283,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph E",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A widely-held explanation that experiments failed to support<br/>ii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>iii.&nbsp; A behaviour observed even in other species watching humans<br/>iv.&nbsp; Conflicting evidence on a proposed link to empathy<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A universal, unresolved puzzle beginning before birth<br/>vii.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>viii.&nbsp; Cultural differences in attitudes toward yawning in public<br/>ix.&nbsp; Training methods used to suppress yawning in professional settings",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A behaviour observed even in other species watching humans<br/>ii.&nbsp; A universal, unresolved puzzle beginning before birth<br/>iii.&nbsp; A widely-held explanation that experiments failed to support<br/>iv.&nbsp; Cultural differences in attitudes toward yawning in public<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>vii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>viii.&nbsp; Training methods used to suppress yawning in professional settings<br/>ix.&nbsp; Conflicting evidence on a proposed link to empathy",
        "options": [
         "i",
         "ii",
@@ -5212,7 +5301,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph F",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A widely-held explanation that experiments failed to support<br/>ii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>iii.&nbsp; A behaviour observed even in other species watching humans<br/>iv.&nbsp; Conflicting evidence on a proposed link to empathy<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A universal, unresolved puzzle beginning before birth<br/>vii.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>viii.&nbsp; Cultural differences in attitudes toward yawning in public<br/>ix.&nbsp; Training methods used to suppress yawning in professional settings",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A behaviour observed even in other species watching humans<br/>ii.&nbsp; A universal, unresolved puzzle beginning before birth<br/>iii.&nbsp; A widely-held explanation that experiments failed to support<br/>iv.&nbsp; Cultural differences in attitudes toward yawning in public<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>vii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>viii.&nbsp; Training methods used to suppress yawning in professional settings<br/>ix.&nbsp; Conflicting evidence on a proposed link to empathy",
        "options": [
         "i",
         "ii",
@@ -5230,7 +5319,7 @@ const UNIQUE_TEST_DATA = {
        "type": "HEADING",
        "text": "Paragraph G",
        "location": "Passage 1",
-       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A widely-held explanation that experiments failed to support<br/>ii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>iii.&nbsp; A behaviour observed even in other species watching humans<br/>iv.&nbsp; Conflicting evidence on a proposed link to empathy<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A universal, unresolved puzzle beginning before birth<br/>vii.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>viii.&nbsp; Cultural differences in attitudes toward yawning in public<br/>ix.&nbsp; Training methods used to suppress yawning in professional settings",
+       "instruction": "Questions 1-7<br/>Reading Passage 1 has seven paragraphs, A-G.<br/>Choose the correct heading for each paragraph from the list of headings below.<br/><br/><b>List of Headings</b><br/>i.&nbsp; A behaviour observed even in other species watching humans<br/>ii.&nbsp; A universal, unresolved puzzle beginning before birth<br/>iii.&nbsp; A widely-held explanation that experiments failed to support<br/>iv.&nbsp; Cultural differences in attitudes toward yawning in public<br/>v.&nbsp; Yawning tied to shifts between different states of alertness<br/>vi.&nbsp; A common behaviour that still lacks a single agreed explanation<br/>vii.&nbsp; Evidence linking yawning to regulating brain temperature<br/>viii.&nbsp; Training methods used to suppress yawning in professional settings<br/>ix.&nbsp; Conflicting evidence on a proposed link to empathy",
        "options": [
         "i",
         "ii",
@@ -5270,28 +5359,30 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 10,
        "type": "FILL",
-       "text": "One study found participants yawned less frequently when outdoor air temperature exceeded their own body _________.",
+       "text": "Older respiratory theories proposed that yawning cleared excess carbon dioxide or pulled in additional _________.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 11,
        "type": "FILL",
-       "text": "People yawn noticeably more often shortly after waking up and again shortly before falling _________.",
+       "text": "Yawns cluster around alertness shifts—right after waking and just before dropping _________.",
        "location": "Passage 1",
-       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 10-11<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 12,
        "type": "MCQ",
-       "text": "According to the passage, what has recent research found regarding yawning and empathy?",
+       "text": "What do more recent findings reveal about the link between yawning and empathy?",
        "location": "Passage 1",
-       "instruction": "Question 12<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Question 12<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. All studies confirm a strong, consistent link between the two.",
-        "B. More recent, larger studies have often failed to replicate an earlier reported link.",
-        "C. Empathy has been shown to have no relationship to any human behaviour.",
-        "D. Contagious yawning has only ever been observed in humans."
+        "A. Recent trials prove empathetic people always catch yawns immediately.",
+        "B. Larger follow-up studies often failed to confirm earlier findings.",
+        "C. Social bonding plays no role in any primate yawning behaviour.",
+        "D. Dogs respond to owner yawns only after intensive reward training."
        ]
       },
       {
@@ -5314,14 +5405,14 @@ const UNIQUE_TEST_DATA = {
     },
     {
      "title": "The Hidden Costs of Fast Delivery",
-     "text": "<h1>The Hidden Costs of Fast Delivery</h1>\n<p>Ordering a product online in the morning and having it arrive at the front door by the afternoon has, within little more than a decade, shifted from a remarkable novelty to something many consumers now regard as a fairly ordinary baseline expectation. This dramatic shift toward ever-faster delivery has been made possible by enormous investment in warehousing, logistics software, and delivery fleets, but a growing body of research suggests that the true costs of this convenience are considerably higher, and far more widely distributed, than the price paid at checkout might suggest, with much of the actual burden falling on parties entirely absent from that specific transaction.</p>\n<p>The environmental toll of rapid, on-demand delivery is the most extensively studied hidden cost. Achieving delivery within a single day or, increasingly, within just a few hours, generally requires shipping smaller, individual orders far more frequently rather than consolidating multiple customer orders into fewer, larger, more fuel-efficient shipments, a pattern that significantly increases the total number of delivery vehicle trips required per unit of goods actually delivered. Some studies estimate that this fragmentation of delivery into smaller, more frequent trips can substantially increase the overall carbon emissions associated with a given quantity of goods compared with slower, consolidated delivery methods that allow far more efficient route planning and fuller vehicle loads per trip.</p>\n<p>Urban traffic congestion represents a second, closely related cost, one that falls disproportionately on city residents regardless of whether they personally use fast-delivery services at all. Delivery vehicles making frequent, individual stops throughout the day contribute measurably to local traffic congestion in many cities, particularly in dense urban commercial districts where kerb space for legal, temporary parking is already extremely limited, forcing many delivery drivers to double-park temporarily in traffic lanes, further slowing local traffic flow for other road users who receive no benefit whatsoever from that specific delivery.</p>\n<p>Labour conditions within the fast-delivery sector have also attracted sustained scrutiny from journalists and labour rights researchers. Meeting extremely tight, algorithmically generated delivery windows frequently places considerable pressure on drivers and warehouse workers alike, with several investigations documenting demanding productivity quotas, limited routine breaks, and, in the case of many gig-economy delivery drivers specifically, an absence of the standard employment benefits, such as guaranteed minimum wages, sick pay, or health insurance, that traditional full-time delivery employees have historically received as a matter of course.</p>\n<p>Packaging waste constitutes a further significant and highly visible cost. Individual items shipped separately and rapidly typically require more packaging material per item overall than the same goods would require if shipped together in a single, consolidated, less time-sensitive order, and rapid delivery timelines generally leave logistics companies with little practical opportunity to consolidate multiple items from a single customer's simultaneous orders into one combined shipment or package, meaning that customers frequently receive several separate parcels on the very same day for items that could easily have been shipped together under less time-pressured conditions.</p>\n<p>In response to mounting criticism on several of these specific fronts, some companies have introduced optional slower-delivery choices at checkout, occasionally offering customers a small financial discount or a loyalty reward in exchange for voluntarily accepting a longer, several-day delivery window rather than paying extra for guaranteed rapid delivery. Consumer uptake of these genuinely more sustainable delivery options has, however, remained relatively modest so far, suggesting that the deeply ingrained convenience of near-instant gratification continues to outweigh most individual consumers' documented environmental and social concerns when the two considerations are placed directly in competition with one another at the actual moment of checkout.</p>\n<p>Fast delivery therefore illustrates a now-familiar pattern increasingly observed across many different areas of modern digital commerce: a service that feels essentially costless and entirely frictionless to the individual consumer at the specific moment of purchase, but which in practice generates cumulative environmental, social, and infrastructural costs that are simply absorbed elsewhere, spread across delivery workers, city residents, and the wider environment, rather than reflected transparently in the advertised price the ordering customer actually sees and pays at checkout.</p>",
+     "text": "<h1>The Hidden Costs of Fast Delivery</h1>\n<p>Ordering a product online in the morning and having it arrive at the front door by the afternoon has, within little more than a decade, shifted from a remarkable novelty to something many consumers now regard as a fairly ordinary baseline expectation. This dramatic shift toward ever-faster delivery has been made possible by enormous investment in warehousing, logistics software, and delivery fleets, but a growing body of research suggests that the true costs of this convenience are considerably higher, and far more widely distributed, than the price paid at checkout might suggest, with much of the actual burden falling on parties entirely absent from that specific transaction.</p>\n<p>The environmental toll of rapid, on-demand delivery is the most extensively studied hidden cost. Achieving delivery within a single day or, increasingly, within just a few hours, generally requires shipping smaller, individual orders far more frequently rather than consolidating multiple customer orders into fewer, larger, more fuel-efficient shipments, a pattern that significantly increases the total number of delivery vehicle trips required per unit of goods actually delivered. Some studies estimate that this fragmentation of delivery into smaller, more frequent trips can substantially increase the overall carbon emissions associated with a given quantity of goods compared with slower, consolidated delivery methods that allow far more efficient route planning and fuller vehicle loads per trip.</p>\n<p>Urban traffic congestion represents a second, closely related cost, one that falls disproportionately on city residents regardless of whether they personally use fast-delivery services at all. Delivery vehicles making frequent, individual stops throughout the day contribute measurably to local traffic congestion in many cities, particularly in dense urban commercial districts where kerb space for legal, temporary parking is already extremely limited, forcing many delivery drivers to double-park temporarily in traffic lanes, further slowing local traffic flow for other road users who receive no benefit whatsoever from that specific delivery.</p>\n<p>Labour conditions within the fast-delivery sector have also attracted sustained scrutiny from journalists and labour rights researchers. Meeting extremely tight, algorithmically generated delivery windows frequently places considerable pressure on drivers and warehouse workers alike, with several investigations documenting demanding productivity quotas, limited routine breaks, and, in the case of many gig-economy delivery drivers specifically, an absence of the standard employment benefits, such as guaranteed minimum wages, sick pay, or health insurance, that traditional full-time delivery employees have historically received as a matter of course.</p>\n<p>Packaging waste constitutes a further significant and highly visible cost. Individual items shipped separately and rapidly typically require more packaging material per item overall than the same goods would require if shipped together in a single, consolidated, less time-sensitive order, and rapid delivery timelines generally leave logistics companies with little practical opportunity to consolidate multiple items from a single customer's simultaneous orders into one combined shipment or package, meaning that customers frequently receive several separate parcels on the very same day for items that could easily have been shipped together under less time-pressured conditions.</p>\n<p>In response to mounting criticism on several of these specific fronts, some companies have introduced optional slower-delivery choices at checkout, occasionally offering customers a small financial discount or a loyalty reward in exchange for voluntarily accepting a longer, several-day delivery window rather than paying extra for guaranteed rapid delivery. Consumer uptake of these more sustainable delivery options has, however, remained relatively modest so far, suggesting that the deeply ingrained convenience of near-instant gratification continues to outweigh most individual consumers' documented environmental and social concerns when the two considerations are placed directly in competition with one another at the actual moment of checkout.</p>\n<p>Fast delivery therefore illustrates a now-familiar pattern increasingly observed across many different areas of modern digital commerce: a service that feels essentially costless and entirely frictionless to the individual consumer at the specific moment of purchase, but which in practice generates cumulative environmental, social, and infrastructural costs that are simply absorbed elsewhere, spread across delivery workers, city residents, and the wider environment, rather than reflected transparently in the advertised price the ordering customer actually sees and pays at checkout.</p>",
      "questions": [
       {
        "num": 14,
        "type": "TFNG",
-       "text": "Fast delivery generally requires consolidating multiple orders into fewer, larger shipments.",
+       "text": "Same-day and next-day delivery usually lowers vehicle trips by combining orders into larger loads.",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5331,9 +5422,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 15,
        "type": "TFNG",
-       "text": "Urban traffic congestion caused by delivery vehicles only affects people who use fast-delivery services themselves.",
+       "text": "Delivery vans blocking traffic lanes can delay city travellers who never ordered anything online.",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5343,9 +5434,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 16,
        "type": "TFNG",
-       "text": "Many gig-economy delivery drivers receive the same standard employment benefits as traditional full-time employees.",
+       "text": "Most major cities now fine logistics companies whenever drivers double-park on commercial streets.",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5355,9 +5446,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 17,
        "type": "TFNG",
-       "text": "Items shipped separately and rapidly typically require less packaging material overall than consolidated shipments.",
+       "text": "Simultaneous purchases by one shopper often arrive in separate parcels when speed is prioritised.",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5367,9 +5458,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 18,
        "type": "TFNG",
-       "text": "Consumer uptake of slower, more sustainable delivery options has been very high so far.",
+       "text": "A large majority of online shoppers already choose slower delivery discounts at checkout.",
        "location": "Passage 2",
-       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 14-18<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5379,30 +5470,33 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 19,
        "type": "FILL",
-       "text": "Delivery vehicles making frequent stops contribute measurably to local traffic _________ in many cities.",
+       "text": "Frequent individual drop-offs in dense city centres noticeably worsen local traffic _________.",
        "location": "Passage 2",
-       "instruction": "Questions 19-21<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-21<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 20,
        "type": "FILL",
-       "text": "Limited kerb space forces many delivery drivers to double-park temporarily in traffic _________.",
+       "text": "Scarce kerbside parking leaves drivers stopping temporarily across active traffic _________.",
        "location": "Passage 2",
-       "instruction": "Questions 19-21<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-21<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 21,
        "type": "FILL",
-       "text": "Investigations have documented demanding productivity _________ placed on drivers and warehouse workers.",
+       "text": "Strict algorithmic schedules subject couriers and warehouse staff to intense productivity _________.",
        "location": "Passage 2",
-       "instruction": "Questions 19-21<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 19-21<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 22,
        "type": "ENDINGS",
-       "text": "Some companies now offer a small financial discount or loyalty reward for accepting",
+       "text": "Choosing a slower, multi-day shipping window at certain online stores",
        "location": "Passage 2",
-       "instruction": "Questions 22-23<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; more packaging material per item than consolidated shipments<br/>B.&nbsp; a guaranteed minimum wage and full health insurance<br/>C.&nbsp; a fully consolidated, single daily delivery route<br/>D.&nbsp; a longer, several-day delivery window<br/>E.&nbsp; a permanent reduction in delivery vehicle emissions<br/>F.&nbsp; delivery workers, city residents, and the wider environment",
+       "instruction": "Questions 22-23<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; is offset immediately by higher retail checkout charges.<br/>B.&nbsp; has eliminated full-time delivery positions across major cities.<br/>C.&nbsp; earns shoppers modest checkout rebates or loyalty perks.<br/>D.&nbsp; requires logistics software to double vehicle speeds.<br/>E.&nbsp; falls largely on couriers, urban commuters, and the natural world.<br/>F.&nbsp; prevents multiple warehouses from using automated sorting.",
        "options": [
         "A",
         "B",
@@ -5415,9 +5509,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 23,
        "type": "ENDINGS",
-       "text": "Fast delivery's true costs are ultimately absorbed elsewhere, spread across",
+       "text": "Rather than appearing transparently in the checkout fee, the wider cost of rapid shipping",
        "location": "Passage 2",
-       "instruction": "Questions 22-23<br/>Complete each sentence with the correct ending, A-F, below.<br/>Write the correct letter, A-F.<br/><br/><b>List of Endings</b><br/>A.&nbsp; more packaging material per item than consolidated shipments<br/>B.&nbsp; a guaranteed minimum wage and full health insurance<br/>C.&nbsp; a fully consolidated, single daily delivery route<br/>D.&nbsp; a longer, several-day delivery window<br/>E.&nbsp; a permanent reduction in delivery vehicle emissions<br/>F.&nbsp; delivery workers, city residents, and the wider environment",
+       "instruction": "Questions 22-23<br/>Complete each sentence with the correct ending, <b>A-F</b>, below.<br/>Write the correct letter, <b>A-F</b>.<br/><br/><b>List of Endings</b><br/>A.&nbsp; is offset immediately by higher retail checkout charges.<br/>B.&nbsp; has eliminated full-time delivery positions across major cities.<br/>C.&nbsp; earns shoppers modest checkout rebates or loyalty perks.<br/>D.&nbsp; requires logistics software to double vehicle speeds.<br/>E.&nbsp; falls largely on couriers, urban commuters, and the natural world.<br/>F.&nbsp; prevents multiple warehouses from using automated sorting.",
        "options": [
         "A",
         "B",
@@ -5430,54 +5524,54 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 24,
        "type": "MCQ",
-       "text": "According to the passage, why does fragmenting delivery into smaller, more frequent trips increase emissions?",
+       "text": "Why does breaking deliveries into smaller rapid dispatches raise carbon emissions?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. It significantly increases the total number of delivery vehicle trips per unit of goods delivered.",
-        "B. It eliminates the need for any vehicles at all.",
-        "C. It reduces the total distance travelled by all vehicles combined.",
-        "D. It only affects deliveries made by bicycle."
+        "A. Each unit of goods requires more separate vehicle journeys.",
+        "B. Express drivers rely solely on heavier long-haul lorries.",
+        "C. Customers return unwanted fast orders more frequently.",
+        "D. Suburban sorting warehouses operate without electric lighting."
        ]
       },
       {
        "num": 25,
        "type": "MCQ",
-       "text": "What does the passage suggest about consumer choices between fast and slower delivery?",
+       "text": "What does the passage observe about consumer checkout decisions?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Consumers always choose the slower, more sustainable option when offered.",
-        "B. Fast delivery options have been banned in most countries.",
-        "C. Convenience tends to outweigh environmental and social concerns at checkout.",
-        "D. Slower delivery options are no longer available anywhere."
+        "A. Buyers consistently accept multi-day waits to cut emissions.",
+        "B. Regulators have banned paid express delivery in large towns.",
+        "C. Speed and convenience generally beat sustainability at checkout.",
+        "D. Consolidated delivery options are hidden from retail websites."
        ]
       },
       {
        "num": 26,
        "type": "MCQ",
-       "text": "What is the passage's overall conclusion about the true cost of fast delivery?",
+       "text": "What is the passage's main conclusion about the real price of express delivery?",
        "location": "Passage 2",
-       "instruction": "Questions 24-26<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Questions 24-26<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. The advertised price already fully reflects all associated costs.",
-        "B. Real costs are absorbed elsewhere rather than reflected in the price the customer pays.",
-        "C. Fast delivery has no meaningful costs beyond the price paid at checkout.",
-        "D. Only environmental costs are relevant to this discussion."
+        "A. Advertised shipping fees already cover environmental impacts.",
+        "B. Hidden burdens are shifted onto outsiders rather than billed upfront.",
+        "C. Packaging waste represents the sole genuine downside of speed.",
+        "D. Warehouse automation has removed labour pressure on couriers."
        ]
       }
      ]
     },
     {
      "title": "Can Artificial Intelligence Be Creative?",
-     "text": "<h1>Can Artificial Intelligence Be Creative?</h1>\n<p>When an artificial intelligence system generates a passable poem, composes an original piece of music, or produces a striking digital painting from little more than a short text description, a familiar question resurfaces with renewed urgency: can a machine genuinely be creative, or is it merely producing a sophisticated statistical remix of patterns already present somewhere in its training data? The question turns out to hinge as much on how creativity itself is precisely defined as on any specific technical detail of how these particular systems actually operate internally.</p>\n<p>Modern generative artificial intelligence systems capable of producing text, images, or music are typically trained on truly enormous datasets of existing human-created work, learning to identify and internalise statistical patterns and stylistic relationships within that training data rather than being explicitly programmed with fixed, hand-crafted creative rules. When subsequently prompted to generate something new, these systems produce output by predicting, one element at a time, what is statistically likely to plausibly follow given the specific patterns absorbed during training, combined with the particular prompt supplied by a human user at that moment.</p>\n<p>Sceptics argue that this underlying process disqualifies such systems from genuine creativity almost by definition, regardless of how impressive or superficially novel any particular output might appear to a human observer. On this view, authentic creativity requires genuine intention, self-directed motivation, and some form of lived subjective experience providing the emotional or conceptual substance being meaningfully expressed, none of which a statistical pattern-matching system, however sophisticated its underlying architecture, can be said to genuinely possess in any philosophically meaningful sense. From this perspective, an AI system is best understood as an unusually sophisticated remixing tool rather than a genuinely creative agent operating with any authentic purpose of its own.</p>\n<p>Others push back firmly against this sceptical framing, pointing out that human creativity itself does not obviously arise from nothing at all, entirely independent of prior influence or exposure. Human artists, musicians, and writers likewise draw extensively, whether consciously or not, on existing works, techniques, and cultural influences absorbed gradually over years of their own individual training and exposure, synthesising and recombining these absorbed influences into something that, while genuinely new in its specific final form, is nonetheless assembled substantially from pre-existing raw material rather than conjured from nowhere. From this alternative perspective, the underlying difference between human and machine creativity may be one of degree and underlying mechanism rather than any absolute, categorical difference in kind.</p>\n<p>A more practically useful, if admittedly less philosophically satisfying, approach sidesteps the difficult question of machine intention almost entirely and instead asks a more measurable, empirical question: does a given output actually meet independently established, well-recognised creative standards, regardless of the precise underlying process that originally produced it? Under this evaluative framework, researchers have found that human judges, when a piece's actual origin (human or AI) is deliberately concealed from them during evaluation, frequently cannot reliably distinguish AI-generated creative work from human-generated work, and in several documented studies, judges have on occasion rated specific AI-generated pieces as more creative or more aesthetically pleasing than comparable human-created work they were simultaneously evaluating.</p>\n<p>These particular findings, however, raise a further complication rather than settling the underlying question entirely. A human evaluator's inability to reliably distinguish AI-generated work from human-generated work demonstrates only that the AI's output is convincingly humanlike in its surface qualities, not that any genuine underlying creative process, whatever exactly that might ultimately require or involve, was actually taking place inside the system that produced it. Critics reasonably argue that judging creativity by output alone, entirely independent of process, risks quietly redefining creativity as nothing more than the ability to convincingly imitate creative-seeming output, a definition many philosophers and artists would still regard as a considerably impoverished one.</p>\n<p>This unresolved debate carries genuine practical significance well beyond abstract academic philosophy, particularly for copyright law, artistic credit, and cultural attitudes toward AI-assisted creative work more broadly. Whether AI-generated output ultimately comes to be regarded as authentically creative in its own right, as a fundamentally new category of tool-assisted human creativity requiring its own distinct framework, or as something else again entirely, may end up depending less on any further technical advances in the underlying systems themselves, and more on how human societies collectively choose, over time, to define and culturally value the concept of creativity itself going forward.</p>",
+     "text": "<h1>Can Artificial Intelligence Be Creative?</h1>\n<p>When an artificial intelligence system generates a passable poem, composes an original piece of music, or produces a striking digital painting from little more than a short text description, a familiar question resurfaces with renewed urgency: can a machine truly be creative, or is it merely producing a sophisticated statistical remix of patterns already present somewhere in its training data? The question turns out to hinge as much on how creativity itself is precisely defined as on any specific technical detail of how these particular systems actually operate internally.</p>\n<p>Modern generative artificial intelligence systems capable of producing text, images, or music are typically trained on truly enormous datasets of existing human-created work, learning to identify and internalise statistical patterns and stylistic relationships within that training data rather than being explicitly programmed with fixed, hand-crafted creative rules. When subsequently prompted to generate something new, these systems produce output by predicting, one element at a time, what is statistically likely to plausibly follow given the specific patterns absorbed during training, combined with the particular prompt supplied by a human user at that moment.</p>\n<p>Sceptics argue that this underlying process disqualifies such systems from true creativity almost by definition, regardless of how impressive or superficially novel any particular output might appear to a human observer. On this view, authentic creativity requires genuine intention, self-directed motivation, and some form of lived subjective experience providing the emotional or conceptual substance being meaningfully expressed, none of which a statistical pattern-matching system, however sophisticated its underlying architecture, can be said to possess in any philosophically meaningful sense. From this perspective, an AI system is best understood as an unusually sophisticated remixing tool rather than a creative agent operating with any authentic purpose of its own.</p>\n<p>Others push back firmly against this sceptical framing, pointing out that human creativity itself does not obviously arise from nothing at all, entirely independent of prior influence or exposure. Human artists, musicians, and writers likewise draw extensively, whether consciously or not, on existing works, techniques, and cultural influences absorbed gradually over years of their own individual training and exposure, synthesising and recombining these absorbed influences into something that, while original in its specific final form, is nonetheless assembled substantially from pre-existing raw material rather than conjured from nowhere. From this alternative perspective, the underlying difference between human and machine creativity may be one of degree and underlying mechanism rather than any absolute, categorical difference in kind.</p>\n<p>A more practically useful, if admittedly less philosophically satisfying, approach sidesteps the difficult question of machine intention almost entirely and instead asks a more measurable, empirical question: does a given output actually meet independently established, well-recognised creative standards, regardless of the precise underlying process that originally produced it? Under this evaluative framework, researchers have found that human judges, when a piece's actual origin (human or AI) is deliberately concealed from them during evaluation, frequently cannot reliably distinguish AI-generated creative work from human-generated work, and in several documented studies, judges have on occasion rated specific AI-generated pieces as more creative or more aesthetically pleasing than comparable human-created work they were simultaneously evaluating.</p>\n<p>These particular findings, however, raise a further complication rather than settling the underlying question entirely. A human evaluator's inability to reliably distinguish AI-generated work from human-generated work demonstrates only that the AI's output is convincingly humanlike in its surface qualities, not that any genuine underlying creative process, whatever exactly that might ultimately require or involve, was actually taking place inside the system that produced it. Critics reasonably argue that judging creativity by output alone, entirely independent of process, risks quietly redefining creativity as nothing more than the ability to convincingly imitate creative-seeming output, a definition many philosophers and artists would still regard as a considerably impoverished one.</p>\n<p>This unresolved debate carries practical significance well beyond theoretical philosophy, particularly for copyright law, artistic credit, and cultural attitudes toward AI-assisted creative work more broadly. Whether AI-generated output ultimately comes to be regarded as authentically creative in its own right, as a fundamentally new category of tool-assisted human creativity requiring its own distinct framework, or as something else again entirely, may end up depending less on any further technical advances in the underlying systems themselves, and more on how human societies collectively choose, over time, to define and culturally value the concept of creativity itself going forward.</p>",
      "questions": [
       {
        "num": 27,
        "type": "TFNG",
-       "text": "Modern generative AI systems are typically programmed with fixed, hand-crafted creative rules rather than trained on data.",
+       "text": "Modern generative AI models create poetry and art primarily by following fixed, hand-written rules.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5487,9 +5581,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 28,
        "type": "TFNG",
-       "text": "Sceptics believe genuine creativity requires intention and lived subjective experience.",
+       "text": "Sceptics contend that authentic creativity demands lived personal experience and deliberate intent.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5499,9 +5593,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 29,
        "type": "TFNG",
-       "text": "Human artists never draw on existing works or cultural influences when creating something new.",
+       "text": "Artists using AI assistants have already lost most traditional copyright protections in Europe.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5511,9 +5605,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 30,
        "type": "TFNG",
-       "text": "In some studies, human judges could not reliably distinguish AI-generated creative work from human-generated work.",
+       "text": "In blind tests, human evaluators sometimes preferred AI-generated works over comparable human creations.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5523,9 +5617,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 31,
        "type": "TFNG",
-       "text": "Judges in some studies rated AI-generated pieces as less creative than human-created work in every single case.",
+       "text": "Human musicians and painters generate wholly original works without absorbing outside influences.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5535,9 +5629,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 32,
        "type": "TFNG",
-       "text": "An inability to distinguish AI from human work proves that genuine creative processes occurred inside the AI system.",
+       "text": "Whether societies accept AI creativity may hinge more on evolving cultural definitions than on faster software.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5547,9 +5641,9 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 33,
        "type": "TFNG",
-       "text": "This debate has no practical relevance to copyright law or artistic credit.",
+       "text": "Public opposition to AI art has slowed investment in image-generation startups.",
        "location": "Passage 3",
-       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/>Write<br/>TRUE if the statement agrees with the information<br/>FALSE if the statement contradicts the information<br/>NOT GIVEN if there is no information on this",
+       "instruction": "Questions 27-33<br/>Do the following statements agree with the information given in the passage?<br/><br/>Write<br/><b>TRUE</b> if the statement agrees with the information<br/><b>FALSE</b> if the statement contradicts the information<br/><b>NOT GIVEN</b> if there is no information on this",
        "options": [
         "TRUE",
         "FALSE",
@@ -5559,64 +5653,70 @@ const UNIQUE_TEST_DATA = {
       {
        "num": 34,
        "type": "FILL",
-       "text": "Generative AI systems predict, one element at a time, what is statistically likely to plausibly _________.",
+       "text": "When given a prompt, a generative model selects each next piece based on what is statistically likely to _________.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 35,
        "type": "FILL",
-       "text": "Sceptics view an AI system as an unusually sophisticated remixing _________ rather than a genuinely creative agent.",
+       "text": "To sceptics, even impressive AI software remains a complex remixing _________ lacking personal intent.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 36,
        "type": "FILL",
-       "text": "Some argue the difference between human and machine creativity may be one of degree and underlying _________ rather than an absolute difference in kind.",
+       "text": "Supporters argue human and machine synthesis may differ mainly in scale and underlying _________.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 37,
        "type": "FILL",
-       "text": "Critics argue judging creativity by output alone risks redefining creativity as merely the ability to convincingly _________ creative-seeming output.",
+       "text": "Some philosophers warn that judging solely by surface quality reduces artistry to how persuasively machines _________ human work.",
        "location": "Passage 3",
-       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose NO MORE THAN TWO WORDS from the passage for each answer."
+       "instruction": "Questions 34-37<br/>Complete the sentences below.<br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.",
+       "options": []
       },
       {
        "num": 38,
        "type": "MATCHING_FEATURES",
-       "text": "Believe that genuine creativity requires intention, self-directed motivation, and some form of lived subjective experience.",
+       "text": "Contend that human artists likewise build novel works by recombining styles absorbed over years.",
        "location": "Passage 3",
-       "instruction": "Questions 38-39<br/>Look at the following statements and the list of groups below.<br/>Match each statement with the correct group, A or B.<br/><br/><b>List of Groups</b><br/>A.&nbsp; Sceptics of AI creativity<br/>B.&nbsp; Those who push back against this sceptical view",
+       "instruction": "Questions 38-39<br/>Look at the following statements and the list of viewpoints below.<br/>Match each statement with the correct viewpoint, <b>A-C</b>.<br/><br/><b>List of Viewpoints</b><br/>A.&nbsp; Sceptics of AI creativity<br/>B.&nbsp; Advocates of the degree-not-kind view<br/>C.&nbsp; Critics of purely output-based tests",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 39,
        "type": "MATCHING_FEATURES",
-       "text": "Point out that human artists likewise draw extensively on existing works and cultural influences absorbed over years of training.",
+       "text": "Warn that hiding a work's origin tests only surface plausibility rather than genuine creative intent.",
        "location": "Passage 3",
-       "instruction": "Questions 38-39<br/>Look at the following statements and the list of groups below.<br/>Match each statement with the correct group, A or B.<br/><br/><b>List of Groups</b><br/>A.&nbsp; Sceptics of AI creativity<br/>B.&nbsp; Those who push back against this sceptical view",
+       "instruction": "Questions 38-39<br/>Look at the following statements and the list of viewpoints below.<br/>Match each statement with the correct viewpoint, <b>A-C</b>.<br/><br/><b>List of Viewpoints</b><br/>A.&nbsp; Sceptics of AI creativity<br/>B.&nbsp; Advocates of the degree-not-kind view<br/>C.&nbsp; Critics of purely output-based tests",
        "options": [
         "A",
-        "B"
+        "B",
+        "C"
        ]
       },
       {
        "num": 40,
        "type": "MCQ",
-       "text": "What does the passage suggest will most influence how AI creativity is ultimately regarded?",
+       "text": "What does the passage suggest will most strongly shape how AI art is ultimately classified?",
        "location": "Passage 3",
-       "instruction": "Question 40<br/>Choose the correct letter, A, B, C or D.",
+       "instruction": "Question 40<br/>Choose the correct letter, <b>A, B, C or D</b>.",
        "options": [
-        "A. Further technical advances in AI systems alone.",
-        "B. A single global legal ruling on the issue.",
-        "C. The processing speed of future AI models.",
-        "D. How human societies collectively choose to define and value creativity."
+        "A. Faster hardware breakthroughs in future generative AI systems.",
+        "B. A binding international treaty regulating machine authorship.",
+        "C. Blind consumer surveys comparing human and digital paintings.",
+        "D. How human societies choose to define and value creativity."
        ]
       }
      ]
@@ -5626,7 +5726,7 @@ const UNIQUE_TEST_DATA = {
   "writing": {
    "task1": {
     "prompt": "The bar chart below shows average daily screen time across three age groups in 2010 and 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
-    "image": "<img src=\"images/writing_unique10_p1.png\" class=\"max-w-full h-auto mx-auto rounded-xl shadow-lg border border-white/10 bg-white\" alt=\"Writing Task 1 Chart\" />",
+    "image": "<svg viewBox='0 0 600 335' style='width:100%;height:auto;display:block;background:#fff;border:1px solid #cbd5e1;border-radius:10px;font-family:Inter,Arial,sans-serif;' role='img' aria-label='Average daily screen time across three age groups in 2010 and 2023'><rect x='0' y='0' width='600' height='335' rx='10' fill='#ffffff'/><text x='300' y='24' text-anchor='middle' font-size='13.5' font-weight='800' fill='#0f172a'>Average Daily Screen Time by Age Group (2010 vs 2023)</text><rect x='232' y='38' width='12' height='12' rx='2' fill='#b45309'/><text x='249' y='48' font-size='11' font-weight='700' fill='#1e293b'>2010</text><rect x='314' y='38' width='12' height='12' rx='2' fill='#1d4ed8'/><text x='331' y='48' font-size='11' font-weight='700' fill='#1e293b'>2023</text><line x1='56' y1='285.0' x2='574' y2='285.0' stroke='#334155' stroke-width='1.4'/><text x='48' y='288.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>0h</text><line x1='56' y1='241.2' x2='574' y2='241.2' stroke='#e2e8f0' stroke-width='1'/><text x='48' y='244.7' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>2h</text><line x1='56' y1='197.4' x2='574' y2='197.4' stroke='#e2e8f0' stroke-width='1'/><text x='48' y='200.9' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>4h</text><line x1='56' y1='153.6' x2='574' y2='153.6' stroke='#e2e8f0' stroke-width='1'/><text x='48' y='157.1' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>6h</text><line x1='56' y1='109.8' x2='574' y2='109.8' stroke='#e2e8f0' stroke-width='1'/><text x='48' y='113.3' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>8h</text><line x1='56' y1='66.0' x2='574' y2='66.0' stroke='#e2e8f0' stroke-width='1'/><text x='48' y='69.5' text-anchor='end' font-size='10.5' font-weight='600' fill='#475569'>10h</text><line x1='56' y1='66' x2='56' y2='285' stroke='#334155' stroke-width='1.4'/><text x='16' y='175.5' text-anchor='middle' font-size='10.5' font-weight='700' fill='#475569' transform='rotate(-90 16 175.5)'>Hours per day</text><rect x='93.3' y='197.4' width='44' height='87.6' rx='4' fill='#b45309'/><text x='115.3' y='191.4' text-anchor='middle' font-size='11' font-weight='800' fill='#92400e'>4h</text><rect x='147.3' y='109.8' width='44' height='175.2' rx='4' fill='#1d4ed8'/><text x='169.3' y='103.8' text-anchor='middle' font-size='11' font-weight='800' fill='#1e40af'>8h</text><text x='142.3' y='304' text-anchor='middle' font-size='11.5' font-weight='700' fill='#1e293b'>Teenagers</text><rect x='266.0' y='219.3' width='44' height='65.7' rx='4' fill='#b45309'/><text x='288.0' y='213.3' text-anchor='middle' font-size='11' font-weight='800' fill='#92400e'>3h</text><rect x='320.0' y='153.6' width='44' height='131.4' rx='4' fill='#1d4ed8'/><text x='342.0' y='147.6' text-anchor='middle' font-size='11' font-weight='800' fill='#1e40af'>6h</text><text x='315.0' y='304' text-anchor='middle' font-size='11.5' font-weight='700' fill='#1e293b'>Adults (25–40)</text><rect x='438.7' y='263.1' width='44' height='21.9' rx='4' fill='#b45309'/><text x='460.7' y='257.1' text-anchor='middle' font-size='11' font-weight='800' fill='#92400e'>1h</text><rect x='492.7' y='219.3' width='44' height='65.7' rx='4' fill='#1d4ed8'/><text x='514.7' y='213.3' text-anchor='middle' font-size='11' font-weight='800' fill='#1e40af'>3h</text><text x='487.7' y='304' text-anchor='middle' font-size='11.5' font-weight='700' fill='#1e293b'>Seniors (65+)</text></svg>",
     "modelAnswer": "The bar chart compares average daily screen time across three age groups in 2010 and 2023.\n\nOverall, screen time increased substantially for all three age groups over the thirteen-year period, with teenagers recording the highest figures in both years and seniors consistently recording the lowest.\n\nIn 2010, teenagers averaged 4 hours of screen time per day, compared with 3 hours for adults aged 25 to 40 and just 1 hour for seniors aged 65 and over. By 2023, all three figures had risen considerably: teenagers' screen time had doubled to 8 hours per day, adults' had doubled to 6 hours, and seniors' had tripled to 3 hours.\n\nWhile seniors recorded the smallest absolute increase of the three groups, rising by just 2 hours compared with a 4-hour increase for both teenagers and adults, their screen time nonetheless tripled in relative terms, the largest proportional increase of any group shown.\n\nIn summary, screen time rose substantially across all three age groups between 2010 and 2023, with teenagers remaining the heaviest users of screens throughout, adults following a broadly similar pattern of growth, and seniors recording the lowest usage in both years despite experiencing the largest proportional increase."
    },
    "task2": {

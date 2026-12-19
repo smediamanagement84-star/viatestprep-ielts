@@ -336,6 +336,9 @@
   .sm-tag.main { background:var(--amber-dim); color:#854d0e; border-color:#fde047; }
 </style>
   <script src="theme-loader.js"></script>
+  <script src="vtp-ui.js"></script>
+  <script src="pte-practice-data.js"></script>
+  <script src="pte-practice.js"></script>
 </head>
 <body>
 
@@ -355,6 +358,23 @@
     <div class="sm-row"><span>Summarise Written Text</span><div class="sm-tags"><span class="sm-tag main">Writing</span><span class="sm-tag">+ Reading</span></div></div>
     <div class="sm-row"><span>Write Essay</span><div class="sm-tags"><span class="sm-tag main">Writing</span></div></div>
   </div>
+
+  <details style="margin:0 0 16px 0;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:13px;color:#334155;">
+    <summary style="cursor:pointer;font-weight:700;color:#0f172a;">Cross-Module Writing Score Sources (Don’t Skip Listening &amp; Reading!)</summary>
+    <div style="overflow-x:auto;margin-top:10px;">
+      <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+        <thead><tr style="background:#f8fafc;text-align:left;"><th style="padding:6px 8px;border:1px solid #e2e8f0;">Source Module</th><th style="padding:6px 8px;border:1px solid #e2e8f0;">Task</th><th style="padding:6px 8px;border:1px solid #e2e8f0;">Form Window / Rule</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:6px 8px;border:1px solid #e2e8f0;">Writing</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Summarise Written Text (SWT)</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">1 sentence · 5–75 words (also Reading)</td></tr>
+          <tr><td style="padding:6px 8px;border:1px solid #e2e8f0;">Writing</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Write Essay (WE)</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">200–300 words · 4 paragraphs</td></tr>
+          <tr><td style="padding:6px 8px;border:1px solid #e2e8f0;">Reading</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">R&amp;W Fill in the Blanks (RWFIB)</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Major Writing vocabulary boost</td></tr>
+          <tr><td style="padding:6px 8px;border:1px solid #e2e8f0;">Listening</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Write from Dictation · LFIB · SST</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Exact spelling counts directly for Writing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <div id="pte-mod-summary"></div>
 
   <div class="tabs" id="writingTabs">
     <button class="tab-btn active" onclick="switchTab('swt')">Summarise Written Text</button>
@@ -477,6 +497,7 @@
         <div class="avoid-item"><div class="avoid-x">✗</div><div>Using first person: "I think this passage is about…" — maintain a formal academic register.</div></div>
       </div>
     </div>
+    <div id="pte-prac-swt"></div>
   </div>
 
   <!-- 2. WRITE ESSAY PANEL -->
@@ -584,55 +605,7 @@
       </div>
     </div>
 
-    <!-- Writing Simulator widget -->
-    <div class="drill-container">
-      <div class="drill-header">
-        <div class="drill-title">✍️ Practice Drill: Essay &amp; Email Structure Validator</div>
-        <div class="drill-badge">Interactive Validator</div>
-      </div>
-      
-      <div class="drill-prompt" id="wePrompt">
-        "Some people believe that university education should be free for all students. Others disagree, arguing that students should pay for their tuition. Discuss both views and give your opinion."
-      </div>
-      
-      <div class="editor-wrapper">
-        <textarea class="writing-editor" id="weTextarea" placeholder="Type or paste your template-based response here..." oninput="updateWordCount()"></textarea>
-        <div class="editor-stats">
-          <div>Words: <span class="stat-highlight" id="lblWordCount">0</span> (Target: 200–300)</div>
-          <div>Time elapsed: <span class="stat-highlight" id="lblTimer">00:00</span></div>
-        </div>
-      </div>
-
-      <div class="drill-controls">
-        <button class="btn-drill" onclick="analyseStructure()">🔍 Check Structure &amp; Cohesion</button>
-        <button class="btn-drill-secondary" onclick="loadSampleTemplate()">📝 Load Sample Template</button>
-      </div>
-
-      <!-- Analysis feedback -->
-      <div class="results-panel" id="weResults">
-        <h4 style="margin-bottom: 12px; font-weight: 800;">📊 Structural &amp; Cohesion Analysis</h4>
-        <div class="score-cards-row">
-          <div class="score-card-item">
-            <div class="sci-val" id="resWordCount" style="color:var(--green)">0</div>
-            <div class="sci-lbl">Total Words</div>
-          </div>
-          <div class="score-card-item">
-            <div class="sci-val" id="resTransitionCount" style="color:var(--purple)">0</div>
-            <div class="sci-lbl">Transitions Found</div>
-          </div>
-          <div class="score-card-item">
-            <div class="sci-val" id="resStructureGrade" style="color:var(--amber)">-</div>
-            <div class="sci-lbl">Cohesion Rating</div>
-          </div>
-        </div>
-        
-        <div style="margin-bottom: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-3);">Highlighted Text Analysis:</div>
-        <div class="text-analysis-box" id="analysisOutput">
-          <!-- Populated by JS -->
-        </div>
-        <p style="margin-top:10px; font-size: 12px; color: var(--text-3);">Green: Good Transition Words · Orange: Placeholder Slots to fill · Red: Potential Errors</p>
-      </div>
-    </div>
+    <div id="pte-prac-we"></div>
   </div>
 
   <!-- 3. WRITE EMAIL PANEL -->
@@ -756,119 +729,27 @@
         <div class="avoid-item"><div class="avoid-x">✗</div><div>Contractions in formal emails: don't → do not · can't → cannot · I've → I have.</div></div>
       </div>
     </div>
+    <div id="pte-prac-email"></div>
   </div>
 
 </div>
 
 <script>
   function switchTab(tabId) {
+    if (window.PTEPractice) window.PTEPractice.stopAll();
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
     document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('active'));
-    
+
     const btn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(`'${tabId}'`));
     if (btn) btn.classList.add('active');
-    
+
     const panel = document.getElementById('panel-' + tabId);
     if (panel) panel.classList.add('active');
   }
 
-  // ── WRITING TIMER ──
-  let secondsElapsed = 0;
-  setInterval(() => {
-    secondsElapsed++;
-    const mins = Math.floor(secondsElapsed / 60).toString().padStart(2, '0');
-    const secs = (secondsElapsed % 60).toString().padStart(2, '0');
-    const timerEl = document.getElementById('lblTimer');
-    if (timerEl) timerEl.textContent = `${mins}:${secs}`;
-  }, 1000);
-
-  function getWordsCount(text) {
-    const cleanText = text.trim();
-    if (!cleanText) return 0;
-    return cleanText.split(/\s+/).length;
-  }
-
-  function updateWordCount() {
-    const text = document.getElementById('weTextarea').value;
-    const count = getWordsCount(text);
-    document.getElementById('lblWordCount').textContent = count;
-  }
-
-  function loadSampleTemplate() {
-    document.getElementById('weTextarea').value = `In recent years, the cost of university education has become a matter of considerable debate. While some argue that higher education should be financed by students, I firmly believe that university education should be free for all students for two key reasons.
-
-The principal reason for this view is that it provides equal opportunities for all members of society. This is because intelligent students from low-income families are not restricted by financial barriers. For instance, countries offering free tuition show higher social mobility rates. This demonstrates that accessibility is crucial.
-
-Admittedly, some argue that public funding increases national tax burdens. However, this view overlooks the fact that a highly educated workforce generates significantly higher economic output. While it is true that government budgets are strained, the long-term evidence suggests that education is a profitable investment.
-
-In conclusion, it is evident that tertiary education should be fully funded by the state. Governments should act immediately to execute these policies. Only through free education can economic prosperity be achieved.`;
-    updateWordCount();
-  }
-
-  function analyseStructure() {
-    const text = document.getElementById('weTextarea').value;
-    const wordCount = getWordsCount(text);
-    
-    // Scan transition list
-    const transitions = [
-      "although", "furthermore", "in conclusion", "notably", "admittedly",
-      "however", "for instance", "this demonstrates that", "overall", "while",
-      "firstly", "secondly", "therefore", "consequently", "on the other hand",
-      "ultimately", "principal reason", "this is because", "while it is true", "rebuttal"
-    ];
-    
-    let transitionCount = 0;
-    let markedText = text;
-
-    // Highlight slots (placeholders)
-    const slotRegex = /\[[a-zA-Z\s0-9]+\]/g;
-    markedText = markedText.replace(slotRegex, match => {
-      return `<span class="marker-placeholder">${match}</span>`;
-    });
-
-    // Escape HTML from user text to prevent injection but retain our highlighted elements
-    const tempDiv = document.createElement('div');
-    tempDiv.textContent = text;
-    let safeText = tempDiv.innerHTML;
-    
-    // Re-apply placeholders
-    safeText = safeText.replace(/&amp;nbsp;/g, ' ').replace(/\[[a-zA-Z\s0-9]+\]/g, match => {
-      return `<span class="marker-placeholder">${match}</span>`;
-    });
-
-    // Highlight transitions
-    transitions.forEach(tr => {
-      const regex = new RegExp(`\\b(${tr})\\b`, 'gi');
-      safeText = safeText.replace(regex, match => {
-        transitionCount++;
-        return `<span class="marker-transition">${match}</span>`;
-      });
-    });
-
-    // Update results cards
-    document.getElementById('resWordCount').textContent = wordCount;
-    document.getElementById('resTransitionCount').textContent = transitionCount;
-    
-    let rating = 'Poor';
-    let color = 'var(--red)';
-    if (wordCount >= 200 && wordCount <= 300) {
-      if (transitionCount >= 8) { rating = 'Excellent (79+)'; color = 'var(--green)'; }
-      else if (transitionCount >= 4) { rating = 'Good (65)'; color = 'var(--purple)'; }
-      else { rating = 'Needs Work'; color = 'var(--amber)'; }
-    } else {
-      rating = 'Word Count Penalty';
-      color = 'var(--red)';
-    }
-
-    const gradeEl = document.getElementById('resStructureGrade');
-    gradeEl.textContent = rating;
-    gradeEl.style.color = color;
-
-    document.getElementById('analysisOutput').innerHTML = safeText.replace(/\n/g, '<br>');
-    
-    document.getElementById('weResults').classList.add('active');
-    document.getElementById('weResults').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.PTEPractice) window.PTEPractice.initWriting();
+  });
 </script>
 </body>
 </html>

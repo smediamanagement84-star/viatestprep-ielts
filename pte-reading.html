@@ -226,8 +226,34 @@
     border: 1px solid var(--border-hi);
     border-radius: var(--r-sm);
     padding: 16px;
-    gap: 16px;
+    gap: 14px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: element;
     transition: all 0.2s;
+  }
+  .rop-item:hover {
+    border-color: var(--amber);
+    box-shadow: 0 3px 10px rgba(17,24,39,0.06);
+  }
+  .rop-item.dragging {
+    opacity: 0.55;
+    cursor: grabbing;
+    border-style: dashed;
+    border-color: var(--amber);
+  }
+  .rop-item.drag-over {
+    border-color: var(--amber);
+    background: var(--amber-glow);
+    box-shadow: inset 0 0 0 1.5px var(--amber);
+  }
+  .rop-grip {
+    color: var(--text-3);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+    cursor: grab;
   }
   .rop-text {
     flex: 1;
@@ -321,6 +347,9 @@
   .sm-tag.main { background:var(--amber-dim); color:#854d0e; border-color:#fde047; }
 </style>
   <script src="theme-loader.js"></script>
+  <script src="vtp-ui.js"></script>
+  <script src="pte-practice-data.js"></script>
+  <script src="pte-practice.js"></script>
 </head>
 <body>
 
@@ -343,6 +372,24 @@
     <div class="sm-row"><span>Reading: Fill in the Blanks</span><div class="sm-tags"><span class="sm-tag main">Reading</span></div></div>
     <div class="sm-row"><span>Multiple Choice, Single Answer</span><div class="sm-tags"><span class="sm-tag main">Reading</span></div></div>
   </div>
+
+  <details style="margin:0 0 16px 0;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:13px;color:#334155;">
+    <summary style="cursor:pointer;font-weight:700;color:#0f172a;">Cross-Module Priority Matrix (All 20 Academic Tasks)</summary>
+    <div style="overflow-x:auto;margin-top:10px;">
+      <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+        <thead><tr style="background:#f8fafc;text-align:left;"><th style="padding:6px 8px;border:1px solid #e2e8f0;">Priority</th><th style="padding:6px 8px;border:1px solid #e2e8f0;">Task</th><th style="padding:6px 8px;border:1px solid #e2e8f0;">Primary Skill</th><th style="padding:6px 8px;border:1px solid #e2e8f0;">Cross-Feeds</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:6px 8px;border:1px solid #e2e8f0;font-weight:700;color:#166534;">Highest</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Write from Dictation (WFD)</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Listening</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Writing</td></tr>
+          <tr><td style="padding:6px 8px;border:1px solid #e2e8f0;font-weight:700;color:#166534;">Highest</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Read Aloud (RA) &amp; Repeat Sentence (RS)</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Speaking</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Reading (RA) · Listening (RS)</td></tr>
+          <tr><td style="padding:6px 8px;border:1px solid #e2e8f0;font-weight:700;color:#166534;">Highest</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">R&amp;W Fill in the Blanks (RWFIB)</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Reading</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Writing</td></tr>
+          <tr><td style="padding:6px 8px;border:1px solid #e2e8f0;font-weight:700;color:#92400e;">High</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Reading FIB · Re-order · HIW · LFIB · SST · DI · RL · SGD</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Mixed</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Multiple cross-credits</td></tr>
+          <tr><td style="padding:6px 8px;border:1px solid #e2e8f0;color:#475569;">Low</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">MCQ Multiple &amp; Single · SMW · HCS · ASQ</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">R / L / S</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Don’t over-spend exam time</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <div id="pte-mod-summary"></div>
 
   <div class="tabs" id="readingTabs">
     <button class="tab-btn active" onclick="switchTab('rwfib')">R&amp;W Fill Blanks</button>
@@ -445,6 +492,7 @@
         <div class="avoid-item"><div class="avoid-x">✗</div><div>Ignoring register — informal words rarely appear as correct answers in academic texts.</div></div>
       </div>
     </div>
+    <div id="pte-prac-rwfib"></div>
   </div>
 
   <!-- 2. MCQ MULTIPLE PANEL -->
@@ -459,7 +507,7 @@
       <p>A reading passage with a question. Multiple answers may be correct — typically 2 or 3 of 5–6 options. <strong style="color:var(--red);">Incorrect selections DEDUCT marks.</strong> The only Reading task with negative marking.</p>
       
       <div class="callout red">
-        <strong>Negative marking rule:</strong> Correct answer selected = +1. Incorrect answer selected = −1. Blank (not selected) = 0. Selecting a wrong answer is WORSE than leaving it blank. Only select options you are 80%+ confident about. If in doubt, select just ONE correct answer and move on.
+        <strong>Negative marking rule:</strong> Correct answer selected = +1. Incorrect answer selected = −1. Blank (not selected) = 0. <strong>Minimum score per item is 0</strong> (you cannot go negative overall on an item). Still, selecting a wrong answer cancels out a correct one — only select options you are 80%+ confident about.
       </div>
 
       <span class="label green">How To Attempt — Step By Step</span>
@@ -526,6 +574,7 @@
         <div class="avoid-item"><div class="avoid-x">✗</div><div>Spending more than 2 minutes — this task is worth fewer points than R&W Fill Blanks. Cap your time.</div></div>
       </div>
     </div>
+    <div id="pte-prac-mcqm"></div>
   </div>
 
   <!-- 3. RE-ORDER PARAGRAPHS PANEL -->
@@ -593,73 +642,7 @@
       <div class="callout amber"><strong>Partial credit tip:</strong> Even if you cannot determine the full order, getting the FIRST and LAST sentences correct is worth points and is usually the most identifiable step. Build from the outside in. Scored per correct adjacent pair.</div>
     </div>
 
-    <!-- Re-order Paragraphs Simulator widget -->
-    <div class="drill-container">
-      <div class="drill-header">
-        <div class="drill-title">📖 Practice Drill: Re-order Paragraphs Game</div>
-        <div class="drill-badge">Interactive Ordering</div>
-      </div>
-      
-      <p>Arrange the following scrambled sentences into the correct logical paragraph order. Use the UP (▲) and DOWN (▼) buttons on each card to shift its position.</p>
-      
-      <div class="rop-list" id="ropList">
-        <!-- Scrambled Blocks -->
-        <div class="rop-item" data-id="A">
-          <div class="rop-text"><strong>[Block A]</strong> Ultimately, these green spaces not only improve the health of citizens, but also foster a strong sense of community cohesion.</div>
-          <div class="rop-controls">
-            <button class="btn-rop-nav" onclick="moveUp(this)">▲</button>
-            <button class="btn-rop-nav" onclick="moveDown(this)">▼</button>
-          </div>
-        </div>
-        <div class="rop-item" data-id="B">
-          <div class="rop-text"><strong>[Block B]</strong> To address this issue, city planners are increasingly focusing on the development of sustainable urban infrastructure.</div>
-          <div class="rop-controls">
-            <button class="btn-rop-nav" onclick="moveUp(this)">▲</button>
-            <button class="btn-rop-nav" onclick="moveDown(this)">▼</button>
-          </div>
-        </div>
-        <div class="rop-item" data-id="C">
-          <div class="rop-text"><strong>[Block C]</strong> In recent years, the rapid growth of modern cities has created significant environmental challenges.</div>
-          <div class="rop-controls">
-            <button class="btn-rop-nav" onclick="moveUp(this)">▲</button>
-            <button class="btn-rop-nav" onclick="moveDown(this)">▼</button>
-          </div>
-        </div>
-        <div class="rop-item" data-id="D">
-          <div class="rop-text"><strong>[Block D]</strong> One of the most effective strategies involves incorporating public parks and vertical gardens into commercial projects.</div>
-          <div class="rop-controls">
-            <button class="btn-rop-nav" onclick="moveUp(this)">▲</button>
-            <button class="btn-rop-nav" onclick="moveDown(this)">▼</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="drill-controls">
-        <button class="btn-drill" onclick="checkRopOrder()">🔍 Check Order</button>
-        <button class="btn-drill-secondary" onclick="resetRop()">🔄 Scramble/Reset</button>
-      </div>
-
-      <!-- Results panel -->
-      <div class="results-panel" id="ropResults">
-        <h4 style="margin-bottom: 12px; font-weight: 800;">📊 AI Ordering Feedback</h4>
-        <div class="score-cards-row">
-          <div class="score-card-item">
-            <div class="sci-val" id="ropScore" style="color:var(--green)">0 / 3</div>
-            <div class="sci-lbl">Adjacent Pair Points</div>
-          </div>
-          <div class="score-card-item">
-            <div class="sci-val" id="ropGrade" style="color:var(--amber)">Needs Work</div>
-            <div class="sci-lbl">Order Rating</div>
-          </div>
-        </div>
-        
-        <div style="margin-bottom: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-3);">Adjacent Pairs Check:</div>
-        <div id="ropPairsReport">
-          <!-- Populated by JS -->
-        </div>
-        <p style="margin-top:10px; font-size: 12px; color: var(--text-3);">Note: PTE scoring rewards correct ADJACENT pairs. E.g. if the correct sequence is C-B-D-A, the pairs scored are C-B, B-D, and D-A (max 3 points).</p>
-      </div>
-    </div>
+    <div id="pte-prac-rop"></div>
   </div>
 
   <!-- 4. READING FILL IN BLANKS PANEL -->
@@ -724,6 +707,7 @@
         <div class="avoid-item"><div class="avoid-x">✗</div><div>Leaving blanks empty — no negative marking, so always make a best-guess selection.</div></div>
       </div>
     </div>
+    <div id="pte-prac-rfib"></div>
   </div>
 
   <!-- 5. MCQ SINGLE PANEL -->
@@ -794,6 +778,7 @@
         <strong>No negative marking = always answer.</strong> Even a random guess between 2 remaining options is 50/50. Never leave MCQ Single blank.
       </div>
     </div>
+    <div id="pte-prac-mcqs"></div>
   </div>
 
   <div class="callout amber" style="margin:20px;"><strong>Time Management — Reading Section:</strong> R&amp;W Fill Blanks ~2 min per item · MCQ Multiple ~90 sec · Re-order Paragraphs ~2 min · Reading FiB ~90 sec · MCQ Single ~60 sec. Total: ~28 min. The timer is shared — monitor it constantly.</div>
@@ -802,102 +787,19 @@
 
 <script>
   function switchTab(tabId) {
+    if (window.PTEPractice) window.PTEPractice.stopAll();
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
     document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('active'));
-    
+
     const btn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(`'${tabId}'`));
     if (btn) btn.classList.add('active');
-    
+
     const panel = document.getElementById('panel-' + tabId);
     if (panel) panel.classList.add('active');
   }
 
-  // ── RE-ORDER PARAGRAPHS CODE ──
-  function moveUp(button) {
-    const item = button.closest('.rop-item');
-    const prev = item.previousElementSibling;
-    if (prev) {
-      item.parentNode.insertBefore(item, prev);
-    }
-  }
-
-  function moveDown(button) {
-    const item = button.closest('.rop-item');
-    const next = item.nextElementSibling;
-    if (next) {
-      item.parentNode.insertBefore(next, item);
-    }
-  }
-
-  function scramble(array) {
-    for (let i = array.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [array[i], array[j]] = [array[j], array[i]];
-    }
-    return array;
-  }
-
-  function resetRop() {
-    const list = document.getElementById('ropList');
-    const items = Array.from(list.children);
-    scramble(items);
-    list.innerHTML = '';
-    items.forEach(item => list.appendChild(item));
-    document.getElementById('ropResults').classList.remove('active');
-  }
-
-  function checkRopOrder() {
-    const list = document.getElementById('ropList');
-    const items = Array.from(list.children);
-    const order = items.map(item => item.getAttribute('data-id'));
-    
-    // Correct Order: C -> B -> D -> A
-    const correctPairs = ["CB", "BD", "DA"];
-    let score = 0;
-    let pairsHTML = '';
-
-    // Evaluate adjacent pairs
-    for (let i = 0; i < order.length - 1; i++) {
-      const pair = order[i] + order[i+1];
-      const isCorrect = correctPairs.includes(pair);
-      
-      let firstBlockText = items[i].querySelector('.rop-text').textContent.split(']')[0] + ']';
-      let secondBlockText = items[i+1].querySelector('.rop-text').textContent.split(']')[0] + ']';
-      
-      if (isCorrect) {
-        score++;
-        pairsHTML += `
-          <div class="rop-feedback-item">
-            <span class="rop-indicator ok">✓</span> Link between <strong>${firstBlockText}</strong> and <strong>${secondBlockText}</strong> is correct (+1 point)
-          </div>`;
-      } else {
-        pairsHTML += `
-          <div class="rop-feedback-item">
-            <span class="rop-indicator err">✗</span> Link between <strong>${firstBlockText}</strong> and <strong>${secondBlockText}</strong> is incorrect (0 points)
-          </div>`;
-      }
-    }
-
-    document.getElementById('ropScore').textContent = `${score} / 3`;
-    
-    let grade = 'Needs Work';
-    let color = 'var(--red)';
-    if (score === 3) { grade = 'Perfect (79+)'; color = 'var(--green)'; }
-    else if (score === 2) { grade = 'Good (65+)'; color = 'var(--purple)'; }
-    else if (score === 1) { grade = 'Needs Work'; color = 'var(--amber)'; }
-    
-    const gradeEl = document.getElementById('ropGrade');
-    gradeEl.textContent = grade;
-    gradeEl.style.color = color;
-    
-    document.getElementById('ropPairsReport').innerHTML = pairsHTML;
-    document.getElementById('ropResults').classList.add('active');
-    document.getElementById('ropResults').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  // Scramble cards initially
   window.addEventListener('DOMContentLoaded', () => {
-    resetRop();
+    if (window.PTEPractice) window.PTEPractice.initReading();
   });
 </script>
 </body>

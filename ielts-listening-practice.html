@@ -191,12 +191,24 @@
     .matching-row {
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
       padding: 11px 16px; border-bottom: 1px solid var(--rule-soft); flex-wrap: wrap;
+      transition: background-color 0.15s, box-shadow 0.15s;
     }
     .matching-row:last-child { border-bottom: none; }
     .matching-row.flagged { background: #fefce8; }
     .matching-row.answered { border-left: 3px solid #eab308; padding-left: 13px; }
+    .matching-row.tap-target { cursor: pointer; }
+    .matching-row.tap-target:hover { background: #fffbeb; }
+    .matching-row.drag-over {
+      background: #fef9c3 !important;
+      box-shadow: inset 0 0 0 2px #eab308;
+    }
     .matching-row-label { display: flex; align-items: baseline; gap: 12px; flex: 1; min-width: 190px; }
     .matching-row-body { font-size: 14.5px; font-weight: 500; color: var(--ink); font-family: "Lora", serif; line-height: 1.45; }
+    .matching-assigned-pill {
+      display: inline-block; font-family: "Lora", serif; font-size: 12px; color: var(--accent-text);
+      background: var(--accent-soft); border: 1px solid var(--accent-border);
+      border-radius: 6px; padding: 2px 8px; margin-top: 4px;
+    }
     .matching-row-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
     .letter-choice-row { display: flex; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
     .letter-btn {
@@ -222,8 +234,16 @@
     .matching-opt-item {
       display: flex; align-items: flex-start; gap: 8px;
       padding: 7px 11px; background: var(--paper);
-      border: 1px solid var(--rule-soft); border-radius: 6px;
+      border: 1.5px solid var(--rule-soft); border-radius: 7px;
       font-family: "Lora", serif; font-size: 13.5px; line-height: 1.4; color: var(--ink);
+      cursor: grab; user-select: none; -webkit-user-drag: element;
+      transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s, transform 0.12s;
+    }
+    .matching-opt-item:hover { border-color: #eab308; background: #fefce8; }
+    .matching-opt-item.is-dragging { opacity: 0.6; cursor: grabbing; transform: scale(0.98); }
+    .matching-opt-item.tap-selected {
+      border-color: #eab308; background: #fef9c3;
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25);
     }
     .matching-opt-letter {
       font-family: "Inter", sans-serif; font-size: 11.5px; font-weight: 700;
@@ -1079,6 +1099,7 @@
 
     function switchSection(idx, btnEl) {
       currentSectionIdx = idx;
+      if (typeof selectedMatchOpt !== 'undefined') selectedMatchOpt = null;
       document.querySelectorAll('.section-tab').forEach(function(b) { b.classList.remove('active'); });
       if (btnEl) btnEl.classList.add('active');
       if (isReviewMode) {
@@ -1213,7 +1234,109 @@
       renderQuestions();
     }
 
+    var draggedMatchOpt = null;
+    var selectedMatchOpt = null;
+
+    function dragMatchOpt(ev, groupKey, letter) {
+      draggedMatchOpt = { groupKey: groupKey, letter: letter };
+      selectedMatchOpt = null;
+      if (ev.currentTarget && ev.currentTarget.classList) ev.currentTarget.classList.add('is-dragging');
+      if (ev.dataTransfer) {
+        try {
+          ev.dataTransfer.effectAllowed = 'copyMove';
+          ev.dataTransfer.setData('text/plain', letter);
+        } catch (e) {}
+      }
+    }
+
+    function dragMatchEnd(ev) {
+      if (ev && ev.currentTarget && ev.currentTarget.classList) ev.currentTarget.classList.remove('is-dragging');
+      document.querySelectorAll('.matching-row.drag-over').forEach(function(el) { el.classList.remove('drag-over'); });
+      draggedMatchOpt = null;
+    }
+
+    function allowDropMatch(ev) {
+      ev.preventDefault();
+      if (ev.dataTransfer) {
+        try { ev.dataTransfer.dropEffect = 'copy'; } catch (e) {}
+      }
+      var row = ev.currentTarget || ev.target;
+      if (row && row.classList) row.classList.add('drag-over');
+    }
+
+    function leaveDropMatch(ev) {
+      var row = ev.currentTarget || ev.target;
+      if (!row || !row.classList) return;
+      if (ev.relatedTarget && row.contains(ev.relatedTarget)) return;
+      row.classList.remove('drag-over');
+    }
+
+    function dropMatchOpt(ev, qNum, groupKey, allowedLetters) {
+      ev.preventDefault();
+      var row = ev.currentTarget || ev.target;
+      if (row && row.classList) row.classList.remove('drag-over');
+      var letter = '';
+      if (draggedMatchOpt && draggedMatchOpt.groupKey === groupKey) {
+        letter = draggedMatchOpt.letter;
+      } else if (ev.dataTransfer) {
+        try { letter = (ev.dataTransfer.getData('text/plain') || '').trim().toUpperCase(); } catch (e) {}
+      }
+      draggedMatchOpt = null;
+      selectedMatchOpt = null;
+      if (letter && Array.isArray(allowedLetters) && allowedLetters.indexOf(letter) !== -1) {
+        selectOption(qNum, letter);
+      }
+    }
+
+    function toggleSelectMatchOpt(groupKey, letter) {
+      if (selectedMatchOpt && selectedMatchOpt.groupKey === groupKey && selectedMatchOpt.letter === letter) {
+        selectedMatchOpt = null;
+      } else {
+        selectedMatchOpt = { groupKey: groupKey, letter: letter };
+      }
+      renderQuestions();
+    }
+
+    function clickMatchRow(qNum, groupKey, ev) {
+      if (!selectedMatchOpt || selectedMatchOpt.groupKey !== groupKey) return;
+      if (ev && ev.target && ev.target.closest('button, label, input')) return;
+      var letter = selectedMatchOpt.letter;
+      selectedMatchOpt = null;
+      selectOption(qNum, letter);
+    }
+
+    function parseListeningMatchDescriptions(instructionHtml, letters) {
+      var map = {};
+      if (!instructionHtml || !Array.isArray(letters) || !letters.length) return map;
+      var letterSet = {};
+      letters.forEach(function(l) { letterSet[String(l).trim().toUpperCase()] = true; });
+      var tmp = document.createElement('div');
+      tmp.innerHTML = String(instructionHtml)
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/(?:div|p|li|tr)>/gi, '\n');
+      (tmp.textContent || '').split(/\n+/).forEach(function(line) {
+        var clean = line.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+        var m = clean.match(/^([A-Z])(?:\s*[\.\):]|\s+)\s*(.+)$/);
+        if (m && letterSet[m[1].toUpperCase()]) {
+          var ltr = m[1].toUpperCase();
+          var desc = m[2].trim();
+          if (desc) map[ltr] = desc;
+        }
+      });
+      return map;
+    }
+
+    function stripListeningMatchList(instructionHtml) {
+      if (!instructionHtml) return '';
+      var html = String(instructionHtml)
+        .replace(/(?:<br\s*\/?>|\s)*<div[^>]*>\s*(?:<div[^>]*>)?\s*(?:Comments|Options|Opinions|Reasons|Descriptions|Information|List of [^<]*):?[\s\S]*$/i, '')
+        .replace(/(?:<br\s*\/?>|\s)*<b>\s*(?:Comments|Options|Opinions|Reasons|Descriptions|Information|List of [^<]*):?\s*<\/b>[\s\S]*$/i, '');
+      return html.replace(/(?:<br\s*\/?>|\s)+$/i, '');
+    }
+
     function renderQuestions() {
+      var qPanel = document.getElementById('questionsPanel');
+      var prevScrollTop = qPanel ? qPanel.scrollTop : 0;
       var section = testData.listening.sections[currentSectionIdx];
       var container = document.getElementById('questionsContainer');
       container.innerHTML = '';
@@ -1276,11 +1399,11 @@
           }
         }
 
-        // MATCHING_GROUP: Group consecutive MCQs that share the exact same instruction and identical options
-        // (full-text labeled A–H matching blocks, 3–4 opt shared reason blocks, or bare-letter map labels A–I)
-        if (!isChooseMulti && q.type === 'MCQ' && !q.contentUnavailable && Array.isArray(q.options) && q.options.length >= 3) {
+        // MATCHING_GROUP: Group consecutive MCQ / MATCHING blocks sharing identical instruction and options
+        if (!isChooseMulti && (q.type === 'MCQ' || q.type === 'MATCHING') && !q.contentUnavailable && Array.isArray(q.options) && q.options.length >= 3) {
           var firstHasFullOpts = q.options.some(function(o) { return String(o).trim().length > 3 && /^[A-Z]\s*\./i.test(String(o).trim()); });
-          var firstIsBareLetters = q.options.length >= 5 && q.options.every(function(o) { return /^[A-Z]$/i.test(String(o).trim()); });
+          var firstIsBareLetters = q.options.length >= 4 && q.options.every(function(o) { return /^[A-Z]$/i.test(String(o).trim()); });
+          var firstEmbeddedDesc = firstIsBareLetters ? Object.keys(parseListeningMatchDescriptions(q.instruction, q.options)).length >= 3 : false;
           if (firstHasFullOpts || firstIsBareLetters) {
             var optSig = JSON.stringify(q.options);
             var mInst = q.instruction || '';
@@ -1288,7 +1411,7 @@
             var mj = i + 1;
             while (
               mj < rawQuestions.length &&
-              rawQuestions[mj].type === 'MCQ' &&
+              rawQuestions[mj].type === q.type &&
               !rawQuestions[mj].contentUnavailable &&
               (rawQuestions[mj].instruction || '') === mInst &&
               Array.isArray(rawQuestions[mj].options) &&
@@ -1297,11 +1420,11 @@
               mGroup.push(rawQuestions[mj]);
               mj++;
             }
-            var minGroupLen = q.options.length >= 5 ? 2 : 3;
+            var minGroupLen = (q.type === 'MATCHING' || q.options.length >= 5) ? 2 : 3;
             if (mGroup.length >= minGroupLen) {
               displayQuestions.push({
                 isMatchingGroup: true,
-                isBareLetters: firstIsBareLetters,
+                isBareLetters: firstIsBareLetters && !firstEmbeddedDesc,
                 type: 'MATCHING_GROUP',
                 questions: mGroup,
                 instruction: mInst,
@@ -1972,11 +2095,36 @@
           return;
         }
 
+        var lmgParsedOpts = null;
+        var lmgHasDescriptive = false;
+        if (q.type === 'MATCHING_GROUP') {
+          var rawLmgOpts = q.options.map(function(opt) {
+            var s = String(opt).trim();
+            var dotIdx = s.indexOf('.');
+            var letter = dotIdx !== -1 ? s.slice(0, dotIdx).trim().toUpperCase() : s.toUpperCase();
+            var text = dotIdx !== -1 ? s.slice(dotIdx + 1).trim() : '';
+            return { letter: letter, text: text, raw: s };
+          });
+          var lmgEmbedded = parseListeningMatchDescriptions(q.instruction, rawLmgOpts.map(function(o) { return o.letter; }));
+          lmgParsedOpts = rawLmgOpts.map(function(o) {
+            if (!o.text && lmgEmbedded[o.letter]) {
+              return { letter: o.letter, text: lmgEmbedded[o.letter], raw: o.letter + '. ' + lmgEmbedded[o.letter] };
+            }
+            return o;
+          });
+          lmgHasDescriptive = !q.isBareLetters && lmgParsedOpts.some(function(o) { return o.text && o.text.length > 1; });
+        }
+
         if (q.instruction && q.instruction.trim()) {
           if (q.instruction !== lastInstruction) {
+            var bannerHtml = q.instruction;
+            if (q.type === 'MATCHING_GROUP' && lmgHasDescriptive) {
+              var strippedBanner = stripListeningMatchList(bannerHtml);
+              if (strippedBanner) bannerHtml = strippedBanner;
+            }
             var banner = document.createElement('div');
             banner.className = 'instruction-banner';
-            banner.innerHTML = q.instruction;
+            banner.innerHTML = bannerHtml;
             container.appendChild(banner);
             lastInstruction = q.instruction;
             formPanel = null;
@@ -2000,17 +2148,13 @@
         }
 
         if (q.type === 'MATCHING_GROUP') {
-          var parsedOpts = q.options.map(function(opt) {
-            var s = String(opt).trim();
-            var dotIdx = s.indexOf('.');
-            var letter = dotIdx !== -1 ? s.slice(0, dotIdx).trim().toUpperCase() : s;
-            var text = dotIdx !== -1 ? s.slice(dotIdx + 1).trim() : s;
-            return { letter: letter, text: text, raw: s };
-          });
+          var parsedOpts = lmgParsedOpts;
+          var allowedLetters = parsedOpts.map(function(o) { return o.letter; });
+          var groupKey = 'lmg-' + q.num + '-' + q.numEnd;
+          var optTextMap = {};
+          parsedOpts.forEach(function(o) { if (o.text && o.text !== o.letter) optTextMap[o.letter] = o.text; });
 
-          // Only render a reference Options Box if options have descriptive text and instruction doesn't already embed one
-          var instAlreadyHasBox = /<(?:div|table)\b|list\s+of\s+answers/i.test(q.instruction || '');
-          if (!q.isBareLetters && !instAlreadyHasBox) {
+          if (lmgHasDescriptive) {
             var instLow = (q.instruction || '').toLowerCase();
             var boxHeading = 'Options';
             if (instLow.includes('opinion')) boxHeading = 'Opinions';
@@ -2022,26 +2166,38 @@
             var optBox = document.createElement('div');
             optBox.className = 'matching-options-box';
             optBox.innerHTML =
-              '<div class="matching-options-title">' + boxHeading + ' (' + parsedOpts[0].letter + '–' + parsedOpts[parsedOpts.length - 1].letter + ') — Choose ONE letter for each item below</div>' +
+              '<div class="matching-options-title">' + boxHeading + ' (' + parsedOpts[0].letter + '–' + parsedOpts[parsedOpts.length - 1].letter + ') — Drag an option onto a question, tap to assign, or click a letter</div>' +
               '<div class="matching-options-grid">' +
                 parsedOpts.map(function(o) {
-                  return '<div class="matching-opt-item"><span class="matching-opt-letter">' + escapeHtml(o.letter) + '</span><span>' + escapeHtml(o.text) + '</span></div>';
+                  var isTapSel = selectedMatchOpt && selectedMatchOpt.groupKey === groupKey && selectedMatchOpt.letter === o.letter;
+                  return '<div class="matching-opt-item' + (isTapSel ? ' tap-selected' : '') + '" draggable="true" data-letter="' + escapeHtml(o.letter) + '" ondragstart="dragMatchOpt(event, \'' + groupKey + '\', \'' + escapeHtml(o.letter) + '\')" ondragend="dragMatchEnd(event)" onclick="toggleSelectMatchOpt(\'' + groupKey + '\', \'' + escapeHtml(o.letter) + '\')"><span class="matching-opt-letter">' + escapeHtml(o.letter) + '</span><span>' + escapeHtml(o.text) + '</span></div>';
                 }).join('') +
               '</div>';
             container.appendChild(optBox);
           }
 
+          var isGroupTapArmed = !!(selectedMatchOpt && selectedMatchOpt.groupKey === groupKey);
           var mgPanel = document.createElement('div');
           mgPanel.className = 'form-panel';
           q.questions.forEach(function(gq) {
             var selectedLetter = userAnswers[gq.num] || '';
             var mRow = document.createElement('div');
-            mRow.className = 'matching-row' + (flaggedQuestions[gq.num] ? ' flagged' : '') + (selectedLetter ? ' answered' : '');
+            mRow.className = 'matching-row' + (flaggedQuestions[gq.num] ? ' flagged' : '') + (selectedLetter ? ' answered' : '') + (isGroupTapArmed ? ' tap-target' : '');
             mRow.id = 'qcard-' + gq.num;
+            mRow.ondragover = allowDropMatch;
+            mRow.ondragenter = allowDropMatch;
+            mRow.ondragleave = leaveDropMatch;
+            mRow.ondrop = function(ev) { dropMatchOpt(ev, gq.num, groupKey, allowedLetters); };
+            if (isGroupTapArmed) {
+              mRow.onclick = function(ev) { clickMatchRow(gq.num, groupKey, ev); };
+            }
 
             var labelDiv = document.createElement('div');
             labelDiv.className = 'matching-row-label';
-            labelDiv.innerHTML = '<span class="form-row-num">' + gq.num + '</span><span class="matching-row-body">' + gq.text + '</span>';
+            var assignedPill = (!q.isBareLetters && selectedLetter && optTextMap[selectedLetter])
+              ? '<div><span class="matching-assigned-pill">' + escapeHtml(optTextMap[selectedLetter]) + '</span></div>'
+              : '';
+            labelDiv.innerHTML = '<span class="form-row-num">' + gq.num + '</span><span class="matching-row-body">' + gq.text + assignedPill + '</span>';
             mRow.appendChild(labelDiv);
 
             var controlsDiv = document.createElement('div');
@@ -2266,6 +2422,7 @@
       }
 
       renderBottomTray();
+      if (qPanel) qPanel.scrollTop = prevScrollTop;
     }
 
     function renderBottomTray() {

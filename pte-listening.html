@@ -196,6 +196,8 @@
   .sm-tag.main { background:var(--amber-dim); color:var(--amber); border-color:#fde047; }
 </style>
   <script src="theme-loader.js"></script>
+  <script src="pte-practice-data.js"></script>
+  <script src="pte-practice.js"></script>
 </head>
 <body>
 
@@ -221,6 +223,22 @@
     <div class="sm-row"><span>Highlight Incorrect Words</span><div class="sm-tags"><span class="sm-tag main">Listening</span><span class="sm-tag">+ Reading</span></div></div>
     <div class="sm-row"><span>Write from Dictation</span><div class="sm-tags"><span class="sm-tag main">Listening</span><span class="sm-tag">+ Writing</span></div></div>
   </div>
+
+  <details style="margin:0 0 16px 0;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:13px;color:#334155;">
+    <summary style="cursor:pointer;font-weight:700;color:#0f172a;">Cross-Module Priority Matrix (Listening Time Strategy)</summary>
+    <div style="overflow-x:auto;margin-top:10px;">
+      <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+        <thead><tr style="background:#f8fafc;text-align:left;"><th style="padding:6px 8px;border:1px solid #e2e8f0;">Priority</th><th style="padding:6px 8px;border:1px solid #e2e8f0;">Task</th><th style="padding:6px 8px;border:1px solid #e2e8f0;">Cross-Feeds</th><th style="padding:6px 8px;border:1px solid #e2e8f0;">Marking Note</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:6px 8px;border:1px solid #e2e8f0;font-weight:700;color:#166534;">Highest</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Write from Dictation (WFD)</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Listening + Writing</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">1 pt per word; never leave blank!</td></tr>
+          <tr><td style="padding:6px 8px;border:1px solid #e2e8f0;font-weight:700;color:#92400e;">High</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">LFIB · HIW · SST</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Writing / Reading</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">HIW has floor-0 negative marking</td></tr>
+          <tr><td style="padding:6px 8px;border:1px solid #e2e8f0;color:#475569;">Low</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">MCQ Multiple / Single · HCS · SMW</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Mainly Listening</td><td style="padding:6px 8px;border:1px solid #e2e8f0;">Move quickly to protect WFD time</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <div id="pte-mod-summary"></div>
 
   <div class="tabs" id="listeningTabs">
     <button class="tab-btn active" onclick="switchTab('sst')">Summarise Spoken</button>
@@ -294,6 +312,7 @@
         <div class="avoid-item"><div class="avoid-x">✗</div><div>Not counting words before submitting — this is the #1 cause of avoidable Form penalties.</div></div>
       </div>
     </div>
+    <div id="pte-prac-sst"></div>
   </div>
 
   <!-- 2. MCQ MULTIPLE -->
@@ -307,7 +326,7 @@
       </div>
       <p>An audio recording plays once. A question with multiple answer options follows — more than one may be correct. <strong>Incorrect selections DEDUCT marks.</strong></p>
 
-      <div class="callout red"><strong>Negative marking rule:</strong> Correct selection = +1. Wrong selection = −1. Blank = 0. Never guess. Only select options you are genuinely confident were stated in the audio.</div>
+      <div class="callout red"><strong>Negative marking rule:</strong> Correct selection = +1. Wrong selection = −1. Blank = 0. <strong>Minimum score per item is 0.</strong> Never guess — only select options you are genuinely confident were stated in the audio.</div>
 
       <span class="label green">How To Attempt — Step By Step</span>
       <div class="step-list">
@@ -333,6 +352,7 @@
         <div class="avoid-item"><div class="avoid-x">✗</div><div>Not reading options before audio — you will not know what specific details to listen for.</div></div>
       </div>
     </div>
+    <div id="pte-prac-mcqm"></div>
   </div>
 
   <!-- 3. LISTENING FILL IN THE BLANKS -->
@@ -373,6 +393,7 @@
         <div class="avoid-item"><div class="avoid-x">✗</div><div>Looking away from the transcript during audio — lose your place once and you may miss multiple blanks.</div></div>
       </div>
     </div>
+    <div id="pte-prac-lfib"></div>
   </div>
 
   <!-- 4. HIGHLIGHT CORRECT SUMMARY -->
@@ -419,6 +440,7 @@
         <div class="avoid-item"><div class="avoid-x">✗</div><div>Not reading options before audio plays — you waste the most valuable preparation window you have.</div></div>
       </div>
     </div>
+    <div id="pte-prac-hcs"></div>
   </div>
 
   <!-- 5. HIGHLIGHT INCORRECT WORDS -->
@@ -432,7 +454,7 @@
       </div>
       <p>A written transcript appears while an audio recording plays. Some words in the transcript <strong>differ from what the speaker actually says</strong>. Click on every differing word. Scores both Listening AND Reading simultaneously.</p>
 
-      <div class="callout orange"><strong>Scoring rule:</strong> Correct word clicked = +1. Incorrect word clicked (a word that was actually said correctly) = −1. Word not clicked when it should be = 0. This task has negative marking per incorrect click.</div>
+      <div class="callout orange"><strong>Scoring rule:</strong> Correct word clicked = +1. Incorrect word clicked (a word that was actually said correctly) = −1. Word not clicked when it should be = 0. <strong>Minimum score per item is 0.</strong> This task has negative marking per incorrect click.</div>
 
       <span class="label green">How To Attempt — Step By Step</span>
       <div class="step-list">
@@ -461,6 +483,7 @@
         <div class="avoid-item"><div class="avoid-x">✗</div><div>Clicking function words (the, a, of, and) — differences are never in function words.</div></div>
       </div>
     </div>
+    <div id="pte-prac-hiw"></div>
   </div>
 
   <!-- 6. WRITE FROM DICTATION -->
@@ -528,42 +551,7 @@
       <div class="callout orange"><strong>Practice tip:</strong> WFD sentences repeat from a known pool. Students who have practiced extensively will recognise sentences they have seen before. Regular dictation practice with academic English dramatically improves performance here.</div>
     </div>
 
-    <!-- Dictation Simulator widget -->
-    <div class="drill-container">
-      <div class="drill-header">
-        <div class="drill-title">🎧 Practice Drill: Write from Dictation Simulator</div>
-        <div class="drill-badge">Interactive Dictation</div>
-      </div>
-      
-      <div class="dictation-panel">
-        <button class="btn-audio-play" onclick="playDictationSentence()">▶</button>
-        <div class="audio-status" id="audioStatus">Click play to listen to the sentence (plays once)</div>
-      </div>
-
-      <input type="text" class="dictation-input" id="dictationInput" placeholder="Type the sentence you heard here..." autocomplete="off"/>
-
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn-drill" onclick="checkDictationAnswer()">🔍 Check Accuracy</button>
-        <button class="btn-drill-secondary" onclick="loadNextDictation()">🔄 Next Sentence</button>
-      </div>
-
-      <div class="results-panel" id="dictationResults">
-        <h4 style="margin-bottom: 12px; font-weight: 800;">📊 AI Accuracy Report</h4>
-        <div class="score-cards-row">
-          <div class="score-card-item">
-            <div class="sci-val" id="dictationScore" style="color:var(--green)">0 / 0</div>
-            <div class="sci-lbl">Correct Words</div>
-          </div>
-          <div class="score-card-item">
-            <div class="sci-val" id="dictationAccuracy" style="color:var(--teal)">0%</div>
-            <div class="sci-lbl">Total Accuracy</div>
-          </div>
-        </div>
-        <div style="margin-bottom: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-3);">Transcription Comparison:</div>
-        <div class="word-highlight-text" id="dictationComparison"></div>
-        <p style="margin-top:10px; font-size: 12px; color: var(--text-3);">Green: Correct word · Red: Incorrect or missing word. Punctuation is ignored in scoring.</p>
-      </div>
-    </div>
+    <div id="pte-prac-wfd"></div>
   </div>
 
   <!-- 7. MCQ SINGLE -->
@@ -603,6 +591,7 @@
         <div class="avoid-item"><div class="avoid-x">✗</div><div>Leaving blank — no negative marking, so always select your best option.</div></div>
       </div>
     </div>
+    <div id="pte-prac-mcqs"></div>
   </div>
 
   <!-- 8. SELECT MISSING WORD -->
@@ -643,12 +632,14 @@
         <div class="avoid-item"><div class="avoid-x">✗</div><div>Still thinking about the previous question when the next audio starts: reset after every item.</div></div>
       </div>
     </div>
+    <div id="pte-prac-smw"></div>
   </div>
 
 </div>
 
 <script>
   function switchTab(tabId) {
+    if (window.PTEPractice) window.PTEPractice.stopAll();
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
     document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('active'));
     const btn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(`'${tabId}'`));
@@ -657,75 +648,9 @@
     if (panel) panel.classList.add('active');
   }
 
-  const DICTATIONS = [
-    "The university will provide additional funding for research projects next semester.",
-    "Spelling is scored independently in all written tasks in the Pearson test.",
-    "Students must read the instructions carefully before attempting the exam.",
-    "A highly educated workforce generates significantly higher economic output.",
-    "The government has implemented a range of measures to address rising unemployment.",
-    "Environmental factors play a significant role in determining long-term outcomes.",
-    "The development of renewable energy has accelerated significantly in recent years.",
-    "Recent studies have demonstrated a clear link between diet and health outcomes."
-  ];
-  let currentIdx = 0;
-  let hasPlayed = false;
-
-  function loadNextDictation() {
-    currentIdx = (currentIdx + 1) % DICTATIONS.length;
-    document.getElementById('dictationInput').value = '';
-    document.getElementById('dictationResults').classList.remove('active');
-    document.getElementById('audioStatus').textContent = "Click play to listen to the sentence (plays once)";
-    hasPlayed = false;
-  }
-
-  function playDictationSentence() {
-    if (hasPlayed) {
-      vtpToast("In the real PTE exam, the dictation audio plays ONLY ONCE. Challenge yourself!", "warning");
-      return;
-    }
-    const sentence = DICTATIONS[currentIdx];
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(sentence);
-      utterance.rate = 0.85;
-      utterance.pitch = 1.0;
-      utterance.lang = 'en-US';
-      utterance.onstart = () => { document.getElementById('audioStatus').textContent = "🔊 Audio playing..."; };
-      utterance.onend = () => { document.getElementById('audioStatus').textContent = "✅ Audio completed. Type your answer below."; hasPlayed = true; };
-      window.speechSynthesis.speak(utterance);
-    } else {
-      document.getElementById('audioStatus').textContent = "⚠️ Text-to-speech not supported. Read silently: " + sentence;
-      hasPlayed = true;
-    }
-  }
-
-  function cleanWord(word) { return word.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,""); }
-
-  function checkDictationAnswer() {
-    const input = document.getElementById('dictationInput').value.trim();
-    const target = DICTATIONS[currentIdx];
-    if (!input) { vtpToast("Please type a transcription first!", "warning"); return; }
-    const inputWords = input.split(/\s+/).map(cleanWord);
-    const targetWords = target.split(/\s+/).map(cleanWord);
-    const originalTargetWords = target.split(/\s+/);
-    let correctCount = 0;
-    let comparisonHTML = '';
-    targetWords.forEach((word, idx) => {
-      const originalWord = originalTargetWords[idx];
-      if (inputWords.includes(word)) {
-        correctCount++;
-        comparisonHTML += `<span class="w-ok">${originalWord}</span> `;
-      } else {
-        comparisonHTML += `<span class="w-err">${originalWord}</span> `;
-      }
-    });
-    const accuracy = Math.round((correctCount / targetWords.length) * 100);
-    document.getElementById('dictationScore').textContent = `${correctCount} / ${targetWords.length}`;
-    document.getElementById('dictationAccuracy').textContent = `${accuracy}%`;
-    document.getElementById('dictationComparison').innerHTML = comparisonHTML;
-    document.getElementById('dictationResults').classList.add('active');
-    document.getElementById('dictationResults').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.PTEPractice) window.PTEPractice.initListening();
+  });
 </script>
 </body>
 </html>

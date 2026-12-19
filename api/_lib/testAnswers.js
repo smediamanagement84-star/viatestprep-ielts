@@ -3920,36 +3920,36 @@ const TEST_ANSWERS = {
  "u1": {
   "reading": {
    "1": {
-    "answer": "iii",
+    "answer": "iv",
     "explanation": "Paragraph A introduces the core problem it addresses: \"the sun does not always shine and the wind does not always blow, yet demand for power rarely lets up.\""
    },
    "2": {
-    "answer": "iv",
+    "answer": "v",
     "explanation": "Paragraph B explains how the technology works: \"surplus power is used to hoist an extremely heavy weight upward.\""
    },
    "3": {
-    "answer": "i",
+    "answer": "iii",
     "explanation": "Paragraph C describes reusing mine shafts: \"Because the shafts already exist, the cost of construction is dramatically lower than building a new tower from scratch.\""
    },
    "4": {
-    "answer": "v",
+    "answer": "i",
     "explanation": "Paragraph D lists benefits: longer working life, no fire risk, and a fast response time, all practical advantages of storing energy mechanically rather than chemically."
    },
    "5": {
-    "answer": "vi",
+    "answer": "vii",
     "explanation": "Paragraph E discusses limits: \"gravity storage remains largely at the pilot stage, with only a handful of demonstration projects operating worldwide rather than widespread commercial rollout.\""
    },
    "6": {
-    "answer": "ii",
+    "answer": "ix",
     "explanation": "Paragraph F states the idea itself is old: \"Long before electricity grids existed, some nineteenth-century mine hoists and early industrial cranes already used raised weights to store mechanical energy.\""
    },
    "7": {
-    "answer": "vii",
+    "answer": "viii",
     "explanation": "Paragraph G describes a consensus view: \"Most experts do not see gravity batteries as a wholesale replacement for chemical storage, but rather as a complementary technology.\""
    },
    "8": {
-    "answer": "FALSE",
-    "explanation": "The passage states the mechanical components \"can be expected to last three to five decades with only routine maintenance, roughly double the working life of a typical lithium-ion installation.\""
+    "answer": "TRUE",
+    "explanation": "Paragraph D confirms this: \"No toxic or flammable chemicals are involved, removing the fire risk associated with large battery farms.\""
    },
    "9": {
     "answer": "FALSE",
@@ -3957,15 +3957,15 @@ const TEST_ANSWERS = {
    },
    "10": {
     "answer": "blades",
-    "explanation": "The passage states the weights are \"built from compressed waste material such as crushed rock or ground-up composite from retired wind turbine blades.\""
+    "explanation": "Paragraph C confirms this: \"built from compressed waste material such as crushed rock or ground-up composite from retired wind turbine blades, inside these shafts\"."
    },
    "11": {
     "answer": "seconds",
-    "explanation": "The passage states the system \"can begin releasing power within a few seconds of being called upon.\""
+    "explanation": "Paragraph D confirms this: \"and the system can begin releasing power within a few seconds of being called upon, making it well suited to smoothing out sudden fluctuations in electricity demand.\""
    },
    "12": {
     "answer": "B",
-    "explanation": "The passage states: \"Gravity batteries store far less energy for their size and weight than chemical batteries do, so a very large mass or a very tall structure is needed to store even a modest amount of electricity.\""
+    "explanation": "Paragraph E confirms this: \"Gravity batteries store far less energy for their size and weight than chemical batteries do, so a very large mass or a very tall structure is needed to store even a modest amount of electricity.\""
    },
    "13": {
     "answer": "F",
@@ -3973,111 +3973,111 @@ const TEST_ANSWERS = {
    },
    "14": {
     "answer": "TRUE",
-    "explanation": "The passage states: \"For much of the twentieth century, this was indeed how ecologists understood forest ecosystems\" (referring to trees fending for themselves)."
+    "explanation": "The text confirms this: \"Walk through a mature forest and it is easy to assume that each tree is fending for itself... For much of the twentieth century, this was indeed how ecologists understood forest ecosystems.\""
    },
    "15": {
     "answer": "FALSE",
-    "explanation": "The passage states the relationship is an exchange: \"in exchange for a steady supply of sugars produced by the tree through photosynthesis, the fungus extends the root system's effective surface area many times over.\""
+    "explanation": "The text confirms this: \"in exchange for a steady supply of sugars produced by the tree through photosynthesis, the fungus extends the root system's effective surface area many times over. This dramatically improves the tree's ability to draw up scarce nutrients from the soil.\""
    },
    "16": {
     "answer": "TRUE",
-    "explanation": "The passage states: \"Hyphae frequently spread outward and connect to the roots of several neighbouring trees, sometimes of entirely different species.\""
+    "explanation": "The text confirms this: \"Hyphae frequently spread outward and connect to the roots of several neighbouring trees, sometimes of entirely different species.\""
    },
    "17": {
-    "answer": "hub",
-    "explanation": "The passage states these elder trees earn \"the informal nickname of 'hub' or 'mother' trees.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — Although the passage compares seasonal flows between Douglas fir and paper birch, it gives no comparison of total annual carbon transferred by evergreen conifers versus deciduous trees generally."
    },
    "18": {
-    "answer": "isotope",
-    "explanation": "The passage states: \"feeding a mature tree carbon dioxide labelled with a traceable isotope.\""
+    "answer": "FALSE",
+    "explanation": "The text confirms this: \"Even so, few dispute that the underground fungal connections themselves are real and widespread; the debate concerns not their existence, but exactly how much influence they exert.\""
    },
    "19": {
-    "answer": "seedling",
-    "explanation": "The passage states the carbon can \"turn up inside the tissues of a completely separate, shaded seedling connected only through the fungal web between them.\""
+    "answer": "hub",
+    "explanation": "The text confirms this: \"earning these elder trees the informal nickname of 'hub' or 'mother' trees.\""
    },
    "20": {
-    "answer": "chemicals",
-    "explanation": "The passage states: \"When a tree is attacked by insects, it often produces defensive chemical compounds as a response.\""
+    "answer": "isotope",
+    "explanation": "The text confirms this: \"By feeding a mature tree carbon dioxide labelled with a traceable isotope and later scanning the surrounding forest floor\"."
    },
    "21": {
-    "answer": "A",
-    "explanation": "The passage states Douglas fir seedlings \"have been shown to receive a measurable share of their carbon from the birch during the summer months.\""
+    "answer": "seedling",
+    "explanation": "The text confirms this: \"turn up inside the tissues of a completely separate, shaded seedling connected only through the fungal web between them.\""
    },
    "22": {
-    "answer": "B",
-    "explanation": "The passage states they \"reverse the flow in autumn once the birch has shed its leaves and the evergreen fir becomes the main photosynthesising partner in the pair.\""
+    "answer": "network",
+    "explanation": "The text confirms this: \"leaving a proportion of large, well-connected trees standing during a harvest, in the hope of preserving at least part of the network for the benefit of the next generation of the forest.\""
    },
    "23": {
     "answer": "B",
-    "explanation": "The passage states: \"most experiments demonstrating carbon or chemical transfer have so far been conducted on a relatively small scale, often involving only a handful of trees.\""
+    "explanation": "The passage notes that Douglas fir receives carbon from older paper birch trees in summer, \"then reverse the flow in autumn once the birch has shed its leaves\"."
    },
    "24": {
-    "answer": "NO",
-    "explanation": "The passage states: \"few dispute that the underground fungal connections themselves are real and widespread; the debate concerns not their existence, but exactly how much influence they exert.\""
+    "answer": "A",
+    "explanation": "The passage states that \"young Douglas fir seedlings growing in deep shade beneath older paper birch trees have been shown to receive a measurable share of their carbon from the birch during the summer months, then reverse the flow in autumn\"."
    },
    "25": {
-    "answer": "TRUE",
-    "explanation": "The passage states the fungus improves the tree's \"ability to draw up scarce nutrients from the soil, particularly phosphorus and nitrogen.\""
+    "answer": "B",
+    "explanation": "The passage states that \"neighbouring trees connected to the same fungal network can begin producing similar defensive chemicals of their own within hours of an attack starting elsewhere in the network, even before any insects have reached them directly.\""
    },
    "26": {
-    "answer": "network",
-    "explanation": "The passage states this is done \"in the hope of preserving at least part of the network for the benefit of the next generation of the forest.\""
+    "answer": "C",
+    "explanation": "The text confirms this: \"Some researchers caution that most experiments demonstrating carbon or chemical transfer have so far been conducted on a relatively small scale, often involving only a handful of trees within an experimental plot\"."
    },
    "27": {
     "answer": "NO",
-    "explanation": "The passage states congestion costs \"tens of billions of dollars every year in lost productivity, wasted fuel, and delayed deliveries.\""
+    "explanation": "The text confirms this: \"Traffic congestion is estimated to cost major economies tens of billions of dollars every year in lost productivity, wasted fuel, and delayed deliveries\"."
    },
    "28": {
     "answer": "YES",
-    "explanation": "The passage states \"traffic volumes within charging zones have typically fallen by between ten and thirty percent within the first few years of implementation.\""
+    "explanation": "The text confirms this: \"framing the policy not merely as a deterrent but as a funding mechanism for better alternatives to private car use.\""
    },
    "29": {
     "answer": "NO",
-    "explanation": "The passage states cities \"report using a substantial share of the income to fund improvements to bus services, cycling infrastructure, or public transport subsidies.\""
+    "explanation": "The text confirms this: \"Several cities that operate charging schemes report using a substantial share of the income to fund improvements to bus services, cycling infrastructure, or public transport subsidies\"."
    },
    "30": {
-    "answer": "trades",
-    "explanation": "The passage states: \"without careful design, such as discounts for lower-income residents or exemptions for essential trades.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — The passage notes that camera systems raise questions about \"how long it is retained by city authorities\", without specifying a thirty-day limit."
    },
    "31": {
-    "answer": "boundary",
-    "explanation": "The passage states: \"traffic can simply relocate to the roads just outside the charging boundary.\""
+    "answer": "YES",
+    "explanation": "The text confirms this: \"Much of the ongoing debate, however, centres not on whether congestion pricing can reduce traffic, a point on which there is now reasonably strong evidence\"."
    },
    "32": {
-    "answer": "B",
-    "explanation": "The passage states: \"traffic can simply relocate to the roads just outside the charging boundary, increasing congestion in neighbouring districts.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — London, Stockholm, and Singapore are named as cities using congestion pricing, but their drivers' adaptation speeds are never compared."
    },
    "33": {
-    "answer": "B",
-    "explanation": "The passage states: \"improvements in local air quality within charging zones have sometimes been smaller than initially predicted.\""
+    "answer": "barriers",
+    "explanation": "The text confirms this: \"This approach removes the need for toll booths or barriers, which would themselves contribute to congestion at the boundary of the zone\"."
    },
    "34": {
-    "answer": "NO",
-    "explanation": "The passage states these vehicles \"are frequently exempted from the charge or discounted.\""
+    "answer": "trades",
+    "explanation": "The text confirms this: \"such as discounts for lower-income residents or exemptions for essential trades, congestion pricing risks becoming a policy that inconveniences the wealthy while genuinely excluding the less well-off\"."
    },
    "35": {
-    "answer": "NO",
-    "explanation": "The passage states researchers \"caution against treating any single city's results as directly applicable elsewhere.\""
+    "answer": "loopholes",
+    "explanation": "The text confirms this: \"and critics see as riddled with loopholes that undermine the policy's original purpose.\""
    },
    "36": {
     "answer": "public transport",
-    "explanation": "The passage states effectiveness depends on \"factors such as the quality of existing public transport and the geography of a city's road network.\""
+    "explanation": "The text confirms this: \"since factors such as the quality of existing public transport and the geography of a city's road network appear to strongly influence how effective congestion pricing turns out to be\"."
    },
    "37": {
     "answer": "B",
-    "explanation": "The passage states debate centres on \"whether it can be designed in a way that shares its costs and benefits fairly across an entire urban population.\""
+    "explanation": "The text confirms this: \"some studies have found that traffic can simply relocate to the roads just outside the charging boundary, increasing congestion in neighbouring districts\"."
    },
    "38": {
-    "answer": "NO",
-    "explanation": "The passage states \"interest in congestion pricing continues to grow, and several other major cities are now studying whether to introduce similar schemes.\""
+    "answer": "B",
+    "explanation": "The text confirms this: \"partly because delivery vehicles and buses, which are frequently exempted from the charge or discounted, continue to contribute significant emissions.\""
    },
    "39": {
-    "answer": "busy",
-    "explanation": "The passage states cities charge vehicles \"entering designated central zones during busy periods.\""
+    "answer": "B",
+    "explanation": "The text confirms this: \"a fixed daily charge represents a far smaller proportion of income for a wealthy commuter than for a low-paid worker who has no realistic alternative but to drive\"."
    },
    "40": {
-    "answer": "YES",
-    "explanation": "The passage states this is \"a point on which there is now reasonably strong evidence.\""
+    "answer": "C",
+    "explanation": "The text confirms this: \"centres not on whether congestion pricing can reduce traffic... but on whether it can be designed in a way that shares its costs and benefits fairly across an entire urban population.\""
    }
   },
   "listening": {
@@ -4246,31 +4246,31 @@ const TEST_ANSWERS = {
  "u2": {
   "reading": {
    "1": {
-    "answer": "ii",
+    "answer": "vii",
     "explanation": "Paragraph A introduces the core problem: a forager must somehow tell thousands of nest-mates \"precisely where to find\" a food source despite bees having \"no shared vocabulary of words.\""
    },
    "2": {
-    "answer": "vii",
+    "answer": "viii",
     "explanation": "Paragraph B describes how \"the Austrian zoologist Karl von Frisch\" first decoded the dance after years of observation."
    },
    "3": {
-    "answer": "iii",
+    "answer": "ii",
     "explanation": "Paragraph C explains that the waggle run \"encodes two separate pieces of information at once\": distance and direction."
    },
    "4": {
-    "answer": "iv",
+    "answer": "vi",
     "explanation": "Paragraph D describes scent and sound cues that \"help newcomers recognise the correct flower species\" and interpret the dance in darkness."
    },
    "5": {
-    "answer": "v",
+    "answer": "ix",
     "explanation": "Paragraph E introduces Adrian Wenner's rival theory that \"recruits were guided to food sources by scent alone.\""
    },
    "6": {
-    "answer": "i",
+    "answer": "iii",
     "explanation": "Paragraph F describes the robot-bee experiment that finally settled the debate: a device \"incapable of producing any scent cues of its own.\""
    },
    "7": {
-    "answer": "vi",
+    "answer": "iv",
     "explanation": "Paragraph G concludes that the dance is \"one of the most sophisticated forms of symbolic communication known outside humans.\""
    },
    "8": {
@@ -4287,7 +4287,7 @@ const TEST_ANSWERS = {
    },
    "11": {
     "answer": "scent",
-    "explanation": "The passage states Wenner argued recruits \"were guided to food sources by scent alone.\""
+    "explanation": "Paragraph E confirms this: \"The best-known alternative was proposed by the American biologist Adrian Wenner, who argued that recruits were guided to food sources by scent alone\"."
    },
    "12": {
     "answer": "B",
@@ -4306,8 +4306,8 @@ const TEST_ANSWERS = {
     "explanation": "The passage states the lights are \"tuned to the specific wavelengths plants use most efficiently for photosynthesis.\""
    },
    "16": {
-    "answer": "FALSE",
-    "explanation": "The passage states: \"Water use per kilogram of produce is typically far lower than in conventional agriculture, since the closed-loop irrigation systems recycle most of what is not absorbed by the plants.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — Although the passage mentions regions where renewable electricity is cheap and falling renewable costs, it does not state that all vertical farms run solely on wind or solar power."
    },
    "17": {
     "answer": "FALSE",
@@ -4318,16 +4318,16 @@ const TEST_ANSWERS = {
     "explanation": "The passage states Singapore has been \"offering grants and rooftop space to operators willing to establish facilities within the city limits.\""
    },
    "19": {
-    "answer": "A",
-    "explanation": "The passage states hydroponic roots are \"suspended in a thin film of circulating nutrient solution.\""
+    "answer": "B",
+    "explanation": "The text confirms this: \"or misted periodically with a nutrient spray, a method known as aeroponics.\""
    },
    "20": {
-    "answer": "B",
-    "explanation": "The passage states aeroponic roots are \"misted periodically with a nutrient spray,\" rather than suspended in circulating liquid."
+    "answer": "A",
+    "explanation": "The text confirms this: \"where roots are either suspended in a thin film of circulating nutrient solution, a method known as hydroponics\"."
    },
    "21": {
     "answer": "herbicides",
-    "explanation": "The passage states this \"largely eliminates the need for herbicides.\""
+    "explanation": "The text confirms this: \"and the complete absence of soil largely eliminates the need for herbicides.\""
    },
    "22": {
     "answer": "ninety",
@@ -4339,7 +4339,7 @@ const TEST_ANSWERS = {
    },
    "24": {
     "answer": "C",
-    "explanation": "The passage states the cost of powering grow lights \"can make vertical-farm produce several times more expensive than the same crop grown conventionally.\""
+    "explanation": "The text confirms this: \"the electricity needed to power banks of grow lights for twelve or more hours a day is not, and in many regions this cost alone can make vertical-farm produce several times more expensive than the same crop grown conventionally.\""
    },
    "25": {
     "answer": "B",
@@ -4362,8 +4362,8 @@ const TEST_ANSWERS = {
     "explanation": "The passage states: \"self-reported wellbeing, measured through surveys on stress, confidence and general life satisfaction, improved substantially more among recipients than among the control group.\" Participants also \"described feeling less anxious.\""
    },
    "30": {
-    "answer": "FALSE",
-    "explanation": "The passage states some Kenyan recipients were \"guaranteed payments for twelve years,\" far longer than the two-year Finnish trial."
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"with some receiving payments for two years and others guaranteed payments for twelve years, allowing researchers an unusually long window to study long-term effects.\""
    },
    "31": {
     "answer": "FALSE",
@@ -4378,63 +4378,63 @@ const TEST_ANSWERS = {
     "explanation": "The passage states: \"Evidence on this point remains thin, since none of the trials conducted so far has been large enough, or long enough, to produce economy-wide price effects that could be reliably measured.\""
    },
    "34": {
-    "answer": "A",
-    "explanation": "The passage states: \"recipients kept receiving the payment even if they found work,\" describing the Finland trial."
+    "answer": "B",
+    "explanation": "The text confirms this: \"a separate and larger trial in Kenya... with some receiving payments for two years and others guaranteed payments for twelve years... recipients used the money overwhelmingly for practical purposes, including starting small businesses, repairing homes, and paying for children's school fees\"."
    },
    "35": {
-    "answer": "B",
-    "explanation": "The passage states recipients in this trial \"used the money overwhelmingly for practical purposes, including starting small businesses, repairing homes, and paying for children's school fees,\" describing the Kenya trial."
+    "answer": "A",
+    "explanation": "The text confirms this: \"in Finland between 2017 and 2018, when the government selected two thousand unemployed citizens at random... recipients kept receiving the payment even if they found work\"."
    },
    "36": {
     "answer": "bureaucracy",
-    "explanation": "The passage states costs could be offset by \"reduced spending on the administrative bureaucracy needed to run means-tested benefit systems.\""
+    "explanation": "The text confirms this: \"Supporters counter that a portion of this cost would be offset by reduced spending on the administrative bureaucracy needed to run means-tested benefit systems\"."
    },
    "37": {
     "answer": "housing",
-    "explanation": "The passage states prices could rise \"particularly housing in areas with fixed supply.\""
+    "explanation": "The text confirms this: \"some economists warn that the prices of essential goods, particularly housing in areas with fixed supply, could rise to absorb at least part of the benefit\"."
    },
    "38": {
     "answer": "B",
-    "explanation": "The passage states researchers were \"comparing their outcomes against a similarly sized control group who remained on standard unemployment benefits.\""
+    "explanation": "The text confirms this: \"comparing their outcomes against a similarly sized control group who remained on standard unemployment benefits.\""
    },
    "39": {
     "answer": "C",
-    "explanation": "The passage states \"recipients know from the outset that the payments will eventually end. This knowledge, critics argue, may itself change how people behave.\""
+    "explanation": "The text confirms this: \"recipients know from the outset that the payments will eventually end. This knowledge, critics argue, may itself change how people behave\"."
    },
    "40": {
     "answer": "B",
-    "explanation": "The passage states: \"Perhaps the most significant shift the trials have produced is not in the debate over cost or work incentives, but in the kind of evidence now available to policymakers.\""
+    "explanation": "The text confirms this: \"Where the discussion was once dominated by economic modelling and ideological assumption, a growing body of data... now allows more specific questions to be asked\"."
    }
   }
  },
  "u3": {
   "reading": {
    "1": {
-    "answer": "iv",
+    "answer": "v",
     "explanation": "Paragraph A frames the octopus as a creature that is \"forcing biologists to reconsider what intelligence actually requires.\""
    },
    "2": {
-    "answer": "v",
+    "answer": "vii",
     "explanation": "Paragraph B explains that \"two-thirds of its five hundred million neurons are not located in the central brain at all, but distributed along the length of its eight arms.\""
    },
    "3": {
-    "answer": "vi",
+    "answer": "i",
     "explanation": "Paragraph C describes how \"A severed octopus arm, disconnected from the central brain entirely, will still recoil from a painful stimulus.\""
    },
    "4": {
-    "answer": "ii",
+    "answer": "vi",
     "explanation": "Paragraph D suggests \"an octopus may be able to detect changes in ambient light directly through its skin, quite apart from the visual information gathered by its actual eyes.\""
    },
    "5": {
-    "answer": "i",
+    "answer": "ii",
     "explanation": "Paragraph E lists behaviours such as \"unscrewing the lids of jars to reach food sealed inside\" as evidence of genuine problem-solving."
    },
    "6": {
-    "answer": "iii",
+    "answer": "ix",
     "explanation": "Paragraph F notes that \"young octopuses never encounter a parent from whom they might learn survival skills.\""
    },
    "7": {
-    "answer": "vii",
+    "answer": "iv",
     "explanation": "Paragraph G concludes the octopus \"appears to have arrived at cognitive sophistication by an entirely different evolutionary route.\""
    },
    "8": {
@@ -4451,7 +4451,7 @@ const TEST_ANSWERS = {
    },
    "11": {
     "answer": "second",
-    "explanation": "The passage states this happens \"within a fraction of a second.\""
+    "explanation": "Paragraph D confirms this: \"Specialised pigment cells called chromatophores allow the animal to change colour and pattern within a fraction of a second\"."
    },
    "12": {
     "answer": "B",
@@ -4470,24 +4470,24 @@ const TEST_ANSWERS = {
     "explanation": "The passage states prices are \"often lower in real terms than equivalent garments cost several decades ago.\""
    },
    "16": {
-    "answer": "FALSE",
-    "explanation": "The passage states the Rana Plaza collapse occurred \"in Bangladesh in 2013.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"The collapse of the Rana Plaza garment factory building in Bangladesh in 2013, which killed over eleven hundred workers\"."
    },
    "17": {
-    "answer": "FALSE",
-    "explanation": "The passage states \"critics argue that enforcement has remained inconsistent across the industry as a whole.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — The passage states the disaster prompted some retailers to sign safety agreements and mentions garment workers in Bangladesh, Cambodia, and Vietnam, without saying companies moved factories out of Bangladesh."
    },
    "18": {
     "answer": "FALSE",
     "explanation": "The passage states \"the vast majority of discarded clothing ending up in landfill or incinerated rather than recycled.\""
    },
    "19": {
-    "answer": "A",
-    "explanation": "The passage states low prices are achieved \"primarily through minimising labour costs in the countries where the clothes are actually manufactured.\""
+    "answer": "D",
+    "explanation": "The text confirms this: \"Prices are kept extremely low, often lower in real terms than equivalent garments cost several decades ago, a feat achieved partly through automation and bulk purchasing, but primarily through minimising labour costs in the countries where the clothes are actually manufactured.\""
    },
    "20": {
-    "answer": "B",
-    "explanation": "The passage states \"the vast majority of discarded clothing ending up in landfill or incinerated rather than recycled.\""
+    "answer": "F",
+    "explanation": "The text confirms this: \"with the vast majority of discarded clothing ending up in landfill or incinerated rather than recycled, since separating blended synthetic fabrics for genuine recycling remains technically difficult and expensive.\""
    },
    "21": {
     "answer": "greenwashing",
@@ -4495,11 +4495,11 @@ const TEST_ANSWERS = {
    },
    "22": {
     "answer": "convenient",
-    "explanation": "The passage states apps \"have made buying and reselling used clothing far more convenient.\""
+    "explanation": "The text confirms this: \"Second-hand clothing marketplaces, once associated mainly with charity shops, have grown rapidly as smartphone apps have made buying and reselling used clothing far more convenient\"."
    },
    "23": {
     "answer": "slow",
-    "explanation": "The passage refers to shoppers seeking out \"slow fashion\" brands."
+    "explanation": "The text confirms this: \"a small but growing segment of shoppers now actively seeks out 'slow fashion' brands that emphasise durability and ethical manufacturing over rock-bottom prices.\""
    },
    "24": {
     "answer": "B",
@@ -4511,7 +4511,7 @@ const TEST_ANSWERS = {
    },
    "26": {
     "answer": "D",
-    "explanation": "The passage states whether the shift is genuine or confined to a minority \"is, at present, difficult to determine with confidence.\""
+    "explanation": "The text confirms this: \"Whether this shift represents a genuine change in mainstream purchasing habits or remains confined to a relatively affluent, environmentally conscious minority is, at present, difficult to determine with confidence\"."
    },
    "27": {
     "answer": "TRUE",
@@ -4543,19 +4543,19 @@ const TEST_ANSWERS = {
    },
    "34": {
     "answer": "twenty",
-    "explanation": "The passage states naps \"sometimes as brief as twenty minutes\" show measurable improvements."
+    "explanation": "The text confirms this: \"Strategically timed short naps, sometimes as brief as twenty minutes, have been shown to produce measurable, if temporary, improvements in alertness and reaction time\"."
    },
    "35": {
     "answer": "controls",
-    "explanation": "The passage states this is permitted \"provided at least one pilot remains awake and at the controls at all times.\""
+    "explanation": "The text confirms this: \"several airlines now permit pilots to take supervised 'controlled rest' naps in the cockpit during long-haul flights, provided at least one pilot remains awake and at the controls at all times.\""
    },
    "36": {
     "answer": "B",
-    "explanation": "The passage states aviation regulators calculate rest periods \"according to the time of day a flight departs,\" describing pilots."
+    "explanation": "The text confirms this: \"prompting international aviation regulators to introduce strict limits on the number of consecutive hours a pilot may remain on duty, alongside mandatory rest periods calculated according to the time of day a flight departs\"."
    },
    "37": {
-    "answer": "A",
-    "explanation": "The passage states \"several countries have introduced binding limits on hospital shift lengths for junior doctors, typically capping continuous duty at somewhere between sixteen and twenty-four hours.\""
+    "answer": "C",
+    "explanation": "The text confirms this: \"some senior physicians argue that shorter shifts increase the number of handovers between doctors, during which critical patient information can be lost or miscommunicated\"."
    },
    "38": {
     "answer": "B",
@@ -4574,31 +4574,31 @@ const TEST_ANSWERS = {
  "u4": {
   "reading": {
    "1": {
-    "answer": "vi",
+    "answer": "v",
     "explanation": "Paragraph A notes mounds are \"taller, proportionally, than any structure humans have ever constructed.\""
    },
    "2": {
-    "answer": "ii",
+    "answer": "vi",
     "explanation": "Paragraph B notes abandoned mounds \"have been found still standing decades later, their walls having weathered seasonal rains far better than many buildings.\""
    },
    "3": {
-    "answer": "iii",
+    "answer": "i",
     "explanation": "Paragraph C describes a system that drives \"a continuous, passive flow of air, without the termites expending any energy of their own to power it.\""
    },
    "4": {
-    "answer": "i",
+    "answer": "iii",
     "explanation": "Paragraph D describes fungus cultivation as \"a form of agriculture that predates human farming by tens of millions of years.\""
    },
    "5": {
-    "answer": "iv",
+    "answer": "viii",
     "explanation": "Paragraph E explains structures emerge \"without any termite ever perceiving the mound's overall design.\""
    },
    "6": {
-    "answer": "v",
+    "answer": "ii",
     "explanation": "Paragraph F describes how the Eastgate Centre \"was explicitly designed by drawing on principles observed in termite mound ventilation.\""
    },
    "7": {
-    "answer": "vii",
+    "answer": "ix",
     "explanation": "Paragraph G concludes with lessons for \"biologists interested in the origins of complex collective behaviour.\""
    },
    "8": {
@@ -4634,8 +4634,8 @@ const TEST_ANSWERS = {
     "explanation": "The passage states school systems \"actively discouraged or outright banned the use of minority languages in classrooms for much of the twentieth century.\""
    },
    "16": {
-    "answer": "FALSE",
-    "explanation": "The passage states languages \"with speaker populations in the hundreds of thousands have nonetheless gone into steep decline within a generation or two.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"other languages with speaker populations in the hundreds of thousands have nonetheless gone into steep decline within a generation or two once a dominant national language became firmly entrenched\"."
    },
    "17": {
     "answer": "NOT GIVEN",
@@ -4646,16 +4646,16 @@ const TEST_ANSWERS = {
     "explanation": "The passage states linguists \"caution that Hebrew's revival benefited from unusually favourable circumstances, including a strong shared cultural motivation and coordinated state support, that are not easily replicated for every endangered language.\""
    },
    "19": {
-    "answer": "A",
-    "explanation": "The passage states \"by some counts nearly half\" of languages are likely to fall out of use."
+    "answer": "C",
+    "explanation": "The text confirms this: \"linguists estimate that a substantial proportion, by some counts nearly half, are likely to fall out of use before the end of this century.\""
    },
    "20": {
-    "answer": "B",
-    "explanation": "The passage states such opportunities \"diminish sharply\" after urbanisation."
+    "answer": "E",
+    "explanation": "The text confirms this: \"into cities where a dominant national language predominates in schools, workplaces, and media, opportunities to use a smaller language in daily life diminish sharply\"."
    },
    "21": {
     "answer": "immersion",
-    "explanation": "The passage refers to \"immersion schools specifically intended to raise a new generation of fluent child speakers.\""
+    "explanation": "The text confirms this: \"Some indigenous communities have established immersion schools specifically intended to raise a new generation of fluent child speakers\"."
    },
    "22": {
     "answer": "recordings",
@@ -4663,7 +4663,7 @@ const TEST_ANSWERS = {
    },
    "23": {
     "answer": "century",
-    "explanation": "The passage states this revival happened \"over the course of roughly a century.\""
+    "explanation": "The text confirms this: \"having been restored from a language used mainly for religious and scholarly purposes into the everyday first language of millions of speakers over the course of roughly a century\"."
    },
    "24": {
     "answer": "A",
@@ -4671,7 +4671,7 @@ const TEST_ANSWERS = {
    },
    "25": {
     "answer": "B",
-    "explanation": "The passage states: \"Population size alone, in other words, is a poor predictor of a language's long-term survival prospects.\""
+    "explanation": "The text confirms this: \"Population size alone, in other words, is a poor predictor of a language's long-term survival prospects.\""
    },
    "26": {
     "answer": "C",
@@ -4679,90 +4679,90 @@ const TEST_ANSWERS = {
    },
    "27": {
     "answer": "FALSE",
-    "explanation": "The passage states the placebo effect \"is not simply a matter of patients imagining relief that is not really there.\""
+    "explanation": "The text confirms this: \"The placebo effect is not simply a matter of patients imagining relief that is not really there or exaggerating their symptoms out of politeness toward researchers.\""
    },
    "28": {
     "answer": "TRUE",
-    "explanation": "The passage states imaging documented \"the release of the body's own natural pain-relieving chemicals in patients given a placebo for pain relief.\""
+    "explanation": "The text confirms this: \"Brain imaging studies have documented measurable physiological changes in placebo responders, including the release of the body's own natural pain-relieving chemicals\"."
    },
    "29": {
-    "answer": "A",
-    "explanation": "The passage states \"a placebo injection typically produces a stronger response than a placebo pill,\" meaning the pill produces the weaker response."
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"a more expensive-looking placebo pill has, in several studies, produced a stronger response than an identical but cheaper-looking one, suggesting that a patient's expectations about a treatment's likely effectiveness, shaped partly by superficial cues, play a meaningful role\"."
    },
    "30": {
-    "answer": "B",
-    "explanation": "The passage states \"a placebo injection typically produces a stronger response than a placebo pill.\""
+    "answer": "FALSE",
+    "explanation": "The text confirms this: \"depression among them, where placebo response rates in clinical trials have been unusually high in recent decades.\""
    },
    "31": {
-    "answer": "FALSE",
-    "explanation": "The passage states participants informed the pills contained no active medication \"nonetheless reported meaningfully greater symptom relief than a comparable group given no treatment at all.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — Although the passage states that prescribing an inactive treatment raises significant ethical questions about consent and honesty, it does not report what most clinicians believe about whether it is ethically straightforward."
    },
    "32": {
-    "answer": "FALSE",
-    "explanation": "The passage states \"placebo response rates in clinical trials have been unusually high in recent decades\" for conditions including depression."
+    "answer": "C",
+    "explanation": "The text confirms this: \"open-label placebo effect. In several trials involving conditions such as chronic lower back pain and irritable bowel syndrome, participants who were informed clearly and repeatedly that the pills they were taking contained no active medication nonetheless reported meaningfully greater symptom relief\"."
    },
    "33": {
-    "answer": "NOT GIVEN",
-    "explanation": "The passage states some clinicians see a possible role for placebos and notes ethical questions remain, but does not state whether all clinicians agree on acceptability."
+    "answer": "B",
+    "explanation": "The text confirms this: \"a placebo injection typically produces a stronger response than a placebo pill\"."
    },
    "34": {
     "answer": "indifferent",
-    "explanation": "The passage states this is true compared with \"a rushed or indifferent one.\""
+    "explanation": "The text confirms this: \"produce a stronger placebo response than a rushed or indifferent one\"."
    },
    "35": {
     "answer": "effect",
-    "explanation": "The passage names this the \"open-label placebo effect.\""
+    "explanation": "The text confirms this: \"a phenomenon researchers have termed the 'open-label placebo effect.'\""
    },
    "36": {
     "answer": "syndrome",
-    "explanation": "The passage mentions \"conditions such as chronic lower back pain and irritable bowel syndrome.\""
+    "explanation": "The text confirms this: \"trials involving conditions such as chronic lower back pain and irritable bowel syndrome\"."
    },
    "37": {
     "answer": "ritual",
-    "explanation": "The passage refers to \"what expectation and ritual alone might achieve.\""
+    "explanation": "The text confirms this: \"make it substantially harder to demonstrate that an experimental drug's effects exceed what expectation and ritual alone might achieve\"."
    },
    "38": {
     "answer": "B",
-    "explanation": "The passage states this suggests \"the ritual of treatment itself, rather than any active deception about its contents, may account for at least part of the effect.\""
+    "explanation": "The text confirms this: \"suggesting that the ritual of treatment itself, rather than any active deception about its contents, may account for at least part of the effect.\""
    },
    "39": {
     "answer": "A",
-    "explanation": "The passage states a new drug \"must demonstrate a benefit meaningfully greater than what a placebo alone would produce,\" which a strong placebo response makes harder."
+    "explanation": "The text confirms this: \"can make it substantially harder to demonstrate that an experimental drug's effects exceed what expectation and ritual alone might achieve\"."
    },
    "40": {
     "answer": "C",
-    "explanation": "The passage concludes modern medicine \"still has much to learn about precisely how belief and expectation translate into the biological processes that determine whether a patient actually gets better.\""
+    "explanation": "The text confirms this: \"modern medicine, for all its sophistication, still has much to learn about precisely how belief and expectation translate into the biological processes that determine whether a patient actually gets better.\""
    }
   }
  },
  "u5": {
   "reading": {
    "1": {
-    "answer": "vi",
+    "answer": "iii",
     "explanation": "Paragraph A notes humanity has \"more detailed, higher-resolution maps of the surface of the Moon and Mars than it does of the floor of its own oceans.\""
    },
    "2": {
-    "answer": "v",
+    "answer": "vii",
     "explanation": "Paragraph B lists reasons mapping matters, including that \"climate scientists use seafloor topography to model ocean currents.\""
    },
    "3": {
-    "answer": "ii",
+    "answer": "vi",
     "explanation": "Paragraph C explains multibeam sonar but notes \"mapping the world's oceans using ships alone would take many centuries at the current pace.\""
    },
    "4": {
-    "answer": "iii",
+    "answer": "viii",
     "explanation": "Paragraph D describes an initiative \"bringing together data from research vessels, naval surveys, commercial shipping companies, and even citizen-contributed sonar readings from smaller vessels.\""
    },
    "5": {
-    "answer": "iv",
+    "answer": "i",
     "explanation": "Paragraph E describes how \"the crushing pressure at extreme depths, exceeding a thousand times atmospheric pressure in the deepest trenches, demands specialised, expensive equipment.\""
    },
    "6": {
-    "answer": "i",
+    "answer": "iv",
     "explanation": "Paragraph F states newly surveyed regions \"have revealed previously unknown underwater mountains, some rising higher from the seafloor than any mountain on land measured from its base.\""
    },
    "7": {
-    "answer": "vii",
+    "answer": "v",
     "explanation": "Paragraph G notes \"demand grows for deep-sea mineral resources and international bodies debate how to regulate potential seabed mining.\""
    },
    "8": {
@@ -4770,8 +4770,8 @@ const TEST_ANSWERS = {
     "explanation": "The passage states mapping the oceans using ships alone \"would take many centuries at the current pace of survey work.\""
    },
    "9": {
-    "answer": "FALSE",
-    "explanation": "The passage states it brings together data \"from research vessels, naval surveys, commercial shipping companies, and even citizen-contributed sonar readings.\""
+    "answer": "TRUE",
+    "explanation": "Paragraph D confirms this: \"bringing together data from research vessels, naval surveys, commercial shipping companies, and even citizen-contributed sonar readings from smaller vessels, into a single shared database\"."
    },
    "10": {
     "answer": "bounce back",
@@ -4783,7 +4783,7 @@ const TEST_ANSWERS = {
    },
    "12": {
     "answer": "B",
-    "explanation": "The passage states this involved \"persuading governments and private companies holding decades of previously unshared survey data to contribute it to the shared public dataset.\""
+    "explanation": "Paragraph D confirms this: \"persuading governments and private companies holding decades of previously unshared survey data to contribute it to the shared public dataset.\""
    },
    "13": {
     "answer": "E",
@@ -4798,8 +4798,8 @@ const TEST_ANSWERS = {
     "explanation": "The passage states nostalgic reflection \"tends to focus disproportionately on positive, emotionally significant experiences, often involving close relationships, meaningful achievements, or formative life transitions, while unpleasant details of the same period tend to fade into the background or be omitted from the recollection entirely.\""
    },
    "16": {
-    "answer": "FALSE",
-    "explanation": "The passage states participants \"reported increased feelings of social connectedness, greater self-esteem, and a stronger sense of meaning in life.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — The passage notes that long-term autobiographical memories remain more accessible in early-stage dementia, providing meaningful engagement, but says nothing about regaining lost short-term memories."
    },
    "17": {
     "answer": "FALSE",
@@ -4810,20 +4810,20 @@ const TEST_ANSWERS = {
     "explanation": "The passage states such interventions \"have shown particular promise among elderly patients with early-stage dementia.\""
    },
    "19": {
-    "answer": "A",
-    "explanation": "The passage states it was \"coined in the seventeenth century by a Swiss physician.\""
+    "answer": "C",
+    "explanation": "The text confirms this: \"The term itself was coined in the seventeenth century by a Swiss physician describing a debilitating homesickness observed in soldiers stationed far from home, and for centuries afterward nostalgia was treated primarily as a psychological affliction\"."
    },
    "20": {
-    "answer": "B",
-    "explanation": "The passage states these factors \"increase the frequency of spontaneous nostalgic reflection.\""
+    "answer": "E",
+    "explanation": "The text confirms this: \"Cold physical environments, feelings of social exclusion, and general life uncertainty have all been shown in experimental studies to increase the frequency of spontaneous nostalgic reflection\"."
    },
    "21": {
     "answer": "mechanism",
-    "explanation": "The passage suggests nostalgia may function \"as a kind of built-in psychological coping mechanism.\""
+    "explanation": "The text confirms this: \"suggesting the emotion may function as a kind of built-in psychological coping mechanism\"."
    },
    "22": {
     "answer": "accessible",
-    "explanation": "The passage states such memories \"often remain more accessible than more recent ones.\""
+    "explanation": "The text confirms this: \"for whom long-term autobiographical memories often remain more accessible than more recent ones\"."
    },
    "23": {
     "answer": "potential",
@@ -4835,98 +4835,98 @@ const TEST_ANSWERS = {
    },
    "25": {
     "answer": "B",
-    "explanation": "The passage states it works because it \"taps into the same feelings of connectedness and meaning documented in laboratory studies, rather than through mere visual novelty.\""
+    "explanation": "The text confirms this: \"nostalgic marketing works precisely because it taps into the same feelings of connectedness and meaning documented in laboratory studies\"."
    },
    "26": {
     "answer": "A",
     "explanation": "The passage states excessive reliance on nostalgia \"could in principle discourage genuine engagement with present circumstances in favour of comfortable retreat into memory.\""
    },
    "27": {
-    "answer": "FALSE",
-    "explanation": "The passage states automation \"appears to be hollowing out the middle of the job market in particular, while leaving both the top and bottom relatively intact.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"automation appears to be hollowing out the middle of the job market in particular, while leaving both the top and bottom relatively intact.\""
    },
    "28": {
-    "answer": "A",
-    "explanation": "The passage states highly educated professionals \"have generally seen their employment prospects and relative wages hold steady or improve.\""
+    "answer": "FALSE",
+    "explanation": "The text confirms this: \"a trend that began well before the recent surge of interest in artificial intelligence\"."
    },
    "29": {
-    "answer": "B",
-    "explanation": "The passage states such roles \"have also proven surprisingly resistant to automation, partly because these jobs require physical dexterity and adaptability to unpredictable environments.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — Both vocational retraining and wage subsidies are listed as proposed policy interventions, but their cost-effectiveness is never compared."
    },
    "30": {
-    "answer": "FALSE",
-    "explanation": "The passage states this decline \"began well before the recent surge of interest in artificial intelligence.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"with the local service economy contracting as unemployed factory workers reduce their own spending, creating a self-reinforcing cycle of local decline\"."
    },
    "31": {
     "answer": "FALSE",
-    "explanation": "The passage states displaced workers \"frequently struggle to move directly into the growing high-skill category.\""
+    "explanation": "The text confirms this: \"Few of these proposals have yet been tested at a national scale large enough to draw firm conclusions about their long-term effectiveness\"."
    },
    "32": {
-    "answer": "FALSE",
-    "explanation": "The passage states local decline can occur even in economies where \"broader national economic growth figures can mask entirely\" such local effects."
+    "answer": "C",
+    "explanation": "The text confirms this: \"Many traditional middle-skill occupations, including routine manufacturing and assembly line work, data entry, bookkeeping, and various clerical and administrative roles, involve tasks that are repetitive and follow predictable, well-defined rules... Employment in many of these occupations has declined steadily across most wealthy economies over the past three decades\"."
    },
    "33": {
-    "answer": "FALSE",
-    "explanation": "The passage states: \"Few of these proposals have yet been tested at a national scale large enough to draw firm conclusions.\""
+    "answer": "B",
+    "explanation": "The text confirms this: \"partly because such roles are often simply not profitable enough to justify the substantial upfront investment automation would require.\""
    },
    "34": {
     "answer": "polarisation",
-    "explanation": "The passage names this pattern \"job polarisation.\""
+    "explanation": "The text confirms this: \"This pattern, which economists term job polarisation, describes a labour market increasingly divided between two growing groups.\""
    },
    "35": {
-    "answer": "rules",
-    "explanation": "The passage states such tasks \"follow predictable, well-defined rules.\""
+    "answer": "inequality",
+    "explanation": "The text confirms this: \"contributing directly to widening income inequality even in economies where the overall unemployment rate remains comparatively low\"."
    },
    "36": {
-    "answer": "inequality",
-    "explanation": "The passage states this contributes \"directly to widening income inequality.\""
+    "answer": "outsourcing",
+    "explanation": "The text confirms this: \"experienced years of sustained economic decline following automation and outsourcing\"."
    },
    "37": {
-    "answer": "decline",
-    "explanation": "The passage describes \"a self-reinforcing cycle of local decline.\""
+    "answer": "subsidies",
+    "explanation": "The text confirms this: \"Proposed interventions range from expanded and more accessible vocational retraining programmes, to direct wage subsidies intended to support workers during the transition\"."
    },
    "38": {
     "answer": "A",
-    "explanation": "The passage states such jobs involve tasks that are \"repetitive and follow predictable, well-defined rules, precisely the characteristics that make a task straightforward to automate.\""
+    "explanation": "The text confirms this: \"involve tasks that are repetitive and follow predictable, well-defined rules, precisely the characteristics that make a task straightforward to automate\"."
    },
    "39": {
     "answer": "B",
-    "explanation": "The passage states moving to high-skill work \"typically requires additional years of costly formal education that many displaced workers, often already supporting families, cannot easily undertake mid-career.\""
+    "explanation": "The text confirms this: \"since doing so typically requires additional years of costly formal education that many displaced workers, often already supporting families, cannot easily undertake mid-career.\""
    },
    "40": {
     "answer": "C",
-    "explanation": "The passage concludes automation will keep \"placing sustained pressure on precisely the kind of routine, rule-based, middle-skill work\" that has provided stable livelihoods."
+    "explanation": "The text confirms this: \"placing sustained pressure on precisely the kind of routine, rule-based, middle-skill work that has historically formed a stable pathway into a secure, comfortable, middle-class livelihood.\""
    }
   }
  },
  "u6": {
   "reading": {
    "1": {
-    "answer": "v",
+    "answer": "ix",
     "explanation": "Paragraph A states cats \"appear to have domesticated themselves, gradually adapting to life alongside humans with remarkably little deliberate human intervention for most of that history.\""
    },
    "2": {
-    "answer": "iii",
+    "answer": "vi",
     "explanation": "Paragraph B states grain stores \"attracted large populations of rodents drawn to the stockpiled food, and those rodent populations in turn attracted the attention of wildcats living in the surrounding area.\""
    },
    "3": {
-    "answer": "i",
+    "answer": "iii",
     "explanation": "Paragraph C states \"natural selection appears to have favoured individual wildcats with a genetic predisposition toward calmer, less fearful temperaments around human settlements.\""
    },
    "4": {
-    "answer": "vi",
+    "answer": "iv",
     "explanation": "Paragraph D states \"the genetic gap between a wildcat and a typical house cat remains comparatively narrow.\""
    },
    "5": {
-    "answer": "ii",
+    "answer": "v",
     "explanation": "Paragraph E states \"the fundamental hunting behaviour, independence, and territorial instincts of the domestic cat remain remarkably close to those observed in wild cat species.\""
    },
    "6": {
-    "answer": "iv",
+    "answer": "ii",
     "explanation": "Paragraph F describes cats travelling \"aboard trading and, later, exploratory sailing ships as valuable pest controllers.\""
    },
    "7": {
-    "answer": "vii",
+    "answer": "viii",
     "explanation": "Paragraph G states \"Animal behaviourists increasingly argue that understanding cats requires accounting for this genetic and behavioural legacy directly.\""
    },
    "8": {
@@ -4934,32 +4934,32 @@ const TEST_ANSWERS = {
     "explanation": "The passage states: \"Unlike dogs, which were selectively bred by humans over thousands of years for specific traits and tasks such as hunting, herding, or guarding, cats appear to have domesticated themselves, gradually adapting to life alongside humans with remarkably little deliberate human intervention for most of that history.\""
    },
    "9": {
-    "answer": "FALSE",
-    "explanation": "The passage states selective breeding \"produced dramatic physical and behavioural differences between wolves and, say, a sheepdog or a chihuahua,\" while the wildcat-house cat gap \"remains comparatively narrow.\""
+    "answer": "TRUE",
+    "explanation": "Paragraph E confirms this: \"the fundamental hunting behaviour, independence, and territorial instincts of the domestic cat remain remarkably close to those observed in wild cat species\"."
    },
    "10": {
     "answer": "venerated",
-    "explanation": "The passage states cats were \"widely valued, sometimes even venerated, for their pest-control abilities.\""
+    "explanation": "Paragraph F confirms this: \"Ancient Egyptian civilisation held cats in particularly high regard, with archaeological and artistic evidence suggesting cats were widely valued, sometimes even venerated, for their pest-control abilities\"."
    },
    "11": {
     "answer": "rodents",
-    "explanation": "The passage states cats protected \"stored food supplies from rodents during long ocean voyages.\""
+    "explanation": "Paragraph F confirms this: \"protecting stored food supplies from rodents during long ocean voyages\"."
    },
    "12": {
     "answer": "B",
-    "explanation": "The passage states grain stores \"attracted large populations of rodents drawn to the stockpiled food, and those rodent populations in turn attracted the attention of wildcats living in the surrounding area.\""
+    "explanation": "Paragraph B confirms this: \"Newly established grain stores, essential for surviving the period between harvests, attracted large populations of rodents drawn to the stockpiled food, and those rodent populations in turn attracted the attention of wildcats living in the surrounding area.\""
    },
    "13": {
     "answer": "D",
     "explanation": "Paragraph D states \"the genetic gap between a wildcat and a typical house cat remains comparatively narrow,\" unlike the dramatic dog-wolf difference produced by selective breeding."
    },
    "14": {
-    "answer": "FALSE",
-    "explanation": "The passage states such materials release \"stored heat slowly back into the surrounding air well after sunset.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — Although the passage explains how breezes and street layouts affect urban heat, it never compares coastal cities with inland cities."
    },
    "15": {
     "answer": "FALSE",
-    "explanation": "The passage states density \"reduces airflow at street level, trapping warm air between structures rather than allowing it to disperse naturally.\""
+    "explanation": "The text confirms this: \"Concrete, asphalt, and other common building materials absorb and retain considerably more solar heat... keeping city centres noticeably warmer overnight than the countryside.\""
    },
    "16": {
     "answer": "TRUE",
@@ -4974,12 +4974,12 @@ const TEST_ANSWERS = {
     "explanation": "The passage states green roofs offer \"the additional benefit of absorbing rainwater that would otherwise overwhelm urban drainage systems.\""
    },
    "19": {
-    "answer": "A",
-    "explanation": "The passage states such materials are \"engineered to reflect rather than absorb sunlight,\" reducing \"the amount of solar heat individual buildings absorb during daylight hours without requiring any change to a building's underlying structure.\""
+    "answer": "C",
+    "explanation": "The text confirms this: \"since trees provide direct shade over streets and buildings while also cooling surrounding air through the evaporation of water from their leaves\"."
    },
    "20": {
     "answer": "B",
-    "explanation": "The passage states green roofs offer \"the additional benefit of absorbing rainwater that would otherwise overwhelm urban drainage systems during heavy storms.\""
+    "explanation": "The text confirms this: \"Green roofs, in which a layer of soil and vegetation is deliberately installed atop a building... reduce both a building's internal temperature and its immediate surrounding air temperature, while offering the additional benefit of absorbing rainwater\"."
    },
    "21": {
     "answer": "vegetation",
@@ -4987,7 +4987,7 @@ const TEST_ANSWERS = {
    },
    "22": {
     "answer": "breezes",
-    "explanation": "The passage refers to \"corridors that channel cooling breezes through dense urban areas.\""
+    "explanation": "The text confirms this: \"redesigning street layouts specifically to preserve corridors that channel cooling breezes through dense urban areas\"."
    },
    "23": {
     "answer": "design",
@@ -4995,11 +4995,11 @@ const TEST_ANSWERS = {
    },
    "24": {
     "answer": "C",
-    "explanation": "The passage notes air conditioning units, used to cope with heat, \"release additional heat directly into the urban environment,\" worsening the problem."
+    "explanation": "The text confirms this: \"the millions of air conditioning units that city residents rely on to cope with high indoor temperatures, all release additional heat directly into the urban environment\"."
    },
    "25": {
     "answer": "B",
-    "explanation": "The passage states trees cool air \"through the evaporation of water from their leaves,\" in addition to providing direct shade."
+    "explanation": "The text confirms this: \"since trees provide direct shade over streets and buildings while also cooling surrounding air through the evaporation of water from their leaves\"."
    },
    "26": {
     "answer": "A",
@@ -5007,90 +5007,90 @@ const TEST_ANSWERS = {
    },
    "27": {
     "answer": "FALSE",
-    "explanation": "The passage states \"fewer than half of the studies produced a statistically significant result matching the original finding.\""
+    "explanation": "The text confirms this: \"fewer than half of the studies produced a statistically significant result matching the original finding\"."
    },
    "28": {
-    "answer": "FALSE",
-    "explanation": "The passage states replications used \"considerably larger sample sizes than many of the original studies had employed.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"most researchers agree that outright fraud, while it does occur occasionally and has been documented in a small number of high-profile cases, accounts for only a small fraction of the problem.\""
    },
    "29": {
-    "answer": "FALSE",
-    "explanation": "The passage states fraud \"accounts for only a small fraction of the problem.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — The passage says requirements to share raw data and analysis code have become far more common, not that journals reject every manuscript lacking raw datasets."
    },
    "30": {
-    "answer": "A",
-    "explanation": "The passage describes p-hacking as when a researcher \"tries multiple different ways of analysing a dataset, perhaps testing several different statistical models or excluding certain data points under various justifications, until one particular approach happens to produce a statistically significant result.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"Many older psychology studies relied on comparatively small samples, sometimes fewer than thirty participants, which can produce results that appear statistically significant purely by chance far more often\"."
    },
    "31": {
-    "answer": "B",
-    "explanation": "The passage states journals \"have historically shown a strong preference for publishing studies that report positive, statistically significant findings over studies that find no effect at all.\""
+    "answer": "FALSE",
+    "explanation": "The text confirms this: \"These reforms have not been universally welcomed within the field, with some established researchers arguing that pre-registration in particular can unduly constrain legitimate exploratory research\"."
    },
    "32": {
-    "answer": "FALSE",
-    "explanation": "The passage states these reforms \"have not been universally welcomed within the field, with some established researchers arguing\" against aspects of them."
+    "answer": "B",
+    "explanation": "The text confirms this: \"publication bias. Academic journals have historically shown a strong preference for publishing studies that report positive, statistically significant findings over studies that find no effect at all\"."
    },
    "33": {
-    "answer": "NOT GIVEN",
-    "explanation": "The passage discusses reforms such as pre-registration and data sharing but gives no information about journals being shut down."
+    "answer": "C",
+    "explanation": "The text confirms this: \"with some established researchers arguing that pre-registration in particular can unduly constrain legitimate exploratory research\"."
    },
    "34": {
     "answer": "journals",
-    "explanation": "The passage states the team selected \"one hundred studies published in top psychology journals.\""
+    "explanation": "The text confirms this: \"selected one hundred studies published in top psychology journals\"."
    },
    "35": {
     "answer": "samples",
-    "explanation": "The passage states older studies \"relied on comparatively small samples, sometimes fewer than thirty participants.\""
+    "explanation": "The text confirms this: \"Many older psychology studies relied on comparatively small samples, sometimes fewer than thirty participants\"."
    },
    "36": {
     "answer": "data",
-    "explanation": "The passage states researchers specify methods \"before actually collecting any data.\""
+    "explanation": "The text confirms this: \"publicly specify their hypotheses and precise planned analysis methods before actually collecting any data\"."
    },
    "37": {
     "answer": "exploratory",
-    "explanation": "The passage states critics worry it \"can unduly constrain legitimate exploratory research.\""
+    "explanation": "The text confirms this: \"pre-registration in particular can unduly constrain legitimate exploratory research\"."
    },
    "38": {
     "answer": "B",
-    "explanation": "The passage describes p-hacking as when a researcher \"tries multiple different ways of analysing a dataset, perhaps testing several different statistical models or excluding certain data points under various justifications, until one particular approach happens to produce a statistically significant result.\""
+    "explanation": "The text confirms this: \"tries multiple different ways of analysing a dataset... until one particular approach happens to produce a statistically significant result, which is then reported as though it had been the single planned analysis all along.\""
    },
    "39": {
     "answer": "A",
-    "explanation": "The passage states it creates an incentive \"to actively pursue and report positive findings while abandoning or shelving studies that fail to find the effect.\""
+    "explanation": "The text confirms this: \"to actively pursue and report positive findings while abandoning or shelving studies that fail to find the effect a researcher was originally hoping to detect\"."
    },
    "40": {
     "answer": "C",
-    "explanation": "The passage concludes \"psychology as a discipline emerged from its reproducibility crisis considerably more methodologically rigorous, and arguably more scientifically credible, than it had been beforehand.\""
+    "explanation": "The text confirms this: \"psychology as a discipline emerged from its reproducibility crisis markedly more methodologically rigorous, and arguably more scientifically credible, than it had been beforehand\"."
    }
   }
  },
  "u7": {
   "reading": {
    "1": {
-    "answer": "vii",
+    "answer": "iv",
     "explanation": "Paragraph A asks \"how it manages, time after time, to navigate accurately across open ocean with no fixed landmarks whatsoever.\""
    },
    "2": {
-    "answer": "v",
+    "answer": "i",
     "explanation": "Paragraph B states visual cues \"cannot account for species that cross vast stretches of featureless open ocean.\""
    },
    "3": {
-    "answer": "iii",
+    "answer": "v",
     "explanation": "Paragraph C describes magnetic field detection as \"a sense entirely absent in humans.\""
    },
    "4": {
-    "answer": "iv",
+    "answer": "vii",
     "explanation": "Paragraph D states displaced birds' behaviour suggests \"they possess something closer to an internal map, not merely a directional sense.\""
    },
    "5": {
-    "answer": "vi",
+    "answer": "viii",
     "explanation": "Paragraph E proposes \"a combination of magnetic field variation across different geographic regions, distinctive celestial patterns such as the position of stars at night or the sun's position during the day, and, in coastal or lake-adjacent species, distinctive smells carried on prevailing winds.\""
    },
    "6": {
-    "answer": "i",
+    "answer": "ii",
     "explanation": "Paragraph F describes young birds \"born with an innate, genetically inherited sense of the general compass direction and approximate distance required for their species' migration.\""
    },
    "7": {
-    "answer": "ii",
+    "answer": "ix",
     "explanation": "Paragraph G describes tracking technology \"revealing individual variation in routes taken between different birds of the same species.\""
    },
    "8": {
@@ -5098,24 +5098,24 @@ const TEST_ANSWERS = {
     "explanation": "The passage states this \"explanation alone cannot account for species that cross vast stretches of featureless open ocean.\""
    },
    "9": {
-    "answer": "FALSE",
-    "explanation": "The passage states \"many species can nonetheless correct their heading and still arrive at the intended destination.\""
+    "answer": "TRUE",
+    "explanation": "Paragraph F confirms this: \"Some studies suggest young birds of certain species are born with an innate, genetically inherited sense of the general compass direction and approximate distance required for their species' migration, essentially completing their first migratory journey correctly without ever having made the trip before\"."
    },
    "10": {
-    "answer": "angle",
-    "explanation": "The passage states these proteins allow birds \"to perceive subtle variations in magnetic field strength and angle.\""
+    "answer": "compass",
+    "explanation": "Paragraph C confirms this: \"Specialised proteins found in the retinas of certain migratory bird species appear to allow them to perceive subtle variations in magnetic field strength and angle, effectively providing something akin to a built-in compass\"."
    },
    "11": {
     "answer": "satellite",
-    "explanation": "The passage refers to \"miniaturised satellite tags light enough to be carried by even fairly small birds.\""
+    "explanation": "Paragraph G confirms this: \"Modern tracking technology, including miniaturised satellite tags light enough to be carried by even fairly small birds\"."
    },
    "12": {
     "answer": "B",
-    "explanation": "The passage states this suggests \"they possess something closer to an internal map, not merely a directional sense.\""
+    "explanation": "Paragraph D confirms this: \"suggesting they possess something closer to an internal map, not merely a directional sense, allowing them to calculate their position relative to a known destination rather than simply following a fixed compass bearing\"."
    },
    "13": {
-    "answer": "C",
-    "explanation": "Paragraph C states specialised proteins \"appear to allow them to perceive subtle variations in magnetic field strength and angle, effectively providing something akin to a built-in compass.\""
+    "answer": "E",
+    "explanation": "Paragraph E confirms this: \"and, in coastal or lake-adjacent species, distinctive smells carried on prevailing winds that birds appear able to associate with specific locations.\""
    },
    "14": {
     "answer": "FALSE",
@@ -5126,20 +5126,20 @@ const TEST_ANSWERS = {
     "explanation": "The passage states: \"Market traders, tailors who alter and repair imported garments for individual customers, and transport workers moving bales from ports to inland markets all derive a livelihood from this trade.\""
    },
    "16": {
-    "answer": "FALSE",
-    "explanation": "The passage states \"a small number of governments in the region have proposed or implemented import restrictions and tariffs on second-hand clothing specifically intended to protect domestic manufacturing.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — The passage notes that cheap synthetic fabrics rapidly degrade and often become unsellable waste, without comparing traders' preferences between synthetic and cotton clothing."
    },
    "17": {
-    "answer": "A",
-    "explanation": "The passage states \"Wealthy countries collectively export millions of tonnes of used clothing annually.\""
+    "answer": "C",
+    "explanation": "The text confirms this: \"Some local textile manufacturers in receiving countries argue that the volume of cheap imported second-hand clothing has made it extremely difficult for domestic clothing manufacturing industries to compete on price\"."
    },
    "18": {
     "answer": "B",
-    "explanation": "The passage states these countries \"frequently lack the large-scale, formal waste management infrastructure needed to handle this discarded material responsibly.\""
+    "explanation": "The text confirms this: \"since receiving countries frequently lack the large-scale, formal waste management infrastructure needed to handle this discarded material responsibly.\""
    },
    "19": {
     "answer": "bales",
-    "explanation": "The passage states clothing is \"exported in large compressed bales to importers overseas.\""
+    "explanation": "The text confirms this: \"the remainder is typically sorted by quality and fabric type, then exported in large compressed bales to importers overseas\"."
    },
    "20": {
     "answer": "compete",
@@ -5155,7 +5155,7 @@ const TEST_ANSWERS = {
    },
    "23": {
     "answer": "overproduction",
-    "explanation": "The passage refers to \"a broader reduction in fast fashion overproduction at its source.\""
+    "explanation": "The text confirms this: \"Some campaigners in wealthier exporting countries have also called for a broader reduction in fast fashion overproduction at its source\"."
    },
    "24": {
     "answer": "B",
@@ -5182,12 +5182,12 @@ const TEST_ANSWERS = {
     "explanation": "The passage states \"most people become somewhat more conscientious, more emotionally stable, and more agreeable as they move through adulthood.\""
    },
    "30": {
-    "answer": "FALSE",
-    "explanation": "The passage states the pattern is \"observed with reasonable consistency across multiple different countries and cultural contexts.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — The passage states the maturity principle appears across multiple countries and cultures, but makes no comparison between men and women."
    },
    "31": {
-    "answer": "FALSE",
-    "explanation": "The passage states \"the specific pace and direction of change for any single individual naturally varies considerably from person to person.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"Several major longitudinal studies suggest personality tends to change more noticeably during major life transitions, entering the workforce for the first time, marriage, parenthood, or retirement, than during more settled, comparatively stable periods\"."
    },
    "32": {
     "answer": "TRUE",
@@ -5198,63 +5198,63 @@ const TEST_ANSWERS = {
     "explanation": "The passage states \"the specific pace of change is not constant across a person's life.\""
    },
    "34": {
-    "answer": "A",
-    "explanation": "The passage states assessments occur \"at intervals sometimes spanning fifty years or more.\""
+    "answer": "D",
+    "explanation": "The text confirms this: \"in which the same groups of individuals are assessed repeatedly at intervals sometimes spanning fifty years or more\"."
    },
    "35": {
-    "answer": "B",
-    "explanation": "The passage states such roles reward \"dependability and self-control while actively penalising impulsive or highly volatile behaviour over time.\""
+    "answer": "F",
+    "explanation": "The text confirms this: \"since each of these roles rewards dependability and self-control while actively penalising impulsive or highly volatile behaviour over time.\""
    },
    "36": {
     "answer": "transitions",
-    "explanation": "The passage states \"personality tends to change more noticeably during major life transitions, entering the workforce for the first time, marriage, parenthood, or retirement, than during more settled, comparatively stable periods of adult life.\""
+    "explanation": "The text confirms this: \"personality tends to change more noticeably during major life transitions... than during more settled, comparatively stable periods\"."
    },
    "37": {
     "answer": "development",
-    "explanation": "The passage refers to implications \"for approaches to therapy and self-directed personal development.\""
+    "explanation": "The text confirms this: \"carry meaningful practical implications well beyond academic psychology, particularly for approaches to therapy and self-directed personal development.\""
    },
    "38": {
     "answer": "A",
-    "explanation": "The passage states adult roles \"actively encourages the development of traits like conscientiousness and emotional stability.\""
+    "explanation": "The text confirms this: \"taking on typical adult social roles... actively encourages the development of traits like conscientiousness and emotional stability, since each of these roles rewards dependability and self-control\"."
    },
    "39": {
     "answer": "C",
-    "explanation": "The passage states such events \"can measurably reverse an individual's typical developmental trajectory rather than simply pausing it temporarily.\""
+    "explanation": "The text confirms this: \"patterns some researchers have linked to major disruptive life events... that can measurably reverse an individual's typical developmental trajectory rather than simply pausing it temporarily.\""
    },
    "40": {
     "answer": "B",
-    "explanation": "The passage concludes deliberate efforts to change traits \"may have a genuinely realistic prospect of success at almost any life stage.\""
+    "explanation": "The text confirms this: \"deliberate efforts to change specific problematic traits... may have a genuinely realistic prospect of success at almost any life stage\"."
    }
   }
  },
  "u8": {
   "reading": {
    "1": {
-    "answer": "iv",
+    "answer": "ix",
     "explanation": "Paragraph A notes a crow's tiny brain yet crows \"rival many primates in certain measures of cognitive ability.\""
    },
    "2": {
-    "answer": "v",
+    "answer": "vii",
     "explanation": "Paragraph B describes crows \"using one tool to retrieve a second, more useful tool from a location otherwise out of reach.\""
    },
    "3": {
-    "answer": "iii",
+    "answer": "v",
     "explanation": "Paragraph C describes experiments \"inspired directly by an ancient fable in which a thirsty crow drops stones into a narrow-necked pitcher.\""
    },
    "4": {
-    "answer": "i",
+    "answer": "vi",
     "explanation": "Paragraph D states knowledge of a threatening individual \"spread to other crows in the vicinity that had not directly witnessed the original incident.\""
    },
    "5": {
-    "answer": "vi",
+    "answer": "i",
     "explanation": "Paragraph E describes crows that \"will actively re-hide a cached food item if they notice a rival bird watching them do it.\""
    },
    "6": {
-    "answer": "ii",
+    "answer": "iii",
     "explanation": "Paragraph F describes corvid brains relying \"on a structure called the pallium,\" an entirely different architecture from the mammalian cortex."
    },
    "7": {
-    "answer": "vii",
+    "answer": "iv",
     "explanation": "Paragraph G states the findings \"reshape how biologists think about the relationship between brain structure, brain size, and the underlying nature of intelligence itself.\""
    },
    "8": {
@@ -5267,7 +5267,7 @@ const TEST_ANSWERS = {
    },
    "10": {
     "answer": "faces",
-    "explanation": "The passage states crows \"recognise and remember individual human faces for years afterward.\""
+    "explanation": "Paragraph D confirms this: \"crows can recognise and remember individual human faces for years afterward, reacting with alarm... even when that person is wearing different clothing\"."
    },
    "11": {
     "answer": "pallium",
@@ -5275,7 +5275,7 @@ const TEST_ANSWERS = {
    },
    "12": {
     "answer": "B",
-    "explanation": "The passage states \"crows and ravens will actively re-hide a cached food item if they notice a rival bird watching them do it the first time.\""
+    "explanation": "Paragraph E confirms this: \"crows and ravens will actively re-hide a cached food item if they notice a rival bird watching them do it the first time\"."
    },
    "13": {
     "answer": "F",
@@ -5290,24 +5290,24 @@ const TEST_ANSWERS = {
     "explanation": "The passage states ingredients \"can otherwise vary considerably in flavour depending on factors such as an animal's diet, growing conditions, and even the specific season.\""
    },
    "16": {
-    "answer": "TRUE",
-    "explanation": "The passage states diners \"frequently gravitate toward familiar international chains specifically because the experience on offer is entirely predictable.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — The passage explains that international chains attract unfamiliar diners because their quality and experience are predictable, without comparing their prices with local restaurants."
    },
    "17": {
-    "answer": "B",
-    "explanation": "The passage states habitual overconsumption \"has been linked in numerous studies to significantly elevated rates of obesity, heart disease, and type 2 diabetes.\""
+    "answer": "C",
+    "explanation": "The text confirms this: \"whose habitual overconsumption has been linked in numerous studies to significantly elevated rates of obesity, heart disease, and type 2 diabetes\"."
    },
    "18": {
-    "answer": "A",
-    "explanation": "The passage states such changes \"have generally occurred incrementally and selectively rather than through any wholesale reformulation of a chain's genuinely best-selling, flagship menu items.\""
+    "answer": "E",
+    "explanation": "The text confirms this: \"such changes have generally occurred incrementally and selectively rather than through any wholesale reformulation of a chain's genuinely best-selling, flagship menu items, which typically remain fundamentally unchanged from their original formulations for decades at a stretch.\""
    },
    "19": {
     "answer": "compounds",
-    "explanation": "The passage refers to \"carefully engineered flavour compounds, developed and tested extensively by food scientists.\""
+    "explanation": "The text confirms this: \"Many familiar fast food flavours rely partly on carefully engineered flavour compounds, developed and tested extensively by food scientists, that reinforce and stabilise a dish's core taste profile\"."
    },
    "20": {
     "answer": "cultures",
-    "explanation": "The passage states critics argue standardisation \"gradually erodes distinctive local and regional food cultures.\""
+    "explanation": "The text confirms this: \"who argue that standardisation gradually erodes distinctive local and regional food cultures\"."
    },
    "21": {
     "answer": "shelf-stable",
@@ -5315,7 +5315,7 @@ const TEST_ANSWERS = {
    },
    "22": {
     "answer": "alternatives",
-    "explanation": "The passage refers to items \"marketed specifically as healthier alternatives.\""
+    "explanation": "The text confirms this: \"several major chains have introduced reformulated menu items marketed specifically as healthier alternatives\"."
    },
    "23": {
     "answer": "grilled",
@@ -5323,90 +5323,90 @@ const TEST_ANSWERS = {
    },
    "24": {
     "answer": "B",
-    "explanation": "The passage states this is \"because the experience on offer is entirely predictable, removing the risk of an unpleasant, unfamiliar, or simply disappointing meal.\""
+    "explanation": "The text confirms this: \"frequently gravitate toward familiar international chains specifically because the experience on offer is entirely predictable, removing the risk of an unpleasant, unfamiliar, or simply disappointing meal\"."
    },
    "25": {
     "answer": "C",
-    "explanation": "The passage states such changes \"have generally occurred incrementally and selectively rather than through any wholesale reformulation\" of flagship items."
+    "explanation": "The text confirms this: \"such changes have generally occurred incrementally and selectively rather than through any wholesale reformulation of a chain's genuinely best-selling, flagship menu items\"."
    },
    "26": {
     "answer": "A",
-    "explanation": "The passage states the same processes \"also tend to favour flavour profiles optimised primarily for mass consumer appeal and low production cost, a combination that has not, at least so far, generally aligned very closely with the specific dietary patterns that nutrition researchers most consistently recommend for long-term public health.\""
+    "explanation": "The text confirms this: \"the same rigorous engineering and quality-control processes that guarantee predictability, consistency, and food safety... also tend to favour flavour profiles optimised primarily for mass consumer appeal and low production cost, a combination that has not... aligned very closely with the specific dietary patterns that nutrition researchers most consistently recommend\"."
    },
    "27": {
     "answer": "TRUE",
-    "explanation": "The passage states: \"Over roughly twenty years, the researcher collected some eighty thousand individual predictions from nearly three hundred professional experts.\""
+    "explanation": "The text confirms this: \"Over roughly twenty years, the researcher collected some eighty thousand individual predictions\"."
    },
    "28": {
     "answer": "FALSE",
-    "explanation": "The passage states \"the experts performed only marginally better than random chance would predict.\""
+    "explanation": "The text confirms this: \"On average, the experts performed only marginally better than random chance would predict\"."
    },
    "29": {
-    "answer": "FALSE",
-    "explanation": "The passage states high-profile experts \"tended, on average, to perform somewhat worse than their far less famous, less frequently consulted academic colleagues working in the very same fields.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"experts who had the highest public profiles... tended, on average, to perform somewhat worse than their far less famous, less frequently consulted academic colleagues\"."
    },
    "30": {
-    "answer": "FALSE",
-    "explanation": "The passage states accuracy \"turned out to have little to do with formal academic credentials, political ideology, or even specific subject-matter expertise.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — Although economists, political analysts, and journalists were included, the passage makes no comparison between bank-employed analysts and university researchers."
    },
    "31": {
     "answer": "FALSE",
-    "explanation": "The passage states fox-style experts remained \"considerably more willing\" than hedgehog-style experts \"to substantially revise a previous confident prediction once new, genuinely contradictory evidence had clearly emerged.\""
+    "explanation": "The text confirms this: \"television and print interviews typically reward experts for offering bold, simple, confidently stated predictions rather than the nuanced, appropriately hedged, probability-based assessments\"."
    },
    "32": {
-    "answer": "FALSE",
-    "explanation": "The passage states media interviews \"typically reward experts for offering bold, simple, confidently stated predictions rather than the nuanced, appropriately hedged, probability-based assessments.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"A key factor distinguishing more accurate forecasters from less accurate ones turned out to have little to do with formal academic credentials... Instead, the researcher found that a specific cognitive style predicted accuracy far more reliably\"."
    },
    "33": {
-    "answer": "FALSE",
-    "explanation": "The passage states the experts included \"economists, political analysts, and journalists among them.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — No follow-up study on weather forecasters is mentioned anywhere in the passage."
    },
    "34": {
     "answer": "experts",
-    "explanation": "The passage states predictions came \"from nearly three hundred professional experts.\""
+    "explanation": "The text confirms this: \"collected some eighty thousand individual predictions from nearly three hundred professional experts\"."
    },
    "35": {
     "answer": "hedgehogs",
-    "explanation": "The passage states the researcher termed the styles \"foxes\" and \"hedgehogs,\" borrowing a distinction from an old essay."
+    "explanation": "The text confirms this: \"The researcher termed these two contrasting styles 'foxes' and 'hedgehogs'\"."
    },
    "36": {
     "answer": "reasoning",
-    "explanation": "The passage names this pattern \"motivated reasoning.\""
+    "explanation": "The text confirms this: \"far easier to dismiss, explain away, or simply reinterpret after the fact as somehow still consistent with the original theory, a pattern psychologists term motivated reasoning.\""
    },
    "37": {
     "answer": "accuracy",
-    "explanation": "The passage refers to \"their measurable track record of appropriately calibrated accuracy.\""
+    "explanation": "The text confirms this: \"on their measurable track record of appropriately calibrated accuracy over a meaningful and sufficiently large number of past predictions\"."
    },
    "38": {
-    "answer": "A",
-    "explanation": "The passage states these experts drew \"on many different sources of evidence and analytical perspectives, adjusting their views incrementally as new evidence emerged.\""
+    "answer": "C",
+    "explanation": "The text confirms this: \"experts who had the highest public profiles, appearing frequently on television and being quoted regularly in major newspapers, tended, on average, to perform somewhat worse than their far less famous... colleagues\"."
    },
    "39": {
     "answer": "B",
-    "explanation": "The passage states these experts \"tended to force complex, messy real-world developments into that one favoured explanatory framework regardless of genuine fit.\""
+    "explanation": "The text confirms this: \"Hedgehog-style experts, confident in a single unifying theory... tended to force complex, messy real-world developments into that one favoured explanatory framework regardless of genuine fit\"."
    },
    "40": {
     "answer": "B",
-    "explanation": "The passage concludes \"genuine predictive skill correlates only weakly with the confidence, certainty, and simple narrative clarity\" of a prediction."
+    "explanation": "The text confirms this: \"predictive skill correlates only weakly with the confidence, certainty, and simple narrative clarity with which a given prediction happens to be delivered\"."
    }
   }
  },
  "u9": {
   "reading": {
    "1": {
-    "answer": "i",
+    "answer": "iv",
     "explanation": "Paragraph A states the phrase is \"something of a misnomer, since muscles themselves possess no capacity to store memories.\""
    },
    "2": {
-    "answer": "ii",
+    "answer": "viii",
     "explanation": "Paragraph B states practice \"gradually strengthens and refines specific neural pathways connecting the brain's motor cortex, a region primarily responsible for planning voluntary movement, with the cerebellum and basal ganglia.\""
    },
    "3": {
-    "answer": "iii",
+    "answer": "ii",
     "explanation": "Paragraph C states \"Declarative memories, facts and specific events a person can consciously recall and describe in words, tend to fade relatively quickly without periodic reinforcement or review.\""
    },
    "4": {
-    "answer": "iv",
+    "answer": "ix",
     "explanation": "Paragraph D describes a mechanism giving the popular term muscle memory \"a genuine, literal biological basis after all, quite apart from anything happening in the nervous system.\""
    },
    "5": {
@@ -5414,11 +5414,11 @@ const TEST_ANSWERS = {
     "explanation": "Paragraph E states \"the previously trained muscle regains its former strength considerably faster once training resumes.\""
    },
    "6": {
-    "answer": "vi",
+    "answer": "vii",
     "explanation": "Paragraph F states the findings carry \"practical significance for athletes recovering from injury, individuals returning to structured exercise after a long absence, and older adults.\""
    },
    "7": {
-    "answer": "vii",
+    "answer": "iii",
     "explanation": "Paragraph G states \"Two genuinely distinct biological mechanisms, refined neural pathways governing coordinated movement, and retained cellular machinery within muscle fibres themselves, both appear to contribute independently to the same familiar, everyday experience.\""
    },
    "8": {
@@ -5426,8 +5426,8 @@ const TEST_ANSWERS = {
     "explanation": "The passage states declarative memories \"tend to fade relatively quickly without periodic reinforcement or review.\""
    },
    "9": {
-    "answer": "FALSE",
-    "explanation": "The passage states these nuclei \"appear to persist within the muscle fibre for a surprisingly long period afterward, considerably longer than the muscle mass and strength they originally helped build.\""
+    "answer": "TRUE",
+    "explanation": "Paragraph D confirms this: \"when that same muscle later shrinks due to prolonged inactivity... these additional nuclei appear to persist within the muscle fibre for a surprisingly long period afterward\"."
    },
    "10": {
     "answer": "nuclei",
@@ -5435,11 +5435,11 @@ const TEST_ANSWERS = {
    },
    "11": {
     "answer": "protein",
-    "explanation": "The passage states nuclei allow fibres \"to resume efficient protein production.\""
+    "explanation": "Paragraph E confirms this: \"which appear to allow muscle fibres to resume efficient protein production and rebuild muscle mass more rapidly\"."
    },
    "12": {
     "answer": "A",
-    "explanation": "The passage states \"muscles themselves possess no capacity to store memories in any meaningful sense at all.\""
+    "explanation": "Paragraph A confirms this: \"Strictly speaking, however, the phrase is something of a misnomer, since muscles themselves possess no capacity to store memories in any meaningful sense at all.\""
    },
    "13": {
     "answer": "G",
@@ -5454,12 +5454,12 @@ const TEST_ANSWERS = {
     "explanation": "The passage states these corals \"host a distinct variety of symbiotic algae, one specifically adapted to tolerate higher temperatures.\""
    },
    "16": {
-    "answer": "FALSE",
-    "explanation": "The passage states \"The precise underlying mechanism responsible for this improved resilience remains only partially understood.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"Some coral colonies exposed repeatedly to sub-lethal heat stress... appear to develop somewhat greater resilience to subsequent heat stress events, a phenomenon researchers have termed thermal priming\"."
    },
    "17": {
-    "answer": "FALSE",
-    "explanation": "The passage states most biologists frame this research \"as a genuinely valuable complement to, rather than any kind of realistic substitute for,\" reducing emissions."
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — Although the passage notes researchers are conditioning young corals in labs with the hope of transplanting them onto degraded reefs, it gives no results comparing survival rates after transplantation."
    },
    "18": {
     "answer": "FALSE",
@@ -5467,114 +5467,114 @@ const TEST_ANSWERS = {
    },
    "19": {
     "answer": "priming",
-    "explanation": "The passage names this phenomenon \"thermal priming.\""
+    "explanation": "The text confirms this: \"appear to develop somewhat greater resilience to subsequent heat stress events, a phenomenon researchers have termed thermal priming\"."
    },
    "20": {
     "answer": "populations",
-    "explanation": "The passage refers to breeding \"corals sourced specifically from unusually heat-tolerant natural populations.\""
+    "explanation": "The text confirms this: \"Some marine biologists have begun deliberately breeding corals sourced specifically from unusually heat-tolerant natural populations, such as those found in the Persian Gulf\"."
    },
    "21": {
     "answer": "laboratory",
-    "explanation": "The passage refers to \"carefully controlled, gradually increasing heat stress under laboratory conditions.\""
+    "explanation": "The text confirms this: \"deliberately exposing young coral colonies to carefully controlled, gradually increasing heat stress under laboratory conditions, hoping to condition greater resilience before ultimately transplanting these hardened corals\"."
    },
    "22": {
-    "answer": "C",
-    "explanation": "The passage states critics worry \"the pace of ongoing ocean warming may well be outstripping the rate at which natural coral adaptation, or even accelerated selective breeding programmes, can realistically keep pace.\""
+    "answer": "D",
+    "explanation": "The text confirms this: \"Critics of an overly optimistic framing point out that the pace of ongoing ocean warming may well be outstripping the rate at which natural coral adaptation, or even accelerated selective breeding programmes, can realistically keep pace\"."
    },
    "23": {
-    "answer": "F",
-    "explanation": "The passage states such programmes \"may meaningfully help buy coral reefs additional time to survive,\" but \"cannot substitute entirely for addressing the fundamental underlying cause of reef decline.\""
+    "answer": "B",
+    "explanation": "The text confirms this: \"Assisted evolution and selective breeding programmes may meaningfully help buy coral reefs additional time to survive, researchers generally agree, but they cannot substitute entirely for addressing the fundamental underlying cause of reef decline\"."
    },
    "24": {
     "answer": "B",
-    "explanation": "The passage states they \"host a distinct variety of symbiotic algae, one specifically adapted to tolerate higher temperatures.\""
+    "explanation": "The text confirms this: \"they host a distinct variety of symbiotic algae, one specifically adapted to tolerate higher temperatures\"."
    },
    "25": {
     "answer": "A",
-    "explanation": "The passage states critics worry \"the pace of ongoing ocean warming may well be outstripping the rate at which natural coral adaptation, or even accelerated selective breeding programmes, can realistically keep pace.\""
+    "explanation": "The text confirms this: \"point out that the pace of ongoing ocean warming may well be outstripping the rate at which natural coral adaptation, or even accelerated selective breeding programmes, can realistically keep pace\"."
    },
    "26": {
     "answer": "C",
-    "explanation": "The passage concludes it functions \"as a genuinely valuable complement to, rather than any kind of realistic substitute for,\" reducing emissions."
+    "explanation": "The text confirms this: \"now frame coral adaptation research as a valuable complement to, rather than any kind of realistic substitute for, the much broader and more fundamental global effort required to reduce greenhouse gas emissions\"."
    },
    "27": {
     "answer": "FALSE",
-    "explanation": "The passage states condemnation was \"not primarily because the underlying editing technology itself was regarded as impossible or fundamentally unworkable.\""
+    "explanation": "The text confirms this: \"not primarily because the underlying editing technology itself was regarded as impossible or fundamentally unworkable, but because the vast majority of practising scientists believed such an experiment was being conducted recklessly, prematurely\"."
    },
    "28": {
-    "answer": "FALSE",
-    "explanation": "The passage states somatic edits affect \"only that individual patient and are not passed on to their own future children.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"a precise gene-editing tool that allows scientists to target and modify specific DNA sequences with far greater precision and far lower cost than earlier genetic engineering methods\"."
    },
    "29": {
-    "answer": "FALSE",
-    "explanation": "The passage states germline editing \"affects not only the individual embryo being directly edited but every subsequent generation descended from that eventual person.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — Although the passage mentions the birth of the twin girls in 2018, it gives no report on their subsequent medical or health outcomes."
    },
    "30": {
     "answer": "TRUE",
-    "explanation": "The passage states current methods still occasionally produce unintended off-target edits, \"unwanted changes to genes other than the one specifically targeted for editing.\""
+    "explanation": "The text confirms this: \"still occasionally produce unintended \\\"off-target\\\" edits elsewhere in the genome\"."
    },
    "31": {
-    "answer": "FALSE",
-    "explanation": "The passage states \"an embryo obviously cannot itself provide informed consent to a permanent genetic modification.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"While a clear majority of scientists and prominent bioethicists surveyed on this question generally oppose enhancement-focused editing on ethical grounds\"."
    },
    "32": {
     "answer": "FALSE",
-    "explanation": "The passage states they \"remain considerably more divided over precisely where a clear, workable, and ethically defensible line separating legitimate disease treatment from illegitimate enhancement ought to be drawn.\""
+    "explanation": "The text confirms this: \"they remain sharply divided over precisely where a clear, workable, and ethically defensible line separating legitimate disease treatment from illegitimate enhancement ought to be drawn\"."
    },
    "33": {
-    "answer": "FALSE",
-    "explanation": "The passage states most such countries \"have moved to explicitly prohibit reproductive germline editing outright.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — The passage says whether future pressure leads to restricted therapeutic use remains an open question, without mentioning any scheduled legislative votes."
    },
    "34": {
     "answer": "HIV",
-    "explanation": "The passage states the aim was \"to make the children resistant to HIV infection.\""
+    "explanation": "The text confirms this: \"intending to make the children resistant to HIV infection.\""
    },
    "35": {
     "answer": "somatic",
-    "explanation": "The passage refers to \"so-called somatic gene editing.\""
+    "explanation": "The text confirms this: \"so-called somatic gene editing, is now already relatively well established... since any resulting genetic changes affect only that individual patient and are not passed on\"."
    },
    "36": {
     "answer": "germline",
-    "explanation": "The passage states \"This category of edit, known as germline editing, therefore affects not only the individual embryo being directly edited but every subsequent generation descended from that eventual person.\""
+    "explanation": "The text confirms this: \"This category of edit, known as germline editing, therefore affects not only the individual embryo being directly edited but every subsequent generation\"."
    },
    "37": {
     "answer": "research",
-    "explanation": "The passage states countries continue permitting editing of embryos for research purposes only, \"provided any edited embryo is never actually implanted to establish an ongoing pregnancy.\""
+    "explanation": "The text confirms this: \"continuing to permit editing of embryos for basic laboratory research purposes only\"."
    },
    "38": {
     "answer": "A",
-    "explanation": "The passage states advocates argue germline editing \"could eventually eliminate devastating inherited genetic diseases entirely from a family line.\""
+    "explanation": "The text confirms this: \"Advocates for permitting germline editing... argue that the technology could eventually eliminate devastating inherited genetic diseases entirely from a family line\"."
    },
    "39": {
     "answer": "B",
-    "explanation": "The passage states critics argue \"an embryo obviously cannot itself provide informed consent to a permanent genetic modification.\""
+    "explanation": "The text confirms this: \"Ethically, critics further argue that an embryo obviously cannot itself provide informed consent to a permanent genetic modification that will affect not only their own life but the lives of all their future descendants\"."
    },
    "40": {
     "answer": "B",
-    "explanation": "The passage states most countries \"have moved to explicitly prohibit reproductive germline editing outright,\" while permitting only non-implanted research edits, and whether this consensus persists \"remains a genuinely open and actively contested question.\""
+    "explanation": "The text confirms this: \"most countries with meaningful biomedical research capacity have moved to explicitly prohibit reproductive germline editing outright\"."
    }
   }
  },
  "u10": {
   "reading": {
    "1": {
-    "answer": "vi",
+    "answer": "ii",
     "explanation": "Paragraph A notes infants \"have been observed yawning inside the womb weeks before birth,\" and that \"scientists still do not fully agree on precisely why yawning happens at all.\""
    },
    "2": {
-    "answer": "i",
+    "answer": "iii",
     "explanation": "Paragraph B states experiments testing the respiratory theory found results that \"directly undermine the simple respiratory explanation that once seemed so intuitively obvious.\""
    },
    "3": {
-    "answer": "ii",
+    "answer": "vii",
     "explanation": "Paragraph C states \"the deep inhalation and pronounced jaw stretch involved in a yawn increases blood flow to the face and skull, while the intake of cooler ambient air helps lower the temperature of blood flowing directly to the brain.\""
    },
    "4": {
-    "answer": "iii",
+    "answer": "i",
     "explanation": "Paragraph D notes \"several studies have documented dogs yawning in direct response to watching their own human owners yawn.\""
    },
    "5": {
-    "answer": "iv",
+    "answer": "ix",
     "explanation": "Paragraph E states \"Evidence for a link between contagious yawning and empathy remains distinctly mixed.\""
    },
    "6": {
@@ -5582,7 +5582,7 @@ const TEST_ANSWERS = {
     "explanation": "Paragraph F states yawning \"appears at specific, predictable transitional moments\" bracketing \"a transition between two very different states of alertness.\""
    },
    "7": {
-    "answer": "vii",
+    "answer": "vi",
     "explanation": "Paragraph G concludes \"no single, fully agreed explanation yet accounts convincingly for every one of its several distinct triggers.\""
    },
    "8": {
@@ -5594,16 +5594,16 @@ const TEST_ANSWERS = {
     "explanation": "The passage states \"several studies have documented dogs yawning in direct response to watching their own human owners yawn.\""
    },
    "10": {
-    "answer": "temperature",
-    "explanation": "The passage states this occurred when \"air temperature exceeded their own body temperature.\""
+    "answer": "oxygen",
+    "explanation": "Paragraph B confirms this: \"For much of the twentieth century, the dominant explanation held that yawning serves a straightforward respiratory function, drawing in extra oxygen or expelling a build-up of carbon dioxide from the bloodstream.\""
    },
    "11": {
     "answer": "asleep",
-    "explanation": "The passage states this happens \"shortly before falling asleep.\""
+    "explanation": "Paragraph F confirms this: \"People yawn noticeably more often shortly after waking up and again shortly before falling asleep\"."
    },
    "12": {
     "answer": "B",
-    "explanation": "The passage states \"more recent and often larger studies attempting to replicate this specific finding have failed to reproduce it convincingly.\""
+    "explanation": "Paragraph E confirms this: \"while other, more recent and often larger studies attempting to replicate this specific finding have failed to reproduce it convincingly\"."
    },
    "13": {
     "answer": "G",
@@ -5611,111 +5611,111 @@ const TEST_ANSWERS = {
    },
    "14": {
     "answer": "FALSE",
-    "explanation": "The passage states fast delivery \"generally requires shipping smaller, individual orders far more frequently rather than consolidating multiple customer orders.\""
+    "explanation": "The text confirms this: \"generally requires shipping smaller, individual orders far more frequently rather than consolidating multiple customer orders into fewer, larger, more fuel-efficient shipments\"."
    },
    "15": {
-    "answer": "FALSE",
-    "explanation": "The passage states this cost \"falls disproportionately on city residents regardless of whether they personally use fast-delivery services at all.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"forcing many delivery drivers to double-park temporarily in traffic lanes, further slowing local traffic flow for other road users who receive no benefit whatsoever from that specific delivery.\""
    },
    "16": {
-    "answer": "FALSE",
-    "explanation": "The passage states many gig-economy drivers face \"an absence of the standard employment benefits, such as guaranteed minimum wages, sick pay, or health insurance.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — The passage explains that scarce kerb space leads drivers to double-park in traffic lanes, but says nothing about whether cities fine logistics companies for doing so."
    },
    "17": {
-    "answer": "FALSE",
-    "explanation": "The passage states such items \"typically require more packaging material per item overall than the same goods would require if shipped together.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"customers frequently receive several separate parcels on the very same day for items that could easily have been shipped together under less time-pressured conditions.\""
    },
    "18": {
     "answer": "FALSE",
-    "explanation": "The passage states uptake \"has, however, remained relatively modest so far.\""
+    "explanation": "The text confirms this: \"Consumer uptake of these more sustainable delivery options has, however, remained relatively modest so far\"."
    },
    "19": {
     "answer": "congestion",
-    "explanation": "The passage states such vehicles \"contribute measurably to local traffic congestion in many cities.\""
+    "explanation": "The text confirms this: \"Delivery vehicles making frequent, individual stops throughout the day contribute measurably to local traffic congestion in many cities\"."
    },
    "20": {
     "answer": "lanes",
-    "explanation": "The passage states drivers are forced \"to double-park temporarily in traffic lanes.\""
+    "explanation": "The text confirms this: \"forcing many delivery drivers to double-park temporarily in traffic lanes\"."
    },
    "21": {
     "answer": "quotas",
-    "explanation": "The passage refers to \"demanding productivity quotas, limited routine breaks.\""
+    "explanation": "The text confirms this: \"several investigations documenting demanding productivity quotas, limited routine breaks\"."
    },
    "22": {
-    "answer": "D",
-    "explanation": "The passage refers to customers accepting \"a longer, several-day delivery window rather than paying extra for guaranteed rapid delivery.\""
+    "answer": "C",
+    "explanation": "The text confirms this: \"occasionally offering customers a small financial discount or a loyalty reward in exchange for voluntarily accepting a longer, several-day delivery window\"."
    },
    "23": {
-    "answer": "F",
-    "explanation": "The passage states costs are \"spread across delivery workers, city residents, and the wider environment.\""
+    "answer": "E",
+    "explanation": "The text confirms this: \"absorbed elsewhere, spread across delivery workers, city residents, and the wider environment, rather than reflected transparently in the advertised price\"."
    },
    "24": {
     "answer": "A",
-    "explanation": "The passage states this pattern \"significantly increases the total number of delivery vehicle trips required per unit of goods actually delivered.\""
+    "explanation": "The text confirms this: \"a pattern that significantly increases the total number of delivery vehicle trips required per unit of goods actually delivered.\""
    },
    "25": {
     "answer": "C",
-    "explanation": "The passage states convenience \"continues to outweigh most individual consumers' documented environmental and social concerns\" at checkout."
+    "explanation": "The text confirms this: \"the deeply ingrained convenience of near-instant gratification continues to outweigh most individual consumers' documented environmental and social concerns\"."
    },
    "26": {
     "answer": "B",
-    "explanation": "The passage concludes fast delivery \"generates cumulative environmental, social, and infrastructural costs that are simply absorbed elsewhere, spread across delivery workers, city residents, and the wider environment, rather than reflected transparently in the advertised price.\""
+    "explanation": "The text confirms this: \"generates cumulative environmental, social, and infrastructural costs that are simply absorbed elsewhere... rather than reflected transparently in the advertised price\"."
    },
    "27": {
     "answer": "FALSE",
-    "explanation": "The passage states these systems learn patterns \"rather than being explicitly programmed with fixed, hand-crafted creative rules.\""
+    "explanation": "The text confirms this: \"trained on truly enormous datasets of existing human-created work... rather than being explicitly programmed with fixed, hand-crafted creative rules.\""
    },
    "28": {
     "answer": "TRUE",
-    "explanation": "The passage states sceptics argue creativity \"requires genuine intention, self-directed motivation, and some form of lived subjective experience.\""
+    "explanation": "The text confirms this: \"authentic creativity requires genuine intention, self-directed motivation, and some form of lived subjective experience\"."
    },
    "29": {
-    "answer": "FALSE",
-    "explanation": "The passage states human artists \"likewise draw extensively, whether consciously or not, on existing works, techniques, and cultural influences absorbed gradually over years of their own individual training and exposure.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — Although the passage notes the debate matters for copyright law and artistic credit, it says nothing about European copyright protections being lost."
    },
    "30": {
     "answer": "TRUE",
-    "explanation": "The passage states judges \"frequently cannot reliably distinguish AI-generated creative work from human-generated work.\""
+    "explanation": "The text confirms this: \"judges have on occasion rated specific AI-generated pieces as more creative or more aesthetically pleasing than comparable human-created work\"."
    },
    "31": {
     "answer": "FALSE",
-    "explanation": "The passage states judges \"have on occasion rated specific AI-generated pieces as more creative or more aesthetically pleasing than comparable human-created work.\""
+    "explanation": "The text confirms this: \"Human artists, musicians, and writers likewise draw extensively, whether consciously or not, on existing works, techniques, and cultural influences\"."
    },
    "32": {
-    "answer": "FALSE",
-    "explanation": "The passage states this inability \"demonstrates only that the AI's output is convincingly humanlike in its surface qualities, not that any genuine underlying creative process, whatever exactly that might ultimately require or involve, was actually taking place inside the system that produced it.\""
+    "answer": "TRUE",
+    "explanation": "The text confirms this: \"may end up depending less on any further technical advances in the underlying systems themselves, and more on how human societies collectively choose, over time, to define and culturally value the concept of creativity\"."
    },
    "33": {
-    "answer": "FALSE",
-    "explanation": "The passage states the debate \"carries genuine practical significance well beyond abstract academic philosophy, particularly for copyright law, artistic credit.\""
+    "answer": "NOT GIVEN",
+    "explanation": "NOT GIVEN — The passage makes no mention of startup investment or funding trends."
    },
    "34": {
     "answer": "follow",
-    "explanation": "The passage states systems predict \"what is statistically likely to plausibly follow.\""
+    "explanation": "The text confirms this: \"these systems produce output by predicting, one element at a time, what is statistically likely to plausibly follow\"."
    },
    "35": {
     "answer": "tool",
-    "explanation": "The passage describes an AI system as \"an unusually sophisticated remixing tool rather than a genuinely creative agent.\""
+    "explanation": "The text confirms this: \"an AI system is best understood as an unusually sophisticated remixing tool rather than a creative agent\"."
    },
    "36": {
     "answer": "mechanism",
-    "explanation": "The passage states the difference \"may be one of degree and underlying mechanism rather than any absolute, categorical difference in kind.\""
+    "explanation": "The text confirms this: \"the underlying difference between human and machine creativity may be one of degree and underlying mechanism rather than any absolute, categorical difference in kind.\""
    },
    "37": {
     "answer": "imitate",
-    "explanation": "The passage states this risks \"redefining creativity as nothing more than the ability to convincingly imitate creative-seeming output.\""
+    "explanation": "The text confirms this: \"risks quietly redefining creativity as nothing more than the ability to convincingly imitate creative-seeming output\"."
    },
    "38": {
-    "answer": "A",
-    "explanation": "The passage states sceptics believe creativity \"requires genuine intention, self-directed motivation, and some form of lived subjective experience.\""
+    "answer": "B",
+    "explanation": "The text confirms this: \"Human artists, musicians, and writers likewise draw extensively... on existing works, techniques, and cultural influences... From this alternative perspective, the underlying difference between human and machine creativity may be one of degree and underlying mechanism\"."
    },
    "39": {
-    "answer": "B",
-    "explanation": "The passage states this group points out that human artists \"likewise draw extensively, whether consciously or not, on existing works, techniques, and cultural influences absorbed gradually over years of their own individual training and exposure.\""
+    "answer": "C",
+    "explanation": "The text confirms this: \"A human evaluator's inability to reliably distinguish AI-generated work from human-generated work demonstrates only that the AI's output is convincingly humanlike in its surface qualities... Critics reasonably argue that judging creativity by output alone, entirely independent of process, risks quietly redefining creativity\"."
    },
    "40": {
     "answer": "D",
-    "explanation": "The passage states this \"may end up depending less on any further technical advances in the underlying systems themselves, and more on how human societies collectively choose, over time, to define and culturally value the concept of creativity itself.\""
+    "explanation": "The text confirms this: \"more on how human societies collectively choose, over time, to define and culturally value the concept of creativity itself going forward.\""
    }
   }
  }
