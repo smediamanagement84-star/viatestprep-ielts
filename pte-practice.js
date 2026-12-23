@@ -7,7 +7,15 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'vtp_pte_progress_v2';
+  const STORAGE_KEY_BASE = 'vtp_pte_progress_v2';
+  function getStorageKey() {
+    try {
+      const sid = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
+      return sid ? STORAGE_KEY_BASE + '::' + sid : STORAGE_KEY_BASE;
+    } catch (_) {
+      return STORAGE_KEY_BASE;
+    }
+  }
   const MOD_LABELS = {
     reading: 'Reading',
     listening: 'Listening',
@@ -64,7 +72,7 @@
   // ── Progress Store (localStorage) ──────────────────────────────────────────
   function loadStore() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(getStorageKey());
       const parsed = raw ? JSON.parse(raw) : null;
       return parsed && typeof parsed === 'object' ? parsed : {};
     } catch (_) {
@@ -74,7 +82,7 @@
 
   function saveStore(store) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      localStorage.setItem(getStorageKey(), JSON.stringify(store));
     } catch (_) { /* storage quota or private mode */ }
   }
 

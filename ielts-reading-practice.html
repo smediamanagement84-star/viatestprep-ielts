@@ -1587,7 +1587,10 @@
         tabTray.appendChild(btn);
       });
 
-      document.getElementById('scratchpadText').value = localStorage.getItem(`scratchpad_test_${testId}`) || '';
+      const _curSid = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
+      const _ownSid = (localStorage.getItem('viatestprep_scores_owner') || '').trim();
+      const _canUseLocal = _curSid === _ownSid;
+      document.getElementById('scratchpadText').value = _canUseLocal ? (localStorage.getItem(`scratchpad_test_${testId}`) || '') : '';
 
       renderPassage();
       renderQuestionsAndNav();
@@ -1595,7 +1598,7 @@
       if (urlParams.get('review') === '1' || urlParams.get('review') === 'true') {
         clearInterval(timerInterval);
         isReviewMode = true;
-        userAnswers = JSON.parse(localStorage.getItem(`answers_test_${testId}_reading`) || '{}');
+        userAnswers = _canUseLocal ? JSON.parse(localStorage.getItem(`answers_test_${testId}_reading`) || '{}') : {};
         renderReviewMode();
         switchPassage(0, document.querySelectorAll('.passage-tab')[0]);
       }
@@ -2976,12 +2979,18 @@
       let cloudSaved = false;
       if (isSectionPractice && sectionRange) {
         try {
+          if (activeStudentId) localStorage.setItem('viatestprep_scores_owner', String(activeStudentId).trim());
           localStorage.setItem(
             `section_score_test_${testId}_${sectionRange.from}_${sectionRange.to}`,
             JSON.stringify({ correct: correctCount, total: totalQs, pct: Math.round(pct * 100), at: Date.now() })
           );
         } catch (e) {}
       } else {
+        if (activeStudentId) {
+          localStorage.setItem('viatestprep_scores_owner', String(activeStudentId).trim());
+        } else {
+          localStorage.removeItem('viatestprep_scores_owner');
+        }
         localStorage.setItem(`score_test_${testId}_reading`, band.toFixed(1));
         localStorage.setItem(`answers_test_${testId}_reading`, JSON.stringify(userAnswers));
 

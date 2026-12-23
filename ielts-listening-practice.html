@@ -1056,13 +1056,16 @@
         tabTray.appendChild(btn);
       });
 
-      document.getElementById('scratchpadText').value = localStorage.getItem('scratchpad_listening_' + testId) || '';
+      var _curSid = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
+      var _ownSid = (localStorage.getItem('viatestprep_scores_owner') || '').trim();
+      var _canUseLocal = _curSid === _ownSid;
+      document.getElementById('scratchpadText').value = _canUseLocal ? (localStorage.getItem('scratchpad_listening_' + testId) || '') : '';
       loadSection();
 
       if (urlParams.get('review') === '1' || urlParams.get('review') === 'true') {
         clearInterval(timerInterval);
         isReviewMode = true;
-        userAnswers = JSON.parse(localStorage.getItem('answers_test_' + testId + '_listening') || '{}');
+        userAnswers = _canUseLocal ? JSON.parse(localStorage.getItem('answers_test_' + testId + '_listening') || '{}') : {};
         renderReviewMode();
         switchSection(0, document.querySelectorAll('.section-tab')[0]);
       }
@@ -2622,6 +2625,11 @@
       else if (pct >= 0.50) band = 6.0; else if (pct >= 0.40) band = 5.5;
       else if (pct >= 0.30) band = 5.0;
 
+      if (activeStudentId) {
+        localStorage.setItem('viatestprep_scores_owner', String(activeStudentId).trim());
+      } else {
+        localStorage.removeItem('viatestprep_scores_owner');
+      }
       localStorage.setItem('score_test_' + testId + '_listening', band.toFixed(1));
       localStorage.setItem('answers_test_' + testId + '_listening', JSON.stringify(userAnswers));
 

@@ -366,8 +366,11 @@ let essayContent = { 1: '', 2: '' };
 let timeRemaining = 60 * 60;
 let timerInterval;
 
-essayContent[1] = localStorage.getItem(`autosave_test_${testId}_writing_task1`) || '';
-essayContent[2] = localStorage.getItem(`autosave_test_${testId}_writing_task2`) || '';
+const _curWritingSid = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
+const _ownWritingSid = (localStorage.getItem('viatestprep_scores_owner') || '').trim();
+const _canUseWritingDrafts = _curWritingSid === _ownWritingSid;
+essayContent[1] = _canUseWritingDrafts ? (localStorage.getItem(`autosave_test_${testId}_writing_task1`) || '') : '';
+essayContent[2] = _canUseWritingDrafts ? (localStorage.getItem(`autosave_test_${testId}_writing_task2`) || '') : '';
 
 function showComingSoon() {
   document.getElementById('testTitle').textContent = testData.title;
@@ -430,6 +433,8 @@ function initTest() {
 function switchTask(taskNum) {
   const currentVal = document.getElementById('essayInput').value;
   essayContent[currentTask] = currentVal;
+  if (_curWritingSid) localStorage.setItem('viatestprep_scores_owner', _curWritingSid);
+  else localStorage.removeItem('viatestprep_scores_owner');
   localStorage.setItem(`autosave_test_${testId}_writing_task${currentTask}`, currentVal);
 
   currentTask = taskNum;
@@ -491,6 +496,8 @@ function switchTask(taskNum) {
 function handleTyping() {
   const val = document.getElementById('essayInput').value;
   essayContent[currentTask] = val;
+  if (_curWritingSid) localStorage.setItem('viatestprep_scores_owner', _curWritingSid);
+  else localStorage.removeItem('viatestprep_scores_owner');
   localStorage.setItem(`autosave_test_${testId}_writing_task${currentTask}`, val);
   calculateWordCount();
 }
@@ -581,6 +588,12 @@ async function submitTest(autoSubmit = false) {
   const submitBtnEl = document.getElementById('submitBtn');
   if (submitBtnEl) { submitBtnEl.disabled = true; submitBtnEl.textContent = 'Grading...'; }
 
+  const activeStudentId = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
+  if (activeStudentId) {
+    localStorage.setItem('viatestprep_scores_owner', activeStudentId);
+  } else {
+    localStorage.removeItem('viatestprep_scores_owner');
+  }
   localStorage.setItem(`autosave_test_${testId}_writing_task1`, essayContent[1]);
   localStorage.setItem(`autosave_test_${testId}_writing_task2`, essayContent[2]);
   localStorage.setItem(`score_test_${testId}_writing`, 'completed');
@@ -590,7 +603,6 @@ async function submitTest(autoSubmit = false) {
   // attemptStudentTokenLogin in index.html). Anonymous "free trial" visitors
   // still get graded (see the /api/writing/grade fallback below), just
   // nothing is recorded for them since there's no student row to attach it to.
-  const activeStudentId = localStorage.getItem('viatestprep_active_student_id');
   const task1Prompt = (testData && testData.writing && testData.writing.task1 && testData.writing.task1.prompt) || '';
   const task2Prompt = (testData && testData.writing && testData.writing.task2 && testData.writing.task2.prompt) || '';
   let graded = null;

@@ -337,6 +337,15 @@ async function getStudentById(id) {
   return rows[0] || null;
 }
 
+async function getConsultancyById(id) {
+  if (!id) return null;
+  const rows = await restRequest('consultancies', {
+    method: 'GET',
+    query: `?id=eq.${encodeURIComponent(id)}&select=id,name&limit=1`,
+  });
+  return (rows && rows[0]) ? rows[0] : null;
+}
+
 // Self-serve students (consultancy_id NULL) are looked up by their Supabase
 // Auth id, not an access_token - they log in with their own email+password.
 async function getStudentByAuthUserId(userId) {
@@ -350,11 +359,13 @@ async function getStudentByAuthUserId(userId) {
 async function getStudentByEmail(email) {
   const clean = String(email || '').trim().toLowerCase();
   if (!clean) return null;
+  const escaped = clean.replace(/[\\%_]/g, '\\$&');
   const rows = await restRequest('students', {
     method: 'GET',
-    query: `?email=ilike.${encodeURIComponent(clean)}&limit=1`,
+    query: `?email=ilike.${encodeURIComponent(escaped)}&limit=10`,
   });
-  return (rows && rows[0]) ? rows[0] : null;
+  if (!Array.isArray(rows)) return null;
+  return rows.find(r => String((r && r.email) || '').trim().toLowerCase() === clean) || null;
 }
 
 // Links an unclaimed consultancy roster row (auth_user_id IS NULL) to a
@@ -611,6 +622,7 @@ module.exports = {
   insertTrialClaim,
   getStudentByAccessToken,
   getStudentById,
+  getConsultancyById,
   getStudentByAuthUserId,
   getStudentByEmail,
   claimStudentAuthUser,

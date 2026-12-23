@@ -4014,7 +4014,7 @@
         <div class="w-9 h-9 rounded-xl lp-logo-badge flex items-center justify-center font-extrabold text-lg shrink-0">
           V
         </div>
-        <span class="student-brand-title font-extrabold text-base sm:text-lg tracking-tight text-[#111827] truncate">ViATestPrep Student Hub</span>
+        <span class="student-brand-title font-extrabold text-base sm:text-lg tracking-tight text-[#111827] truncate">ViATestPrep</span>
       </div>
       <div class="flex items-center gap-2.5 shrink-0">
         <div id="studentHeaderProfileBadge" class="flex items-center gap-2.5 bg-slate-50 border border-slate-200/90 px-2.5 sm:px-3 py-1.5 rounded-xl">
@@ -4057,8 +4057,8 @@
         <div id="student-expiry-overlay" class="hidden flex flex-col items-center justify-center p-12 bg-white rounded-3xl border border-rose-200 text-center max-w-md mx-auto mt-16 shadow-lg">
           <span class="text-4xl">⚠️</span>
           <h3 class="font-extrabold text-[#111827] text-lg mt-4">Student Access Expired</h3>
-          <p class="text-xs text-[#6B7280] mt-2 leading-relaxed">
-            Your 30-day active training key has expired. Please contact your consultancy representative to renew your mock test and worksheet access.
+          <p id="student-expiry-message" class="text-xs text-[#6B7280] mt-2 leading-relaxed">
+            Your access period has ended. Please renew your plan or contact support to continue your mock tests and study materials.
           </p>
         </div>
 
@@ -7756,12 +7756,38 @@
           return;
         }
 
+        // Clear any prior user/admin/bypass session state & unscoped local caches
+        // so opening a student's ?student=<token> link on a shared browser can
+        // never leak another student's or Admin Bypass's fake grades.
+        const prevStuId = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
+        const prevRole = (localStorage.getItem('viatestprep_user_role') || '').trim();
+        if (prevStuId !== String(student.id) || prevRole !== 'student') {
+          clearStudentLocalCaches();
+        }
+        [
+          'viatestprep_consultancy_id', 'viatestprep_consultancy_name',
+          'viatestprep_consultancy_plan', 'viatestprep_consultancy_expires_at',
+          'viatestprep_consultancy_trial_used', 'viatestprep_consultancy_trial_eligible', 'viatestprep_consultancy_trial_reason',
+          'viatestprep_staff_role', 'viatestprep_staff_name', 'viatestprep_staff_id',
+          'viatestprep_owner_key', 'viatestprep_demo_mode', 'oauth_pending_role', 'userEmail'
+        ].forEach(k => localStorage.removeItem(k));
+
         localStorage.setItem('viatestprep_unlocked', 'true');
         localStorage.setItem('viatestprep_user_role', 'student');
         localStorage.setItem('viatestprep_student_access', 'full');
         localStorage.setItem('viatestprep_active_student_id', student.id);
         localStorage.setItem('viatestprep_active_student_name', student.name || '');
+        localStorage.setItem('viatestprep_scores_owner', student.id);
+        if (student.email) localStorage.setItem('userEmail', student.email);
         localStorage.setItem('viatestprep_active_student_expires_at', student.accessExpiresAt || '');
+        if (student.consultancyId) {
+          localStorage.setItem('viatestprep_active_student_consultancy_id', String(student.consultancyId));
+          if (student.consultancyName) localStorage.setItem('viatestprep_active_student_consultancy_name', String(student.consultancyName));
+          else localStorage.removeItem('viatestprep_active_student_consultancy_name');
+        } else {
+          localStorage.removeItem('viatestprep_active_student_consultancy_id');
+          localStorage.removeItem('viatestprep_active_student_consultancy_name');
+        }
         if (Array.isArray(student.completedModules)) {
           hydrateCompletedModulesCache(student.completedModules);
         }
@@ -8080,7 +8106,41 @@
       set('lp-bd-cta', `Continue with ${pack.isStudent ? 'Student Pass' : pack.name}`);
     }
 
+    let studentCloudMockScores = {};
+
+    function clearStudentLocalCaches() {
+      studentCloudMockScores = {};
+      try {
+        const toRemove = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k) continue;
+          if (
+            k.startsWith('score_test_') ||
+            k.startsWith('answers_test_') ||
+            k.startsWith('section_score_test_') ||
+            k.startsWith('autosave_test_') ||
+            k.startsWith('scratchpad_') ||
+            k.startsWith('viatestprep_completed_') ||
+            k.startsWith('vtp_pte_progress_v2')
+          ) {
+            toRemove.push(k);
+          }
+        }
+        toRemove.forEach(k => localStorage.removeItem(k));
+        [
+          'viatestprep_writing_submissions',
+          'viatestprep_students',
+          'viatestprep_scores_owner',
+          'viatestprep_active_student_consultancy_id',
+          'viatestprep_active_student_consultancy_name'
+        ].forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
+      completedModules = [];
+    }
+
     async function handleLogout() {
+      clearStudentLocalCaches();
       [
         'viatestprep_unlocked', 'viatestprep_user_role',
         'viatestprep_active_student_id', 'viatestprep_active_student_name',
@@ -8626,14 +8686,29 @@
       }
 
       hideAuthNotice();
+      const prevStuId = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
+      const prevRole = (localStorage.getItem('viatestprep_user_role') || '').trim();
+      const nextStuId = (regData && regData.ok && regData.id) ? String(regData.id) : '';
+      if (!nextStuId || prevStuId !== nextStuId || prevRole !== 'student') {
+        clearStudentLocalCaches();
+      }
       if (regData && regData.ok) {
         localStorage.setItem('viatestprep_active_student_id', regData.id);
         localStorage.setItem('viatestprep_active_student_name', regData.name || '');
+        localStorage.setItem('viatestprep_scores_owner', regData.id);
         // Real access status from their students row - a consultancy may
         // have attached/limited this account since last login, so this
         // must come from the server, not just default to full every time.
         localStorage.setItem('viatestprep_student_access', 'full');
         localStorage.setItem('viatestprep_active_student_expires_at', regData.accessExpiresAt || '');
+        if (regData.consultancyId) {
+          localStorage.setItem('viatestprep_active_student_consultancy_id', String(regData.consultancyId));
+          if (regData.consultancyName) localStorage.setItem('viatestprep_active_student_consultancy_name', String(regData.consultancyName));
+          else localStorage.removeItem('viatestprep_active_student_consultancy_name');
+        } else {
+          localStorage.removeItem('viatestprep_active_student_consultancy_id');
+          localStorage.removeItem('viatestprep_active_student_consultancy_name');
+        }
         if (Array.isArray(regData.completedModules)) {
           hydrateCompletedModulesCache(regData.completedModules);
         }
@@ -8642,9 +8717,13 @@
           localStorage.setItem('viatestprep_target_track', studentTrack);
           if (regData.consultancyId) {
             localStorage.setItem('viatestprep_student_program_locked', getStudentExamProgram(studentTrack));
+          } else {
+            localStorage.removeItem('viatestprep_student_program_locked');
           }
         } else if (regData.consultancyId) {
           localStorage.setItem('viatestprep_student_program_locked', getStudentExamProgram(studentTrack));
+        } else {
+          localStorage.removeItem('viatestprep_student_program_locked');
         }
         storeSessionToken(regData.sessionToken);
       } else {
@@ -8654,6 +8733,8 @@
         localStorage.removeItem('viatestprep_active_student_expires_at');
         localStorage.removeItem('viatestprep_student_access');
         localStorage.removeItem('viatestprep_student_program_locked');
+        localStorage.removeItem('viatestprep_active_student_consultancy_id');
+        localStorage.removeItem('viatestprep_active_student_consultancy_name');
         storeSessionToken(null);
         showAuthNotice('You are signed in, but your profile could not be loaded yet. Refresh the page if your progress does not appear.', true);
       }
@@ -8663,7 +8744,7 @@
         'viatestprep_consultancy_plan', 'viatestprep_consultancy_expires_at',
         'viatestprep_consultancy_trial_used', 'viatestprep_consultancy_trial_eligible', 'viatestprep_consultancy_trial_reason',
         'viatestprep_staff_role', 'viatestprep_staff_name', 'viatestprep_staff_id',
-        'viatestprep_demo_mode', 'oauth_pending_role'
+        'viatestprep_owner_key', 'viatestprep_demo_mode', 'oauth_pending_role'
       ].forEach(k => localStorage.removeItem(k));
       localStorage.setItem('viatestprep_unlocked', 'true');
       localStorage.setItem('viatestprep_user_role', 'student');
@@ -8956,13 +9037,8 @@
       });
       
       localStorage.setItem('viatestprep_students', JSON.stringify(crmStudents));
-      
-      // Also seed some automated mock test scores for student-side grade report
-      localStorage.setItem('score_test_1_listening', '8.5');
-      localStorage.setItem('score_test_1_reading', '8.0');
-      localStorage.setItem('score_test_1_writing', 'completed');
-      localStorage.setItem('score_test_2_listening', '7.5');
-      localStorage.setItem('score_test_2_reading', '8.5');
+      // Do NOT write demo scores into global unscoped score_test_* keys here,
+      // otherwise any real student signing in on this browser inherits fake grades.
     }
 
     function launchAdminBypass() {
@@ -9101,6 +9177,8 @@
       }
       // Set developer bypass credentials - full access, no expiry, no roster
       // row (see initStudentPortal - it's fine without an active-student id).
+      // Isolate demo bypass from any prior real student's local caches
+      clearStudentLocalCaches();
       localStorage.setItem('viatestprep_unlocked', 'true');
       localStorage.setItem('viatestprep_user_role', 'student');
       localStorage.setItem('userEmail', 'admin@viatestprep.local');
@@ -9343,17 +9421,27 @@
       const activeName = (localStorage.getItem('viatestprep_active_student_name') || '').trim();
       const userEmail = (localStorage.getItem('userEmail') || '').trim();
       const studentId = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
-      const accessLevel = localStorage.getItem('viatestprep_student_access') || 'full';
+      const activeConsultancyId = (localStorage.getItem('viatestprep_active_student_consultancy_id') || '').trim();
+      const activeConsultancyName = (localStorage.getItem('viatestprep_active_student_consultancy_name') || '').trim();
+      const isBypass = studentId === 'demo-bypass-student-id';
 
+      let brandTitle = 'ViATestPrep';
       let displayName = '';
       let displayMeta = '';
       let initials = '';
 
-      if (studentId === 'demo-bypass-student-id' || userEmail === 'admin@viatestprep.local') {
+      if (isBypass) {
+        brandTitle = 'ViATestPrep Demo';
         displayName = activeName || 'Demo Student';
         displayMeta = '🔑 Dev QA Bypass Mode';
         initials = 'DS';
       } else {
+        if (activeConsultancyId) {
+          brandTitle = activeConsultancyName ? `${activeConsultancyName} Student Portal` : 'Student Portal';
+        } else {
+          brandTitle = 'ViATestPrep';
+        }
+
         if (activeName) {
           displayName = activeName;
         } else if (userEmail) {
@@ -9363,19 +9451,22 @@
           displayName = 'Student Account';
         }
 
-        // Match student profile in local crmStudents roster if available
-        try {
-          const crmStudents = JSON.parse(localStorage.getItem('viatestprep_students') || '[]');
-          const match = crmStudents.find(s => s.id === studentId || (s.email && s.email.toLowerCase() === userEmail.toLowerCase()));
-          const progLabel = getProgramDisplayLabel((match && match.targetTrack) || studentTrack);
-          if (match) {
-            if (match.name) displayName = match.name;
-            displayMeta = match.target ? `Target Band ${match.target}+ · ${progLabel} · Overall Package` : `${progLabel} · Overall Package`;
-          } else {
-            displayMeta = `${progLabel} · Overall Package`;
+        const progLabel = getProgramDisplayLabel(studentTrack);
+        if (activeConsultancyId) {
+          displayMeta = `${progLabel} · Enrolled Student`;
+          // Only consult the local CRM cache if it belongs to this student's consultancy sandbox
+          if (activeConsultancyId === 'demo-sandbox' || localStorage.getItem('viatestprep_consultancy_id') === activeConsultancyId) {
+            try {
+              const crmStudents = JSON.parse(localStorage.getItem('viatestprep_students') || '[]');
+              const match = crmStudents.find(s => s && s.id === studentId);
+              if (match) {
+                if (match.name) displayName = match.name;
+                if (match.target) displayMeta = `Target Band ${match.target}+ · ${getProgramDisplayLabel(match.targetTrack || studentTrack)}`;
+              }
+            } catch (e) {}
           }
-        } catch (e) {
-          displayMeta = `${getProgramDisplayLabel(studentTrack)} · Overall Package`;
+        } else {
+          displayMeta = `${progLabel} · Personal Account`;
         }
 
         const words = displayName.split(' ').filter(Boolean);
@@ -9388,17 +9479,25 @@
         }
       }
 
+      const brandEl = document.querySelector('#view-student > header .student-brand-title');
       const nameEl = document.getElementById('studentHeaderName');
       const metaEl = document.getElementById('studentHeaderMeta');
       const avatarEl = document.getElementById('studentHeaderAvatar');
       const welcomeHeading = document.getElementById('studentWelcomeHeroHeading');
+      const expiryMsgEl = document.getElementById('student-expiry-message');
 
+      if (brandEl) brandEl.textContent = brandTitle;
       if (nameEl) nameEl.textContent = displayName;
       if (metaEl) metaEl.textContent = displayMeta;
       if (avatarEl) avatarEl.textContent = initials;
       if (welcomeHeading) {
         const firstName = displayName.split(' ')[0] || 'Student';
         welcomeHeading.textContent = `Welcome back, ${firstName}! 👋`;
+      }
+      if (expiryMsgEl) {
+        expiryMsgEl.textContent = activeConsultancyId
+          ? 'Your consultancy access period has expired. Please contact your consultancy representative to renew your mock test and worksheet access.'
+          : 'Your access period has ended. Please renew your pass or contact support to continue your mock tests and worksheets.';
       }
     }
 
@@ -9516,6 +9615,57 @@
       localStorage.setItem('viatestprep_writing_submissions', JSON.stringify(combined));
     }
 
+    function hydrateStudentMockScoresFromCloud(results) {
+      studentCloudMockScores = {};
+      if (!Array.isArray(results)) return;
+      const byName = new Map();
+      Object.keys(IELTS_TEST_DATA || {}).forEach(k => {
+        const t = IELTS_TEST_DATA[k];
+        if (t && t.title) byName.set(String(t.title).trim().toLowerCase(), k);
+      });
+      results.forEach(r => {
+        if (!r || !r.test_name || !r.module_type) return;
+        const tKey = byName.get(String(r.test_name).trim().toLowerCase());
+        if (!tKey) return;
+        if (!studentCloudMockScores[tKey]) studentCloudMockScores[tKey] = {};
+        if (r.module_type === 'listening' && r.listening_band != null && !studentCloudMockScores[tKey].listening) {
+          studentCloudMockScores[tKey].listening = String(r.listening_band);
+        } else if (r.module_type === 'reading' && r.reading_band != null && !studentCloudMockScores[tKey].reading) {
+          studentCloudMockScores[tKey].reading = String(r.reading_band);
+        } else if (r.module_type === 'writing' && !studentCloudMockScores[tKey].writing) {
+          studentCloudMockScores[tKey].writing = 'completed';
+        }
+      });
+    }
+
+    function getStudentMockBadge(testKey, moduleType) {
+      const activeId = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
+      if (activeId === 'demo-bypass-student-id') {
+        const demoMap = {
+          '1': { listening: '8.5', reading: '8.0', writing: 'completed' },
+          '2': { listening: '7.5', reading: '8.5' }
+        };
+        return (demoMap[testKey] && demoMap[testKey][moduleType]) || null;
+      }
+      const cloudVal = studentCloudMockScores[testKey] && studentCloudMockScores[testKey][moduleType];
+      if (cloudVal) return cloudVal;
+      const owner = (localStorage.getItem('viatestprep_scores_owner') || '').trim();
+      if (activeId && owner && owner === activeId) {
+        return localStorage.getItem(`score_test_${testKey}_${moduleType}`);
+      }
+      return null;
+    }
+
+    function replaceStudentWritingSubmissionsCache(cloudSubs, studentId) {
+      const sid = String(studentId || '').trim();
+      const normalized = Array.isArray(cloudSubs) ? cloudSubs : [];
+      if (!sid) return;
+      const filtered = normalized
+        .filter(s => s && String(s.studentId || '') === sid)
+        .sort((a, b) => new Date(b.submittedAt || 0) - new Date(a.submittedAt || 0));
+      localStorage.setItem('viatestprep_writing_submissions', JSON.stringify(filtered));
+    }
+
     let _studentCloudSyncPending = false;
     async function syncStudentCloudProgress() {
       const activeId = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
@@ -9526,6 +9676,16 @@
         const res = await fetch('/api/student?action=reports&studentId=' + encodeURIComponent(activeId), { headers: apiAuthHeaders() });
         const data = await safeParseJsonResponse(res);
         if (!res.ok || !data || !data.ok || data.previewMode) return;
+        if ('consultancyId' in data) {
+          if (data.consultancyId) {
+            localStorage.setItem('viatestprep_active_student_consultancy_id', String(data.consultancyId));
+            if (data.consultancyName) localStorage.setItem('viatestprep_active_student_consultancy_name', String(data.consultancyName));
+            else localStorage.removeItem('viatestprep_active_student_consultancy_name');
+          } else {
+            localStorage.removeItem('viatestprep_active_student_consultancy_id');
+            localStorage.removeItem('viatestprep_active_student_consultancy_name');
+          }
+        }
         if (Array.isArray(data.completedModules)) {
           hydrateCompletedModulesCache(data.completedModules);
         }
@@ -9538,11 +9698,15 @@
           applyStudentTrackButtonsVisibility();
           const btn = document.getElementById('st-opt-' + studentTrack.replace('.', ''));
           if (btn) btn.className = "px-3.5 py-2 bg-[#FACC15] text-[#111827] border border-[#EAB308] text-xs font-extrabold rounded-xl transition shadow-xs";
-          if (typeof updateStudentHeaderProfileUI === 'function') updateStudentHeaderProfileUI();
+        }
+        if (typeof updateStudentHeaderProfileUI === 'function') updateStudentHeaderProfileUI();
+        if (Array.isArray(data.results)) {
+          hydrateStudentMockScoresFromCloud(data.results);
+          renderStudentMockExams();
         }
         renderStudentModules();
         if (Array.isArray(data.writingSubmissions)) {
-          mergeWritingSubmissionsCache(data.writingSubmissions);
+          replaceStudentWritingSubmissionsCache(data.writingSubmissions, activeId);
           if (typeof renderStudentWritingPractice === 'function') renderStudentWritingPractice();
         }
       } catch (e) {
@@ -9700,13 +9864,18 @@
     // Logs the session out without the confirm() prompt handleLogout() shows -
     // used when the student explicitly asked to switch plans, not to leave.
     function handleLogout_silent() {
+      clearStudentLocalCaches();
       localStorage.removeItem('viatestprep_unlocked');
       localStorage.removeItem('viatestprep_user_role');
       localStorage.removeItem('viatestprep_active_student_id');
       localStorage.removeItem('viatestprep_active_student_name');
       localStorage.removeItem('viatestprep_active_student_expires_at');
+      localStorage.removeItem('viatestprep_student_access');
+      localStorage.removeItem('viatestprep_student_program_locked');
+      localStorage.removeItem('viatestprep_target_track');
       localStorage.removeItem('viatestprep_owner_key');
       localStorage.removeItem('viatestprep_session_token');
+      localStorage.removeItem('userEmail');
     }
 
     function switchStudentTab(tabId) {
@@ -10103,9 +10272,9 @@
         const cardGrid = document.getElementById(bookTiers[book].gridId);
         if (!cardGrid) return;
 
-        const lsScore = localStorage.getItem(`score_test_${key}_listening`);
-        const rdScore = localStorage.getItem(`score_test_${key}_reading`);
-        const wrDone = localStorage.getItem(`score_test_${key}_writing`) === 'completed';
+        const lsScore = getStudentMockBadge(key, 'listening');
+        const rdScore = getStudentMockBadge(key, 'reading');
+        const wrDone = getStudentMockBadge(key, 'writing') === 'completed';
         const hasListening = !!test.listening;
 
         const card = document.createElement('div');
@@ -10358,6 +10527,7 @@
       if (ok) {
         localStorage.removeItem(`score_test_${testId}_${moduleType}`);
         localStorage.removeItem(`answers_test_${testId}_${moduleType}`);
+        if (studentCloudMockScores[testId]) delete studentCloudMockScores[testId][moduleType];
         window.location.href = `ielts-${moduleType}-practice.html?test=${testId}`;
       }
     }
@@ -10467,13 +10637,7 @@
 
       tbody.innerHTML = '';
 
-      let activeStudentId = localStorage.getItem('viatestprep_active_student_id');
-      const isBypass = localStorage.getItem('userEmail') === 'admin@viatestprep.local';
-
-      if (!activeStudentId && isBypass) {
-        activeStudentId = 'demo-bypass-student-id';
-        localStorage.setItem('viatestprep_active_student_id', 'demo-bypass-student-id');
-      }
+      let activeStudentId = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
 
       if (!activeStudentId) {
         table.classList.add('hidden');
@@ -10483,7 +10647,7 @@
       }
 
       let data;
-      if (activeStudentId === 'demo-bypass-student-id' || localStorage.getItem('userEmail') === 'admin@viatestprep.local') {
+      if (activeStudentId === 'demo-bypass-student-id') {
         data = {
           ok: true,
           results: [
@@ -10642,8 +10806,9 @@
                 const regData = regRes.ok ? await regRes.json().catch(() => null) : null;
                 if (regData && regData.ok && regData.sessionToken) {
                   localStorage.setItem('viatestprep_session_token', regData.sessionToken);
-                  if (regData.student && regData.student.id) {
-                    targetStudentId = String(regData.student.id);
+                  const refreshedId = (regData.student && regData.student.id) || regData.id;
+                  if (refreshedId) {
+                    targetStudentId = String(refreshedId);
                     localStorage.setItem('viatestprep_active_student_id', targetStudentId);
                   }
                   res = await fetch('/api/student?action=reports&studentId=' + encodeURIComponent(targetStudentId), { headers: apiAuthHeaders() });
@@ -10674,6 +10839,25 @@
       const mockRows = data.results || [];
       const speakingRows = data.speaking || [];
       const writingPracticeRows = Array.isArray(data.writingSubmissions) ? data.writingSubmissions : [];
+
+      if (activeStudentId !== 'demo-bypass-student-id' && !data.previewMode) {
+        if ('consultancyId' in data) {
+          if (data.consultancyId) {
+            localStorage.setItem('viatestprep_active_student_consultancy_id', String(data.consultancyId));
+            if (data.consultancyName) localStorage.setItem('viatestprep_active_student_consultancy_name', String(data.consultancyName));
+            else localStorage.removeItem('viatestprep_active_student_consultancy_name');
+          } else {
+            localStorage.removeItem('viatestprep_active_student_consultancy_id');
+            localStorage.removeItem('viatestprep_active_student_consultancy_name');
+          }
+          if (typeof updateStudentHeaderProfileUI === 'function') updateStudentHeaderProfileUI();
+        }
+        hydrateStudentMockScoresFromCloud(mockRows);
+        if (typeof renderStudentMockExams === 'function') renderStudentMockExams();
+        if (Array.isArray(data.writingSubmissions)) {
+          replaceStudentWritingSubmissionsCache(writingPracticeRows, activeStudentId);
+        }
+      }
 
       if (mockRows.length === 0 && speakingRows.length === 0 && writingPracticeRows.length === 0) {
         table.classList.add('hidden');
@@ -17280,8 +17464,8 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
       if (!grid) return;
 
       const submissions = getAllWritingSubmissions();
-      const currentStudentId = localStorage.getItem('viatestprep_active_student_id') || localStorage.getItem('viatestprep_student_id') || 'demo_student';
-      const mySubmissions = submissions.filter(s => s.studentId === currentStudentId);
+      const currentStudentId = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
+      const mySubmissions = currentStudentId ? submissions.filter(s => s && String(s.studentId) === currentStudentId) : [];
 
       // Update Header Stats
       const countEl = document.getElementById('st-writing-count');
@@ -17507,8 +17691,8 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
       }
 
       const submissions = getAllWritingSubmissions();
-      const currentStudentId = localStorage.getItem('viatestprep_active_student_id') || localStorage.getItem('viatestprep_student_id') || 'demo_student';
-      const existing = submissions.find(s => s.promptId === promptId && s.studentId === currentStudentId);
+      const currentStudentId = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
+      const existing = currentStudentId ? submissions.find(s => s && s.promptId === promptId && String(s.studentId) === currentStudentId) : null;
 
       const textarea = document.getElementById('sem-textarea');
       textarea.value = existing ? existing.essayText : '';
@@ -17557,9 +17741,10 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
         submitBtn.innerHTML = '<span>⏳</span> Grading &amp; saving...';
       }
 
-      const studentId = localStorage.getItem('viatestprep_active_student_id') || localStorage.getItem('viatestprep_student_id') || 'demo_student';
+      const activeSid = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
+      const studentId = activeSid || (!localStorage.getItem('viatestprep_session_token') ? 'demo_student' : '');
       const studentName = localStorage.getItem('viatestprep_active_student_name') || localStorage.getItem('viatestprep_student_name') || 'Current Student';
-      const consultancyId = localStorage.getItem('viatestprep_consultancy_id') || 'default_consultancy';
+      const consultancyId = (localStorage.getItem('viatestprep_active_student_consultancy_id') || '').trim() || '';
 
       let ev = null;
       let serverSubmission = null;
@@ -17653,9 +17838,12 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
         submittedAt: new Date().toISOString()
       };
 
-      // Update local write-through cache
-      const existing = getAllWritingSubmissions();
-      const idx = existing.findIndex(s => s.promptId === p.id && s.studentId === submission.studentId);
+      // Update local write-through cache scoped strictly to the active student
+      const scopedSid = String(submission.studentId || '').trim();
+      const existing = scopedSid
+        ? getAllWritingSubmissions().filter(s => s && String(s.studentId || '').trim() === scopedSid)
+        : [];
+      const idx = existing.findIndex(s => s.promptId === p.id && String(s.studentId || '').trim() === scopedSid);
       if (idx >= 0) {
         existing[idx] = submission;
       } else {
@@ -17803,7 +17991,7 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
             <span class="text-3xl block">✍️</span>
             <div>
               <h4 class="font-extrabold text-[#111827] text-sm">${hasFilter ? 'No Matching Essays' : 'No Essay Submissions Yet'}</h4>
-              <p class="text-xs text-[#6B7280] mt-1 max-w-sm mx-auto">${hasFilter ? 'Try clearing the student or category filter to view all submissions.' : 'Once students submit Task 2 essays from their Student Hub, they will appear here for grading and feedback.'}</p>
+              <p class="text-xs text-[#6B7280] mt-1 max-w-sm mx-auto">${hasFilter ? 'Try clearing the student or category filter to view all submissions.' : 'Once students submit Task 2 essays from their student portal, they will appear here for grading and feedback.'}</p>
             </div>
             ${hasFilter
               ? `<button type="button" onclick="document.getElementById('crmWritingStudentFilter').value='all'; document.getElementById('crmWritingCategoryFilter').value='all'; renderCRMWritingPracticeView();" class="px-4 py-2 bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#EAB308] font-extrabold rounded-xl text-xs transition">Reset Filters</button>`
@@ -17882,8 +18070,6 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
         if (res.ok && data && data.ok && Array.isArray(data.submissions)) {
           if (!data.previewMode && typeof replaceConsultancyWritingSubmissionsCache === 'function') {
             replaceConsultancyWritingSubmissionsCache(data.submissions, consultancyId);
-          } else {
-            mergeWritingSubmissionsCache(data.submissions);
           }
           if (currentCRMTab === 'writing' || window.currentCRMTab === 'writing' || (currentCRMTab === 'tools' && currentCRMTool === 'writing')) {
             renderCRMWritingPracticeView();
@@ -18707,9 +18893,10 @@ In conclusion, while people move to big cities to secure better jobs and enjoy m
       if (!typeVal) { vtpToast('Please select an error type.', 'warning'); return; }
       if (!desc) { vtpToast('Please describe the issue.', 'warning'); return; }
 
-      const studentId   = localStorage.getItem('viatestprep_active_student_id') || localStorage.getItem('viatestprep_student_id') || 'demo_student';
+      const activeSid   = (localStorage.getItem('viatestprep_active_student_id') || '').trim();
+      const studentId   = activeSid || (localStorage.getItem('viatestprep_session_token') ? '' : 'guest');
       const studentName = localStorage.getItem('viatestprep_active_student_name') || localStorage.getItem('viatestprep_student_name') || 'Student';
-      const consultancyId = localStorage.getItem('viatestprep_consultancy_id') || 'default';
+      const consultancyId = (localStorage.getItem('viatestprep_active_student_consultancy_id') || localStorage.getItem('viatestprep_consultancy_id') || '').trim();
       const devWebhookUrl = localStorage.getItem('viatestprep_dev_webhook') || '';
 
       const localId = 'local_rpt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);

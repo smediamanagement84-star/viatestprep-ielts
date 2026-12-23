@@ -20,6 +20,7 @@ const {
   claimStudentAuthUser,
   insertSelfServeStudent,
   getStudentById,
+  getConsultancyById,
   getMockHistoryByStudentId,
   getSpeakingGradesByStudentId,
   updateStudentAdmin,
@@ -39,6 +40,16 @@ function isAdminConfigured() {
   return typeof hasServiceRoleKey === 'function'
     ? hasServiceRoleKey()
     : Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
+}
+
+async function resolveConsultancyName(consultancyId) {
+  if (!consultancyId || typeof getConsultancyById !== 'function') return null;
+  try {
+    const c = await getConsultancyById(consultancyId);
+    return (c && c.name) ? String(c.name).trim() : null;
+  } catch (_) {
+    return null;
+  }
 }
 
 function sanitizeCompletedModules(input) {
@@ -98,18 +109,21 @@ async function handleLogin(req, res) {
   }
 
   const expired = !!student.access_expires_at && new Date() > new Date(student.access_expires_at);
+  const consultancyName = await resolveConsultancyName(student.consultancy_id);
 
   res.status(200).json({
     ok: true,
     id: student.id,
     name: student.name,
+    email: student.email || null,
     targetBand: student.target_band,
     targetTrack: student.target_track || null,
     completedModules: sanitizeCompletedModules(student.completed_modules),
     status: student.status,
     accessExpiresAt: student.access_expires_at,
     accessLevel: student.access_level || 'full',
-    consultancyId: student.consultancy_id,
+    consultancyId: student.consultancy_id || null,
+    consultancyName,
     expired,
     sessionToken: expired ? null : signSession('student', student.id),
   });
@@ -127,19 +141,27 @@ async function handleRegister(req, res) {
   let row = null;
 
   if (isAdminConfigured()) {
+    const cleanEmail = String(user.email || '').trim().toLowerCase();
     const existing = await getStudentByAuthUserId(user.id);
     if (existing) {
       row = existing;
     } else {
-      const byEmail = typeof getStudentByEmail === 'function' ? await getStudentByEmail(user.email) : null;
-      if (byEmail && !byEmail.auth_user_id) {
-        row = (await claimStudentAuthUser(byEmail.id, user.id)) || byEmail;
-      } else if (byEmail && byEmail.auth_user_id === user.id) {
+      const byEmail = typeof getStudentByEmail === 'function' ? await getStudentByEmail(cleanEmail) : null;
+      const exactEmailMatch = Boolean(byEmail && String(byEmail.email || '').trim().toLowerCase() === cleanEmail);
+      if (exactEmailMatch && !byEmail.auth_user_id) {
+        const claimed = await claimStudentAuthUser(byEmail.id, user.id);
+        if (claimed && claimed.auth_user_id === user.id) {
+          row = claimed;
+        } else {
+          res.status(409).json({ ok: false, error: 'This email is already linked to another account. Please log in with that account or contact support.' });
+          return;
+        }
+      } else if (exactEmailMatch && byEmail.auth_user_id === user.id) {
         row = byEmail;
       } else {
         row = await insertSelfServeStudent({
           name: cleanName,
-          email: String(user.email || '').trim().toLowerCase(),
+          email: cleanEmail,
           auth_user_id: user.id,
         });
       }
@@ -168,17 +190,20 @@ async function handleRegister(req, res) {
   }
 
   const expired = !!row.access_expires_at && new Date() > new Date(row.access_expires_at);
+  const consultancyName = await resolveConsultancyName(row.consultancy_id);
   res.status(200).json({
     ok: true,
     id: row.id,
     name: row.name,
+    email: row.email || user.email || null,
     targetBand: row.target_band,
     targetTrack: row.target_track || null,
     completedModules: sanitizeCompletedModules(row.completed_modules),
     status: row.status,
     accessExpiresAt: row.access_expires_at,
     accessLevel: row.access_level || 'full',
-    consultancyId: row.consultancy_id,
+    consultancyId: row.consultancy_id || null,
+    consultancyName,
     expired,
     sessionToken: expired ? null : signSession('student', row.id),
   });
@@ -215,12 +240,13 @@ async function handleReports(req, res) {
     return;
   }
 
-  const [history, speaking, writingRows] = await Promise.all([
+  const [history, speaking, writingRows, consultancyName] = await Promise.all([
     getMockHistoryByStudentId(studentId),
     getSpeakingGradesByStudentId(studentId),
     typeof getWritingPracticeByStudentId === 'function'
       ? getWritingPracticeByStudentId(studentId)
       : Promise.resolve([]),
+    resolveConsultancyName(student.consultancy_id),
   ]);
 
   res.status(200).json({
@@ -229,6 +255,8 @@ async function handleReports(req, res) {
     speaking,
     completedModules: sanitizeCompletedModules(student.completed_modules),
     targetTrack: student.target_track || null,
+    consultancyId: student.consultancy_id || null,
+    consultancyName,
     writingSubmissions: (writingRows || []).map(mapWritingPracticeRow),
   });
 }
